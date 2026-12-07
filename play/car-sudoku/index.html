@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Sudoku · Daily Blues</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<style>
+  :root{--night:#060b1a;--deep:#0b1430;--panel:#101c42;--blue:#1e6bff;--electric:#29b6ff;--white:#f2f6ff;--muted:#8fa3cc;--amber:#ffd166;--red:#ff5a6e;--green:#3ddc84}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--night);color:var(--white);font-family:Inter,system-ui,sans-serif;min-height:100vh;
+    background-image:radial-gradient(ellipse at 50% -10%,rgba(30,107,255,.35),transparent 55%);padding:22px 12px 70px}
+  .wrap{max-width:520px;margin:0 auto}
+  header{text-align:center;margin-bottom:14px}
+  .kick{font:700 12px Inter;letter-spacing:3px;color:var(--electric)}
+  h1{font:400 clamp(40px,10vw,58px)/1 'Bebas Neue',sans-serif;letter-spacing:2px}
+  .date{color:var(--amber);font-weight:700;font-size:14px;margin-top:4px}
+
+  .stats{display:flex;justify-content:space-around;background:var(--deep);border:1px solid rgba(41,182,255,.25);border-radius:14px;padding:10px;margin-bottom:12px}
+  .stats div{text-align:center}
+  .stats small{display:block;font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+  .stats b{font:400 26px 'Bebas Neue',sans-serif;letter-spacing:1px}
+
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--deep);padding:8px;border-radius:16px;
+    border:1px solid rgba(41,182,255,.35);box-shadow:0 0 34px rgba(30,107,255,.25)}
+  .cell{aspect-ratio:1;border-radius:8px;background:#0f1d47;border:2px solid transparent;cursor:pointer;position:relative;overflow:hidden;
+    display:grid;place-items:center;transition:border-color .1s,background .1s}
+  .cell img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+  .cell .n{position:absolute;right:3px;bottom:1px;font:700 11px Inter;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+  .cell.given{cursor:default}
+  .cell.given::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+  .cell.c2{margin-right:6px}.cell.r1{margin-bottom:6px}
+  .cell.sel{border-color:var(--electric);background:#173377;box-shadow:0 0 14px rgba(41,182,255,.7)}
+  .cell.peer{background:#132657}
+  .cell.same{box-shadow:0 0 0 2px var(--amber)}
+  .cell.bad{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .cell.win{animation:pop .5s backwards}
+  @keyframes pop{50%{transform:scale(1.12)}}
+
+  .hint{text-align:center;color:var(--muted);font-size:13px;margin:12px 0 8px}
+  .picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .pick{border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid rgba(41,182,255,.25);background:var(--deep);position:relative;padding:0;color:var(--white)}
+  .pick img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .pick span{display:block;font:700 10px Inter;padding:3px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pick .n{position:absolute;top:2px;left:4px;font:700 12px Inter;text-shadow:0 0 3px #000,0 0 3px #000}
+  .pick.on{border-color:var(--electric);box-shadow:0 0 14px rgba(41,182,255,.7)}
+  .pick.full{opacity:.35}
+
+  .btns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  button.b{font:700 13px Inter;letter-spacing:.5px;padding:11px 16px;border-radius:10px;border:1px solid rgba(41,182,255,.4);background:transparent;color:var(--white);cursor:pointer;min-height:44px}
+  button.b.main{background:linear-gradient(135deg,var(--electric),var(--blue));border:0}
+
+  .ov{position:fixed;inset:0;background:rgba(3,7,20,.82);display:none;place-items:center;padding:20px;z-index:50}
+  .ov.show{display:grid}
+  .card{background:linear-gradient(160deg,#12306f,#0b1430);border:1px solid var(--electric);border-radius:20px;padding:26px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 50px rgba(41,182,255,.4)}
+  .card h2{font:400 46px/1 'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--electric)}
+  .card p{color:var(--muted);margin:8px 0 16px}
+  .card .big{display:flex;justify-content:center;gap:26px;margin-bottom:16px}
+  .card .big b{display:block;font:400 34px 'Bebas Neue',sans-serif}
+  .card .big small{color:var(--muted);font-size:11px;letter-spacing:1.5px}
+  .share{display:none;margin-top:12px;background:#060b1a;border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;text-align:left;color:#cfe3ff}
+  .share.show{display:block}
+  .mode{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
+  .mode a{color:var(--electric);cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">⚡ DAILY BLUES</div>
+    <h1>CAR SUDOKU</h1>
+    <div class="date" id="date"></div>
+  </header>
+
+  <div class="stats">
+    <div><small>TIME</small><b id="time">0:00</b></div>
+    <div><small>LEFT</small><b id="left">0</b></div>
+    <div><small>MISTAKES</small><b id="mist">0</b></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p class="hint">Each car once in every row, column and box. Tap a square, then a car.</p>
+  <div class="picker" id="picker"></div>
+  <div class="btns">
+    <button class="b" id="erase">Erase</button>
+    <button class="b" id="nums">Numbers: on</button>
+    <button class="b" id="restart">Start again</button>
+  </div>
+  <p class="mode" id="mode"></p>
+</div>
+
+<div class="ov" id="ov">
+  <div class="card">
+    <h2 id="ovT">SOLVED!</h2>
+    <p id="ovS"></p>
+    <div class="big"><div><b id="ovTime"></b><small>TIME</small></div><div><b id="ovMist"></b><small>MISTAKES</small></div></div>
+    <div class="btns">
+      <button class="b main" id="shareBtn">Share result</button>
+      <button class="b" id="closeBtn">Close</button>
+    </div>
+    <div class="share" id="shareTxt"></div>
+  </div>
+</div>
+
+<a href="../../index.html" style="position:fixed;left:10px;bottom:10px;z-index:40;font:700 12px/1 system-ui,sans-serif;letter-spacing:1px;padding:8px 12px;border-radius:20px;background:#0b1430;color:#29b6ff;border:1px solid #29b6ff;text-decoration:none;box-shadow:0 0 12px rgba(41,182,255,.5)">⚡ DAILY BLUES</a>
+
+<script>
+{
+const CARS=[
+  {img:"images/ds.jpeg",   name:"Citroën DS"},
+  {img:"images/evo.jpeg",  name:"Evo VI"},
+  {img:"images/amv8.jpeg", name:"AM V8"},
+  {img:"images/mclaren.jpeg",name:"McLaren F1"},
+  {img:"images/db6.jpeg",  name:"AM DB6"},
+  {img:"images/rx7.jpeg",  name:"Mazda RX-7"}
+];
+const N=6, BR=2, BC=3, GIVENS=14;
+
+/* ---------- Seeded random: same date = same puzzle for everyone ---------- */
+function rngFrom(text){let h=1779033703^text.length;for(let i=0;i<text.length;i++){h=Math.imul(h^text.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+
+/* ---------- Sudoku engine ---------- */
+const ok=(g,r,c,v)=>{for(let i=0;i<N;i++){if(g[r][i]===v||g[i][c]===v)return false}
+  const br=Math.floor(r/BR)*BR,bc=Math.floor(c/BC)*BC;
+  for(let i=br;i<br+BR;i++)for(let j=bc;j<bc+BC;j++)if(g[i][j]===v)return false;return true};
+function fill(g,r){for(let i=0;i<N*N;i++){const y=Math.floor(i/N),x=i%N;if(g[y][x]<0){
+  for(const v of shuf([0,1,2,3,4,5],r)){if(ok(g,y,x,v)){g[y][x]=v;if(fill(g,r))return true;g[y][x]=-1}}return false}}return true}
+function count(g,limit){for(let i=0;i<N*N;i++){const y=Math.floor(i/N),x=i%N;if(g[y][x]<0){let n=0;
+  for(let v=0;v<N;v++){if(ok(g,y,x,v)){g[y][x]=v;n+=count(g,limit-n);g[y][x]=-1;if(n>=limit)return n}}return n}}return 1}
+function makePuzzle(seed){
+  const r=rngFrom(seed), sol=Array.from({length:N},()=>Array(N).fill(-1));
+  fill(sol,r);
+  const puz=sol.map(x=>[...x]);
+  for(const i of shuf([...Array(N*N).keys()],r)){
+    if(puz.flat().filter(v=>v>=0).length<=GIVENS)break;
+    const y=Math.floor(i/N),x=i%N,keep=puz[y][x];puz[y][x]=-1;
+    if(count(puz.map(z=>[...z]),2)!==1)puz[y][x]=keep;   // keep only one possible answer
+  }
+  return {sol,puz};
+}
+
+/* ---------- Day & mode ---------- */
+const now=new Date(), DAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const dateText=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+let practice=location.hash==='#practice';
+let seed=practice?String(Math.random()):'sudoku-'+DAY;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SAVE='ebSudoku', RESULT='ebDailyResult:sudoku';
+
+let P,S,grid,sel=null,mist=0,secs=0,timer=null,done=false,showNums=true;
+const $=id=>document.getElementById(id);
+
+function start(fresh){
+  ({puz:P,sol:S}=makePuzzle(seed));
+  grid=P.map(r=>[...r]);mist=0;secs=0;done=false;sel=null;
+  const saved=!practice&&!fresh&&store.get(SAVE);
+  if(saved&&saved.day===DAY){grid=saved.grid;mist=saved.mist;secs=saved.secs;done=saved.done}
+  $('date').textContent=practice?'Practice puzzle':dateText;
+  $('mode').innerHTML=practice?'Practice puzzle. <a id="goDaily">Back to today’s</a>':'Same puzzle for everyone today. <a id="goPractice">Play a practice one</a>';
+  const link=$('goDaily')||$('goPractice');
+  link.onclick=()=>{practice=!practice;location.hash=practice?'practice':'';seed=practice?String(Math.random()):'sudoku-'+DAY;start()};
+  clearInterval(timer);timer=null;
+  build();draw();
+  if(done)finish(true);
+}
+function save(){if(!practice)store.set(SAVE,{day:DAY,grid,mist,secs,done})}
+function tick(){if(!timer&&!done)timer=setInterval(()=>{secs++;$('time').textContent=fmt(secs);if(secs%5===0)save()},1000)}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+function build(){
+  $('grid').innerHTML=Array.from({length:N*N},(_,i)=>{const r=Math.floor(i/N),c=i%N;
+    return `<div class="cell${c===2?' c2':''}${r%2===1&&r<5?' r1':''}" data-r="${r}" data-c="${c}"></div>`}).join('');
+  $('picker').innerHTML=CARS.map((k,i)=>`<button class="pick" data-v="${i}"><img src="${k.img}" alt="${k.name}"><b class="n">${i+1}</b><span>${k.name}</span></button>`).join('');
+}
+function draw(){
+  document.querySelectorAll('.cell').forEach(el=>{
+    const r=+el.dataset.r,c=+el.dataset.c,v=grid[r][c];
+    el.className=el.className.replace(/ (given|sel|peer|same|win)/g,'');
+    if(P[r][c]>=0)el.classList.add('given');
+    el.innerHTML=v>=0?`<img src="${CARS[v].img}" alt="${CARS[v].name}">${showNums?`<span class="n">${v+1}</span>`:''}`:'';
+    if(sel){const sv=grid[sel.r][sel.c];
+      if(sel.r===r&&sel.c===c)el.classList.add('sel');
+      else if(sel.r===r||sel.c===c||(Math.floor(sel.r/BR)===Math.floor(r/BR)&&Math.floor(sel.c/BC)===Math.floor(c/BC)))el.classList.add('peer');
+      if(sv>=0&&v===sv&&!(sel.r===r&&sel.c===c))el.classList.add('same');}
+  });
+  document.querySelectorAll('.pick').forEach(el=>{const v=+el.dataset.v;el.classList.toggle('full',grid.flat().filter(x=>x===v).length>=N);
+    el.querySelector('.n').style.display=showNums?'':'none'});
+  $('left').textContent=grid.flat().filter(v=>v<0).length;
+  $('mist').textContent=mist;$('time').textContent=fmt(secs);
+}
+
+$('grid').addEventListener('click',e=>{const el=e.target.closest('.cell');if(!el||done)return;
+  sel={r:+el.dataset.r,c:+el.dataset.c};draw()});
+$('picker').addEventListener('click',e=>{const el=e.target.closest('.pick');if(!el||done)return;place(+el.dataset.v)});
+document.addEventListener('keydown',e=>{if(done)return;
+  if(e.key>='1'&&e.key<='6')place(+e.key-1);
+  else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0')erase();
+  else if(sel&&e.key.startsWith('Arrow')){const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+    sel={r:(sel.r+d[0]+N)%N,c:(sel.c+d[1]+N)%N};draw();e.preventDefault()}});
+
+function place(v){
+  if(!sel||P[sel.r][sel.c]>=0)return;
+  tick();
+  const el=document.querySelector(`.cell[data-r="${sel.r}"][data-c="${sel.c}"]`);
+  if(S[sel.r][sel.c]!==v){mist++;el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');$('mist').textContent=mist;save();return}
+  grid[sel.r][sel.c]=v;draw();save();
+  if(grid.flat().every(x=>x>=0))finish(false);
+}
+function erase(){if(!sel||P[sel.r][sel.c]>=0)return;grid[sel.r][sel.c]=-1;draw();save()}
+$('erase').onclick=erase;
+$('nums').onclick=()=>{showNums=!showNums;$('nums').textContent='Numbers: '+(showNums?'on':'off');draw()};
+$('restart').onclick=()=>{if(practice){seed=String(Math.random())}start(true);save()};
+
+function finish(already){
+  done=true;clearInterval(timer);timer=null;sel=null;draw();save();
+  if(!already)document.querySelectorAll('.cell').forEach((el,i)=>{el.style.animationDelay=(i*18)+'ms';el.classList.add('win')});
+  if(!practice)store.set(RESULT,{day:DAY,text:fmt(secs)+(mist?` · ${mist} ✗`:' · perfect')});
+  $('ovT').textContent=mist===0?'PERFECT!':'SOLVED!';
+  $('ovS').textContent=practice?'Practice puzzle cleared.':(already?'You’ve already solved today’s. New puzzle tomorrow.':'Today’s grid is done. New puzzle tomorrow.');
+  $('ovTime').textContent=fmt(secs);$('ovMist').textContent=mist;
+  $('shareTxt').classList.remove('show');
+  setTimeout(()=>$('ov').classList.add('show'),already?0:900);
+}
+function shareText(){
+  const row=mist===0?'🟦🟦🟦🟦🟦🟦':'🟦'.repeat(Math.max(0,6-mist))+'🟥'.repeat(Math.min(6,mist));
+  return `⚡ Daily Blues · Car Sudoku\n${practice?'Practice':dateText}\n⏱ ${fmt(secs)}  ${row}\nPlay free: ${location.href.split('#')[0]}`;
+}
+$('shareBtn').onclick=()=>{const t=shareText();$('shareTxt').textContent=t;$('shareTxt').classList.add('show');
+  try{navigator.clipboard.writeText(t).then(()=>{$('shareBtn').textContent='Copied ✓'},()=>{})}catch(e){}};
+$('closeBtn').onclick=()=>$('ov').classList.remove('show');
+
+start();
+}
+</script>
+</body>
+</html>

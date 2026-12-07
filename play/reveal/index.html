@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reveal · Daily Blues</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<style>
+  :root{--night:#060b1a;--deep:#0b1430;--blue:#1e6bff;--electric:#29b6ff;--white:#f2f6ff;--muted:#8fa3cc;--amber:#ffd166;--red:#ff5a6e;--green:#3ddc84}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--night);color:var(--white);font-family:Inter,system-ui,sans-serif;min-height:100vh;
+    background-image:radial-gradient(ellipse at 50% -10%,rgba(30,107,255,.35),transparent 55%);padding:22px 12px 70px}
+  .wrap{max-width:560px;margin:0 auto}
+  header{text-align:center;margin-bottom:14px}
+  .kick{font:700 12px Inter;letter-spacing:3px;color:var(--electric)}
+  h1{font:400 clamp(40px,10vw,58px)/1 'Bebas Neue',sans-serif;letter-spacing:2px}
+  .date{color:var(--amber);font-weight:700;font-size:14px;margin-top:4px}
+
+  .stats{display:flex;justify-content:space-around;background:var(--deep);border:1px solid rgba(41,182,255,.25);border-radius:14px;padding:10px;margin-bottom:12px}
+  .stats div{text-align:center}
+  .stats small{display:block;font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+  .stats b{font:400 26px 'Bebas Neue',sans-serif;letter-spacing:1px}
+  .lives{color:var(--red)}
+
+  .pic{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#fff;
+    border:1px solid rgba(41,182,255,.45);box-shadow:0 0 34px rgba(30,107,255,.3)}
+  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cover{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr)}
+  .cover div{background:linear-gradient(135deg,#163b8f,#0d2463);border:1px solid #0a1a45;transition:opacity .35s,transform .35s}
+  .cover div:nth-child(odd){background:linear-gradient(135deg,#1a47a8,#0f2a70)}
+  .cover div.off{opacity:0;transform:scale(.6)}
+
+  .more{display:block;width:100%;margin:12px 0;padding:14px;border-radius:12px;border:0;cursor:pointer;
+    font:700 15px Inter;letter-spacing:.5px;color:#04122e;background:linear-gradient(135deg,var(--electric),var(--blue));min-height:48px}
+  .more:disabled{opacity:.4;cursor:default}
+  .q{text-align:center;color:var(--muted);font-size:13px;margin-bottom:8px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opt{padding:12px 8px;border-radius:10px;border:1px solid rgba(41,182,255,.35);background:var(--deep);color:var(--white);
+    font:700 14px Inter;cursor:pointer;min-height:48px}
+  .opt:hover:not(:disabled){border-color:var(--electric)}
+  .opt.wrong{background:#3a1020;border-color:var(--red);color:#ff9aa8;text-decoration:line-through;cursor:default}
+  .opt.right{background:#0f3d2a;border-color:var(--green);color:#9ff0c4}
+  .opt:disabled:not(.wrong):not(.right){opacity:.45}
+
+  .ov{position:fixed;inset:0;background:rgba(3,7,20,.82);display:none;place-items:center;padding:20px;z-index:50}
+  .ov.show{display:grid}
+  .card{background:linear-gradient(160deg,#12306f,#0b1430);border:1px solid var(--electric);border-radius:20px;padding:24px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 50px rgba(41,182,255,.4)}
+  .card h2{font:400 46px/1 'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--electric)}
+  .card .car{font-weight:700;font-size:18px;margin-top:6px}
+  .card p{color:var(--muted);margin:8px 0 14px}
+  .card .big{display:flex;justify-content:center;gap:26px;margin-bottom:14px}
+  .card .big b{display:block;font:400 34px 'Bebas Neue',sans-serif}
+  .card .big small{color:var(--muted);font-size:11px;letter-spacing:1.5px}
+  .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  button.b{font:700 13px Inter;padding:11px 16px;border-radius:10px;border:1px solid rgba(41,182,255,.4);background:transparent;color:var(--white);cursor:pointer;min-height:44px}
+  button.b.main{background:linear-gradient(135deg,var(--electric),var(--blue));border:0;color:#04122e}
+  .share{display:none;margin-top:12px;background:#060b1a;border-radius:10px;padding:10px;font-size:13px;white-space:pre-wrap;text-align:left;color:#cfe3ff}
+  .share.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">⚡ DAILY BLUES</div>
+    <h1>REVEAL</h1>
+    <div class="date" id="date"></div>
+  </header>
+
+  <div class="stats">
+    <div><small>PIECES SHOWN</small><b id="shown">0</b></div>
+    <div><small>GUESSES LEFT</small><b class="lives" id="lives">♥♥♥</b></div>
+  </div>
+
+  <div class="pic"><img id="img" alt="Mystery car"><div class="cover" id="cover"></div></div>
+  <button class="more" id="more">Show another piece</button>
+  <p class="q">Name the car. Fewer pieces = better score. A wrong guess costs a life and shows 4 more pieces.</p>
+  <div class="opts" id="opts"></div>
+</div>
+
+<div class="ov" id="ov">
+  <div class="card">
+    <h2 id="ovT"></h2>
+    <div class="car" id="ovCar"></div>
+    <p id="ovS"></p>
+    <div class="big"><div><b id="ovP"></b><small>PIECES</small></div><div><b id="ovW"></b><small>WRONG</small></div></div>
+    <div class="btns"><button class="b main" id="shareBtn">Share result</button><button class="b" id="closeBtn">See the car</button></div>
+    <div class="share" id="shareTxt"></div>
+  </div>
+</div>
+
+<a href="../../index.html" style="position:fixed;left:10px;bottom:10px;z-index:40;font:700 12px/1 system-ui,sans-serif;letter-spacing:1px;padding:8px 12px;border-radius:20px;background:#0b1430;color:#29b6ff;border:1px solid #29b6ff;text-decoration:none;box-shadow:0 0 12px rgba(41,182,255,.5)">⚡ DAILY BLUES</a>
+
+<script>
+{
+/* ============================================================
+   THE CARS — add a new mystery car by adding a line and its picture in /cars.
+   Avoid pictures with the name or a number plate that gives it away.
+   ============================================================ */
+const CARS=[["Porsche 959","m01.jpg"],["Bugatti EB110","m02.jpg"],["BMW M1","m03.jpg"],["Jaguar XJ220","m04.jpg"],["McLaren F1","m05.jpg"],["Spyker C8","m06.jpg"],["Lamborghini Miura","m07.jpg"],["Bristol Fighter","m08.jpg"],["Ferrari 365 GTB/4 Daytona","m09.jpg"],["Ford GT40","m10.jpg"],["Ferrari F40","m11.jpg"],["Aston Martin Lagonda","m12.jpg"],["Ferrari Purosangue","m13.jpg"],["Ford RS200","m14.jpg"],["Nissan GT-R R35","m15.jpg"],["Ford Sierra RS Cosworth","m16.jpg"],["Mercedes 190E 2.5-16 Evo II","m17.jpg"],["Mercedes R63 AMG","m18.jpg"],["Renault 5 Turbo","m19.jpg"],["Lotus Esprit V8","m20.jpg"],["Ferrari FF","m21.jpg"],["Renault Avantime V6","m22.jpg"],["Ford Transit Mk1","m23.jpg"],["Cadillac CTS-V Wagon","m24.jpg"],["Yangwang U9 Xtreme","m25.jpg"],["Aston Martin Valkyrie","m26.jpg"],["Lamborghini Murcielago","m27.jpg"],["Ford Focus RS","m28.jpg"],["Porsche 911 GT3","m29.jpg"],["Ford Mustang Shelby GT500","m30.jpg"],["Alpine A110","m31.jpg"]];
+const PIECES=40, OPTIONS=8, LIVES=3, PENALTY=4;
+
+function rngFrom(text){let h=1779033703^text.length;for(let i=0;i<text.length;i++){h=Math.imul(h^text.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+
+const now=new Date(), DAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const dateText=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+// Every car once before any repeats: a fixed shuffled order, one car per day
+const dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+const order=shuf([...CARS.keys()],rngFrom('reveal-order-v1'));
+const answer=order[dayNum%CARS.length];
+const r=rngFrom('reveal-'+DAY);
+const pieceOrder=shuf([...Array(PIECES).keys()],r);
+const options=shuf([answer,...shuf([...CARS.keys()].filter(i=>i!==answer),r).slice(0,OPTIONS-1)],r);
+
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SAVE='ebReveal', RESULT='ebDailyResult:reveal';
+let st={day:DAY,shown:1,wrong:[],done:false,won:false};
+const saved=store.get(SAVE); if(saved&&saved.day===DAY)st=saved;
+const save=()=>store.set(SAVE,st);
+const $=id=>document.getElementById(id);
+
+$('date').textContent=dateText;
+$('img').src='cars/'+CARS[answer][1];
+$('cover').innerHTML='<div></div>'.repeat(PIECES);
+$('opts').innerHTML=options.map(i=>`<button class="opt" data-i="${i}">${CARS[i][0]}</button>`).join('');
+
+function draw(){
+  const cells=$('cover').children, open=new Set(st.done?[...Array(PIECES).keys()]:pieceOrder.slice(0,st.shown));
+  for(let i=0;i<PIECES;i++)cells[i].classList.toggle('off',open.has(i));
+  $('shown').textContent=Math.min(st.shown,PIECES);
+  $('lives').textContent='♥'.repeat(LIVES-st.wrong.length)+'♡'.repeat(st.wrong.length);
+  $('more').disabled=st.done||st.shown>=PIECES;
+  document.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;
+    b.classList.toggle('wrong',st.wrong.includes(i));
+    b.classList.toggle('right',st.done&&i===answer);
+    b.disabled=st.done||st.wrong.includes(i)});
+}
+$('more').onclick=()=>{if(st.done)return;st.shown=Math.min(PIECES,st.shown+1);save();draw()};
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||st.done)return;const i=+b.dataset.i;
+  if(i===answer){st.done=true;st.won=true}
+  else{st.wrong.push(i);st.shown=Math.min(PIECES,st.shown+PENALTY);if(st.wrong.length>=LIVES){st.done=true;st.won=false}}
+  save();draw();if(st.done)finish(false)};
+
+function finish(already){
+  if(!already)store.set(RESULT,{day:DAY,text:st.won?`${st.shown} pieces`:'missed it'});
+  $('ovT').textContent=st.won?(st.shown<=5?'SHARP EYES!':'GOT IT!'):'MISSED IT!';
+  $('ovCar').textContent=CARS[answer][0];
+  $('ovS').textContent=already?'You’ve played today’s. A new mystery car tomorrow.':(st.won?'A new mystery car tomorrow.':'Out of guesses. Better luck tomorrow.');
+  $('ovP').textContent=st.won?st.shown:'—';$('ovW').textContent=st.wrong.length;
+  $('ov').classList.add('show');
+}
+function shareText(){
+  const blocks=Math.ceil(Math.min(st.shown,PIECES)/4);
+  const bar=st.won?'🟦'.repeat(Math.max(1,blocks))+'⬛'.repeat(Math.max(0,10-Math.max(1,blocks))):'🟥'.repeat(10);
+  return `⚡ Daily Blues · Reveal\n${dateText}\n${st.won?`Got it with ${st.shown} of ${PIECES} pieces`:'Missed it today'}\n${bar}\nPlay free: ${location.href.split('#')[0]}`;
+}
+$('shareBtn').onclick=()=>{const t=shareText();$('shareTxt').textContent=t;$('shareTxt').classList.add('show');
+  try{navigator.clipboard.writeText(t).then(()=>{$('shareBtn').textContent='Copied ✓'},()=>{})}catch(e){}};
+$('closeBtn').onclick=()=>$('ov').classList.remove('show');
+
+draw();
+if(st.done)finish(true);
+}
+</script>
+</body>
+</html>

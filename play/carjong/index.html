@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>CarJong – Electric Blue Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --gold: #f0c040;
+    --gold2: #ffd966;
+    --red: #e03030;
+    --green: #30c060;
+    --blue: #3090e0;
+    --text: #e8e0d0;
+    --muted: #7a7060;
+    --tile-bg: #1e1e2e;
+    --tile-border: #3a3a55;
+    --tile-top: #2a2a40;
+    --tile-shadow: #08080e;
+    --available: #2e2e45;
+    --available-border: #5a5a80;
+    --selected: #3a3010;
+    --selected-border: #f0c040;
+    --locked: #141420;
+    --locked-border: #22223a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(240,192,64,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(48,144,224,0.04) 0%, transparent 50%);
+  }
+
+  /* ── HEADER ── */
+  #header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #0d0d15 0%, transparent 100%);
+    border-bottom: 1px solid rgba(240,192,64,0.15);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(22px, 4vw, 32px);
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff8e0 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    line-height: 1;
+  }
+  #logo span {
+    background: linear-gradient(135deg, #60b0ff 0%, #a0d0ff 50%, #60b0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── STATS BAR ── */
+  #stats {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .stat-value {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(16px, 2.5vw, 22px);
+    letter-spacing: 1px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  #stat-pb .stat-value { color: var(--blue); }
+  #stat-mode .stat-value { color: var(--green); font-size: clamp(12px, 1.8vw, 16px); }
+
+  /* ── MODE & CONTROLS BAR ── */
+  #controls {
+    display: flex;
+    gap: 8px;
+    padding: 8px 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .btn {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 7px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    outline: none;
+    white-space: nowrap;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, #c09020, var(--gold), #c09020);
+    color: #1a1000;
+    box-shadow: 0 2px 12px rgba(240,192,64,0.3);
+  }
+  .btn-gold:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(240,192,64,0.5); }
+  .btn-gold:active { transform: translateY(0); }
+  .btn-red {
+    background: linear-gradient(135deg, #901010, var(--red), #901010);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(224,48,48,0.25);
+  }
+  .btn-red:hover { transform: translateY(-1px); }
+  .btn-blue {
+    background: linear-gradient(135deg, #104a80, var(--blue), #104a80);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(48,144,224,0.25);
+  }
+  .btn-blue:hover { transform: translateY(-1px); }
+  .btn-green {
+    background: linear-gradient(135deg, #107030, var(--green), #107030);
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(48,192,96,0.25);
+  }
+  .btn-green:hover { transform: translateY(-1px); }
+  .btn-muted {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .btn-muted:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .btn-active {
+    background: linear-gradient(135deg, #c09020, var(--gold), #c09020) !important;
+    color: #1a1000 !important;
+  }
+
+  /* ── RUSH HOUR COUNTDOWN ── */
+  #rush-bar {
+    display: none;
+    padding: 4px 16px;
+    background: linear-gradient(90deg, rgba(224,48,48,0.15), transparent);
+    border-bottom: 1px solid rgba(224,48,48,0.2);
+  }
+  #rush-bar.visible { display: flex; align-items: center; gap: 10px; }
+  #rush-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  #rush-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+    border-radius: 3px;
+    transition: width 0.5s linear;
+  }
+  #rush-label {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--red);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* ── GAME AREA ── */
+  #game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px 20px;
+    position: relative;
+  }
+
+  /* ── BOARD ── */
+  #board-container {
+    position: relative;
+    overflow: hidden;
+  }
+  #board {
+    position: relative;
+  }
+
+  /* ── TILES ── */
+  .tile {
+    position: absolute;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .tile-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .tile img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* Locked tile */
+  .tile.locked {
+    background: var(--locked);
+    border: 1px solid var(--locked-border);
+    box-shadow: 2px 3px 0 var(--tile-shadow);
+    cursor: not-allowed;
+  }
+  .tile.locked .tile-inner {
+    background: var(--locked);
+  }
+  .tile.locked img { opacity: 0.3; filter: grayscale(80%); }
+
+  /* Available tile */
+  .tile.available {
+    background: var(--tile-bg);
+    border: 1px solid var(--available-border);
+    box-shadow: 3px 4px 0 var(--tile-shadow), 0 0 0 0 transparent;
+  }
+  .tile.available .tile-inner {
+    background: linear-gradient(145deg, var(--tile-top) 0%, var(--tile-bg) 100%);
+  }
+  .tile.available:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 6px 0 var(--tile-shadow), 0 0 16px rgba(240,192,64,0.2);
+    border-color: rgba(240,192,64,0.5);
+    z-index: 100;
+  }
+
+  /* Selected tile */
+  .tile.selected {
+    background: var(--selected);
+    border: 2px solid var(--selected-border);
+    box-shadow: 3px 4px 0 var(--tile-shadow), 0 0 20px rgba(240,192,64,0.5);
+    z-index: 200;
+    transform: translateY(-3px);
+  }
+  .tile.selected .tile-inner {
+    background: linear-gradient(145deg, #4a4010 0%, var(--selected) 100%);
+  }
+
+  /* Remove animation */
+  .tile.removing {
+    animation: tileRemove 0.35s ease forwards;
+  }
+  @keyframes tileRemove {
+    0% { transform: scale(1) translateY(-3px); opacity: 1; }
+    40% { transform: scale(1.15) translateY(-8px); opacity: 0.8; }
+    100% { transform: scale(0.5) translateY(-20px); opacity: 0; }
+  }
+
+  /* Wrong match flash */
+  .tile.wrong {
+    animation: tileWrong 0.4s ease;
+  }
+  @keyframes tileWrong {
+    0%, 100% { border-color: var(--available-border); box-shadow: 3px 4px 0 var(--tile-shadow); }
+    25%, 75% { border-color: var(--red); box-shadow: 3px 4px 0 var(--tile-shadow), 0 0 16px rgba(224,48,48,0.6); }
+  }
+
+  /* ── OVERLAY MESSAGES ── */
+  #overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,5,10,0.88);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  #overlay.visible { display: flex; }
+  #overlay-box {
+    background: linear-gradient(160deg, #1a1a28 0%, #0f0f1a 100%);
+    border: 1px solid rgba(240,192,64,0.3);
+    border-radius: 12px;
+    padding: 36px 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(240,192,64,0.08);
+  }
+  #overlay-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff8e0 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  #overlay-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  #overlay-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .ov-stat { display: flex; flex-direction: column; align-items: center; }
+  .ov-stat-label { font-size: 9px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .ov-stat-value { font-family: 'Bebas Neue', cursive; font-size: 28px; color: var(--gold); }
+  #overlay-buttons { display: flex; flex-direction: column; gap: 10px; }
+  #overlay-buttons .btn { font-size: 15px; padding: 10px 20px; }
+  #share-text {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    padding: 10px;
+    line-height: 1.5;
+    display: none;
+    text-align: left;
+    word-break: break-all;
+  }
+  #share-text.visible { display: block; }
+
+  /* ── COMBO POPUP ── */
+  #combo-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(240,192,64,0.8);
+    pointer-events: none;
+    z-index: 500;
+    transition: none;
+  }
+  #combo-popup.show {
+    animation: comboPop 0.8s ease forwards;
+  }
+  @keyframes comboPop {
+    0% { transform: translate(-50%,-50%) scale(0); opacity: 0; }
+    20% { transform: translate(-50%,-70%) scale(1.2); opacity: 1; }
+    60% { transform: translate(-50%,-80%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%,-100%) scale(0.8); opacity: 0; }
+  }
+
+  /* ── HINT HIGHLIGHT ── */
+  .tile.hint {
+    animation: hintPulse 0.6s ease 3;
+  }
+  @keyframes hintPulse {
+    0%, 100% { border-color: var(--available-border); }
+    50% { border-color: var(--blue); box-shadow: 3px 4px 0 var(--tile-shadow), 0 0 20px rgba(48,144,224,0.7); }
+  }
+
+  /* ── FOOTER ── */
+  #footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    margin-top: 10px;
+  }
+
+  /* ── REMAINING COUNTER ── */
+  #remaining-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px;
+    justify-content: center;
+  }
+  #remaining-track {
+    width: min(300px, 60vw);
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  #remaining-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  #remaining-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    min-width: 80px;
+    text-align: center;
+  }
+
+  /* responsive */
+  @media (max-width: 480px) {
+    #header { padding: 8px 10px; }
+    #controls { gap: 6px; padding: 6px 10px; }
+    .btn { font-size: 12px; padding: 6px 10px; letter-spacing: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div id="logo">Car<span>Jong</span></div>
+  <div id="stats">
+    <div class="stat">
+      <div class="stat-label">Score</div>
+      <div class="stat-value" id="stat-score">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Time</div>
+      <div class="stat-value" id="stat-time">0:00</div>
+    </div>
+    <div class="stat" id="stat-pb">
+      <div class="stat-label">Best</div>
+      <div class="stat-value" id="stat-pb-val">—</div>
+    </div>
+    <div class="stat" id="stat-mode">
+      <div class="stat-label">Mode</div>
+      <div class="stat-value" id="stat-mode-val">CLASSIC</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTROLS -->
+<div id="controls">
+  <button class="btn btn-gold" id="btn-new">New Game</button>
+  <button class="btn btn-blue" id="btn-hint">Hint <small>(-100)</small></button>
+  <button class="btn btn-muted" id="btn-shuffle">Shuffle <small>(-200)</small></button>
+  <button class="btn btn-green btn-active" id="btn-classic">Classic</button>
+  <button class="btn btn-muted" id="btn-rush">Rush Hour</button>
+  <button class="btn btn-muted" id="btn-daily">⚡ Daily</button>
+  <button class="btn btn-red" id="btn-share">Share</button>
+</div>
+
+<!-- RUSH HOUR BAR -->
+<div id="rush-bar">
+  <div id="rush-track"><div id="rush-fill" style="width:100%"></div></div>
+  <div id="rush-label">3:00</div>
+</div>
+
+<!-- REMAINING -->
+<div id="remaining-bar">
+  <div id="remaining-track"><div id="remaining-fill" style="width:100%"></div></div>
+  <div id="remaining-label">50 tiles left</div>
+</div>
+
+<!-- GAME BOARD -->
+<div id="game-area">
+  <div id="board-container">
+    <div id="board"></div>
+  </div>
+</div>
+
+<!-- COMBO POPUP -->
+<div id="combo-popup"></div>
+
+<!-- OVERLAY -->
+<div id="overlay">
+  <div id="overlay-box">
+    <div id="overlay-title">CarJong</div>
+    <div id="overlay-sub"></div>
+    <div id="overlay-stats">
+      <div class="ov-stat">
+        <div class="ov-stat-label">Score</div>
+        <div class="ov-stat-value" id="ov-score">0</div>
+      </div>
+      <div class="ov-stat">
+        <div class="ov-stat-label">Time</div>
+        <div class="ov-stat-value" id="ov-time">0:00</div>
+      </div>
+      <div class="ov-stat">
+        <div class="ov-stat-label">Pairs</div>
+        <div class="ov-stat-value" id="ov-pairs">0</div>
+      </div>
+    </div>
+    <div id="overlay-buttons">
+      <button class="btn btn-gold" id="ov-btn-play">Play</button>
+      <button class="btn btn-blue" id="ov-btn-share">Share Result</button>
+    </div>
+    <div id="share-text"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer">Electric Blue Games &nbsp;·&nbsp; CarJong &nbsp;·&nbsp; Find the pairs</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  CARJONG – Core Game Logic
+// ═══════════════════════════════════════════════
+
+const IMG_BASE = 'images/';
+const TOTAL_CARS = 25;
+
+// ── Daily Blues: same board for everyone on the same day
+let RAND = Math.random;
+function rngFrom(text){let h=1779033703^text.length;for(let i=0;i<text.length;i++){h=Math.imul(h^text.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const NOW = new Date();
+const DAY = NOW.getFullYear()+'-'+String(NOW.getMonth()+1).padStart(2,'0')+'-'+String(NOW.getDate()).padStart(2,'0');
+const DAY_TEXT = NOW.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+// Checks a board can be fully cleared (used so the daily board is always winnable)
+function boardSolvable(tiles){
+  const ts = tiles.map(t => ({...t, removed:false}));
+  const free = t => { if (t.removed) return false;
+    if (ts.some(o => !o.removed && o.z > t.z && o.c === t.c && o.r === t.r)) return false;
+    const l = ts.some(o => !o.removed && o.z === t.z && o.r === t.r && o.c === t.c - 1);
+    const r = ts.some(o => !o.removed && o.z === t.z && o.r === t.r && o.c === t.c + 1);
+    return !(l && r); };
+  const seen = new Set(); let nodes = 0;
+  const dfs = () => { if (ts.every(t => t.removed)) return true; if (++nodes > 30000) return false;
+    const key = ts.map(t => t.removed ? 1 : 0).join(''); if (seen.has(key)) return false; seen.add(key);
+    const av = ts.filter(free);
+    for (let i = 0; i < av.length; i++) for (let j = i + 1; j < av.length; j++) if (av[i].carId === av[j].carId) {
+      av[i].removed = av[j].removed = true; if (dfs()) return true; av[i].removed = av[j].removed = false; }
+    return false; };
+  return dfs();
+}
+function buildDailyTiles(){
+  for (let k = 0; k < 50; k++) {
+    RAND = rngFrom('carjong-' + DAY + '-' + k);
+    const t = buildTiles();
+    if (boardSolvable(t)) { RAND = Math.random; return t; }
+  }
+  RAND = Math.random; return buildTiles();
+}
+
+// ── LAYOUT: 50 tiles
+// Stacking: tile B (z>0) covers tile A (z=0) when B.c===A.c AND B.r===A.r
+// The SAME c,r can appear at multiple z values — that is the stacking.
+// Side blocking: same z, same r, c differs by 1.
+const LAYOUT = [
+  // z=0 base — 30 tiles
+  {c:2,r:0,z:0},{c:3,r:0,z:0},{c:4,r:0,z:0},{c:5,r:0,z:0},{c:6,r:0,z:0},{c:7,r:0,z:0},
+  {c:2,r:1,z:0},{c:3,r:1,z:0},{c:4,r:1,z:0},{c:5,r:1,z:0},{c:6,r:1,z:0},{c:7,r:1,z:0},
+  {c:2,r:2,z:0},{c:3,r:2,z:0},{c:4,r:2,z:0},{c:5,r:2,z:0},{c:6,r:2,z:0},{c:7,r:2,z:0},
+  {c:2,r:3,z:0},{c:3,r:3,z:0},{c:4,r:3,z:0},{c:5,r:3,z:0},{c:6,r:3,z:0},{c:7,r:3,z:0},
+  {c:0,r:1,z:0},{c:1,r:1,z:0},
+  {c:8,r:1,z:0},{c:9,r:1,z:0},
+  {c:1,r:0,z:0},{c:8,r:0,z:0},
+
+  // z=1 — 12 tiles (same c,r range as body — stacks on top)
+  {c:3,r:0,z:1},{c:4,r:0,z:1},{c:5,r:0,z:1},{c:6,r:0,z:1},
+  {c:3,r:1,z:1},{c:4,r:1,z:1},{c:5,r:1,z:1},{c:6,r:1,z:1},
+  {c:3,r:2,z:1},{c:4,r:2,z:1},{c:5,r:2,z:1},{c:6,r:2,z:1},
+
+  // z=2 — 6 tiles
+  {c:4,r:0,z:2},{c:5,r:0,z:2},{c:6,r:0,z:2},
+  {c:4,r:1,z:2},{c:5,r:1,z:2},{c:6,r:1,z:2},
+
+  // z=3 apex — 2 tiles
+  {c:4,r:0,z:3},{c:5,r:0,z:3},
+];
+
+// ── Is tile available?
+function isAvailable(tile) {
+  if (tile.removed) return false;
+  // Covered: any higher-z tile at the exact same c,r
+  const covered = state.tiles.some(t =>
+    !t.removed && t.id !== tile.id && t.z > tile.z && t.c === tile.c && t.r === tile.r
+  );
+  if (covered) return false;
+  // Side-free: not blocked on both left AND right
+  const leftBlock  = state.tiles.some(t => !t.removed && t.id !== tile.id && t.z === tile.z && t.r === tile.r && t.c === tile.c - 1);
+  const rightBlock = state.tiles.some(t => !t.removed && t.id !== tile.id && t.z === tile.z && t.r === tile.r && t.c === tile.c + 1);
+  return !(leftBlock && rightBlock);
+}
+
+// ── Smart shuffle
+// Simulates solving the board, records which position-pairs go together,
+// then assigns ONE car ID per pair. Pool has 25 items — one per car.
+// This GUARANTEES each car appears exactly twice. No exceptions.
+function buildTiles() {
+
+  function canPickInScratch(t, arr) {
+    if (t.removed) return false;
+    const covered = arr.some(o => !o.removed && o.id !== t.id && o.z > t.z && o.c === t.c && o.r === t.r);
+    if (covered) return false;
+    const lb = arr.some(o => !o.removed && o.id !== t.id && o.z === t.z && o.r === t.r && o.c === t.c - 1);
+    const rb = arr.some(o => !o.removed && o.id !== t.id && o.z === t.z && o.r === t.r && o.c === t.c + 1);
+    return !(lb && rb);
+  }
+
+  // Scratch board — positions only
+  const scratch = LAYOUT.map((p, i) => ({ id: i, c: p.c, r: p.r, z: p.z, removed: false }));
+
+  // Simulate solving: collect pairs of position-indices
+  const pairIndices = []; // [{a, b}, ...]
+  for (let attempt = 0; attempt < 5000 && pairIndices.length < 25; attempt++) {
+    const avail = scratch.filter(t => !t.removed && canPickInScratch(t, scratch));
+    if (avail.length < 2) break;
+    // Shuffle available list
+    for (let i = avail.length - 1; i > 0; i--) {
+      const j = Math.floor(RAND() * (i + 1));
+      [avail[i], avail[j]] = [avail[j], avail[i]];
+    }
+    const a = avail[0];
+    const b = avail[1]; // just take the next available — both are valid
+    pairIndices.push({ a: a.id, b: b.id });
+    scratch[a.id].removed = true;
+    scratch[b.id].removed = true;
+  }
+
+  // Any tiles the solver didn't reach — pair them up too
+  const leftover = scratch.filter(t => !t.removed).map(t => t.id);
+  for (let i = 0; i + 1 < leftover.length; i += 2) {
+    pairIndices.push({ a: leftover[i], b: leftover[i + 1] });
+  }
+
+  // Car pool: exactly 25 cars, one per pair
+  const cars = [];
+  for (let i = 1; i <= 25; i++) cars.push(i);
+  // Shuffle cars
+  for (let i = cars.length - 1; i > 0; i--) {
+    const j = Math.floor(RAND() * (i + 1));
+    [cars[i], cars[j]] = [cars[j], cars[i]];
+  }
+
+  // Build final tiles — assign car from cars[pairIndex] to BOTH positions
+  const tiles = LAYOUT.map((p, i) => ({ id: i, carId: 0, c: p.c, r: p.r, z: p.z, removed: false, el: null }));
+
+  pairIndices.forEach((pair, i) => {
+    const car = cars[i % 25]; // mod 25 as safety — should never exceed 24
+    tiles[pair.a].carId = car;
+    tiles[pair.b].carId = car;
+  });
+
+  // Final safety: any tile still 0 gets a car (shouldn't happen)
+  let fallbackCar = 1;
+  tiles.filter(t => t.carId === 0).forEach(t => { t.carId = fallbackCar++; });
+
+  return tiles;
+}
+
+// ── State
+let state = {
+  tiles: [],
+  selected: null,
+  score: 0,
+  combo: 0,
+  timerStart: null,
+  timerInterval: null,
+  gameActive: false,
+  mode: 'classic',
+  rushInterval: null,
+  rushRemaining: 180,
+  rushTotal: 180,
+  pb: { classic: null, rush: null, daily: null },
+  pairsRemoved: 0,
+  lastTime: '0:00',
+  lastScore: 0,
+};
+
+// ── PBs
+function loadPBs() {
+  try { const s = localStorage.getItem('carjong_pb'); if (s) state.pb = Object.assign(state.pb, JSON.parse(s)); } catch(e) {}
+  updatePBDisplay();
+}
+function savePBs() {
+  try { localStorage.setItem('carjong_pb', JSON.stringify(state.pb)); } catch(e) {}
+}
+function updatePBDisplay() {
+  const pb = state.pb[state.mode];
+  document.getElementById('stat-pb-val').textContent = pb ? formatTime(pb) : '—';
+}
+
+// ── Helpers
+function formatTime(secs) {
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ── Tile size (responsive)
+function getTileSize() {
+  // Fit the whole board to the screen width (no tiles cut off on phones)
+  const cols = 10, layers = 4;
+  const avail = Math.min(window.innerWidth, document.documentElement.clientWidth || window.innerWidth) - 24;
+  const w = Math.max(28, Math.min(68, Math.floor((avail - 20) / (cols + layers * 0.12))));
+  const o = Math.max(3, Math.round(w * 0.12));
+  return { w, h: Math.round(w * 1.2), ox: o, oy: o };
+}
+
+// ── Render board
+function renderBoard() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  const sz = getTileSize();
+
+  const maxC = Math.max(...state.tiles.map(t => t.c)) + 1;
+  const maxR = Math.max(...state.tiles.map(t => t.r)) + 1;
+  const maxZ = Math.max(...state.tiles.map(t => t.z)) + 1;
+
+  board.style.width  = (maxC * sz.w + maxZ * sz.ox + 20) + 'px';
+  board.style.height = (maxR * sz.h + maxZ * sz.oy + 20) + 'px';
+
+  [...state.tiles].sort((a, b) => a.z - b.z).forEach(tile => {
+    if (tile.removed) return;
+    const x = tile.c * sz.w + tile.z * sz.ox + 10;
+    const y = tile.r * sz.h + tile.z * sz.oy + 10;
+
+    const el = document.createElement('div');
+    el.className = 'tile';
+    el.style.cssText = `width:${sz.w}px;height:${sz.h}px;left:${x}px;top:${y}px;z-index:${tile.z * 10 + 1}`;
+    el.dataset.id = tile.id;
+
+    const inner = document.createElement('div');
+    inner.className = 'tile-inner';
+    const img = document.createElement('img');
+    img.src = IMG_BASE + tile.carId + '.png';
+    img.alt = 'Car ' + tile.carId;
+    img.loading = 'lazy';
+    inner.appendChild(img);
+    el.appendChild(inner);
+    el.addEventListener('click', () => onTileClick(tile.id));
+    tile.el = el;
+    board.appendChild(el);
+  });
+
+  updateTileStates();
+  updateRemainingBar();
+}
+
+// ── Update visual states
+function updateTileStates() {
+  state.tiles.forEach(tile => {
+    if (tile.removed || !tile.el) return;
+    const avail = isAvailable(tile);
+    tile.el.classList.toggle('available', avail && tile !== state.selected);
+    tile.el.classList.toggle('locked', !avail);
+    tile.el.classList.toggle('selected', tile === state.selected);
+  });
+}
+
+// ── Click handler
+function onTileClick(id) {
+  if (!state.gameActive) return;
+  const tile = state.tiles.find(t => t.id === id);
+  if (!tile || tile.removed || !isAvailable(tile)) return;
+  if (!state.timerStart) startTimer();
+
+  if (!state.selected) {
+    state.selected = tile;
+    tile.el.classList.add('selected');
+    return;
+  }
+  if (state.selected.id === tile.id) {
+    state.selected.el.classList.remove('selected');
+    state.selected = null;
+    updateTileStates();
+    return;
+  }
+  if (state.selected.carId === tile.carId) {
+    removePair(state.selected, tile);
+  } else {
+    flashWrong(state.selected.el);
+    flashWrong(tile.el);
+    state.combo = 0;
+    state.selected = null;
+    updateTileStates();
+  }
+}
+
+function flashWrong(el) {
+  el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong');
+  setTimeout(() => el.classList.remove('wrong'), 400);
+}
+
+// ── Remove matched pair
+function removePair(a, b) {
+  state.combo++;
+  state.pairsRemoved++;
+  state.score += 100 + (state.combo - 1) * 50;
+  document.getElementById('stat-score').textContent = state.score;
+  if (state.combo >= 3) showCombo(state.combo);
+
+  [a, b].forEach(tile => {
+    tile.removed = true;
+    tile.el.classList.remove('selected', 'available');
+    tile.el.classList.add('removing');
+    setTimeout(() => { if (tile.el) tile.el.style.display = 'none'; }, 350);
+  });
+  state.selected = null;
+
+  setTimeout(() => {
+    updateTileStates();
+    updateRemainingBar();
+    const remaining = state.tiles.filter(t => !t.removed).length;
+    if (remaining === 0) {
+      endGame(true);
+    } else if (!hasValidMoves()) {
+      setTimeout(() => { if (!hasValidMoves()) showOverlay('DEADLOCK', 'No more valid moves. Try shuffling!', false); }, 200);
+    }
+  }, 380);
+}
+
+// ── Combo popup
+function showCombo(n) {
+  const el = document.getElementById('combo-popup');
+  const msgs = {3:'TRIPLE!',4:'QUAD!',5:'ON FIRE!',6:'INFERNO!',7:'UNSTOPPABLE!',8:'LEGENDARY!'};
+  el.textContent = msgs[Math.min(n,8)] || `${n}× COMBO!`;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 800);
+}
+
+function hasValidMoves() {
+  const avail = state.tiles.filter(t => !t.removed && isAvailable(t));
+  for (let i = 0; i < avail.length; i++)
+    for (let j = i+1; j < avail.length; j++)
+      if (avail[i].carId === avail[j].carId) return true;
+  return false;
+}
+
+// ── Timer
+function startTimer() {
+  state.timerStart = Date.now();
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    const e = Math.floor((Date.now() - state.timerStart) / 1000);
+    const t = formatTime(e);
+    document.getElementById('stat-time').textContent = t;
+    state.lastTime = t;
+  }, 500);
+}
+function stopTimer() { clearInterval(state.timerInterval); state.timerInterval = null; }
+function getElapsed() { return state.timerStart ? Math.floor((Date.now() - state.timerStart) / 1000) : 0; }
+
+// ── Rush Hour
+function startRushTimer() {
+  document.getElementById('rush-bar').classList.add('visible');
+  state.rushRemaining = state.rushTotal;
+  updateRushBar();
+  clearInterval(state.rushInterval);
+  state.rushInterval = setInterval(() => {
+    state.rushRemaining--;
+    updateRushBar();
+    if (state.rushRemaining <= 0) { clearInterval(state.rushInterval); endGame(false, true); }
+  }, 1000);
+}
+function stopRushTimer() { clearInterval(state.rushInterval); document.getElementById('rush-bar').classList.remove('visible'); }
+function updateRushBar() {
+  document.getElementById('rush-fill').style.width = ((state.rushRemaining / state.rushTotal) * 100) + '%';
+  document.getElementById('rush-label').textContent = formatTime(state.rushRemaining);
+}
+
+// ── Remaining bar
+function updateRemainingBar() {
+  const rem = state.tiles.filter(t => !t.removed).length;
+  document.getElementById('remaining-fill').style.width = ((rem / state.tiles.length) * 100) + '%';
+  document.getElementById('remaining-label').textContent = `${rem} tiles left`;
+}
+
+// ── End game
+function endGame(won, timeout) {
+  state.gameActive = false;
+  stopTimer();
+  stopRushTimer();
+  state.lastScore = state.score;
+  const elapsed = getElapsed();
+  if (won) {
+    const pb = state.pb[state.mode];
+    const newPB = !pb || elapsed < pb;
+    if (newPB) { state.pb[state.mode] = elapsed; savePBs(); updatePBDisplay(); }
+    if (state.mode === 'daily') {
+      try { const old = JSON.parse(localStorage.getItem('ebDailyResult:carjong') || 'null');
+        if (!old || old.day !== DAY) localStorage.setItem('ebDailyResult:carjong', JSON.stringify({ day: DAY, text: state.lastTime + ' · ' + state.score + ' pts' })); } catch(e) {}
+      showOverlay('CLEARED!', `Today’s board done in ${state.lastTime}. New board tomorrow.`, true); return;
+    }
+    showOverlay(newPB ? 'NEW BEST!' : 'CLEARED!', newPB ? `New personal best! Board cleared in ${state.lastTime}.` : 'Board cleared! Great driving.', true);
+  } else if (timeout) {
+    showOverlay('TIME UP!', 'Rush Hour is over. Better luck next race!', false);
+  }
+}
+
+// ── Overlay
+function showOverlay(title, sub, won) {
+  document.getElementById('overlay-title').textContent = title;
+  document.getElementById('overlay-sub').textContent = sub;
+  document.getElementById('ov-score').textContent = state.score;
+  document.getElementById('ov-time').textContent = state.lastTime || '0:00';
+  document.getElementById('ov-pairs').textContent = state.pairsRemoved;
+  document.getElementById('share-text').classList.remove('visible');
+  document.getElementById('overlay').classList.add('visible');
+  document.getElementById('ov-btn-play').textContent = won ? 'Play Again' : 'New Game';
+}
+
+// ── Hint
+function giveHint() {
+  if (!state.gameActive) return;
+  const avail = state.tiles.filter(t => !t.removed && isAvailable(t));
+  for (let i = 0; i < avail.length; i++) {
+    for (let j = i+1; j < avail.length; j++) {
+      if (avail[i].carId === avail[j].carId) {
+        state.score = Math.max(0, state.score - 100);
+        document.getElementById('stat-score').textContent = state.score;
+        [avail[i].el, avail[j].el].forEach(el => {
+          el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint');
+          setTimeout(() => el.classList.remove('hint'), 1800);
+        });
+        state.combo = 0;
+        return;
+      }
+    }
+  }
+}
+
+// ── Shuffle remaining
+function doShuffle() {
+  if (!state.gameActive) return;
+  state.score = Math.max(0, state.score - 200);
+  document.getElementById('stat-score').textContent = state.score;
+  state.combo = 0;
+  const rem = state.tiles.filter(t => !t.removed);
+  const cars = shuffle(rem.map(t => t.carId));
+  rem.forEach((t, i) => { t.carId = cars[i]; if (t.el) { const img = t.el.querySelector('img'); if (img) img.src = IMG_BASE + t.carId + '.png'; }});
+  updateTileStates();
+}
+
+// ── Share
+function buildShareText() {
+  if (state.mode === 'daily') return `⚡ Daily Blues · CarJong\n${DAY_TEXT}\n⏱ ${state.lastTime} · ${state.lastScore} pts\nPlay free: ${location.href.split('#')[0]}`;
+  const mode = state.mode === 'rush' ? 'Rush Hour' : 'Classic';
+  const pb = state.pb[state.mode];
+  const pbStr = pb ? ` (PB: ${formatTime(pb)})` : '';
+  return `🏎️ CarJong ${mode} – Score: ${state.lastScore} | Time: ${state.lastTime}${pbStr}\nCan you beat me? Play free at ${location.href}`;
+}
+function shareResult() {
+  const text = buildShareText();
+  if (navigator.share) { navigator.share({ text }).catch(() => copyShare(text)); } else { copyShare(text); }
+}
+function copyShare(text) {
+  const el = document.getElementById('share-text');
+  el.textContent = text; el.classList.add('visible');
+  try { navigator.clipboard.writeText(text).catch(() => {}); } catch(e) {}
+}
+
+// ── New game
+function newGame() {
+  stopTimer(); stopRushTimer();
+  state.tiles = state.mode === 'daily' ? buildDailyTiles() : buildTiles();
+  state.selected = null; state.score = 0; state.combo = 0;
+  state.timerStart = null; state.pairsRemoved = 0; state.lastTime = '0:00'; state.lastScore = 0;
+  state.gameActive = true;
+  document.getElementById('stat-score').textContent = '0';
+  document.getElementById('stat-time').textContent = '0:00';
+  document.getElementById('stat-mode-val').textContent = state.mode === 'rush' ? 'RUSH HOUR' : state.mode === 'daily' ? 'DAILY' : 'CLASSIC';
+  document.getElementById('overlay').classList.remove('visible');
+  renderBoard();
+  if (state.mode === 'rush') startRushTimer();
+  updatePBDisplay();
+}
+
+// ── Button events
+document.getElementById('btn-new').addEventListener('click', newGame);
+document.getElementById('btn-hint').addEventListener('click', giveHint);
+document.getElementById('btn-shuffle').addEventListener('click', doShuffle);
+
+function setMode(m) {
+  state.mode = m;
+  ['classic','rush','daily'].forEach(k => {
+    const b = document.getElementById('btn-' + k);
+    b.classList.toggle('btn-active', k === m); b.classList.toggle('btn-muted', k !== m);
+    b.classList.toggle('btn-green', k === m);
+  });
+  try { history.replaceState(null, '', m === 'daily' ? '#daily' : location.pathname); } catch(e) {}
+  updatePBDisplay(); newGame();
+}
+document.getElementById('btn-classic').addEventListener('click', () => setMode('classic'));
+document.getElementById('btn-rush').addEventListener('click', () => setMode('rush'));
+document.getElementById('btn-daily').addEventListener('click', () => setMode('daily'));
+
+document.getElementById('btn-share').addEventListener('click', () => {
+  const text = buildShareText();
+  copyShare(text);
+  document.getElementById('overlay').classList.add('visible');
+  document.getElementById('overlay-title').textContent = 'SHARE';
+  document.getElementById('overlay-sub').textContent = 'Copy the text below to share your result!';
+  document.getElementById('share-text').textContent = text;
+  document.getElementById('share-text').classList.add('visible');
+});
+document.getElementById('ov-btn-play').addEventListener('click', () => { document.getElementById('overlay').classList.remove('visible'); newGame(); });
+document.getElementById('ov-btn-share').addEventListener('click', shareResult);
+
+// ── Resize
+let resizeTimer;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (state.tiles.length > 0) renderBoard(); }, 200); });
+
+// ── Init
+loadPBs();
+if (location.hash === '#daily') setMode('daily'); else newGame();
+</script>
+<a href="../../index.html" style="position:fixed;left:10px;bottom:10px;z-index:99999;font:700 12px/1 system-ui,sans-serif;letter-spacing:1px;padding:8px 12px;border-radius:20px;background:#0b1430;color:#29b6ff;border:1px solid #29b6ff;text-decoration:none;box-shadow:0 0 12px rgba(41,182,255,.5)">⚡ DAILY BLUES</a>
+</body>
+</html>
