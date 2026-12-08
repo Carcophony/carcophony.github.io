@@ -14,6 +14,7 @@
   #app{display:flex;flex-direction:column;height:100%;max-width:1100px;margin:0 auto;padding:8px}
   .top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;min-height:30px}
   .top b{font:400 22px/1 'Bebas Neue',sans-serif;letter-spacing:1.5px;color:#ffd166;text-align:center}
+  .top button:disabled{opacity:.25}
   .top button{width:34px;height:30px;border-radius:8px;border:1px solid rgba(41,182,255,.4);background:#0b1430;color:#29b6ff;font:700 14px Inter}
   .hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}
   .hud div{background:#0b1430;border:1px solid rgba(41,182,255,.25);border-radius:10px;padding:5px 8px;text-align:center}
@@ -138,7 +139,10 @@
 /* ================= SETTINGS ================= */
 const API = window.EB_API || 'https://jygepaaxrktcdxmckuoq.supabase.co';
 const KEY = 'sb_publishable_TYsM4MvPjMbh5W0hCUU2yg_tSF1hK0b';
-const DEV = location.hash === '#dev';
+// Past circuits are open for practice back to this day. Never forward of today.
+const ARCHIVE_FROM = '2026-12-07';
+// Only EB's private preview copy sets this to true (any day, past or future). Never true on the public site.
+const ANY_DAY = false;
 // The licence training circuit (the original feel-test layout)
 const TRAINING_CP=[[160,520],[330,545],[520,545],[700,540],[840,520],[915,455],[905,375],[835,335],[760,330],[700,300],[690,240],[740,185],[820,150],[860,95],[810,55],[690,55],[560,75],[470,120],[430,190],[380,250],[300,265],[215,236],[178,205],[140,193],[108,207],[92,240],[80,330],[90,430]];
 
@@ -157,8 +161,9 @@ let ghostPref=store.get('ebGhostPref')||'both';
 
 /* ================= UK DAY ================= */
 const ukDay=(d)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(d||new Date());
-const TODAY=ukDay();
+let TODAY=ukDay();
 let DAY=TODAY;
+const shiftDay=(k,n)=>{const d=new Date(k+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const dayLabel=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})};
 
 /* ================= TIMING SERVER ================= */
@@ -168,8 +173,10 @@ async function rpc(fn,args){
   return r.json();
 }
 let leader=null; // {handle,best_ms,ghost}
-async function loadLeader(){try{const l=await rpc('racing_leader_ghost',{p_day:DAY});leader=l&&l.handle?l:null}catch(e){leader=null}
-  $('tBeat').textContent=leader?fmt(leader.best_ms):'—'}
+async function loadLeader(){const d=DAY;leader=null;$('tBeat').textContent='—';if(d==='training')return;
+  let l=null;try{l=await rpc('racing_leader_ghost',{p_day:d})}catch(e){l=null}
+  if(d!==DAY)return; // the player has moved to another circuit since we asked
+  leader=l&&l.handle?l:null;$('tBeat').textContent=leader?fmt(leader.best_ms):'—'}
 
 /* ================= STATE ================= */
 let MODE='menu'; // menu | licence | practice | quali
@@ -186,7 +193,7 @@ function setTrack(cp){const tr=E.buildTrack(cp);TR=tr;CORNERS=E.corners(tr);
     const d=Math.min(330,Math.max(60,(T.vmax*T.vmax-cn.v*cn.v)/(2*T.brake)*0.85));
     [1,2,3].forEach(i=>BOARDS.push({s:cn.s-20-d*(1-(i-1)/3),n:4-i,side:-cn.dir}))});
   bg=null}
-function loadDailyTrack(){const c=E.dailyCircuit(DAY);setTrack(c.cp);
+function loadDailyTrack(){setTrack(DAY==='training'?TRAINING_CP:E.dailyCircuit(DAY).cp);
   const g=store.get('ebDaily:'+DAY)||{};S.best=g.best||null;S.ghost=g.ghost||null;S.bestSec=g.bestSec||[null,null,null];S.bestSecCum=g.bestSecCum||null;
   $('tBest').textContent=fmt(S.best);$('tLast').textContent='—'}
 
@@ -284,7 +291,7 @@ function finishLap(now){
     Q.laps.push(t);$('tLast').textContent=fmt(t);lapSummary(t);
     const ghost=S.rec.slice();sendLap(t,ghost);
     if(S.best==null||t<S.best){S.best=t;S.ghost=ghost;S.bestSecCum=[S.sec[0],S.sec[1],t];$('tBest').textContent=fmt(t);saveDaily()}
-    if(Q.laps.length>=3){Q.phase='done';finishQuali();return}
+    if(Q.laps.length>=3){Q.phase='done';$('lapLbl').textContent='QUALIFYING';finishQuali();return}
     $('lapLbl').textContent='QUALI LAP '+(Q.laps.length+1)+'/3';startLap(now);return}
   // practice
   $('tLast').textContent=fmt(t);
@@ -369,7 +376,7 @@ function frame(now){
   const r=S.v/T.vmax;cx.fillStyle='rgba(6,11,26,.6)';cx.fillRect(10,H-16,W-20,6);cx.fillStyle=S.sliding?'#ff5a6e':S.st.uns>0?'#ffd166':'#29b6ff';cx.fillRect(10,H-16,(W-20)*r,6);
   if(MODE!=='menu'&&!S.running&&lights){const e=now-lights;const n=Math.min(3,Math.floor(e/300)+1);for(let i=0;i<3;i++){cx.fillStyle=i<n?'#ff3b3b':'rgba(255,255,255,.15)';cx.beginPath();cx.arc(W/2-30+i*30,34,10,0,7);cx.fill()}}
   if(flashTxt&&now-flashT<900){const a=1-(now-flashT)/900;cx.globalAlpha=a;cx.fillStyle=flashCol;cx.font="400 38px 'Bebas Neue',sans-serif";cx.textAlign='center';cx.fillText(flashTxt,W/2,H*0.18);cx.globalAlpha=1}
-  $('tNow').textContent=MODE==='quali'&&Q.phase==='out'?'OUT LAP':S.running?((now-S.lapStart)/1000).toFixed(3):'0.000';
+  $('tNow').textContent=MODE==='quali'&&Q.phase==='out'?'OUT LAP':MODE==='quali'&&Q.phase==='done'?'FLAG':S.running?((now-S.lapStart)/1000).toFixed(3):'0.000';
   soundTick();requestAnimationFrame(frame);
 }
 
@@ -385,8 +392,9 @@ function renderMenu(){
   else note+='Practise as much as you like, then set your one qualifying time.';
   $('menuNote').textContent=note;
   const btns=[];
-  btns.push(`<button class="btn main" data-a="practice">PRACTICE<small>Unlimited laps on today’s circuit, with ghosts</small></button>`);
+  btns.push(`<button class="btn main" data-a="practice">PRACTICE<small>Unlimited laps on today’s circuit, with ghosts. ◀ for past circuits</small></button>`);
   if(!licence)btns.push(`<button class="btn" data-a="licence">DRIVING LICENCE<small>Three quick tests on the training circuit</small></button>`);
+  else btns.push(`<button class="btn" data-a="training">TRAINING CIRCUIT<small>The licence circuit, for warming up and learning</small></button>`);
   btns.push(`<button class="btn gold" data-a="quali" ${(!licence||q)?'disabled':''}>QUALIFY<small>${!licence?'Needs a licence':q?'Done for today, new circuit at midnight':'One attempt today: out-lap + 3 timed laps'}</small></button>`);
   btns.push(`<button class="btn" data-a="tables">THE TABLES<small>Today’s fastest and the weekly championship</small></button>`);
   btns.push(`<button class="btn" data-a="handle">${handle?'CHANGE X HANDLE':'SET YOUR X HANDLE'}<small>${handle?'@'+esc(handle):'The name that goes on the tables'}</small></button>`);
@@ -396,11 +404,19 @@ function renderMenu(){
 }
 function openMenu(){
   if(MODE==='quali'&&Q.phase&&Q.phase!=='done'){if(!confirm('Leaving now ends your qualifying run. Any finished laps still count. Leave?'))return;endQualiEarly()}
-  MODE='menu';S.hold=false;$('go').classList.remove('on','quali');resetCar();lights=0;show('checks',false);renderMenu();show('menu',true);
-  $('title').textContent='EB RACING';$('restart').disabled=false}
-function startPractice(){MODE='practice';DAY=TODAY;loadDailyTrack();loadLeader();resetCar();lights=0;show('menu',false);
-  $('title').textContent='PRACTICE · '+dayLabel(DAY);$('lapLbl').textContent='LAP';$('go').classList.remove('quali');$('restart').disabled=false;
-  $('prev').hidden=$('next').hidden=!DEV}
+  MODE='menu';S.hold=false;$('go').classList.remove('on','quali');show('checks',false);
+  TODAY=ukDay();DAY=TODAY;loadDailyTrack();resetCar();lights=0;loadLeader();
+  $('lapLbl').textContent='LAP';$('title').textContent='EB RACING';$('restart').disabled=false;$('prev').hidden=$('next').hidden=true;
+  renderMenu();show('menu',true)}
+function startPractice(day){MODE='practice';show('menu',false);show('checks',false);$('lapLbl').textContent='LAP';$('go').classList.remove('quali');$('restart').disabled=false;
+  goDay(day||TODAY)}
+function goDay(d){
+  if(d!=='training'){if(!ANY_DAY&&d>TODAY)d=TODAY;if(!ANY_DAY&&d<ARCHIVE_FROM&&TODAY>=ARCHIVE_FROM)d=ARCHIVE_FROM}
+  DAY=d;loadDailyTrack();loadLeader();resetCar();lights=0;
+  const tr=d==='training';
+  $('title').textContent=tr?'TRAINING CIRCUIT':d===TODAY?'PRACTICE · TODAY':d<TODAY?'PAST CIRCUIT · '+dayLabel(d):'PREVIEW · '+dayLabel(d);
+  $('prev').hidden=$('next').hidden=tr;
+  $('prev').disabled=!ANY_DAY&&d<=ARCHIVE_FROM;$('next').disabled=!ANY_DAY&&d>=TODAY}
 function startLicence(){if(!handle){openHandle('licence');return}
   MODE='licence';setTrack(TRAINING_CP);LIC.lap=LIC.corner=LIC.slide=false;
   LIC.target=CORNERS.slice().sort((a,b)=>a.pct-b.pct)[0];bg=null;
@@ -423,7 +439,7 @@ $('handleBack').onclick=()=>show('handleOv',false);
 $('handleIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('handleOk').click()});
 
 /* qualifying */
-function askQuali(){if(!handle){openHandle('quali');return}$('qErr').textContent='';$('qYes').disabled=false;show('qOv',true)}
+function askQuali(){if(!handle){openHandle('quali');return}if(ukDay()!==TODAY){openMenu();toast('It’s past midnight: a new circuit is up. Have a practice first.');return}$('qErr').textContent='';$('qYes').disabled=false;show('qOv',true)}
 $('qNo').onclick=()=>show('qOv',false);
 $('qYes').onclick=async()=>{
   $('qYes').disabled=true;$('qErr').textContent='Contacting the timing system…';
@@ -454,7 +470,7 @@ async function finishQuali(){
 let tabMode='day',tabTimer=null;
 async function loadTable(){
   try{
-    if(tabMode==='day'){const rows=await rpc('racing_daily',{p_day:TODAY});
+    if(tabMode==='day'){const rows=await rpc('racing_daily',{p_day:TODAY});if(rows.length&&DAY===TODAY)$('tBeat').textContent=fmt(rows[0].best_ms);
       $('tabBody').innerHTML=rows.length?'<table><tr><th>POS</th><th>DRIVER</th><th>BEST</th><th>GAP</th></tr>'+rows.map(r=>`<tr class="${handle&&r.handle.toLowerCase()===handle.toLowerCase()?'me':''}"><td>${r.pos}</td><td><a href="https://x.com/${encodeURIComponent(r.handle)}" target="_blank" rel="noopener">@${esc(r.handle)}</a></td><td>${fmt(r.best_ms)}</td><td>${r.gap_ms?'+'+(r.gap_ms/1000).toFixed(3):'—'}</td></tr>`).join('')+'</table>':'<p>No times yet today. Be the first.</p>'}
     else{const rows=await rpc('racing_weekly',{p_any_day:TODAY});
       $('tabBody').innerHTML=rows.length?'<table><tr><th>POS</th><th>DRIVER</th><th>PTS</th><th>WINS</th><th>DAYS</th></tr>'+rows.map(r=>`<tr class="${handle&&r.handle.toLowerCase()===handle.toLowerCase()?'me':''}"><td>${r.pos}</td><td><a href="https://x.com/${encodeURIComponent(r.handle)}" target="_blank" rel="noopener">@${esc(r.handle)}</a></td><td>${r.points}</td><td>${r.wins}</td><td>${r.days}</td></tr>`).join('')+'</table>':'<p>No points yet this week.</p>'}
@@ -469,12 +485,12 @@ $('tabClose').onclick=()=>{show('tabOv',false);clearInterval(tabTimer);openMenu(
 
 /* menu wiring */
 $('menuBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;initSound();const a=b.dataset.a;
-  if(a==='practice')startPractice();else if(a==='licence')startLicence();else if(a==='quali')askQuali();else if(a==='tables'){show('menu',false);openTables('day')}else if(a==='handle')openHandle()});
+  if(a==='practice')startPractice();else if(a==='training')startPractice('training');else if(a==='licence')startLicence();else if(a==='quali')askQuali();else if(a==='tables'){show('menu',false);openTables('day')}else if(a==='handle')openHandle()});
 document.querySelectorAll('#ghostSeg button').forEach(b=>b.onclick=()=>{ghostPref=b.dataset.g;store.set('ebGhostPref',ghostPref);renderMenu()});
 $('sndBtn').onclick=()=>{soundOn=!soundOn;store.set('ebSound',soundOn);renderMenu()};
 $('menuBtn').onclick=openMenu;
-$('prev').onclick=()=>{const d=new Date(DAY+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);DAY=d.toISOString().slice(0,10);loadDailyTrack();loadLeader();resetCar();lights=0;$('title').textContent='PRACTICE · '+dayLabel(DAY)};
-$('next').onclick=()=>{const d=new Date(DAY+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+1);DAY=d.toISOString().slice(0,10);loadDailyTrack();loadLeader();resetCar();lights=0;$('title').textContent='PRACTICE · '+dayLabel(DAY)};
+$('prev').onclick=()=>{if(MODE==='practice'&&DAY!=='training')goDay(shiftDay(DAY,-1))};
+$('next').onclick=()=>{if(MODE==='practice'&&DAY!=='training')goDay(shiftDay(DAY,1))};
 
 /* ================= INPUT ================= */
 const go=$('go');
@@ -493,7 +509,7 @@ addEventListener('beforeunload',e=>{if(MODE==='quali'&&Q.phase&&Q.phase!=='done'
 /* ================= START ================= */
 DAY=TODAY;loadDailyTrack();renderMenu();loadLeader();
 requestAnimationFrame(frame);
-if(window.EB_TEST)window.__eb={S,Q,LIC,E,get MODE(){return MODE},get TR(){return TR},get CORNERS(){return CORNERS},startPractice,startLicence,openMenu};
+if(window.EB_TEST)window.__eb={S,Q,LIC,E,get MODE(){return MODE},get TR(){return TR},get CORNERS(){return CORNERS},get DAY(){return DAY},get TODAY(){return TODAY},startPractice,goDay,startLicence,openMenu};
 }
 </script>
 </body>
