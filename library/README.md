@@ -2,6 +2,7 @@
 
 Head-on car illustrations, cut out on transparent backgrounds, numbers and shadows removed.
 House style ONLY: comic-book vector illustration with black outlines, dead-straight front view, no ground shadow. Photos and 3D renders are not used.
+Four-car grids: size every car to the same HEIGHT, using the F50 as the guide (in a 578x505 tile: F50 fits 560 wide, about 292 tall; all others match that height).
 Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show the steering wheel on the viewer's LEFT.
 
 - 959.png
