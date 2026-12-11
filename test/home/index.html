@@ -89,7 +89,8 @@ a.card:hover{transform:translateY(-5px) rotate(-.5deg);border-color:var(--electr
 .card h3{font:400 38px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1.5px}
 .card p{color:var(--muted);font-size:18px;flex:1}
 .card .go{align-self:flex-start;margin-top:6px;padding:12px 20px;border-radius:14px;background:var(--electric);color:#04122e;font-size:19px;font-weight:900}
-.card.soon{opacity:.6;border-style:dashed}
+.card.soon{border:3px dashed rgba(255,209,102,.55);background:linear-gradient(135deg,rgba(255,209,102,.08),var(--deep) 60%)}
+.wtag{background:rgba(255,209,102,.18)!important;color:var(--gold)!important}
 .card.soon .go{background:transparent;color:var(--gold);padding:12px 0}
 .tag{display:inline-block;align-self:flex-start;font-size:14px;font-weight:900;letter-spacing:1px;padding:4px 10px;border-radius:8px;background:rgba(41,182,255,.15);color:var(--electric)}
 
@@ -163,11 +164,13 @@ footer a{color:var(--electric)}
   <div class="sec" id="dailies"><h2>EVERY <span>DAY</span></h2><small>Fresh puzzles each morning, the same for everyone.</small></div>
   <div id="daily-blues" data-base="/"></div>
 
-  <div class="sec" id="games"><h2>ALL THE <span>GAMES</span></h2><small>Pick one and go.</small></div>
-  <div class="grid" id="grid"></div>
+  <div id="games-wrap" hidden>
+    <div class="sec" id="games"><h2>ALL THE <span>GAMES</span></h2><small>Pick one and go.</small></div>
+    <div class="grid" id="grid"></div>
+  </div>
 
-  <div class="sec"><h2>FROM THE <span>WORKSHOP</span></h2><small>Something new. You decide if it stays.</small></div>
-  <section class="workshop" id="workshop"></section>
+  <div class="sec" id="workshop"><h2>IN THE <span>WORKSHOP</span></h2><small>Being built and polished. Coming soon.</small></div>
+  <div class="grid" id="shop"></div>
 
   <div class="sec" id="crew"><h2>JOIN THE <span>CREW</span></h2><small>Play, share, shout about it.</small></div>
   <div class="crew">
@@ -188,36 +191,31 @@ footer a{color:var(--electric)}
 <script src="/dailies.js"></script>
 <script>
 /* ============================================================
-   ALL THE GAMES — add a game by copying one line.
-   Leave link "" to show it as "In the workshop".
+   ALL THE GAMES — new, bold games go here (dailies live in Daily Blues).
+   This section only appears once there are two or more.
    ============================================================ */
 const GAMES = [
-  {name:"EB's Magic Car",        icon:"🚙", tag:"NEW",     link:"/magic-car/",                  blurb:"Six-round car quiz. Guess the car, spot the fib, match EB's verdict."},
-  {name:"CarJong",               icon:"🀄", tag:"CLASSIC", link:"/play/carjong/index.html",     blurb:"Mahjong solitaire with cars. Classic, Rush Hour or the daily board."},
-  {name:"Car Invaders",          icon:"👾", tag:"ARCADE",  link:"/play/car-invaders/index.html",blurb:"The arcade classic, with legendary cars coming down the screen."},
-  {name:"Car Sudoku",            icon:"🔢", tag:"PUZZLE",  link:"/play/car-sudoku/index.html",  blurb:"Six cars, six rows, one answer. A fresh grid every day."},
-  {name:"Supercar Battleships",  icon:"🚢", tag:"CLASSIC", link:"/play/battleships/index.html", blurb:"Hunt down the hidden supercar squads before you run out of shots."},
-  {name:"Reveal",                icon:"🧩", tag:"PUZZLE",  link:"/play/reveal/index.html",      blurb:"A mystery car appears bit by bit. Name it early."},
-  {name:"Turncoat",              icon:"🕵️", tag:"BOARD",   link:"/play/turncoat/index.html",    blurb:"Pick your square, dodge the clashes, turn enemy agents to your side."}
+  {name:"EB's Magic Car", icon:"🚙", tag:"NEW", link:"/magic-car/", blurb:"Six-round car quiz. Guess the car, spot the fib, match EB's verdict."}
 ];
-document.getElementById('grid').innerHTML = GAMES.map(g => g.link
-  ? `<a class="card" href="${g.link}"><span class="tag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">Play ▶</span></a>`
-  : `<div class="card soon"><span class="tag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">In the workshop</span></div>`).join('');
 
 /* ============================================================
-   FROM THE WORKSHOP — change these lines to feature a new game.
+   IN THE WORKSHOP — games being built or fixed. Not playable yet.
+   When one is ready, move its line up into GAMES with a link.
    ============================================================ */
-const NEW_GAME = {name:"Car Invaders", icon:"👾", link:"/play/car-invaders/index.html",
-  blurb:"The arcade classic, with legendary cars coming down the screen. Have a blast and tell EB what you think."};
-const say = t => "https://x.com/intent/post?text=" + encodeURIComponent(t);
-document.getElementById('workshop').innerHTML = `
-  <div class="row"><div class="icon">${NEW_GAME.icon}</div>
-    <div style="flex:1;min-width:220px"><h3>${NEW_GAME.name}</h3><p>${NEW_GAME.blurb}</p></div></div>
-  <div class="acts">
-    <a class="try" href="${NEW_GAME.link}">Try it ▶</a>
-    <a class="keep" target="_blank" rel="noopener" href="${say(`@only9built KEEP IT! ${NEW_GAME.name} gets my vote 👍`)}">👍 Keep it</a>
-    <a class="bin" target="_blank" rel="noopener" href="${say(`@only9built BIN IT! Send ${NEW_GAME.name} to silicon hell 🔥`)}">🔥 Bin it</a>
-  </div>`;
+const WORKSHOP = [
+  {name:"EB Racing",    icon:"🏁", tag:"COMING SOON", blurb:"Earn your licence, practise all you like, then set one qualifying lap a day."},
+  {name:"Car Invaders", icon:"👾", tag:"BEING FIXED", blurb:"The arcade classic with legendary cars. Getting a tune-up so it plays on every device."},
+  {name:"Turncoat",     icon:"🕵️", tag:"BEING POLISHED", blurb:"Pick your square, dodge the clashes, turn enemy agents to your side."}
+];
+
+const live = GAMES.filter(g => g.link);
+if (live.length >= 2) {
+  document.getElementById('games-wrap').hidden = false;
+  document.getElementById('grid').innerHTML = live.map(g =>
+    `<a class="card" href="${g.link}"><span class="tag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">Play ▶</span></a>`).join('');
+}
+document.getElementById('shop').innerHTML = WORKSHOP.map(g =>
+  `<div class="card soon"><span class="tag wtag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">🔧 In the workshop</span></div>`).join('');
 </script>
 </body>
 </html>
