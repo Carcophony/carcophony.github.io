@@ -74,3 +74,7 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - laferrari_housegreen.png
 - laferrari_housered.png
 - laferrari_houseyellow.png
+- camargue_housebrown.png
+- etype_housepink.png
+- f1_housepurple.png
+- sagaris_houselime.png
