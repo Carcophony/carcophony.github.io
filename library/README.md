@@ -14,6 +14,9 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - db7_red.png
 - etype.png
 - enzo_blue.png
+- enzo_black.png
+- enzo_green.png
+- enzo_red.png
 - etype_orange.png
 - f1.png
 - f1_raw.jpg
