@@ -12,12 +12,11 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - db7_blue.png
 - db7_red.png
 - etype.png
+- enzo_blue.png
 - etype_orange.png
 - f1.png
 - f1_raw.jpg
 - f40.png
-- f40_3d.png
-- f40_3d_blue.png
 - f40_raw.png
 - fordgt.png
 - fordgt_white.png
@@ -28,8 +27,6 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - lm002.png
 - mc20.png
 - mc20_red.png
-- murcielago.png
-- murcielago_blue.png
 - miura.png
 - miura_raw.jpg
 - nsx.png
