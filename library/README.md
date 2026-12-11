@@ -1,0 +1,47 @@
+# EB car library
+
+Head-on car illustrations, cut out on transparent backgrounds, numbers and shadows removed.
+Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show the steering wheel on the viewer's LEFT.
+
+- 959.png
+- 959_raw.png
+- camargue_blue.png
+- camargue_teal.png
+- capri.png
+- capri_daytona.png
+- db7_blue.png
+- db7_red.png
+- etype.png
+- etype_orange.png
+- f1.png
+- f1_raw.jpg
+- f40.png
+- f40_raw.png
+- fordgt.png
+- fordgt_white.png
+- gt2rs.png
+- gt2rs_miami.png
+- lfa.png
+- lfa_clean.png
+- lm002.png
+- mc20.png
+- mc20_red.png
+- miura.png
+- miura_raw.jpg
+- nsx.png
+- nsx_yellow.png
+- sagaris_black.png
+- sagaris_blue.png
+- sagaris_orange.png
+- sagaris_red.png
+- sagaris_yellow.png
+- sierra.png
+- sierra_moonstone.png
+- sls_black.png
+- sls_blue.png
+- sls_red.png
+- sls_yellow.png
+- viper.png
+- viper_silver.png
+- xk150.png
+- xk150_oew.png
