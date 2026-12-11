@@ -3,6 +3,7 @@
 Head-on car illustrations, cut out on transparent backgrounds, numbers and shadows removed.
 House style ONLY: comic-book vector illustration with black outlines, dead-straight front view, no ground shadow. Photos and 3D renders are not used.
 Four-car grids: size every car to the same HEIGHT, using the F50 as the guide (in a 578x505 tile: F50 fits 560 wide, about 292 tall; all others match that height).
+House colours (the 12 EB colours) include Red #BC2127, Blue #0D66C1, Green #21873D, Yellow #E6BD1F; files named *_housered/_houseblue/_housegreen/_houseyellow use these exactly.
 Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show the steering wheel on the viewer's LEFT.
 
 - 959.png
@@ -57,3 +58,19 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - viper_silver.png
 - xk150.png
 - xk150_oew.png
+- enzo_houseblue.png
+- enzo_housegreen.png
+- enzo_housered.png
+- enzo_houseyellow.png
+- f40_houseblue.png
+- f40_housegreen.png
+- f40_housered.png
+- f40_houseyellow.png
+- f50_houseblue.png
+- f50_housegreen.png
+- f50_housered.png
+- f50_houseyellow.png
+- laferrari_houseblue.png
+- laferrari_housegreen.png
+- laferrari_housered.png
+- laferrari_houseyellow.png
