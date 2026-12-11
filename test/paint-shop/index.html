@@ -52,7 +52,9 @@ header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid
   display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:transform .08s}
 .car:active{transform:scale(.97)}
 .car .name{align-self:flex-start;font:900 17px/1 Inter,sans-serif;color:#1c2333;margin:0 0 6px 4px}
-.car img{width:100%;aspect-ratio:640/360;object-fit:contain}
+.car .pics{position:relative;width:100%;aspect-ratio:640/360}
+.car .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.car .pics img.on{opacity:1}
 .car .col{width:calc(100% + 16px);margin-top:8px;padding:12px 4px;text-align:center;color:#fff;
   font:400 32px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .car .col.yellow{color:#2a2100;text-shadow:none}
@@ -147,7 +149,7 @@ function draw(){
   $('grid').innerHTML = CARS.map((c,i) => `
     <div class="car" data-i="${i}">
       <div class="name">${c.name}</div>
-      <img id="img${i}" alt="${c.name}">
+      <div class="pics" id="pics${i}">${COLOURS.map(k=>`<img data-k="${k}" src="${img(c.id,k)}" alt="${c.name}">`).join('')}</div>
       <div class="col" id="col${i}"></div>
       <div class="eb hide" id="eb${i}"></div>
     </div>`).join('');
@@ -157,7 +159,7 @@ function draw(){
 
 function paint(i){
   const s = state[i];
-  $('img'+i).src = img(CARS[i].id, s.col);
+  $('pics'+i).querySelectorAll('img').forEach(im => im.classList.toggle('on', im.dataset.k === s.col));
   const col = $('col'+i);
   col.textContent = s.col.toUpperCase();
   col.style.background = HEX[s.col];
@@ -182,7 +184,7 @@ function tick(now){
   const speed = 1 - 0.35 * Math.min(1, el / TIME);     // gets a little quicker as time runs out
   state.forEach((s,i) => {
     if (s.locked || now < s.next) return;
-    s.col = nextColour(s.col); paint(i);
+    s.prev = s.col; s.changed = now; s.col = nextColour(s.col); paint(i);
     s.next = now + s.base * speed * rnd(.8,1.2);
   });
   if (left <= 0) return finish(TIME);
@@ -191,7 +193,9 @@ function tick(now){
 
 function lock(i){
   if (done || state[i].locked) return;
-  state[i].locked = true;
+  const st = state[i];
+  if (st.prev && performance.now() - st.changed < 300) { st.col = st.prev; paint(i); }
+  st.locked = true;
   const el = document.querySelector(`.car[data-i="${i}"]`);
   el.classList.add('locked');
   el.insertAdjacentHTML('beforeend','<div class="lock">STOPPED</div>');
@@ -210,7 +214,7 @@ function finish(secs){
     const card = document.querySelector(`.car[data-i="${i}"]`);
     card.querySelector('.lock')?.remove();
     card.insertAdjacentHTML('beforeend', `<div class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>`);
-    if (!ok) { const eb = $('eb'+i); eb.classList.remove('hide'); eb.innerHTML = `EB says <span style="color:${HEX[c.eb]};-webkit-text-stroke:.5px #0003">${c.eb.toUpperCase()}</span>`; }
+    if (!ok) { const eb = $('eb'+i); eb.classList.remove('hide'); eb.innerHTML = `${s.locked ? 'You stopped it on '+s.col.toUpperCase()+'<br>' : ''}EB says <span style="color:${HEX[c.eb]};-webkit-text-stroke:.5px #0003">${c.eb.toUpperCase()}</span>`; }
     if (!s.locked) $('col'+i).textContent = 'TOO LATE';
     return (s.locked ? EMOJI[s.col] : '⬛') + (ok ? '✅' : '❌');
   });
