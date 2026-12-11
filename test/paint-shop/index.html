@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>EB's Paint Shop</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060b1a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/900.css">
+<style>
+:root{--night:#060b1a;--electric:#29b6ff;--gold:#ffd23f;--white:#f2f6ff;--muted:#a9bbdf;
+  --red:#BC2127;--blue:#0D66C1;--green:#21873D;--yellow:#E6BD1F}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--night);color:var(--white);font:800 18px/1.35 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(30,107,255,.45),transparent 55%);
+  user-select:none;-webkit-user-select:none;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:12px 12px 26px;min-height:100%;display:flex;flex-direction:column}
+.bebas{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+header h1{font:400 40px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+header h1 span{color:var(--electric)}
+header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid rgba(41,182,255,.4);border-radius:20px;padding:6px 12px}
+.hide{display:none!important}
+
+/* start */
+.start{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-top:6px}
+.start h2{font:400 clamp(54px,14vw,86px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.start h2 span{color:var(--gold)}
+.start p{font-size:21px;color:#dbe6ff;max-width:480px}
+.chips{display:flex;gap:10px;justify-content:center}
+.chips i{width:44px;height:44px;border-radius:10px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px}
+.preview img{width:100%;background:#f6f6f4;border-radius:14px;padding:6px}
+.big{min-height:74px;width:100%;max-width:440px;border:0;border-radius:40px;cursor:pointer;
+  background:linear-gradient(180deg,#ffe066,#ffc21a);color:#1a1200;font:900 28px/1 Inter,sans-serif;
+  box-shadow:0 8px 0 #b8860b,0 14px 30px rgba(0,0,0,.4)}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #b8860b}
+.small{font-size:16px;color:var(--muted)}
+
+/* game */
+.clock{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.clock b{font:400 54px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1px;min-width:92px;text-align:right}
+.bar{flex:1;height:22px;border-radius:12px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),#ff8a1f);transform-origin:left}
+.hint{text-align:center;font-size:19px;color:#dbe6ff;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.car{position:relative;border:4px solid transparent;border-radius:22px;background:#f6f6f4;padding:10px 8px 0;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;overflow:hidden;transition:transform .08s}
+.car:active{transform:scale(.97)}
+.car .name{align-self:flex-start;font:900 17px/1 Inter,sans-serif;color:#1c2333;margin:0 0 6px 4px}
+.car img{width:100%;aspect-ratio:640/360;object-fit:contain}
+.car .col{width:calc(100% + 16px);margin-top:8px;padding:12px 4px;text-align:center;color:#fff;
+  font:400 32px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.car .col.yellow{color:#2a2100;text-shadow:none}
+.car.locked{border-color:var(--white);box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.car .lock{position:absolute;top:8px;right:10px;font:900 14px/1 Inter;background:#1c2333;color:#fff;border-radius:10px;padding:6px 8px}
+.car .mark{position:absolute;top:6px;right:8px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 28px/1 Inter;color:#fff}
+.car .mark.ok{background:#1f9d4c}.car .mark.no{background:#d22}
+.car .eb{font:900 15px/1.1 Inter;color:#1c2333;margin-top:4px;text-align:center}
+
+/* end */
+.end{text-align:center;margin-top:16px}
+.end h2{font:400 clamp(52px,13vw,80px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.end h2 span{color:var(--gold)}
+.end p.sub{font-size:20px;color:#dbe6ff;margin:8px 0 14px}
+.share{font:800 24px/1.45 Inter,sans-serif;background:rgba(0,0,0,.4);border-radius:16px;padding:14px;margin:0 auto 12px;max-width:440px;white-space:pre-line}
+.acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ghost{min-height:62px;width:100%;max-width:440px;border-radius:20px;border:3px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:900 20px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.more{background:var(--electric);border-color:var(--electric);color:#04122e}
+.testnote{margin-top:6px;font-size:14px;color:var(--gold)}
+footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>EB'S <span>PAINT SHOP</span></h1><a href="/">⚡ More games</a></header>
+
+  <!-- START -->
+  <section class="start" id="start">
+    <h2>STOP THEM IN<br><span>EB'S COLOURS</span></h2>
+    <p>Four cars. Four colours. Tap each car to stop it in the colour EB thinks it should be. You've got 20 seconds.</p>
+    <div class="chips"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i></div>
+    <div class="preview" id="preview"></div>
+    <button class="big" id="go">START ▶</button>
+    <div class="small" id="today"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="hide" id="game">
+    <div class="clock"><b id="secs">20.0</b><div class="bar"><i id="bar"></i></div></div>
+    <div class="hint" id="hint">Tap a car to stop it</div>
+    <div class="grid" id="grid"></div>
+    <section class="end hide" id="end">
+      <h2 id="total"></h2>
+      <p class="sub" id="time"></p>
+      <div class="share" id="share"></div>
+      <div class="acts">
+        <button class="big" id="copy">Copy result</button>
+        <a class="ghost more" href="/">⚡ More EB games ▶</a>
+        <button class="ghost hide" id="again">Play again (test only)</button>
+      </div>
+      <div class="testnote hide" id="testnote">Test version: in the real one it's one go a day.</div>
+    </section>
+  </section>
+
+  <footer><a href="/" style="text-decoration:none">only9built.com</a> · @only9built</footer>
+</div>
+
+<script>
+/* ============================================================
+   TODAY'S SET — the cars, and EB's colour for each.
+   ============================================================ */
+const SET_NAME = "Ferraris";
+const CARS = [
+  {id:"f40",       name:"F40",       eb:"yellow"},
+  {id:"f50",       name:"F50",       eb:"green"},
+  {id:"enzo",      name:"ENZO",      eb:"blue"},
+  {id:"laferrari", name:"LAFERRARI", eb:"red"}
+];
+const COLOURS = ["red","blue","green","yellow"];
+const EMOJI = {red:"🟥",blue:"🟦",green:"🟩",yellow:"🟨"};
+const HEX = {red:"#BC2127",blue:"#0D66C1",green:"#21873D",yellow:"#E6BD1F"};
+const TIME = 20;                       // seconds on the clock
+const IS_TEST = location.pathname.includes('/test/');
+
+const $ = id => document.getElementById(id);
+const img = (car, col) => `img/${car}_${col}.webp`;
+const todayKey = (() => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })();
+const dateText = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const STORE = 'ebPaintShop:' + todayKey;
+
+// preload every picture so the flicking is instant
+CARS.forEach(c => COLOURS.forEach(k => { const i = new Image(); i.src = img(c.id,k); }));
+$('preview').innerHTML = CARS.map(c => `<img src="${img(c.id, COLOURS[Math.floor(Math.random()*4)])}" alt="${c.name}">`).join('');
+$('today').textContent = `Today: ${SET_NAME} · ${dateText}`;
+
+let state = [], t0 = 0, raf = 0, done = false, finishTime = 0;
+
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function nextColour(cur){ let k; do { k = COLOURS[Math.floor(Math.random()*4)]; } while (k === cur); return k; }
+
+function draw(){
+  $('grid').innerHTML = CARS.map((c,i) => `
+    <div class="car" data-i="${i}">
+      <div class="name">${c.name}</div>
+      <img id="img${i}" alt="${c.name}">
+      <div class="col" id="col${i}"></div>
+      <div class="eb hide" id="eb${i}"></div>
+    </div>`).join('');
+  CARS.forEach((c,i) => paint(i));
+  document.querySelectorAll('.car').forEach(el => el.addEventListener('pointerdown', () => lock(+el.dataset.i)));
+}
+
+function paint(i){
+  const s = state[i];
+  $('img'+i).src = img(CARS[i].id, s.col);
+  const col = $('col'+i);
+  col.textContent = s.col.toUpperCase();
+  col.style.background = HEX[s.col];
+  col.className = 'col ' + s.col;
+}
+
+function start(){
+  $('start').classList.add('hide'); $('game').classList.remove('hide'); $('end').classList.add('hide');
+  $('hint').classList.remove('hide');
+  done = false;
+  state = CARS.map(() => ({ col: COLOURS[Math.floor(Math.random()*4)], locked:false, base: rnd(850,1250), next:0 }));
+  draw();
+  t0 = performance.now();
+  state.forEach(s => s.next = t0 + s.base * rnd(.5,1));
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+}
+
+function tick(now){
+  const el = (now - t0) / 1000, left = Math.max(0, TIME - el);
+  $('secs').textContent = left.toFixed(1);
+  $('bar').style.transform = `scaleX(${left / TIME})`;
+  const speed = 1 - 0.35 * Math.min(1, el / TIME);     // gets a little quicker as time runs out
+  state.forEach((s,i) => {
+    if (s.locked || now < s.next) return;
+    s.col = nextColour(s.col); paint(i);
+    s.next = now + s.base * speed * rnd(.8,1.2);
+  });
+  if (left <= 0) return finish(TIME);
+  raf = requestAnimationFrame(tick);
+}
+
+function lock(i){
+  if (done || state[i].locked) return;
+  state[i].locked = true;
+  const el = document.querySelector(`.car[data-i="${i}"]`);
+  el.classList.add('locked');
+  el.insertAdjacentHTML('beforeend','<div class="lock">STOPPED</div>');
+  if (navigator.vibrate) navigator.vibrate(30);
+  if (state.every(s => s.locked)) finish((performance.now() - t0) / 1000);
+}
+
+function finish(secs){
+  if (done) return; done = true; cancelAnimationFrame(raf);
+  finishTime = Math.min(TIME, secs);
+  $('hint').classList.add('hide');
+  let score = 0;
+  const marks = CARS.map((c,i) => {
+    const s = state[i], ok = s.locked && s.col === c.eb;
+    if (ok) score++;
+    const card = document.querySelector(`.car[data-i="${i}"]`);
+    card.querySelector('.lock')?.remove();
+    card.insertAdjacentHTML('beforeend', `<div class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>`);
+    if (!ok) { const eb = $('eb'+i); eb.classList.remove('hide'); eb.innerHTML = `EB says <span style="color:${HEX[c.eb]};-webkit-text-stroke:.5px #0003">${c.eb.toUpperCase()}</span>`; }
+    if (!s.locked) $('col'+i).textContent = 'TOO LATE';
+    return (s.locked ? EMOJI[s.col] : '⬛') + (ok ? '✅' : '❌');
+  });
+  const verdict = ["Not even close.","One out of four. Hmm.","Half right. EB is unimpressed.","So close!","Perfect. You think like EB!"][score];
+  $('total').innerHTML = `<span>${score}</span> OUT OF 4`;
+  $('time').textContent = (score === 4 ? verdict + ' ' : verdict + ' ') + `Time: ${finishTime.toFixed(1)}s`;
+  const text = `EB's Paint Shop · ${dateText}\n${marks.join(' ')}\n${score}/4 in ${finishTime.toFixed(1)}s`;
+  $('share').textContent = text;
+  $('end').classList.remove('hide');
+  $('end').scrollIntoView({behavior:'smooth', block:'start'});
+  try { localStorage.setItem(STORE, JSON.stringify({score, time: finishTime, text, cols: state.map(s => s.locked ? s.col : null)})); } catch(e){}
+  if (IS_TEST) { $('again').classList.remove('hide'); $('testnote').classList.remove('hide'); }
+}
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch(e){}
+$('go').addEventListener('click', () => saved && !IS_TEST ? showSaved() : start());
+$('again').addEventListener('click', () => { window.scrollTo(0,0); start(); });
+$('copy').addEventListener('click', async () => {
+  const t = $('share').textContent;
+  try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied ✓'; }
+  catch(e){ $('copy').textContent = 'Press and hold the box to copy'; }
+});
+
+// one go a day (the test version lets you replay)
+function showSaved(){
+  $('start').classList.add('hide'); $('game').classList.remove('hide');
+  state = CARS.map((c,i) => ({col: saved.cols[i] || c.eb, locked: !!saved.cols[i]}));
+  draw(); done = false; finish(saved.time);
+}
+if (saved && !IS_TEST) $('go').textContent = 'SEE MY RESULT';
+</script>
+</body>
+</html>
