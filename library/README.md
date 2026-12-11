@@ -22,11 +22,13 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - f1.png
 - f1_raw.jpg
 - f40.png
+- f40_blue.png
 - f40_raw.png
 - fordgt.png
 - fordgt_white.png
 - gt2rs.png
 - gt2rs_miami.png
+- laferrari_blue.png
 - lfa.png
 - lfa_clean.png
 - lm002.png
