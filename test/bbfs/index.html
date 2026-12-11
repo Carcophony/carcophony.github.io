@@ -85,7 +85,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
   <!-- START -->
   <section class="start" id="start">
     <h2>STOP THEM ON<br><span>EB'S VERDICT</span></h2>
-    <p>Four cars. Would EB buy it, borrow it, flog it or scrap it? Tap each car to stop it on EB's verdict. You've got 20 seconds.</p>
+    <p>Four cars. Would EB buy it, borrow it, flog it or scrap it? Tap each car to stop it on EB's verdict. You've got 15 seconds.</p>
     <div class="chips words"><i style="background:var(--green)">BUY</i><i style="background:var(--blue)">BORROW</i><i style="background:var(--yellow);color:#2a2100">FLOG</i><i style="background:var(--red)">SCRAP</i></div>
     <div class="preview" id="preview"></div>
     <button class="big" id="go">START ▶</button>
@@ -94,7 +94,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
 
   <!-- GAME -->
   <section class="hide" id="game">
-    <div class="clock"><b id="secs">20.0</b><div class="bar"><i id="bar"></i></div></div>
+    <div class="clock"><b id="secs">15.0</b><div class="bar"><i id="bar"></i></div></div>
     <div class="hint" id="hint">Tap a car to stop it</div>
     <div class="grid" id="grid"></div>
     <section class="end hide" id="end">
@@ -127,7 +127,7 @@ const CARS = [
 const COLOURS = ["buy","borrow","flog","scrap"];
 const EMOJI = {buy:"🟩",borrow:"🟦",flog:"🟨",scrap:"🟥"};
 const HEX = {buy:"#21873D",borrow:"#0D66C1",flog:"#E6BD1F",scrap:"#BC2127"};
-const TIME = 20;                       // seconds on the clock
+const TIME = 15;                       // seconds on the clock
 const IS_TEST = location.pathname.includes('/test/');
 
 const $ = id => document.getElementById(id);
@@ -171,7 +171,7 @@ function start(){
   $('start').classList.add('hide'); $('game').classList.remove('hide'); $('end').classList.add('hide');
   $('hint').classList.remove('hide');
   done = false;
-  state = CARS.map(() => ({ col: COLOURS[Math.floor(Math.random()*4)], locked:false, base: rnd(850,1250), next:0 }));
+  state = CARS.map(() => ({ col: COLOURS[Math.floor(Math.random()*4)], locked:false, base: rnd(650,950), next:0 }));
   draw();
   t0 = performance.now();
   state.forEach(s => s.next = t0 + s.base * rnd(.5,1));
@@ -182,7 +182,7 @@ function tick(now){
   const el = (now - t0) / 1000, left = Math.max(0, TIME - el);
   $('secs').textContent = left.toFixed(1);
   $('bar').style.transform = `scaleX(${left / TIME})`;
-  const speed = 1 - 0.35 * Math.min(1, el / TIME);     // gets a little quicker as time runs out
+  const speed = 1 - 0.4 * Math.min(1, el / TIME);     // gets a little quicker as time runs out
   state.forEach((s,i) => {
     if (s.locked || now < s.next) return;
     s.prev = s.col; s.changed = now; s.col = nextColour(s.col); paint(i);
