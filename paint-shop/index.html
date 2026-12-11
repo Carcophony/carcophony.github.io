@@ -56,7 +56,7 @@ header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid
 .car .pics img.on{opacity:1}
 .car .col{width:calc(100% + 16px);margin-top:8px;padding:12px 4px;text-align:center;color:#fff;
   font:400 32px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
-.car .col.yellow{color:#2a2100;text-shadow:none}
+.car .col.yellow,.car .col.lime,.car .col.white{color:#2a2100;text-shadow:none}
 .car.locked{border-color:var(--white);box-shadow:0 0 0 4px rgba(255,255,255,.25)}
 .car .lock{position:absolute;top:8px;right:10px;font:900 14px/1 Inter;background:#1c2333;color:#fff;border-radius:10px;padding:6px 8px}
 .car .mark{position:absolute;top:6px;right:6px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:900 24px/1 Inter;color:#fff}
@@ -84,7 +84,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
   <section class="start" id="start">
     <h2>STOP THEM IN<br><span>EB'S COLOURS</span></h2>
     <p>Four cars. Four colours. Tap each car to stop it in the colour EB thinks it should be. You've got 20 seconds.</p>
-    <div class="chips"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i></div>
+    <div class="chips" id="chips"></div>
     <div class="preview" id="preview"></div>
     <button class="big" id="go">START ▶</button>
     <div class="small" id="today"></div>
@@ -115,16 +115,28 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
 /* ============================================================
    TODAY'S SET — the cars, and EB's colour for each.
    ============================================================ */
-const SET_NAME = "Ferraris";
-const CARS = [
-  {id:"f40",       name:"F40",       eb:"yellow"},
-  {id:"f50",       name:"F50",       eb:"green"},
-  {id:"enzo",      name:"ENZO",      eb:"blue"},
-  {id:"laferrari", name:"LAFERRARI", eb:"red"}
+/* ============================================================
+   THE SETS — one per day. Add a new set by copying a block.
+   date: the day it starts (it stays until the next set's date).
+   colours: the four colours that flick past that day.
+   ============================================================ */
+const SETS = [
+  {date:"2026-12-11", name:"Ferraris", colours:["red","blue","green","yellow"], cars:[
+    {id:"f40", name:"F40", eb:"yellow"}, {id:"f50", name:"F50", eb:"green"},
+    {id:"enzo", name:"ENZO", eb:"blue"}, {id:"laferrari", name:"LAFERRARI", eb:"red"}]},
+  {date:"2026-12-12", name:"Mixed garage", colours:["red","yellow","green","orange"], cars:[
+    {id:"959", name:"PORSCHE 959", eb:"red"}, {id:"nsx", name:"HONDA NSX", eb:"yellow"},
+    {id:"mc20", name:"MASERATI MC20", eb:"green"}, {id:"capri", name:"FORD CAPRI", eb:"orange"}]}
 ];
-const COLOURS = ["red","blue","green","yellow"];
-const EMOJI = {red:"🟥",blue:"🟦",green:"🟩",yellow:"🟨"};
-const HEX = {red:"#BC2127",blue:"#0D66C1",green:"#21873D",yellow:"#E6BD1F"};
+const ALL_EMOJI = {red:"🟥",blue:"🟦",green:"🟩",yellow:"🟨",orange:"🟧",purple:"🟪",brown:"🟫",black:"⬛",white:"⬜"};
+const ALL_HEX = {red:"#BC2127",blue:"#0D66C1",green:"#21873D",yellow:"#E6BD1F",orange:"#E1721B",purple:"#7538A4",pink:"#DD5B9F",lime:"#86C226",teal:"#0D8E8A",brown:"#754B2E",black:"#302F36",white:"#D6D7DB"};
+const _today = (() => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })();
+const TODAY_SET = SETS.filter(x => x.date <= _today).pop() || SETS[0];
+const SET_NAME = TODAY_SET.name;
+const CARS = TODAY_SET.cars;
+const COLOURS = TODAY_SET.colours;
+const EMOJI = ALL_EMOJI;
+const HEX = ALL_HEX;
 const TIME = 20;                       // seconds on the clock
 const IS_TEST = location.pathname.includes('/test/');
 
@@ -138,6 +150,7 @@ const STORE = 'ebPaintShop:' + todayKey;
 CARS.forEach(c => COLOURS.forEach(k => { const i = new Image(); i.src = img(c.id,k); }));
 $('preview').innerHTML = CARS.map(c => `<img src="${img(c.id, COLOURS[Math.floor(Math.random()*4)])}" alt="${c.name}">`).join('');
 $('today').textContent = `Today: ${SET_NAME} · ${dateText}`;
+$('chips').innerHTML = COLOURS.map(k => `<i style="background:${HEX[k]}"></i>`).join('');
 
 let state = [], t0 = 0, raf = 0, done = false, finishTime = 0;
 
