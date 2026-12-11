@@ -26,6 +26,8 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - lm002.png
 - mc20.png
 - mc20_red.png
+- murcielago.png
+- murcielago_blue.png
 - miura.png
 - miura_raw.jpg
 - nsx.png
