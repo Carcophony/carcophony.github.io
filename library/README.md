@@ -6,6 +6,9 @@ Four-car grids: size every car to the same HEIGHT, using the F50 as the guide (i
 House colours (the 12 EB colours) include Red #BC2127, Blue #0D66C1, Green #21873D, Yellow #E6BD1F; files named *_housered/_houseblue/_housegreen/_houseyellow use these exactly.
 Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show the steering wheel on the viewer's LEFT.
 
+
+Every car now has all 12 house colours as *_house<colour>.png: red, blue, green, yellow, orange, purple, pink, lime, teal, brown, black, white (hex values as in the games: Orange #E1721B, Purple #7538A4, Pink #DD5B9F, Lime #86C226, Teal #0D8E8A, Brown #754B2E, Black #302F36, White #D6D7DB).
+
 - 959.png
 - 959_raw.png
 - camargue_blue.png
