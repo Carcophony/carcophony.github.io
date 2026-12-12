@@ -120,3 +120,4 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - mini_blue.png
 - dolomite.png
 - dolomite_blue.png
+- boxsterspyder_blue.png
