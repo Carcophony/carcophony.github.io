@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EB Games">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Electric Blue Games · Free car games by EB</title>
 <meta name="description" content="Free car games by Electric Blue (@only9built). No sign-up, just play. EB's Magic Car, Daily Blues puzzles, CarJong, Car Invaders and more.">
 <meta name="theme-color" content="#060b1a">
@@ -113,6 +120,9 @@ a.card:hover{transform:translateY(-5px) rotate(-.5deg);border-color:var(--electr
 .crew .c p{color:var(--muted);font-size:18px}
 .crew .c a.btn{display:inline-flex;align-items:center;min-height:56px;margin-top:14px;padding:0 20px;border-radius:14px;background:var(--white);color:#04122e;font-size:19px;font-weight:900}
 .crew .c.soon{border-style:dashed}
+.crew .c button.btn{display:inline-flex;align-items:center;min-height:56px;margin-top:14px;padding:0 20px;border-radius:14px;background:var(--white);color:#04122e;font:900 19px Inter,sans-serif;border:0;cursor:pointer}
+.how{margin-top:14px;font-size:18px;color:#dbe6ff;line-height:1.5}
+.how b{color:#fff}.how ol{padding-left:24px;margin:6px 0 12px}.how li{margin:4px 0}
 .crew .c.soon .when{display:inline-block;margin-top:12px;color:var(--gold);font-size:18px}
 
 footer{text-align:center;color:var(--muted);font-size:18px;padding:60px 0 50px}
@@ -177,6 +187,13 @@ footer a{color:var(--electric)}
       <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Just%20played%20Electric%20Blue%20Games%20%40only9built%20%E2%9A%A1">Post on X</a></div>
     <div class="c"><div class="e">🧢</div><h3>Follow EB</h3><p>New games, new puzzles and the odd brown car. All on X first.</p>
       <a class="btn" target="_blank" rel="noopener" href="https://x.com/only9built">@only9built</a></div>
+    <div class="c" id="homecard"><div class="e">📱</div><h3>Put EB on your phone</h3><p>Add EB Games to your home screen and it opens like an app, with EB's blue car as the icon.</p>
+      <button class="btn" id="homebtn" type="button">Show me how</button>
+      <div class="how" id="how" hidden>
+        <div data-os="ios"><b>On an iPhone or iPad (in Safari):</b><ol><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol></div>
+        <div data-os="android"><b>On an Android phone (in Chrome):</b><ol><li>Tap the <b>three dots ⋮</b> at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Add</b> or <b>Install</b>.</li></ol></div>
+      </div>
+    </div>
     <div class="c soon"><div class="e">🏆</div><h3>The league</h3><p>A weekly table of the best scores, so you can see how you stack up against everyone else.</p>
       <span class="when">Coming soon</span></div>
   </div>
@@ -216,6 +233,21 @@ if (live.length >= 2) {
 }
 document.getElementById('shop').innerHTML = WORKSHOP.map(g =>
   `<div class="card soon"><span class="tag wtag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">🔧 In the workshop</span></div>`).join('');
+
+/* ---------- put EB on your phone ---------- */
+(function(){
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1), android = /Android/.test(ua);
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const card = document.getElementById('homecard'); if (!card) return;
+  if (standalone) { card.remove(); return; }            // already on their home screen
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; document.getElementById('homebtn').textContent = 'Add it now'; });
+  document.getElementById('homebtn').addEventListener('click', async () => {
+    if (deferred) { deferred.prompt(); deferred = null; return; }
+    const how = document.getElementById('how'); how.hidden = !how.hidden;
+    if (ios || android) how.querySelectorAll('[data-os]').forEach(d => d.hidden = (d.dataset.os === 'ios') !== ios);
+  });
+})();
 </script>
 </body>
 </html>
