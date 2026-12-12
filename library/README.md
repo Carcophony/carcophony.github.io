@@ -111,3 +111,5 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - 930_blue.png
 - lotusomega_blue.png
 - alpine_blue.png
+- 300sl_blue.png
+- lotusomega_houseblack.png
