@@ -106,3 +106,5 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - 812_blue.png
 - alfa8c_blue.png
 - f430_blue.png
+- silvercloud_blue.png
+- corvette_c1_blue.png
