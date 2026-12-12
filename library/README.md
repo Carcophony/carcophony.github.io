@@ -103,3 +103,4 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - 2000gt_housered.png
 - 2000gt_housewhite.png
 - 2000gt_houseyellow.png
+- 812_blue.png
