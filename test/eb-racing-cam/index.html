@@ -89,7 +89,7 @@ function simRace(margin,seed,s0){
 }
 // grid: fastest ghosts at the front, you start 6th; two abreast, staggered
 const cars=COLS.map((c,i)=>({name:c[0],col:c[1],num:NUMS[i],me:i===0}));
-const ghosts=cars.slice(1);ghosts.forEach((c,i)=>c.m=0.84+((i*37)%11)/11*0.17);
+const ghosts=cars.slice(1);const PACE=[0.72,0.6,0.5,0.45,0.42,0.38,0.35,0.32,0.28,0.24,0.2];ghosts.forEach((c,i)=>c.m=PACE[(i*7)%11]);
 const order=ghosts.slice().sort((a,b)=>b.m-a.m);order.splice(5,0,cars[0]);
 const slot=k=>({s0:-(Math.floor(k/2)*30+(k%2)*15)-8,lane:k%2?8:-8});
 order.forEach((c,k)=>Object.assign(c,slot(k)));
