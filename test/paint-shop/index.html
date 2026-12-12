@@ -31,6 +31,12 @@ header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid
 .start h2{font:400 clamp(54px,14vw,86px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
 .start h2 span{color:var(--gold)}
 .start p{font-size:21px;color:#dbe6ff;max-width:480px}
+.start p.three{background:rgba(255,210,63,.14);border:2px solid rgba(255,210,63,.5);border-radius:16px;padding:12px 14px;color:#fff}
+.start p.three b{color:var(--gold)}
+.goes{display:flex;justify-content:center;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.goes span{font:900 17px Inter;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.1)}
+.goes span.best{background:var(--gold);color:#1a1200}
+.car .q{color:#666}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .chips i{width:44px;height:44px;border-radius:10px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
 .preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px}
@@ -85,6 +91,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
   <section class="start" id="start">
     <h2>STOP THEM IN<br><span>EB'S COLOURS</span></h2>
     <p>Four cars. Four colours. Tap each car to stop it in the colour EB thinks it should be. You've got 20 seconds.</p>
+    <p class="three"><b>You get 3 goes.</b> After each go you'll see which cars you got right, but not the answers. Your best go counts.</p>
     <div class="chips" id="chips"></div>
     <div class="preview" id="preview"></div>
     <button class="big" id="go">START ▶</button>
@@ -99,13 +106,15 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
     <section class="end hide" id="end">
       <h2 id="total"></h2>
       <p class="sub" id="time"></p>
-      <div class="share" id="share"></div>
+      <div class="goes" id="goesbox"></div>
+      <div class="share hide" id="share"></div>
       <div class="acts">
-        <button class="big" id="copy">Copy result</button>
+        <button class="big hide" id="next">GO AGAIN ▶</button>
+        <button class="big hide" id="copy">Copy my best</button>
+        <button class="ghost hide" id="stop">Stop here and see EB's colours</button>
         <a class="ghost more" href="/">⚡ More EB games ▶</a>
-        <button class="ghost hide" id="again">Play again (test only)</button>
+        <button class="ghost hide" id="again">Start the day again (test only)</button>
       </div>
-      <div class="testnote hide" id="testnote">Test version: in the real one it's one go a day.</div>
     </section>
   </section>
 
@@ -182,6 +191,7 @@ function paint(i){
 function start(){
   $('start').classList.add('hide'); $('game').classList.remove('hide'); $('end').classList.add('hide');
   $('hint').classList.remove('hide');
+  $('hint').textContent = `Go ${goes.length+1} of ${GOES} · Tap a car to stop it`;
   done = false;
   state = CARS.map(() => ({ col: COLOURS[Math.floor(Math.random()*4)], locked:false, base: rnd(850,1250), next:0 }));
   draw();
@@ -216,49 +226,90 @@ function lock(i){
   if (state.every(s => s.locked)) finish((performance.now() - t0) / 1000);
 }
 
+const GOES = 3;
+let goes = [], isFinal = false;
+function save(){ try { localStorage.setItem(STORE, JSON.stringify({goes, final:isFinal})); } catch(e){} }
+function bestGo(){ return goes.map((g,i)=>({...g,n:i+1})).sort((x,y)=> y.score-x.score || x.time-y.time)[0]; }
+function marksFor(cols){ return CARS.map((c,i)=> (cols[i] ? EMOJI[cols[i]] : '⬛') + (cols[i]===c.eb ? '✅' : '❌')); }
+function goesRow(){
+  const b = bestGo();
+  $('goesbox').innerHTML = goes.map((g,i)=>`<span class="${isFinal && b && b.n===i+1 ? 'best':''}">Go ${i+1}: ${g.score}/4</span>`).join('');
+}
+function showButtons(){
+  const left = GOES - goes.length;
+  $('next').classList.toggle('hide', isFinal);
+  $('stop').classList.toggle('hide', isFinal);
+  $('copy').classList.toggle('hide', !isFinal);
+  $('share').classList.toggle('hide', !isFinal);
+  $('next').textContent = left === 1 ? 'LAST GO ▶' : `GO AGAIN ▶  (${left} goes left)`;
+  if (IS_TEST) $('again').classList.remove('hide');
+}
+
 function finish(secs){
   if (done) return; done = true; cancelAnimationFrame(raf);
   finishTime = Math.min(TIME, secs);
   $('hint').classList.add('hide');
-  let score = 0;
-  const marks = CARS.map((c,i) => {
-    const s = state[i], ok = s.locked && s.col === c.eb;
-    if (ok) score++;
-    const card = document.querySelector(`.car[data-i="${i}"]`);
-    card.querySelector('.lock')?.remove();
+  const cols = state.map(s => s.locked ? s.col : null);
+  const score = CARS.filter((c,i)=> cols[i] === c.eb).length;
+  goes.push({score, time:finishTime, cols});
+  CARS.forEach((c,i) => {
+    const card = document.querySelector(`.car[data-i="${i}"]`); card.querySelector('.lock')?.remove();
+    const ok = cols[i] === c.eb;
     card.insertAdjacentHTML('beforeend', `<div class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>`);
-    if (!ok) { const eb = $('eb'+i); eb.classList.remove('hide'); eb.innerHTML = `${s.locked ? 'You: '+s.col.toUpperCase()+'<br>' : ''}EB: <span style="color:${HEX[c.eb]};-webkit-text-stroke:.5px #0003">${c.eb.toUpperCase()}</span>`; }
-    if (!s.locked) $('col'+i).textContent = 'TOO LATE';
-    return (s.locked ? EMOJI[s.col] : '⬛') + (ok ? '✅' : '❌');
+    if (!cols[i]) $('col'+i).textContent = 'TOO LATE';
   });
-  const verdict = ["Not even close.","One out of four. Hmm.","Half right. EB is unimpressed.","So close!","Perfect. You think like EB!"][score];
-  $('total').innerHTML = `<span>${score}</span> OUT OF 4`;
-  $('time').textContent = (score === 4 ? verdict + ' ' : verdict + ' ') + `Time: ${finishTime.toFixed(1)}s`;
-  const text = `EB's Paint Shop · ${dateText}\n${marks.join(' ')}\n${score}/4 in ${finishTime.toFixed(1)}s`;
-  $('share').textContent = text;
-  $('end').classList.remove('hide');
-  $('end').scrollIntoView({behavior:'smooth', block:'start'});
-  try { localStorage.setItem(STORE, JSON.stringify({score, time: finishTime, text, cols: state.map(s => s.locked ? s.col : null)})); } catch(e){}
-  if (IS_TEST) { $('again').classList.remove('hide'); $('testnote').classList.remove('hide'); }
+  if (score === 4 || goes.length >= GOES) return showFinal(false);
+  isFinal = false; save();
+  $('total').innerHTML = `GO ${goes.length} OF ${GOES}: <span>${score}</span> OUT OF 4`;
+  $('time').textContent = score === 0
+    ? "None right yet. Try different colours next go."
+    : "The ticked cars are right. Try different colours on the others.";
+  goesRow(); showButtons();
+  $('end').classList.remove('hide'); $('end').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-let saved = null;
-try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch(e){}
-$('go').addEventListener('click', () => saved && !IS_TEST ? showSaved() : start());
-$('again').addEventListener('click', () => { window.scrollTo(0,0); start(); });
+function showFinal(redraw){
+  isFinal = true; save();
+  const b = bestGo();
+  if (redraw) {   // coming back later: show the best go on the board
+    $('start').classList.add('hide'); $('game').classList.remove('hide'); $('hint').classList.add('hide');
+    state = CARS.map((c,i)=>({col: b.cols[i] || c.eb, locked: !!b.cols[i]})); draw();
+    CARS.forEach((c,i)=>{ const ok=b.cols[i]===c.eb; document.querySelector(`.car[data-i="${i}"]`).insertAdjacentHTML('beforeend', `<div class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>`); });
+  }
+  // reveal EB's colours on anything not right
+  CARS.forEach((c,i)=>{
+    if (state[i].locked && state[i].col === c.eb) return;
+    const eb=$('eb'+i); eb.classList.remove('hide');
+    eb.innerHTML = `EB: <span style="color:${HEX[c.eb]};-webkit-text-stroke:.5px #0003">${c.eb.toUpperCase()}</span>`;
+  });
+  const verdict = ["Not even close.","One out of four. Hmm.","Half right. EB is unimpressed.","So close!","Perfect. You think like EB!"][b.score];
+  $('total').innerHTML = `BEST: <span>${b.score}</span> OUT OF 4`;
+  $('time').textContent = `${verdict} Best go: go ${b.n}, ${b.time.toFixed(1)}s`;
+  $('share').textContent = `EB's Paint Shop · ${dateText}\n${marksFor(b.cols).join(' ')}\nBest of ${GOES}: ${b.score}/4 in ${b.time.toFixed(1)}s`;
+  goesRow(); showButtons();
+  $('end').classList.remove('hide'); $('end').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// ---------- remember today's goes ----------
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if (saved) {
+    if (saved.goes) { goes = saved.goes; isFinal = !!saved.final; }
+    else if (saved.cols) { goes = [{score:saved.score, time:saved.time, cols:saved.cols}]; }   // played before best-of-3
+  }
+} catch(e){}
+if (isFinal) $('go').textContent = 'SEE MY RESULT';
+else if (goes.length) $('go').textContent = `CARRY ON: GO ${goes.length+1} OF ${GOES} ▶`;
+
+$('go').addEventListener('click', () => isFinal ? showFinal(true) : start());
+$('next').addEventListener('click', () => { window.scrollTo(0,0); start(); });
+$('stop').addEventListener('click', () => showFinal(false));
+$('again').addEventListener('click', () => { goes = []; isFinal = false; save(); window.scrollTo(0,0); start(); });
 $('copy').addEventListener('click', async () => {
   const t = $('share').textContent;
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Copied ✓'; }
   catch(e){ $('copy').textContent = 'Press and hold the box to copy'; }
 });
-
-// one go a day (the test version lets you replay)
-function showSaved(){
-  $('start').classList.add('hide'); $('game').classList.remove('hide');
-  state = CARS.map((c,i) => ({col: saved.cols[i] || c.eb, locked: !!saved.cols[i]}));
-  draw(); done = false; finish(saved.time);
-}
-if (saved && !IS_TEST) $('go').textContent = 'SEE MY RESULT';
 </script>
 </body>
 </html>
