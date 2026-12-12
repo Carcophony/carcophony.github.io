@@ -50,6 +50,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
 </style>
 <section class="start" id="start">
   <h1>EB's Magic Car</h1>
+  <p class="rlabel" id="rlabel"></p>
   <p class="sub">Six colours. Six questions. Just tap.</p>
   <div class="wheel" id="wheel"></div>
   <ul class="rules">
@@ -121,6 +122,9 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
 .tally div{text-align:center;font:800 13px/1.2 Inter,sans-serif;color:var(--soft)}
 .tally svg{width:100%;aspect-ratio:1;display:block;margin-bottom:4px}
 .more{display:flex;align-items:center;justify-content:center;min-height:66px;margin-top:12px;border-radius:18px;background:#29b6ff;color:#04122e;font:900 20px Inter,sans-serif;text-decoration:none}
+.rlabel{font:900 20px Inter,sans-serif;color:#ffd228;margin:-4px 0 6px}
+.rlabel a{color:#29b6ff}
+.pastlink{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:12px;border-radius:18px;border:3px solid rgba(255,255,255,.4);color:#fff;font:900 19px Inter,sans-serif;text-decoration:none}
 .share{font:800 24px/1.4 Inter,sans-serif;background:rgba(0,0,0,.4);border-radius:14px;padding:14px 16px;margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere}
 </style>
 <section class="end hide" id="end">
@@ -130,6 +134,7 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
   <div class="share" id="share"></div>
   <div class="act" style="margin-top:0"><button class="big" id="copy" type="button">Copy result</button><button class="ghost" id="again" type="button">Play again</button></div>
   <a class="more" href="/">⚡ More EB games ▶</a>
+  <a class="pastlink" href="/#past">📜 Missed one? Play past rounds</a>
 </section>
 
 <p class="foot"><a href="/" style="color:inherit">only9built.com</a> · @only9built</p>
@@ -137,7 +142,13 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
 
 <script>
 {
-const R = [
+/* ============================================================
+   THE ROUNDS — newest last. Each starts at its date/time (UK time).
+   The page shows the latest round that has started.
+   /magic-car/?round=1 plays an older round.
+   ============================================================ */
+const ROUNDS = [
+  {n:1, start:'2026-12-11T00:00:00Z', R:[
   {key:'blue', sq:'🟦', name:'Blue', c:['#0e1a3a','#080f24','#ffd228','#0f63dc'], title:'What on Earth is it?', type:'pick',
    stages:['lm002_0','lm002_1','lm002_2','lm002_3','lm002_4'], full:'lm002_full', q:'Which car is it?',
    opts:[{t:'Hummer H1'},{t:'Mercedes G-Wagen'},{t:'Lamborghini LM002'},{t:'Land Rover Defender'}], ans:2,
@@ -160,7 +171,39 @@ const R = [
   {key:'orange', sq:'🟧', name:'Orange', c:['#4e2206','#261004','#ffb43c','#e1721b'], title:'Buy, Borrow, Flog or Scrap?', type:'pick',
    img:'etype_orange', q:'Jaguar E-Type',
    opts:[{t:'Buy'},{t:'Borrow'},{t:'Flog'},{t:'Scrap'}], ans:3, note:'Scrap it. Yes, really. Because I say it is.'},
+]},
+  {n:2, start:'2026-12-12T19:00:00Z', R:[
+  {key:'blue', sq:'🟦', name:'Blue', c:['#0e1a3a','#080f24','#ffd228','#0f63dc'], title:'What on Earth is it?', type:'pick',
+   stages:['2000gt_0','2000gt_1','2000gt_2','2000gt_3','2000gt_4'], full:'2000gt_full', q:'Which car is it?',
+   opts:[{t:'Datsun 240Z'},{t:'Toyota 2000GT'},{t:'Mazda Cosmo'},{t:'Jaguar E-Type'}], ans:1,
+   note:'The Toyota 2000GT, Japan’s first supercar.'},
+  {key:'red', sq:'🟥', name:'Red', c:['#5c0e12','#2e060a','#ffd63c','#bc2127'], title:'The Fib', type:'pick',
+   img:'countach_red', q:'Lamborghini Countach', sub:'Three are true. Which one is the lie?',
+   opts:[{t:'Its name is a cry of amazement in an Italian dialect'},{t:'It was first shown at the 1971 Geneva Motor Show'},{t:'Its V12 engine sits in front of the driver'},{t:'Unlike most Lamborghinis, it isn’t named after a bull'}], ans:2,
+   note:'The V12 sits behind the driver, in the middle of the car, like every Countach.'},
+  {key:'yellow', sq:'🟨', name:'Yellow', c:['#2a2414','#120f08','#ffcd00','#e6bd1f'], title:'By the Numbers', type:'pick',
+   img:'lotusomega_black', q:'What was the Lotus Omega’s official top speed?',
+   opts:[{t:'198 mph'},{t:'155 mph'},{t:'212 mph'},{t:'176 mph'}], ans:3,
+   note:'176 mph, the fastest four-door saloon of its day.'},
+  {key:'green', sq:'🟩', name:'Green', c:['#103c22','#061e10','#bef05a','#21873d'], title:'Put these in the correct order', type:'order',
+   q:'Best first. Tap all four in order.',
+   opts:[{t:'Ferrari F40', img:'f40_yellow'},{t:'Ferrari F50', img:'f50_green'},{t:'Ferrari Enzo', img:'enzo_blue'},{t:'LaFerrari', img:'laferrari_red'}], ans:[1,2,3,0]},
+  {key:'purple', sq:'🟪', name:'Purple', c:['#2c1242','#140820','#dcb4ff','#7538a4'], title:'Odd One Out', type:'pick',
+   q:'Which is the odd one out?',
+   opts:[{t:'Rolls-Royce Silver Cloud', img:'silvercloud_yellow'},{t:'Chevrolet Corvette', img:'corvette_red'},{t:'Jaguar XK150', img:'xk150_green'},{t:'Mercedes 300SL', img:'300sl_white'}], ans:1,
+   note:'EB’s pick: the Corvette. It’s the only one with a glass-fibre body, and the only American.'},
+  {key:'orange', sq:'🟧', name:'Orange', c:['#4e2206','#261004','#ffb43c','#e1721b'], title:'Buy, Borrow, Flog or Scrap?', type:'pick',
+   img:'spyker_orange', q:'Spyker C8',
+   opts:[{t:'Buy'},{t:'Borrow'},{t:'Flog'},{t:'Scrap'}], ans:0, note:'Buy it. Because I say it is.'},
+]}
 ];
+const _now = Date.now();
+const _live = ROUNDS.filter(x => Date.parse(x.start) <= _now);
+const LATEST = _live[_live.length-1] || ROUNDS[0];
+const _want = +(new URLSearchParams(location.search).get('round') || 0);
+const ROUND = _live.find(x => x.n === _want) || LATEST;
+const IS_PAST = ROUND.n !== LATEST.n;
+const R = ROUND.R;
 const ANG = [315, 45, 225, 135];
 const LET = 'ABCD';
 const $ = id => document.getElementById(id);
@@ -170,6 +213,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = ms => reduced ? 80 : ms;
 let ri = 0, picks = [], locked = false, turn = 0, scores = [], timer = null;
 
+$('rlabel').innerHTML = IS_PAST ? `Round ${ROUND.n} · a past round · <a href="/magic-car/">play the latest</a>` : `Round ${ROUND.n}`;
 $('wheel').innerHTML = R.map(r => `<div style="background:${r.c[0]};border:3px solid ${r.c[3]}"><img src="${img('eb_' + r.key)}" alt="">${r.title}</div>`).join('');
 
 function theme(r) {
@@ -312,7 +356,7 @@ function finish() {
     ? (scores[i] === 1 ? r.sq : scores[i] ? r.sq + frac(scores[i]) : '⬛')
     : (scores[i] ? r.sq : '⬛')).join('');
   const d = new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
-  $('share').textContent = `EB’s Magic Car · ${d}\n${line}\n${frac(total)}/6`;
+  $('share').textContent = `EB’s Magic Car · Round ${ROUND.n}${IS_PAST ? '' : ' · ' + d}\n${line}\n${frac(total)}/6`;
 }
 
 $('begin').addEventListener('click', () => { ri = 0; scores = []; startRound(); });

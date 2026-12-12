@@ -125,6 +125,23 @@ a.card:hover{transform:translateY(-5px) rotate(-.5deg);border-color:var(--electr
 .how b{color:#fff}.how ol{padding-left:24px;margin:6px 0 12px}.how li{margin:4px 0}
 .crew .c.soon .when{display:inline-block;margin-top:12px;color:var(--gold);font-size:18px}
 
+
+/* ---------- past rounds shelf (scrolls) ---------- */
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 30px;position:relative;
+  background:linear-gradient(transparent calc(100% - 18px),#6b4423 calc(100% - 18px),#4a2e15 calc(100% - 6px),transparent calc(100% - 6px))}
+.scroll{flex:0 0 250px;scroll-snap-align:start;position:relative;margin:14px 6px;padding:30px 16px 24px;color:#3a2a10;text-decoration:none;
+  background:linear-gradient(180deg,#f8ecc9,#f0dca8 60%,#e9cf92);border-radius:6px;box-shadow:0 12px 24px rgba(0,0,0,.45);transform:rotate(-1deg);transition:transform .15s}
+.scroll:nth-child(even){transform:rotate(1deg)}
+.scroll:hover{transform:translateY(-6px) rotate(0)}
+.scroll:before,.scroll:after{content:"";position:absolute;left:-10px;right:-10px;height:22px;border-radius:12px;
+  background:linear-gradient(180deg,#a97b3c,#f3dfae 45%,#b88a46);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.scroll:before{top:-11px}.scroll:after{bottom:-11px}
+.scroll .rn{font:400 52px/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;color:#2b1d08}
+.scroll .gm{font:900 16px Inter,sans-serif;color:#6b4a1c;margin:2px 0 10px}
+.scroll .cars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.scroll .cars img{width:100%;aspect-ratio:16/11;object-fit:contain;background:rgba(255,255,255,.45);border-radius:8px}
+.scroll .sq{display:flex;gap:5px;margin-bottom:12px}.scroll .sq i{flex:1;height:14px;border-radius:4px}
+.scroll .play{display:block;text-align:center;padding:12px;border-radius:12px;background:#2b1d08;color:#ffe9b0;font:900 18px Inter,sans-serif}
 footer{text-align:center;color:var(--muted);font-size:18px;padding:60px 0 50px}
 footer img{width:110px;display:block;margin:0 auto 10px}
 footer a{color:var(--electric)}
@@ -176,6 +193,11 @@ footer a{color:var(--electric)}
   <div id="games-wrap" hidden>
     <div class="sec" id="games"><h2>ALL THE <span>GAMES</span></h2><small>Pick one and go.</small></div>
     <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="past-wrap" hidden>
+    <div class="sec" id="past"><h2>PAST <span>ROUNDS</span></h2><small>Missed one? Every round stays playable.</small></div>
+    <div class="shelf" id="shelf"></div>
   </div>
 
   <div class="sec" id="workshop"><h2>IN THE <span>WORKSHOP</span></h2><small>Being built and polished. Coming soon.</small></div>
@@ -247,6 +269,32 @@ document.getElementById('shop').innerHTML = WORKSHOP.map(g =>
     const how = document.getElementById('how'); how.hidden = !how.hidden;
     if (ios || android) how.querySelectorAll('[data-os]').forEach(d => d.hidden = (d.dataset.os === 'ios') !== ios);
   });
+})();
+
+/* ============================================================
+   PAST ROUNDS — the shelf of scrolls. Add each new round here.
+   A round shows on the shelf once a newer round has started.
+   ============================================================ */
+const ROUND_LIST = [
+  {n:1, start:"2026-12-11T00:00:00Z", game:"EB's Magic Car", dates:"11–12 Dec", link:"/magic-car/?round=1",
+   cars:["lm002_full","miura_red","f1_yellow","etype_orange"]},
+  {n:2, start:"2026-12-12T19:00:00Z", game:"EB's Magic Car", dates:"From 12 Dec", link:"/magic-car/?round=2",
+   cars:["2000gt_0","countach_red","lotusomega_black","spyker_orange"]}
+];
+(function(){
+  const now = Date.now(), started = ROUND_LIST.filter(r => Date.parse(r.start) <= now);
+  const past = started.slice(0, -1).reverse();          // everything except the current round, newest first
+  if (!past.length) return;
+  document.getElementById('past-wrap').hidden = false;
+  const SQ = ['#1e6bff','#BC2127','#E6BD1F','#21873D','#7538A4','#E1721B'];
+  document.getElementById('shelf').innerHTML = past.map(r => `
+    <a class="scroll" href="${r.link}">
+      <div class="rn">ROUND ${r.n}</div>
+      <div class="gm">${r.game} · ${r.dates}</div>
+      <div class="cars">${r.cars.map(c => `<img src="/magic-car/img/${c}.webp" alt="" loading="lazy">`).join('')}</div>
+      <div class="sq">${SQ.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      <span class="play">Play Round ${r.n} ▶</span>
+    </a>`).join('');
 })();
 </script>
 </body>
