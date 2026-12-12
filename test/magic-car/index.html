@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EB Games">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>EB's Magic Car</title>
+<meta name="claude:search" content="EB's Magic Car, a six-round car quiz you play by tapping. Each round has its own colour and four big choices: name the half-hidden car, spot the fib, pick the number, rank four cars, find the odd one out, and buy, borrow, flog or scrap. A spinning car reveals each answer, then you get a score out of six and a coloured-square share line, like a pub quiz crossed with Trivial Pursuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly pub-quiz round on a phone, big and unfussy for older players
+   IDEA: the Magic Robot quiz toy - a car on a dial that spins and points at the answer
+   PICTURE: big head-on cars and four huge tap targets, the host car spinning between them
+   COLOUR and TYPE: each round takes its Trivial Pursuit colour as a deep ground with one bright accent; Fredoka titles, Inter heavy to read
+   LAYOUT: one column, one round per screen: header, picture, question, board, one big button */
+:root{color-scheme:dark;--b1:#0e1a3a;--b2:#080f24;--acc:#ffd228;--sq:#0f63dc;--ink:#fff;--soft:#d6deec;--tile:rgba(0,0,0,.32)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--b2)}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 50% 25%,var(--b1) 0%,var(--b2) 75%) no-repeat;color:var(--ink);font:600 17px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background-color .4s}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.wrap{max-width:620px;margin:0 auto;padding:16px 14px 40px}
+.hide{display:none!important}
+.big{width:100%;min-height:66px;border:0;border-radius:18px;background:var(--acc);color:#111;font:700 27px Fredoka,sans-serif}
+.big:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.55);cursor:default}
+.ghost{min-height:66px;padding:0 20px;border:3px solid rgba(255,255,255,.35);border-radius:18px;background:transparent;font:800 18px Inter,sans-serif}
+.foot{margin-top:18px;text-align:center;font:800 16px Inter,sans-serif;color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.start h1{font:700 clamp(46px,13vw,72px)/.98 Fredoka,sans-serif;color:var(--acc);margin:8px 0 6px}
+.start .sub{font-size:20px;color:var(--soft);margin:0 0 18px}
+.wheel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+.wheel div{border-radius:18px;padding:10px 6px 12px;text-align:center;font:800 15px/1.2 Inter,sans-serif}
+.wheel img{width:100%;aspect-ratio:16/11;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.rules{list-style:none;padding:0;margin:0 0 20px;font-size:19px}
+.rules li{padding:10px 0;border-top:2px solid rgba(255,255,255,.12)}
+.rules b{color:var(--acc)}
+</style>
+<section class="start" id="start">
+  <h1>EB's Magic Car</h1>
+  <p class="sub">Six colours. Six questions. Just tap.</p>
+  <div class="wheel" id="wheel"></div>
+  <ul class="rules">
+    <li>Tap your answer, then <b>Lock it in</b>.</li>
+    <li>The Magic Car spins and shows <b>EB's answer</b>.</li>
+    <li>Match EB to win that colour. <b>EB's word is final.</b></li>
+  </ul>
+  <button class="big" id="begin" type="button">Play today's six</button>
+</section>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.top .n{font:800 16px Inter,sans-serif;color:var(--soft)}
+.prog{display:flex;gap:6px}
+.prog i{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.14);display:block}
+.prog i.now{outline:3px solid #fff;outline-offset:1px}
+h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);margin:0 0 10px;text-wrap:balance}
+.hero{position:relative;margin:0 0 6px}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.hero .tag{position:absolute;left:0;top:0;padding:6px 14px;border-radius:999px;background:var(--acc);color:#111;font:800 17px Inter,sans-serif}
+.q{font:800 clamp(21px,5.6vw,27px)/1.25 Inter,sans-serif;margin:0 0 14px;text-wrap:balance}
+.q small{display:block;font:600 17px Inter,sans-serif;color:var(--soft);margin-top:2px}
+</style>
+<section id="round" class="hide">
+  <div class="top"><span class="n" id="rn"></span><span class="prog" id="prog"></span></div>
+  <h2 class="t" id="rt"></h2>
+  <div class="hero" id="hero"><img id="heroImg" alt=""><span class="tag hide" id="heroTag"></span></div>
+  <p class="q" id="rq"></p>
+
+<style>
+.board{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:var(--gap,112px)}
+.opt{position:relative;border:4px solid rgba(255,255,255,.22);border-radius:20px;background:var(--tile);padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;transition:transform .15s,border-color .15s,opacity .3s}
+.opt:active{transform:scale(.97)}
+.opt.pic{padding-top:36px;justify-content:flex-end}
+.opt img{width:100%;aspect-ratio:10/7;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.opt .tx{font:800 clamp(18px,5vw,24px)/1.2 Inter,sans-serif;text-align:center;text-wrap:balance}
+.opt.pic .tx{font-size:clamp(15px,4.2vw,20px)}
+.opt .let{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--acc);display:grid;place-items:center;font:700 20px Fredoka,sans-serif;background:rgba(0,0,0,.5)}
+.opt:not(.pic) .let{position:static;margin-bottom:2px}
+.opt .rank{position:absolute;right:-10px;top:-14px;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#111;display:grid;place-items:center;font:700 32px Fredoka,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.5);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+.opt.sel{border-color:var(--acc);background:rgba(255,255,255,.1)}
+.opt.sel .rank{transform:scale(1)}
+.opt .eb{position:absolute;left:50%;bottom:-20px;translate:-50% 0;white-space:nowrap;padding:5px 14px;border-radius:999px;background:#fff;color:#111;font:800 16px Inter,sans-serif;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+.opt.shown .eb{transform:scale(1)}
+.opt.hit{border-color:#7dff8a;box-shadow:0 0 0 4px rgba(125,255,138,.35)}
+.opt.hit .eb{background:#7dff8a}
+.opt.miss{opacity:.6}
+.opt.wrong{border-color:#ff6b6b}
+.opt.lit{border-color:#fff;box-shadow:0 0 24px rgba(255,255,255,.4)}
+.dial{position:absolute;left:50%;top:50%;width:var(--dial,118px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:rgba(255,255,255,.06);border:3px solid rgba(255,255,255,.28);pointer-events:none}
+.spin{position:absolute;inset:0;transition:transform 1s cubic-bezier(.25,1.25,.5,1)}
+.spin img{position:absolute;left:50%;top:50%;width:80%;translate:-50% -50%;filter:drop-shadow(4px 6px 6px rgba(0,0,0,.5))}
+.spin i{position:absolute;left:50%;top:-11px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--acc);border:3px solid var(--b2)}
+.idle .spin{animation:wob 3.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.after{margin:28px 0 0;padding:14px 16px;border-radius:18px;background:rgba(0,0,0,.35);border:3px solid var(--acc);font-size:19px}
+.after b{display:block;font:700 28px/1.1 Fredoka,sans-serif;color:var(--acc);margin-bottom:4px}
+.act{display:flex;gap:10px;margin-top:30px}
+</style>
+  <div class="board idle" id="board"><div class="dial" aria-hidden="true"><div class="spin" id="spin"><img id="host" alt=""><i></i></div></div></div>
+  <div class="after hide" id="after" aria-live="polite"></div>
+  <div class="act"><button class="ghost" id="undo" type="button">Clear</button><button class="big" id="lock" type="button" disabled>Tap your answer</button></div>
+</section>
+
+<style>
+.end h2{font:700 clamp(44px,12vw,66px)/1 Fredoka,sans-serif;color:var(--acc);margin:6px 0 4px}
+.end .sub{font-size:20px;color:var(--soft);margin:0 0 16px}
+.tally{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 16px}
+.tally div{text-align:center;font:800 13px/1.2 Inter,sans-serif;color:var(--soft)}
+.tally svg{width:100%;aspect-ratio:1;display:block;margin-bottom:4px}
+.more{display:flex;align-items:center;justify-content:center;min-height:66px;margin-top:12px;border-radius:18px;background:#29b6ff;color:#04122e;font:900 20px Inter,sans-serif;text-decoration:none}
+.share{font:800 24px/1.4 Inter,sans-serif;background:rgba(0,0,0,.4);border-radius:14px;padding:14px 16px;margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere}
+</style>
+<section class="end hide" id="end">
+  <h2 id="total"></h2>
+  <p class="sub" id="verdict"></p>
+  <div class="tally" id="tally"></div>
+  <div class="share" id="share"></div>
+  <div class="act" style="margin-top:0"><button class="big" id="copy" type="button">Copy result</button><button class="ghost" id="again" type="button">Play again</button></div>
+  <a class="more" href="/">⚡ More EB games ▶</a>
+</section>
+
+<p class="foot"><a href="/" style="color:inherit">only9built.com</a> · @only9built</p>
+</div>
+
+<script>
+{
+const R = [
+  {key:'blue', sq:'🟦', name:'Blue', c:['#0e1a3a','#080f24','#ffd228','#0f63dc'], title:'What on Earth is it?', type:'pick',
+   stages:['2000gt_0','2000gt_1','2000gt_2','2000gt_3','2000gt_4'], full:'2000gt_full', q:'Which car is it?',
+   opts:[{t:'Datsun 240Z'},{t:'Toyota 2000GT'},{t:'Mazda Cosmo'},{t:'Jaguar E-Type'}], ans:1,
+   note:'The Toyota 2000GT, Japan’s first supercar.'},
+  {key:'red', sq:'🟥', name:'Red', c:['#5c0e12','#2e060a','#ffd63c','#bc2127'], title:'The Fib', type:'pick',
+   img:'countach_red', q:'Lamborghini Countach', sub:'Three are true. Which one is the lie?',
+   opts:[{t:'Its name is a cry of amazement in an Italian dialect'},{t:'It was first shown at the 1971 Geneva Motor Show'},{t:'It was designed by Giorgetto Giugiaro'},{t:'Unlike most Lamborghinis, it isn’t named after a bull'}], ans:2,
+   note:'It was Marcello Gandini at Bertone, the same man who drew the Miura.'},
+  {key:'yellow', sq:'🟨', name:'Yellow', c:['#2a2414','#120f08','#ffcd00','#e6bd1f'], title:'By the Numbers', type:'pick',
+   img:'lotusomega_black', q:'What was the Lotus Omega’s official top speed?',
+   opts:[{t:'198 mph'},{t:'155 mph'},{t:'212 mph'},{t:'176 mph'}], ans:3,
+   note:'176 mph, the fastest four-door saloon of its day.'},
+  {key:'green', sq:'🟩', name:'Green', c:['#103c22','#061e10','#bef05a','#21873d'], title:'Put these in the correct order', type:'order',
+   q:'Best first. Tap all four in order.',
+   opts:[{t:'Ferrari F40', img:'f40_yellow'},{t:'Ferrari F50', img:'f50_green'},{t:'Ferrari Enzo', img:'enzo_blue'},{t:'LaFerrari', img:'laferrari_red'}], ans:[1,2,3,0]},
+  {key:'purple', sq:'🟪', name:'Purple', c:['#2c1242','#140820','#dcb4ff','#7538a4'], title:'Odd One Out', type:'pick',
+   q:'Which is the odd one out?',
+   opts:[{t:'Rolls-Royce Silver Cloud', img:'silvercloud_yellow'},{t:'Chevrolet Corvette', img:'corvette_red'},{t:'Jaguar XK150', img:'xk150_green'},{t:'Mercedes 300SL', img:'300sl_white'}], ans:1,
+   note:'EB’s pick: the Corvette. It’s the only American, and the only one with a glass-fibre body.'},
+  {key:'orange', sq:'🟧', name:'Orange', c:['#4e2206','#261004','#ffb43c','#e1721b'], title:'Buy, Borrow, Flog or Scrap?', type:'pick',
+   img:'spyker_orange', q:'Spyker C8',
+   opts:[{t:'Buy'},{t:'Borrow'},{t:'Flog'},{t:'Scrap'}], ans:0, note:'Buy it. Because I say it is.'},
+];
+const ANG = [315, 45, 225, 135];
+const LET = 'ABCD';
+const $ = id => document.getElementById(id);
+const img = n => `img/${n}.webp`;
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T = ms => reduced ? 80 : ms;
+let ri = 0, picks = [], locked = false, turn = 0, scores = [], timer = null;
+
+$('wheel').innerHTML = R.map(r => `<div style="background:${r.c[0]};border:3px solid ${r.c[3]}"><img src="${img('eb_' + r.key)}" alt="">${r.title}</div>`).join('');
+
+function theme(r) {
+  const s = document.documentElement.style;
+  s.setProperty('--b1', r.c[0]); s.setProperty('--b2', r.c[1]); s.setProperty('--acc', r.c[2]); s.setProperty('--sq', r.c[3]);
+}
+function show(id) { for (const s of ['start', 'round', 'end']) $(s).classList.toggle('hide', s !== id); window.scrollTo(0, 0); }
+
+function startRound() {
+  const r = R[ri];
+  theme(r); show('round');
+  picks = []; locked = false; turn = 0; clearInterval(timer);
+  $('rn').textContent = `Round ${ri + 1} of 6`;
+  $('prog').innerHTML = R.map((x, i) => `<i class="${i === ri ? 'now' : ''}" style="${i <= ri ? 'background:' + x.c[3] : ''}"></i>`).join('');
+  $('rt').textContent = r.title;
+  $('rq').innerHTML = '';
+  $('rq').append(r.q);
+  if (r.sub) { const s = document.createElement('small'); s.textContent = r.sub; $('rq').append(s); }
+  const hero = r.stages ? r.stages[0] : r.img;
+  $('hero').classList.toggle('hide', !hero);
+  $('heroTag').classList.toggle('hide', !r.stages);
+  if (hero) $('heroImg').src = img(hero);
+  if (r.stages) {
+    let k = 0; $('heroTag').textContent = 'Hidden';
+    timer = setInterval(() => {
+      if (locked || k >= 4) return clearInterval(timer);
+      k++; $('heroImg').src = img(r.stages[k]); $('heroTag').textContent = `Reveal ${k} of 4`;
+    }, 2200);
+  }
+  const pics = r.opts.some(o => o.img);
+  const board = $('board');
+  board.style.setProperty('--gap', pics ? 'clamp(104px,30vw,150px)' : '112px');
+  board.classList.add('idle');
+  board.querySelectorAll('.opt').forEach(e => e.remove());
+  board.insertAdjacentHTML('beforeend', r.opts.map((o, i) =>
+    `<button class="opt${o.img ? ' pic' : ''}" type="button" data-i="${i}">
+      <span class="let">${LET[i]}</span><span class="rank"></span>
+      ${o.img ? `<img src="${img(o.img)}" alt="">` : ''}<span class="tx"></span><span class="eb"></span></button>`).join(''));
+  board.querySelectorAll('.opt').forEach((el, i) => { el.querySelector('.tx').textContent = r.opts[i].t; el.addEventListener('click', () => tap(i)); });
+  $('host').src = img('eb_' + r.key);
+  $('spin').style.transform = '';
+  $('after').classList.add('hide');
+  $('undo').classList.remove('hide');
+  paint();
+}
+
+function tap(i) {
+  if (locked) return;
+  const r = R[ri];
+  if (r.type === 'order') {
+    const at = picks.indexOf(i);
+    if (at >= 0) picks.splice(at, 1); else if (picks.length < 4) picks.push(i);
+  } else picks = picks[0] === i ? [] : [i];
+  paint();
+}
+
+function paint() {
+  const r = R[ri], els = [...$('board').querySelectorAll('.opt')];
+  els.forEach((el, i) => {
+    const at = picks.indexOf(i);
+    el.classList.toggle('sel', at >= 0);
+    el.querySelector('.rank').textContent = r.type === 'order' && at >= 0 ? at + 1 : '';
+    el.querySelector('.rank').classList.toggle('hide', r.type !== 'order');
+    el.setAttribute('aria-label', `${LET[i]}, ${r.opts[i].t}${at >= 0 ? (r.type === 'order' ? ', number ' + (at + 1) : ', chosen') : ''}`);
+  });
+  const need = r.type === 'order' ? 4 : 1, left = need - picks.length;
+  $('lock').disabled = left > 0;
+  $('lock').textContent = left === 0 ? 'Lock it in' : r.type === 'order' ? (left === 4 ? 'Tap all four' : `${left} more to go`) : 'Tap your answer';
+}
+
+function pointAt(ang, turns) {
+  const d = ((ang - turn % 360) % 360 + 360) % 360;
+  turn += d + 360 * turns;
+  $('spin').style.transform = `rotate(${turn}deg)`;
+}
+
+async function reveal() {
+  if (locked) return;
+  const r = R[ri], els = [...$('board').querySelectorAll('.opt')];
+  locked = true; clearInterval(timer);
+  $('lock').disabled = true; $('lock').textContent = 'The Magic Car decides…'; $('undo').classList.add('hide');
+  $('board').classList.remove('idle');
+  let score = 0, msg = '';
+  if (r.type === 'order') {
+    let hits = 0;
+    for (let n = 0; n < 4; n++) {
+      const i = r.ans[n]; pointAt(ANG[i], n ? 1 : 3);
+      await wait(T(1150));
+      els.forEach(e => e.classList.remove('lit'));
+      const hit = picks[n] === i; if (hit) hits++;
+      els[i].querySelector('.eb').textContent = `EB’s No. ${n + 1}`;
+      els[i].classList.add('shown', 'lit', hit ? 'hit' : 'miss');
+      await wait(T(650));
+    }
+    els.forEach(e => e.classList.remove('lit'));
+    score = hits / 4;
+    const words = {0: 'None in EB’s places', 1: 'One in EB’s place: a quarter of the green square', 2: 'Two in EB’s places: half the green square', 4: 'All four! The whole green square'};
+    msg = `<b>${hits} of 4 right</b>${words[hits]}. EB’s order: ${r.ans.map(i => LET[i]).join(' ')}.`;
+  } else {
+    pointAt(ANG[r.ans], 3);
+    await wait(T(1250));
+    const right = picks[0] === r.ans;
+    els[r.ans].querySelector('.eb').textContent = r.key === 'blue' || r.key === 'red' || r.key === 'yellow' ? 'Answer' : 'EB’s pick';
+    els[r.ans].classList.add('shown', 'hit');
+    if (!right) els[picks[0]].classList.add('wrong');
+    els.forEach((e, i) => { if (i !== r.ans && i !== picks[0]) e.classList.add('miss'); });
+    if (r.full) { $('heroImg').src = img(r.full); $('heroTag').textContent = 'Revealed'; }
+    score = right ? 1 : 0;
+    msg = `<b>${right ? 'You win ' + r.name.toLowerCase() + '!' : 'Not this time'}</b>`;
+    const n = document.createElement('span'); n.textContent = r.note || '';
+    $('after').innerHTML = msg; $('after').append(n);
+  }
+  if (r.type === 'order') $('after').innerHTML = msg;
+  scores[ri] = score;
+  $('after').classList.remove('hide');
+  $('lock').disabled = false;
+  $('lock').textContent = ri < 5 ? 'Next round' : 'See my score';
+  $('after').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'nearest'});
+}
+
+function frac(x) {
+  const w = Math.floor(x + 1e-9), f = Math.round((x - w) * 4);
+  return (w || !f ? w : '') + ['', '¼', '½', '¾'][f];
+}
+function square(r, s) {
+  const on = r.c[3], off = 'rgba(255,255,255,.14)';
+  if (r.type !== 'order') return `<svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="8" fill="${s ? on : off}"/></svg>`;
+  const n = Math.round(s * 4);
+  return `<svg viewBox="0 0 40 40">${[0, 1, 2, 3].map(k => `<rect x="${2 + (k % 2) * 19}" y="${2 + Math.floor(k / 2) * 19}" width="17" height="17" rx="5" fill="${k < n ? on : off}"/>`).join('')}</svg>`;
+}
+
+function finish() {
+  theme({c:['#0e1a3a', '#080f24', '#ffd228', '#0f63dc']}); show('end');
+  const total = scores.reduce((a, b) => a + b, 0);
+  $('total').textContent = `${frac(total)} out of 6`;
+  const v = total >= 6 ? 'A perfect set. On EB’s wavelength entirely.' : total >= 4 ? 'Very handy. EB approves.' : total >= 2 ? 'Not bad at all.' : 'The Magic Car was not kind today.';
+  $('verdict').textContent = v;
+  $('tally').innerHTML = R.map((r, i) => `<div>${square(r, scores[i])}${r.name}</div>`).join('');
+  const line = R.map((r, i) => r.type === 'order'
+    ? (scores[i] === 1 ? r.sq : scores[i] ? r.sq + frac(scores[i]) : '⬛')
+    : (scores[i] ? r.sq : '⬛')).join('');
+  const d = new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+  $('share').textContent = `EB’s Magic Car · ${d}\n${line}\n${frac(total)}/6`;
+}
+
+$('begin').addEventListener('click', () => { ri = 0; scores = []; startRound(); });
+$('lock').addEventListener('click', () => {
+  if (!locked) return reveal();
+  if (ri < 5) { ri++; startRound(); } else finish();
+});
+$('undo').addEventListener('click', () => { if (!locked) { picks = []; paint(); } });
+$('again').addEventListener('click', () => { theme(R[0]); show('start'); });
+$('copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText($('share').textContent); b.textContent = 'Copied ✓'; }
+  catch { b.textContent = 'Press and hold the box to copy'; }
+  setTimeout(() => b.textContent = 'Copy result', 2500);
+});
+}
+</script>
+</body>
+</html>
