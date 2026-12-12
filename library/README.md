@@ -97,3 +97,6 @@ Base blue is #0F63DC; other colours are recolours. Right-hand-drive cars show th
 - spyker_blue.png
 - spyker_houseorange.png
 - slr_blue.png
+- countach_blue.png
+- flyingspur_blue.png
+- 2000gt_blue.png
