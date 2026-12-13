@@ -137,6 +137,55 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
   <a class="pastlink" href="/#past">📜 Missed one? Play past rounds</a>
 </section>
 
+
+<style>
+#pic .ph{font:700 clamp(40px,11vw,60px)/1 Fredoka,sans-serif;color:#ffd228;margin:6px 0 2px}
+#pic .lead{font:800 19px/1.35 Inter,sans-serif;color:var(--soft);margin:0 0 12px}
+#pic .lead b{color:#ffd228}
+#pic .pb{display:flex;flex-direction:column;gap:8px}
+#pic .pr{border-radius:16px;padding:8px;background:var(--bg);border:3px solid var(--c)}
+#pic .pl{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#pic .pl b{display:block;font:900 21px/1.1 Inter,sans-serif;color:var(--a)}
+#pic .pl span{font:800 17px/1.2 Inter,sans-serif;color:#fff}
+#pic .pl img{height:58px;max-width:40%;object-fit:contain;margin-left:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+#pic .po{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#pic .pt{position:relative;border-radius:12px;background:rgba(0,0,0,.32);border:3px solid rgba(255,255,255,.2);min-height:72px;
+  padding:6px 6px 6px 46px;display:flex;align-items:center;cursor:pointer;font:900 18px/1.15 Inter,sans-serif;color:#fff;text-align:left}
+#pic .pt .pk{position:absolute;left:6px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;border:3px solid var(--a);display:grid;place-items:center;font:900 18px Inter,sans-serif;background:rgba(0,0,0,.4)}
+#pic .pt.img{padding:4px}
+#pic .pt.img .pk{top:6px;left:6px;translate:none;width:30px;height:30px;font-size:16px;z-index:1}
+#pic .pt img{width:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+#pic .pt.sel{border-color:#fff;background:rgba(255,255,255,.16)}
+#pic .pt.sel .pk{background:var(--a);color:#111}
+#pic.done .pt{cursor:default}
+#pic .pt.ok{border-color:#7dff8a;box-shadow:0 0 0 3px rgba(125,255,138,.35)}
+#pic .pt.no{border-color:#ff6b6b}
+#pic .pt .pe{position:absolute;right:-4px;top:-10px;background:#7dff8a;color:#111;font:900 13px/1 Inter,sans-serif;padding:4px 7px;border-radius:8px}
+#pic .pn{margin-top:6px;font:800 16px/1.3 Inter,sans-serif;color:var(--soft)}
+#pic .pc{position:sticky;bottom:0;margin-top:8px;padding:12px 0 6px;background:linear-gradient(0deg,#080f24 75%,transparent);text-align:center}
+#pic .pls{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+#pic .pls i{width:46px;height:54px;border-radius:10px;display:grid;place-items:center;font:900 30px Inter,sans-serif;font-style:normal;background:rgba(255,255,255,.1);border:3px solid var(--c)}
+#pic .pend{text-align:center;margin-top:18px}
+#pic .pend h2{font:700 clamp(44px,12vw,66px)/1 Fredoka,sans-serif;color:#ffd228;margin:0 0 6px}
+#pic .xbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;border-radius:18px;background:#fff;color:#000;font:900 22px Inter,sans-serif;text-decoration:none;margin-bottom:10px}
+</style>
+<section id="pic" class="hide">
+  <p class="rlabel" id="prlabel"></p>
+  <h1 class="ph">EB's Magic Car</h1>
+  <p class="lead"><b>Six colours, one picture.</b> Pick A, B, C or D in every colour, then lock in.</p>
+  <div class="pb" id="pboard"></div>
+  <div class="pc" id="pcode"><div class="pls" id="pletters"></div><button class="big" id="plock" type="button" disabled>Pick all six</button></div>
+  <div class="pend hide" id="pend">
+    <h2 id="ptotal"></h2>
+    <p class="sub" id="pverdict" style="font-size:20px;color:var(--soft);margin:0 0 14px"></p>
+    <div class="share" id="pshare"></div>
+    <a class="xbtn" id="pxpost" target="_blank" rel="noopener">𝕏 Post my score to EB</a>
+    <div class="act" style="margin-top:0"><button class="big" id="pcopy" type="button">Copy result</button><button class="ghost" id="pagain" type="button">Play again</button></div>
+    <a class="more" href="/">⚡ More EB games ▶</a>
+    <a class="pastlink" href="/#past">📜 Missed one? Play past rounds</a>
+  </div>
+</section>
+
 <p class="foot"><a href="/" style="color:inherit">only9built.com</a> · @only9built</p>
 </div>
 
@@ -146,6 +195,10 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
    THE ROUNDS — newest last. Each starts at its date/time (UK time).
    The page shows the latest round that has started.
    /magic-car/?round=1 plays an older round.
+   style:'picture' = the one-picture style (all six on one board).
+   Leave style out for the Round 1 & 2 style (one colour at a time).
+   x: the link to that round's X post (for the Post my score button).
+   /magic-car/?preview=3 shows a round before it starts (for EB to check).
    ============================================================ */
 const ROUNDS = [
   {n:1, start:'2026-12-11T00:00:00Z', R:[
@@ -195,14 +248,29 @@ const ROUNDS = [
   {key:'orange', sq:'🟧', name:'Orange', c:['#4e2206','#261004','#ffb43c','#e1721b'], title:'Buy, Borrow, Flog or Scrap?', type:'pick',
    img:'spyker_orange', q:'Spyker C8',
    opts:[{t:'Buy'},{t:'Borrow'},{t:'Flog'},{t:'Scrap'}], ans:0, note:'Buy it. Because I say it is.'},
+]},
+  {n:3, style:'picture', start:'2099-01-01T00:00:00Z', x:'', R:[
+  {key:'blue', sq:'🟦', name:'Blue', c:['#0e1a3a','#080f24','#ffd228','#0f63dc'], title:'What on Earth is it?', q:'Name the car', pic:'r3_dolomite_hidden_t', full:'r3_dolomite_full_t',
+   o:['Ford Cortina','Triumph Dolomite','Vauxhall Viva','Hillman Avenger'], ans:1, note:'The Triumph Dolomite.'},
+  {key:'red', sq:'🟥', name:'Red', c:['#5c0e12','#2e060a','#ffd63c','#bc2127'], title:'The Fib', q:'McLaren F1: spot the lie', pic:'r3_f1_orange_t',
+   o:['The driver sits in the middle','Gold foil lines the engine bay','Top speed over 240 mph','It has a turbo V8'], ans:3, note:'No turbos and no V8: it has a BMW-built V12.'},
+  {key:'yellow', sq:'🟨', name:'Yellow', c:['#2a2414','#120f08','#ffcd00','#e6bd1f'], title:'By the Numbers', q:'Classic Minis built?', pic:'r3_mini_orange_t',
+   o:['1.1 million','2.9 million','5.3 million','8.6 million'], ans:2, note:'Over 5.3 million, between 1959 and 2000.'},
+  {key:'green', sq:'🟩', name:'Green', c:['#103c22','#061e10','#bef05a','#21873d'], title:'Which is best?', q:'EB’s favourite of four',
+   o:[{pic:'r3_escort_white'},{pic:'r3_sierra_moonstone'},{pic:'r3_omega_green'},{pic:'r3_capri_blue'}], names:['Escort Cosworth','Sierra Cosworth','Lotus Omega','Ford Capri'], ans:2, note:'EB says the Lotus Omega. Because I say it is.'},
+  {key:'purple', sq:'🟪', name:'Purple', c:['#2c1242','#140820','#dcb4ff','#7538a4'], title:'Odd One Out', q:'Which doesn’t belong?',
+   o:[{pic:'r3_f430_yellow'},{pic:'r3_812_red'},{pic:'r3_alfa8c_black'},{pic:'r3_lfa_white'}], names:['Ferrari F430','Ferrari 812','Alfa Romeo 8C','Lexus LFA'], ans:3, note:'The LFA: the only one that isn’t Italian.'},
+  {key:'orange', sq:'🟧', name:'Orange', c:['#4e2206','#261004','#ffb43c','#e1721b'], title:'Buy, Borrow, Flog or Scrap?', q:'Bentley Arnage', pic:'r3_arnage_brown_t',
+   o:['Buy','Borrow','Flog','Scrap'], ans:1, note:'Borrow it. Because I say it is.'}
 ]}
 ];
 const _now = Date.now();
 const _live = ROUNDS.filter(x => Date.parse(x.start) <= _now);
 const LATEST = _live[_live.length-1] || ROUNDS[0];
 const _want = +(new URLSearchParams(location.search).get('round') || 0);
-const ROUND = _live.find(x => x.n === _want) || LATEST;
-const IS_PAST = ROUND.n !== LATEST.n;
+const _prev = +(new URLSearchParams(location.search).get('preview') || 0);
+const ROUND = (_prev && ROUNDS.find(x => x.n === _prev)) || _live.find(x => x.n === _want) || LATEST;
+const IS_PAST = !_prev && ROUND.n !== LATEST.n;
 const R = ROUND.R;
 const ANG = [315, 45, 225, 135];
 const LET = 'ABCD';
@@ -372,6 +440,67 @@ $('copy').addEventListener('click', async e => {
   catch { b.textContent = 'Press and hold the box to copy'; }
   setTimeout(() => b.textContent = 'Copy result', 2500);
 });
+/* ---------- the one-picture style ---------- */
+if (ROUND.style === 'picture') {
+  for (const id of ['start','round','end']) $(id).classList.add('hide');
+  $('pic').classList.remove('hide');
+  theme({c:['#0e1a3a','#080f24','#ffd228','#0f63dc']});
+  $('prlabel').innerHTML = _prev ? `Round ${ROUND.n} · PREVIEW (not live yet)` : IS_PAST ? `Round ${ROUND.n} · a past round · <a href="/magic-car/">play the latest</a>` : `Round ${ROUND.n}`;
+  const KEY = 'ebMagicCar:r' + ROUND.n;
+  let mine = Array(6).fill(null), done = false;
+  $('pboard').innerHTML = R.map((r,ri) => `
+    <div class="pr" id="pr${ri}" style="--c:${r.c[3]};--bg:${r.c[0]};--a:${r.c[2]}">
+      <div class="pl"><div><b>${r.title}</b><span>${r.q}</span></div>${r.pic ? `<img src="${img(r.pic)}" alt="">` : ''}</div>
+      <div class="po">${r.o.map((o,oi) => typeof o === 'string'
+        ? `<button class="pt" type="button" id="pt${ri}_${oi}" data-r="${ri}" data-o="${oi}"><i class="pk">${LET[oi]}</i>${o}</button>`
+        : `<button class="pt img" type="button" id="pt${ri}_${oi}" data-r="${ri}" data-o="${oi}"><i class="pk">${LET[oi]}</i><img src="${img(o.pic)}" alt="${r.names[oi]}"></button>`).join('')}</div>
+      <div class="pn hide" id="pn${ri}"></div>
+    </div>`).join('');
+  const ppaint = () => {
+    R.forEach((r,ri) => r.o.forEach((o,oi) => $(`pt${ri}_${oi}`).classList.toggle('sel', mine[ri] === oi)));
+    $('pletters').innerHTML = R.map((r,ri) => `<i style="--c:${r.c[3]}">${mine[ri] === null ? '' : LET[mine[ri]]}</i>`).join('');
+    const left = mine.filter(x => x === null).length;
+    $('plock').disabled = left > 0;
+    $('plock').textContent = left ? `Pick ${left} more` : `Lock in ${mine.map(x => LET[x]).join('')}`;
+  };
+  document.querySelectorAll('#pic .pt').forEach(el => el.addEventListener('click', () => {
+    if (done) return; mine[+el.dataset.r] = +el.dataset.o; ppaint();
+  }));
+  const preveal = async (animate) => {
+    done = true; $('pic').classList.add('done'); $('pcode').classList.add('hide');
+    try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch(e) {}
+    let score = 0;
+    for (let ri = 0; ri < 6; ri++) {
+      const r = R[ri];
+      if (animate) { $('pr'+ri).scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'center'}); await wait(T(800)); }
+      const ok = mine[ri] === r.ans; if (ok) score++;
+      const eb = $(`pt${ri}_${r.ans}`); eb.classList.add('ok');
+      eb.insertAdjacentHTML('beforeend', `<span class="pe">${['blue','red','yellow'].includes(r.key) ? 'Answer' : 'EB’s pick'}</span>`);
+      if (!ok) $(`pt${ri}_${mine[ri]}`).classList.add('no');
+      if (r.full) { const im = $('pr'+ri).querySelector('.pl img'); if (im) im.src = img(r.full); }
+      const n = $('pn'+ri); n.textContent = (ok ? '✓ ' : '✗ ') + r.note; n.classList.remove('hide');
+    }
+    $('ptotal').textContent = `${score} out of 6`;
+    $('pverdict').textContent = score >= 6 ? 'A perfect set. On EB’s wavelength entirely.' : score >= 4 ? 'Very handy. EB approves.' : score >= 2 ? 'Not bad at all.' : 'The Magic Car was not kind today.';
+    const txt = `EB’s Magic Car · Round ${ROUND.n}\n${R.map((r,ri) => mine[ri] === r.ans ? r.sq : '⬛').join('')}\n${score}/6`;
+    $('pshare').textContent = txt;
+    const id = ((ROUND.x || '').match(/(\d{8,})/) || [])[1];
+    $('pxpost').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(txt) + (id && !IS_PAST ? '&in_reply_to=' + id : '');
+    $('pxpost').textContent = id && !IS_PAST ? '𝕏 Post my score to EB' : '𝕏 Post my score';
+    $('pend').classList.remove('hide');
+    if (animate) $('pend').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+  };
+  $('plock').addEventListener('click', () => { if (!mine.includes(null)) preveal(true); });
+  $('pagain').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch(e) {} location.reload(); });
+  $('pcopy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText($('pshare').textContent); b.textContent = 'Copied ✓'; }
+    catch { b.textContent = 'Press and hold the box to copy'; }
+    setTimeout(() => b.textContent = 'Copy result', 2500);
+  });
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.every(x => x !== null)) { mine = s; ppaint(); preveal(false); } } catch(e) {}
+  ppaint();
+}
 }
 </script>
 </body>
