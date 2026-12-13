@@ -146,8 +146,16 @@ $('date').textContent=dateText;
 (function(){const c=CARS[answer], cv=$('img'), g=cv.getContext('2d'), im=new Image();
   const bg=colour==='white'?'#26304d':'#eef3fa';
   g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);
-  im.onload=()=>{const m=0.05, W=cv.width*(1-2*m), H=cv.height*(1-2*m), k=Math.min(W/c[4],H/c[5]), w=c[4]*k, h=c[5]*k;
-    g.drawImage(im,c[2],c[3],c[4],c[5],(cv.width-w)/2,(cv.height-h)/2,w,h)};
+  im.onload=()=>{
+    // Measure where the car actually sits in this picture (sizes differ between colours)
+    const o=document.createElement('canvas');o.width=im.naturalWidth;o.height=im.naturalHeight;
+    const og=o.getContext('2d');og.drawImage(im,0,0);
+    let x0=o.width,y0=o.height,x1=-1,y1=-1;
+    try{const d=og.getImageData(0,0,o.width,o.height).data;
+      for(let y=0;y<o.height;y++)for(let x=0;x<o.width;x++)if(d[(y*o.width+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}catch(e){}
+    if(x1<0){x0=0;y0=0;x1=o.width-1;y1=o.height-1}
+    const cw=x1-x0+1, ch=y1-y0+1, m=0.02, W=cv.width*(1-2*m), H=cv.height*(1-2*m), k=Math.min(W/cw,H/ch), w=cw*k, h=ch*k;
+    g.drawImage(im,x0,y0,cw,ch,(cv.width-w)/2,(cv.height-h)/2,w,h)};
   im.src='/library/heads/'+c[1]+'_house'+colour+'.png';
   cv.parentNode.style.background=bg;})();
 if(TEST){const t=$('tbar');t.hidden=false;
