@@ -47,6 +47,7 @@ body{background:#080f24;color:#fff;font:800 18px/1.3 Inter,system-ui,sans-serif;
 .letters{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
 .letters i{width:46px;height:54px;border-radius:10px;display:grid;place-items:center;font:900 30px Inter;font-style:normal;background:rgba(255,255,255,.1);border:3px solid var(--c)}
 .big{width:100%;max-width:460px;min-height:68px;border:0;border-radius:18px;background:var(--acc);color:#111;font:900 25px Inter;cursor:pointer}
+.xbtn{display:flex;align-items:center;justify-content:center;margin:0 auto;text-decoration:none;background:#fff;color:#000}
 .big:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.55);cursor:default}
 .end{text-align:center;margin-top:16px}
 .end h2{font:900 clamp(40px,11vw,60px)/1 Inter;color:var(--acc)}
@@ -92,7 +93,8 @@ body.post .opt.txtsm .let{top:8px;translate:none;width:34px;height:34px;font-siz
   <section class="end hide" id="end">
     <h2 id="total"></h2>
     <div class="share" id="share"></div>
-    <button class="big" id="copy">Copy my result</button>
+    <a class="big xbtn" id="xpost" target="_blank" rel="noopener">𝕏 Post my score to EB</a>
+    <button class="ghost" id="copy">Copy my result</button>
     <a class="ghost" href="post.png" target="_blank">🖼️ See the picture for X</a>
     <button class="ghost" id="again">Play again (reference copy)</button>
   </section>
@@ -116,6 +118,12 @@ const ROWS = [
   {key:'orange', sq:'🟧', c:'#e1721b', bg:'#4e2206', a:'#ffb43c', title:'Buy, Borrow, Flog or Scrap?', q:'Spyker C8', pic:'spyker_orange',
    o:['Buy','Borrow','Flog','Scrap'], ans:0, note:'Buy it. Because I say it is.'}
 ];
+/* ============================================================
+   TODAY'S X POST — paste the link (or number) of the X post for this board.
+   The "Post my score to EB" button replies under that post.
+   ============================================================ */
+const X_POST = "";
+
 const POST = new URLSearchParams(location.search).has('post');
 if (POST) document.body.classList.add('post');
 const L = 'ABCD', $ = id => document.getElementById(id);
@@ -158,7 +166,11 @@ async function reveal(animate){
     const n = $('n'+ri); n.textContent = (ok?'✓ ':'✗ ') + r.note; n.classList.remove('hide');
   }
   $('total').textContent = `${score} OF 6`;
-  $('share').textContent = `EB’s Magic Car · one picture\n${mine.map(x=>L[x]).join('')}\n${ROWS.map((r,ri)=> mine[ri]===r.ans ? r.sq : '⬜').join('')}  ${score}/6`;
+  const txt = `EB’s Magic Car\n${ROWS.map((r,ri)=> mine[ri]===r.ans ? r.sq : '⬜').join('')}  ${score}/6`;
+  $('share').textContent = txt;
+  const id = (X_POST.match(/(\d{8,})/)||[])[1];
+  $('xpost').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(txt) + (id ? '&in_reply_to=' + id : '');
+  $('xpost').textContent = id ? '𝕏 Post my score to EB' : '𝕏 Post my score';
   $('end').classList.remove('hide'); $('end').scrollIntoView({behavior: animate?'smooth':'auto'});
 }
 if (!POST){
