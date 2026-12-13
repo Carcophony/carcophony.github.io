@@ -21,7 +21,7 @@ h1 span{color:var(--gold)}
 .intro{color:#dbe6ff;font-size:20px;margin:10px 0 6px;max-width:720px}
 .key{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .chip{display:inline-block;font:900 16px/1 Inter;padding:8px 12px;border-radius:12px;color:#06101f}
-.developing{background:#3ddc84}.parked{background:var(--gold)}.later{background:var(--electric)}.no{background:#ff6b6b}
+.developing{background:#3ddc84}.parked{background:var(--gold)}.later{background:var(--electric)}.no{background:#ff6b6b}.new{background:#fff}
 .card{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;background:rgba(255,255,255,.07);
   border:2px solid rgba(255,255,255,.15);border-radius:22px;padding:18px;margin-bottom:18px}
 @media(max-width:640px){.card{grid-template-columns:1fr}}
@@ -42,6 +42,7 @@ h1 span{color:var(--gold)}
   <h1>EB'S <span>REFERENCE GAMES</span></h1>
   <p class="intro">Ideas given form. Each one is playable, so it can be judged, developed, parked, binned or come back to later.</p>
   <div class="key">
+    <span class="chip new">NEW · NOT JUDGED YET</span>
     <span class="chip developing">DEVELOPING</span>
     <span class="chip parked">PARKED</span>
     <span class="chip later">COME BACK LATER</span>
@@ -60,6 +61,38 @@ h1 span{color:var(--gold)}
    ============================================================ */
 const GAMES = [
   {
+    name: "EB's Magic Car · One Picture",
+    folder: "magic-grid",
+    picture: "magic-grid/post.png",
+    added: "13 Dec 2026",
+    status: "new",
+    idea: "Car Grid meets Magic Car: all six colour rounds in ONE picture, six rows of A–D. Players reply with six letters (e.g. BADCBA). Uses Round 2's questions, cut down to fit. The picture for X is ready made: post.png in the folder.",
+    verdict: "Not judged yet.",
+    formats: [
+      "One-picture X post, link-free: the whole game in one image, the answer in one reply.",
+      "Web version: tap six letters, lock in, reveal row by row (this page).",
+      "A picture a day: one fresh six-row board every day, coconuts for each match.",
+      "Fewer rows: a quick three-colour board for busy days.",
+      "Swap the rows: any six trick types, any subject."
+    ]
+  },
+  {
+    name: "EB's Lottery Grid",
+    folder: "lottery-grid",
+    picture: "lottery-grid/img/miura_green.webp",
+    added: "13 Dec 2026",
+    status: "new",
+    idea: "Car Grid meets Lottery Cars: 25 supercars (F40, McLaren F1, Miura, 959, Countach in red, blue, green, yellow, pink). Pick 1 per row. EB's draw is always a winning line (all one make or all one colour). Pick a line yourself for a 1-in-10 jackpot, or spread your picks to play safe.",
+    verdict: "Not judged yet.",
+    formats: [
+      "Static X post: the 25-car grid, people reply with 5 numbers, EB announces the line.",
+      "Daily web game with a jackpot table.",
+      "EB drops clues to the line on X during the day.",
+      "Back to the original: EB hands out random tickets as prizes for other games.",
+      "Bigger grids: 6 x 6 with six makes and six colours."
+    ]
+  },
+  {
     name: "EB's Car Grid",
     folder: "car-grid",
     picture: "car-grid/img/hero.webp",
@@ -77,7 +110,7 @@ const GAMES = [
     ]
   }
 ];
-const LABEL = {developing:"DEVELOPING", parked:"PARKED", later:"COME BACK LATER", no:"NICE IDEA BUT NO"};
+const LABEL = {new:"NEW · NOT JUDGED YET", developing:"DEVELOPING", parked:"PARKED", later:"COME BACK LATER", no:"NICE IDEA BUT NO"};
 document.getElementById('list').innerHTML = GAMES.map(g => `
   <div class="card">
     <a href="${g.folder}/"><img src="${g.picture}" alt="${g.name}"></a>

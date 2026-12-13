@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<title>EB's Lottery Grid</title>
+<meta name="theme-color" content="#060b1a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/900.css">
+<style>
+:root{--night:#060b1a;--electric:#29b6ff;--gold:#ffd23f;--white:#f2f6ff;--muted:#a9bbdf;--grey:#DDDDDD}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--night);color:var(--white);font:800 18px/1.35 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(30,107,255,.45),transparent 55%);
+  user-select:none;-webkit-user-select:none;overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding:12px 8px 26px;min-height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+header h1{font:400 40px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+header h1 span{color:var(--gold)}
+header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid rgba(41,182,255,.4);border-radius:20px;padding:6px 12px;white-space:nowrap}
+.hide{display:none!important}
+
+.start{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:4px}
+.start h2{font:400 clamp(52px,14vw,84px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.start h2 span{color:var(--gold)}
+.start p{font-size:20px;color:#dbe6ff;max-width:500px}
+.start p.rule{background:rgba(255,210,63,.14);border:2px solid rgba(255,210,63,.5);border-radius:16px;padding:12px 14px;color:#fff}
+.start p.rule b{color:var(--gold)}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:500px}
+.lines div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px;font-size:17px}
+.lines b{display:block;font:400 26px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1px;color:var(--gold);margin-bottom:4px}
+.big{min-height:74px;width:100%;max-width:440px;border:0;border-radius:40px;cursor:pointer;
+  background:linear-gradient(180deg,#ffe066,#ffc21a);color:#1a1200;font:900 28px/1 Inter,sans-serif;
+  box-shadow:0 8px 0 #b8860b,0 14px 30px rgba(0,0,0,.4)}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #b8860b}
+.big:disabled{background:#3a4560;color:#8c99b8;box-shadow:0 8px 0 #222a3d;cursor:default}
+.small{font-size:16px;color:var(--muted)}
+
+.hint{text-align:center;font-size:19px;color:#dbe6ff;margin:2px 0 8px;min-height:26px}
+.hint b{color:var(--gold)}
+.board{background:var(--grey);border-radius:16px;padding:4px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px 0 6px;border-bottom:4px solid #111}
+.row:last-child{border-bottom:0}
+.car{position:relative;border:3px solid transparent;border-radius:10px;cursor:pointer;padding-top:1px;
+  display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
+.car .no{font:900 clamp(16px,4.6vw,24px)/1 Inter,sans-serif;color:#fff;-webkit-text-stroke:2px #222;paint-order:stroke fill}
+.car img{width:100%;aspect-ratio:420/300;object-fit:contain;display:block;pointer-events:none}
+.car.picked{border-color:var(--electric);background:rgba(41,182,255,.25)}
+.car.picked .no{color:var(--electric)}
+.row.chosen .car:not(.picked){opacity:.45}
+.board.locked .car{cursor:default}
+.board.locked .car:not(.picked):not(.eb){opacity:.25}
+.car.eb{border-color:var(--gold);background:rgba(255,210,63,.45);opacity:1!important}
+.car .tag{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font:900 12px/1 Inter;padding:3px 6px;border-radius:7px;background:#1a1200;color:var(--gold);z-index:2}
+.car .mark{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 Inter;color:#fff;z-index:2}
+.car .mark.ok{background:#1f9d4c}.car .mark.no{background:#d22}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.drawn{text-align:center;margin:12px 0 0;font:400 clamp(40px,11vw,62px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.drawn span{color:var(--gold)}
+.lockbar{position:sticky;bottom:0;padding:12px 0 6px;background:linear-gradient(0deg,var(--night) 70%,transparent);display:flex;justify-content:center;margin-top:4px}
+
+.end{text-align:center;margin-top:12px}
+.end h2{font:400 clamp(50px,13vw,80px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.end h2 span{color:var(--gold)}
+.end p.sub{font-size:20px;color:#dbe6ff;margin:8px 0 14px}
+.share{font:800 24px/1.45 Inter,sans-serif;background:rgba(0,0,0,.4);border-radius:16px;padding:14px;margin:0 auto 12px;max-width:440px;white-space:pre-line}
+.acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ghost{min-height:62px;width:100%;max-width:440px;border-radius:20px;border:3px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:900 20px Inter;cursor:pointer}
+footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>EB'S <span>LOTTERY GRID</span></h1><a href="/reference/">◀ Reference games</a></header>
+
+  <section class="start" id="start">
+    <h2>PICK YOUR<br><span>OWN TICKET</span></h2>
+    <p>25 supercars. 5 makes, each in 5 colours. Every row has one of each make and one of each colour.</p>
+    <p class="rule"><b>Pick 1 car from each row.</b> EB's draw is always a winning line. Match all 5 for the jackpot.</p>
+    <div class="lines">
+      <div><b>ONE MAKE</b>All five F40s, F1s, Miuras, 959s or Countachs</div>
+      <div><b>ONE COLOUR</b>All five reds, blues, greens, yellows or pinks</div>
+    </div>
+    <p class="small">Go for a line yourself and hope EB picked it, or spread your picks and play safe.</p>
+    <button class="big" id="go">PLAY ▶</button>
+    <div class="small" id="today"></div>
+  </section>
+
+  <section class="hide" id="game">
+    <div class="hint" id="hint">Tap one car in each row</div>
+    <div class="board" id="board"></div>
+    <div class="drawn hide" id="drawn"></div>
+    <div class="lockbar" id="lockbar"><button class="big" id="lockin" disabled>PICK 5 CARS</button></div>
+    <section class="end hide" id="end">
+      <h2 id="total"></h2>
+      <p class="sub" id="verdict"></p>
+      <div class="share" id="share"></div>
+      <div class="acts">
+        <button class="big" id="copy">Copy my result</button>
+        <button class="ghost" id="again">Play again (reference copy)</button>
+      </div>
+    </section>
+  </section>
+
+  <footer>only9built.com · @only9built · reference game</footer>
+</div>
+
+<script>
+/* ============================================================
+   THE GRID — 5 makes x 5 colours. Every row and column has one of
+   each make and one of each colour, and every car appears once.
+   ============================================================ */
+const MAKES = [
+  {id:"f40", name:"Ferrari F40", plural:"F40s"},
+  {id:"f1", name:"McLaren F1", plural:"McLaren F1s"},
+  {id:"miura", name:"Lamborghini Miura", plural:"Miuras"},
+  {id:"959", name:"Porsche 959", plural:"959s"},
+  {id:"countach", name:"Lamborghini Countach", plural:"Countachs"}
+];
+const COLOURS = ["red","blue","green","yellow","pink"];
+const EMOJI = {red:"🟥",blue:"🟦",green:"🟩",yellow:"🟨",pink:"🩷"};
+const cell = (r,c) => ({make:(c+r)%5, col:(c+2*r)%5, no:r*5+c+1});
+
+/* ============================================================
+   EB'S DRAW — one line per day: a make (f40, f1, miura, 959, countach)
+   or a colour (red, blue, green, yellow, pink).
+   Any day without a line gets a random draw, the same for everyone.
+   ============================================================ */
+const DRAWS = {
+  // "2026-12-14": "miura",
+};
+
+const $ = id => document.getElementById(id);
+const d0 = new Date();
+const todayKey = d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
+const dateText = d0.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const STORE = 'ebLotteryGrid:' + todayKey;
+const img = (r,c) => { const x = cell(r,c); return `img/${MAKES[x.make].id}_${COLOURS[x.col]}.webp`; };
+
+function seeded(str){ let h=2166136261; for (const ch of str){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
+  return () => { h+=0x6D2B79F5; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+function todaysDraw(){
+  const set = DRAWS[todayKey];
+  if (set){ const m = MAKES.findIndex(x=>x.id===set); if (m>=0) return {kind:'make', i:m};
+            const k = COLOURS.indexOf(set); if (k>=0) return {kind:'col', i:k}; }
+  const n = Math.floor(seeded('eblottery-'+todayKey)()*10);
+  return n < 5 ? {kind:'make', i:n} : {kind:'col', i:n-5};
+}
+const DRAW = todaysDraw();
+const inDraw = (r,c) => { const x = cell(r,c); return DRAW.kind==='make' ? x.make===DRAW.i : x.col===DRAW.i; };
+const lineText = d => d.kind==='make' ? `all ${MAKES[d.i].plural}` : `all ${COLOURS[d.i]}s`;
+const drawName = d => d.kind==='make' ? `ALL ${MAKES[d.i].plural.toUpperCase()}` : `ALL ${COLOURS[d.i].toUpperCase()}S`;
+
+let mine = [null,null,null,null,null], locked = false;
+$('today').textContent = `Draw for ${dateText}`;
+for (let r=0;r<5;r++) for (let c=0;c<5;c++){ const i=new Image(); i.src=img(r,c); }
+
+function drawBoard(){
+  let h='';
+  for (let r=0;r<5;r++){
+    h += `<div class="row" id="row${r}">`;
+    for (let c=0;c<5;c++){ const x=cell(r,c);
+      h += `<div class="car" id="c${r}_${c}" data-r="${r}" data-c="${c}"><div class="no">${x.no}</div><img src="${img(r,c)}" alt="${COLOURS[x.col]} ${MAKES[x.make].name}"></div>`; }
+    h += `</div>`;
+  }
+  $('board').innerHTML = h;
+  document.querySelectorAll('.car').forEach(el => el.addEventListener('click', () => pick(+el.dataset.r, +el.dataset.c)));
+  for (let r=0;r<5;r++) showPick(r);
+  updateHint();
+}
+function showPick(r){
+  for (let c=0;c<5;c++) $(`c${r}_${c}`).classList.toggle('picked', mine[r]===c);
+  $('row'+r).classList.toggle('chosen', mine[r]!==null);
+}
+function myLine(){
+  if (mine.includes(null)) return null;
+  const cs = mine.map((c,r)=>cell(r,c));
+  if (cs.every(x=>x.make===cs[0].make)) return {kind:'make', i:cs[0].make};
+  if (cs.every(x=>x.col===cs[0].col)) return {kind:'col', i:cs[0].col};
+  return null;
+}
+function updateHint(){
+  const left = mine.filter(x=>x===null).length;
+  $('lockin').disabled = left > 0;
+  $('lockin').textContent = left ? `PICK ${left} MORE` : 'LOCK IN MY TICKET ▶';
+  if (locked) return;
+  const line = myLine();
+  $('hint').innerHTML = left ? 'Tap one car in each row' : line ? `🎯 You've built a line: <b>${drawName(line)}</b>` : 'A mixed ticket. Happy? Lock it in.';
+}
+function pick(r,c){
+  if (locked) return;
+  mine[r] = c; showPick(r); updateHint();
+  if (navigator.vibrate) navigator.vibrate(20);
+}
+function start(){ $('start').classList.add('hide'); $('game').classList.remove('hide'); drawBoard(); window.scrollTo(0,0); }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify({mine})); } catch(e){} }
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+
+async function reveal(animate){
+  locked = true; save();
+  $('board').classList.add('locked'); $('lockbar').classList.add('hide');
+  $('hint').textContent = animate ? "EB's draw…" : "Your ticket and EB's draw";
+  const line = myLine();
+  let score = 0;
+  for (let r=0;r<5;r++){
+    if (animate){ $('row'+r).scrollIntoView({behavior:'smooth',block:'center'}); await wait(850); }
+    let ebc = 0; for (let c=0;c<5;c++) if (inDraw(r,c)) ebc = c;
+    const eb = $(`c${r}_${ebc}`), me = $(`c${r}_${mine[r]}`), ok = ebc===mine[r];
+    if (ok) score++;
+    eb.classList.add('eb','pop'); eb.insertAdjacentHTML('beforeend','<div class="tag">EB</div>');
+    me.insertAdjacentHTML('beforeend', `<div class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>`);
+    if (animate && navigator.vibrate) navigator.vibrate(ok ? [30,40,30] : 15);
+  }
+  $('drawn').innerHTML = `TODAY'S LINE: <span>${drawName(DRAW)}</span>`; $('drawn').classList.remove('hide');
+  if (animate) await wait(700);
+  const sameLine = line && line.kind===DRAW.kind && line.i===DRAW.i;
+  $('total').innerHTML = score===5 ? `<span>JACKPOT!</span> 5 OF 5` : `YOU MATCHED <span>${score}</span> OF 5`;
+  $('verdict').textContent = score===5 ? "You picked EB's line. Full house!" :
+    line ? `You went for ${lineText(line)}. EB drew ${lineText(DRAW)}.` :
+    ["Nothing. The safe ticket didn't pay off today.","One match. Better than nothing.","Two matches from a mixed ticket. Not bad.","Three! A tidy spread.","Four! One away from the jackpot."][score];
+  $('share').textContent = `EB's Lottery Grid · ${dateText}\n${mine.map((c,r)=> c!==null && inDraw(r,c)?'✅':'❌').join(' ')}\n${score===5?'JACKPOT! ':''}${score} of 5${line?' · went for a line 🎯':''}`;
+  $('end').classList.remove('hide');
+  $('end').scrollIntoView({behavior: animate?'smooth':'auto', block:'start'});
+}
+
+try { const s = JSON.parse(localStorage.getItem(STORE)||'null'); if (s && s.mine && s.mine.every(x=>x!==null)) { mine = s.mine; locked = true; } } catch(e){}
+if (locked) $('go').textContent = 'SEE MY RESULT';
+$('go').addEventListener('click', () => { const was = locked; start(); if (was) reveal(false); });
+$('lockin').addEventListener('click', () => { if (!mine.includes(null)) reveal(true); });
+$('again').addEventListener('click', () => { try{localStorage.removeItem(STORE);}catch(e){} location.reload(); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('share').textContent); $('copy').textContent = 'Copied ✓'; }
+  catch(e){ $('copy').textContent = 'Press and hold the box to copy'; }
+});
+</script>
+</body>
+</html>
