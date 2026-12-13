@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EB Games">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>EB's Car Grid</title>
+<meta name="theme-color" content="#060b1a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/900.css">
+<style>
+:root{--night:#060b1a;--electric:#29b6ff;--gold:#ffd23f;--white:#f2f6ff;--muted:#a9bbdf;--grey:#DDDDDD}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--night);color:var(--white);font:800 18px/1.35 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(30,107,255,.45),transparent 55%);
+  user-select:none;-webkit-user-select:none;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:12px 10px 26px;min-height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+header h1{font:400 40px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+header h1 span{color:var(--electric)}
+header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid rgba(41,182,255,.4);border-radius:20px;padding:6px 12px;white-space:nowrap}
+.hide{display:none!important}
+
+/* start */
+.start{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding-top:6px}
+.start h2{font:400 clamp(54px,14vw,86px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.start h2 span{color:var(--gold)}
+.start p{font-size:21px;color:#dbe6ff;max-width:480px}
+.start p.rule{background:rgba(255,210,63,.14);border:2px solid rgba(255,210,63,.5);border-radius:16px;padding:12px 14px;color:#fff}
+.start p.rule b{color:var(--gold)}
+.hero{width:100%;max-width:440px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.big{min-height:74px;width:100%;max-width:440px;border:0;border-radius:40px;cursor:pointer;
+  background:linear-gradient(180deg,#ffe066,#ffc21a);color:#1a1200;font:900 28px/1 Inter,sans-serif;
+  box-shadow:0 8px 0 #b8860b,0 14px 30px rgba(0,0,0,.4)}
+.big:active{transform:translateY(6px);box-shadow:0 2px 0 #b8860b}
+.big:disabled{background:#3a4560;color:#8c99b8;box-shadow:0 8px 0 #222a3d;cursor:default}
+.small{font-size:16px;color:var(--muted)}
+
+/* board */
+.hint{text-align:center;font-size:20px;color:#dbe6ff;margin:2px 0 10px}
+.board{background:var(--grey);border-radius:18px;padding:6px 6px 2px}
+.row{padding:4px 0 16px;border-bottom:5px solid #111}
+.row:last-child{border-bottom:0}
+.rowhead{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 4px;color:#1c2333}
+.rowhead b{font:400 24px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1.5px}
+.rowhead i{font:900 15px/1 Inter;font-style:normal;color:#5a6278}
+.rowhead i.done{color:#0b6b2f}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.car{position:relative;border:4px solid transparent;border-radius:14px;cursor:pointer;padding:2px 0 0;
+  display:flex;flex-direction:column;align-items:center;transition:transform .08s,opacity .2s}
+.car:active{transform:scale(.95)}
+.car .no{font:900 clamp(22px,6vw,32px)/1 Inter,sans-serif;color:#fff;
+  -webkit-text-stroke:2px #222;paint-order:stroke fill;text-shadow:0 2px 0 #222}
+.car img{width:100%;aspect-ratio:480/383;object-fit:contain;display:block;pointer-events:none}
+.car.picked{border-color:var(--electric);background:rgba(41,182,255,.22)}
+.car.picked .no{color:var(--electric)}
+.row.chosen .car:not(.picked){opacity:.45}
+.row.chosen .car:not(.picked):hover{opacity:.8}
+/* reveal */
+.board.locked .car{cursor:default}
+.board.locked .row.chosen .car:not(.picked){opacity:.35}
+.car.eb{border-color:var(--gold);background:rgba(255,210,63,.35);opacity:1!important}
+.car .tag{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font:900 15px/1 Inter;padding:4px 9px;z-index:2;border-radius:8px;white-space:nowrap}
+.car .tag.ebtag{background:#1a1200;color:var(--gold)}
+.car .mark{position:absolute;top:-8px;right:-8px;width:28px;height:28px;z-index:2;border-radius:50%;display:grid;place-items:center;font:900 20px/1 Inter;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.car .mark.ok{background:#1f9d4c}.car .mark.no{background:#d22}
+.pop{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+.lockbar{position:sticky;bottom:0;padding:12px 0 6px;background:linear-gradient(0deg,var(--night) 70%,transparent);display:flex;justify-content:center;margin-top:4px}
+
+/* end */
+.end{text-align:center;margin-top:16px}
+.end h2{font:400 clamp(52px,13vw,80px)/.9 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+.end h2 span{color:var(--gold)}
+.end p.sub{font-size:20px;color:#dbe6ff;margin:8px 0 14px}
+.share{font:800 24px/1.45 Inter,sans-serif;background:rgba(0,0,0,.4);border-radius:16px;padding:14px;margin:0 auto 12px;max-width:440px;white-space:pre-line}
+.acts{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ghost{min-height:62px;width:100%;max-width:440px;border-radius:20px;border:3px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:900 20px Inter;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.more{background:var(--electric);border-color:var(--electric);color:#04122e}
+footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>EB'S <span>CAR GRID</span></h1><a href="/">⚡ More games</a></header>
+
+  <!-- START -->
+  <section class="start" id="start">
+    <h2>MATCH<br><span>EB'S PICKS</span></h2>
+    <p>Twenty classics. Five rows. EB has picked one car from every row.</p>
+    <p class="rule"><b>Pick 1 from each row</b> and see how many of EB's picks you match. One go a day.</p>
+    <img class="hero" src="img/hero.webp" alt="The 20 classic cars">
+    <button class="big" id="go">PLAY ▶</button>
+    <div class="small" id="today"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="hide" id="game">
+    <div class="hint" id="hint">Tap one car in each row</div>
+    <div class="board" id="board"></div>
+    <div class="lockbar" id="lockbar"><button class="big" id="lockin" disabled>PICK 5 CARS</button></div>
+    <section class="end hide" id="end">
+      <h2 id="total"></h2>
+      <p class="sub" id="verdict"></p>
+      <div class="share" id="share"></div>
+      <div class="acts">
+        <button class="big" id="copy">Copy my result</button>
+        <a class="ghost more" href="/">⚡ More EB games ▶</a>
+        <button class="ghost hide" id="again">Start the day again (test only)</button>
+      </div>
+    </section>
+  </section>
+
+  <footer><a href="/" style="text-decoration:none">only9built.com</a> · @only9built</footer>
+</div>
+
+<script>
+/* ============================================================
+   CAR GRID 1 — the 20 cars, in grid order (4 across, 5 down).
+   Row names can be changed here.
+   ============================================================ */
+const ROWS = [
+  {name:"Small cars",    cars:["VW Polo","Ford Fiesta","Peugeot 104","Fiat 127"]},
+  {name:"Open tops",     cars:["Triumph TR6","Peugeot 504 Cabriolet","Alfa Romeo Spider","Porsche 911 Targa"]},
+  {name:"Grand tourers", cars:["Jaguar XJ-S","Ferrari 400","Mercedes SL","Citroën SM"]},
+  {name:"Luxury",        cars:["Rolls-Royce Camargue","Jaguar XJ6","Maserati Quattroporte","Mercedes W116"]},
+  {name:"Supercars",     cars:["Aston Martin V8","Porsche 930 Turbo","Ferrari 512 BB","Lamborghini Countach"]}
+];
+
+/* ============================================================
+   EB'S PICKS — one line per day, five car numbers (one per row).
+   Row 1 is cars 1-4, row 2 is 5-8, row 3 is 9-12, row 4 is 13-16, row 5 is 17-20.
+   Any day with no line here gets a random set of picks
+   (the same for everybody that day).
+   ============================================================ */
+const PICKS = {
+  // "2026-12-14": [2, 8, 12, 13, 20],
+};
+
+const IS_TEST = location.pathname.includes('/test/');
+const $ = id => document.getElementById(id);
+const d0 = new Date();
+const todayKey = d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
+const dateText = d0.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const STORE = 'ebCarGrid1:' + todayKey;
+const img = n => `img/${String(n).padStart(2,'0')}.webp`;
+
+// the same "random" picks for everyone on the same day
+function seeded(str){ let h=2166136261; for (const ch of str){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); }
+  return () => { h+=0x6D2B79F5; let t=h; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+function ebPicks(){
+  const set = PICKS[todayKey];
+  if (set && set.length === 5 && set.every((n,r)=> n>=r*4+1 && n<=r*4+4)) return set.map((n,r)=> n - r*4 - 1);
+  const rnd = seeded('ebgrid1-' + todayKey);
+  return ROWS.map(() => Math.floor(rnd()*4));
+}
+const EB = ebPicks();                 // index 0-3 in each row
+
+let mine = [null,null,null,null,null], locked = false;
+
+$('today').textContent = `Car Grid 1 · ${dateText}`;
+ROWS.forEach((r,ri)=> r.cars.forEach((c,ci)=>{ const i=new Image(); i.src=img(ri*4+ci+1); }));
+
+function drawBoard(){
+  $('board').innerHTML = ROWS.map((r,ri)=>`
+    <div class="row" id="row${ri}">
+      <div class="rowhead"><b>ROW ${ri+1} · ${r.name.toUpperCase()}</b><i id="st${ri}">pick one</i></div>
+      <div class="cars">${r.cars.map((c,ci)=>`
+        <div class="car" id="c${ri}_${ci}" data-r="${ri}" data-c="${ci}">
+          <div class="no">${ri*4+ci+1}</div>
+          <img src="${img(ri*4+ci+1)}" alt="${c}">
+        </div>`).join('')}</div>
+    </div>`).join('');
+  document.querySelectorAll('.car').forEach(el => el.addEventListener('click', () => pick(+el.dataset.r, +el.dataset.c)));
+  mine.forEach((c,r)=> showPick(r));
+}
+
+function showPick(r){
+  for (let c=0;c<4;c++) $(`c${r}_${c}`).classList.toggle('picked', mine[r]===c);
+  $('row'+r).classList.toggle('chosen', mine[r]!==null);
+  const st = $('st'+r);
+  st.textContent = mine[r]===null ? 'pick one' : `✓ ${ROWS[r].cars[mine[r]]}`;
+  st.classList.toggle('done', mine[r]!==null);
+}
+
+function pick(r,c){
+  if (locked) return;
+  mine[r] = c; showPick(r);
+  if (navigator.vibrate) navigator.vibrate(20);
+  const left = mine.filter(x=>x===null).length;
+  $('lockin').disabled = left > 0;
+  $('lockin').textContent = left ? `PICK ${left} MORE` : 'LOCK IN MY 5 ▶';
+  $('hint').textContent = left ? 'Tap one car in each row' : 'Happy? Lock them in. (Tap a different car to change.)';
+}
+
+function start(){
+  $('start').classList.add('hide'); $('game').classList.remove('hide');
+  drawBoard(); window.scrollTo(0,0);
+}
+
+function save(){ try { localStorage.setItem(STORE, JSON.stringify({mine})); } catch(e){} }
+
+async function reveal(animate){
+  locked = true; save();
+  $('board').classList.add('locked'); $('lockbar').classList.add('hide');
+  $('hint').textContent = animate ? "Here are EB's picks…" : "Your picks and EB's picks";
+  for (let r=0;r<5;r++){
+    if (animate){ $('row'+r).scrollIntoView({behavior:'smooth',block:'center'}); await wait(900); }
+    const eb = $(`c${r}_${EB[r]}`), me = $(`c${r}_${mine[r]}`), ok = EB[r]===mine[r];
+    eb.classList.add('eb','pop'); eb.insertAdjacentHTML('beforeend','<div class="tag ebtag">EB</div>');
+    me.insertAdjacentHTML('beforeend', `<div class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</div>`);
+    const st=$('st'+r); st.textContent = ok ? '✓ MATCHED' : `EB picked ${EB[r]+ (r*4)+1}`; st.classList.toggle('done', ok);
+    if (animate && navigator.vibrate) navigator.vibrate(ok ? [30,40,30] : 15);
+  }
+  if (animate) await wait(600);
+  const score = mine.filter((c,r)=> c===EB[r]).length;
+  const verdict = ["Not one! Are you sure you know EB?","One match. EB's keeping you guessing.","Two out of five. Not bad.",
+    "Three! You're getting inside EB's head.","Four! So close to the full set.","ALL FIVE! You think exactly like EB!"][score];
+  $('total').innerHTML = `YOU MATCHED <span>${score}</span> OF 5`;
+  $('verdict').textContent = verdict;
+  $('share').textContent = `EB's Car Grid · ${dateText}\n${mine.map((c,r)=> c===EB[r]?'✅':'❌').join(' ')}\nI matched ${score} of EB's 5 picks`;
+  if (IS_TEST) $('again').classList.remove('hide');
+  $('end').classList.remove('hide');
+  $('end').scrollIntoView({behavior: animate?'smooth':'auto', block:'start'});
+}
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+
+// ---------- remember today's go ----------
+try { const s = JSON.parse(localStorage.getItem(STORE)||'null'); if (s && s.mine && s.mine.every(x=>x!==null)) { mine = s.mine; locked = true; } } catch(e){}
+if (locked) $('go').textContent = 'SEE MY RESULT';
+
+$('go').addEventListener('click', () => { start(); if (locked) reveal(false); });
+$('lockin').addEventListener('click', () => { if (!mine.includes(null)) reveal(true); });
+$('again').addEventListener('click', () => { try{localStorage.removeItem(STORE);}catch(e){} location.reload(); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('share').textContent); $('copy').textContent = 'Copied ✓'; }
+  catch(e){ $('copy').textContent = 'Press and hold the box to copy'; }
+});
+</script>
+</body>
+</html>
