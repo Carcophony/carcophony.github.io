@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>EB's Counts</title>
+<style>
+body{margin:0;background:#060b1a;color:#f2f6ff;font:800 19px/1.4 Inter,system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 14px 40px}
+h1{font:900 40px/1 Inter,system-ui,sans-serif;color:#ffd23f;margin:0 0 6px}
+p{color:#a9bbdf;margin:0 0 18px;font-size:17px}
+.card{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:900 22px/1.2 Inter,system-ui,sans-serif;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,.1)}
+.row b{font-size:28px;color:#ffd23f}
+button{width:100%;min-height:60px;border:0;border-radius:18px;background:#29b6ff;color:#04122e;font:900 20px Inter,system-ui,sans-serif;cursor:pointer;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>EB's Counts</h1>
+  <p>Running totals since counting started (13 Dec 2026). Numbers only: nobody's name or details are recorded. "Opened" counts every visit, including repeat visits and your own.</p>
+  <div id="list"></div>
+  <button id="refresh">Refresh</button>
+</div>
+<script>
+/* Add a new block here for each new round or game. */
+const GROUPS = [
+  {title:"Front page", rows:[["Opened","home-open"]]},
+  {title:"Magic Car · Round 3", rows:[["Opened","magiccar-r3-open"],["Played (locked in)","magiccar-r3-played"],["Posted score to X","magiccar-r3-xpost"]]},
+  {title:"Magic Car · Round 2", rows:[["Opened","magiccar-r2-open"],["Played","magiccar-r2-played"]]},
+  {title:"Magic Car · Round 1", rows:[["Opened","magiccar-r1-open"],["Played","magiccar-r1-played"]]}
+];
+async function get(k){
+  try { const r = await fetch('https://abacus.jasoncameron.dev/get/only9built/' + k); const j = await r.json(); return typeof j.value === 'number' ? j.value : 0; }
+  catch(e){ return '?'; }
+}
+async function load(){
+  const list = document.getElementById('list');
+  list.innerHTML = GROUPS.map((g,gi) => `<div class="card"><h2>${g.title}</h2>${g.rows.map((r,ri)=>`<div class="row"><span>${r[0]}</span><b id="v${gi}_${ri}">…</b></div>`).join('')}</div>`).join('');
+  GROUPS.forEach((g,gi) => g.rows.forEach(async (r,ri) => { document.getElementById(`v${gi}_${ri}`).textContent = await get(r[1]); }));
+}
+document.getElementById('refresh').addEventListener('click', load);
+load();
+</script>
+</body>
+</html>

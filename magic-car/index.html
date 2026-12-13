@@ -272,6 +272,11 @@ const _prev = +(new URLSearchParams(location.search).get('preview') || 0);
 const ROUND = (_prev && ROUNDS.find(x => x.n === _prev)) || _live.find(x => x.n === _want) || LATEST;
 const IS_PAST = !_prev && ROUND.n !== LATEST.n;
 const R = ROUND.R;
+
+/* ---------- visitor counts (numbers only, no personal data) — read them at /reference/stats/ ---------- */
+const COUNT = k => { if (_prev) return; try { fetch('https://abacus.jasoncameron.dev/hit/only9built/' + k, {mode:'cors', keepalive:true}).catch(() => {}); } catch(e) {} };
+const CK = 'magiccar-r' + ROUND.n;
+COUNT(CK + '-open');
 const ANG = [315, 45, 225, 135];
 const LET = 'ABCD';
 const $ = id => document.getElementById(id);
@@ -414,6 +419,7 @@ function square(r, s) {
 }
 
 function finish() {
+  COUNT(CK + '-played');
   theme({c:['#0e1a3a', '#080f24', '#ffd228', '#0f63dc']}); show('end');
   const total = scores.reduce((a, b) => a + b, 0);
   $('total').textContent = `${frac(total)} out of 6`;
@@ -490,7 +496,8 @@ if (ROUND.style === 'picture') {
     $('pend').classList.remove('hide');
     if (animate) $('pend').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
   };
-  $('plock').addEventListener('click', () => { if (!mine.includes(null)) preveal(true); });
+  $('plock').addEventListener('click', () => { if (!mine.includes(null)) { COUNT(CK + '-played'); preveal(true); } });
+  $('pxpost').addEventListener('click', () => COUNT(CK + '-xpost'));
   $('pagain').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch(e) {} location.reload(); });
   $('pcopy').addEventListener('click', async e => {
     const b = e.currentTarget;
