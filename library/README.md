@@ -125,3 +125,25 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - escortcosworth_blue.png
 - arnage.png
 - arnage_blue.png
+- polo.png
+- fiesta.png
+- peugeot104.png
+- fiat127.png
+- tr6.png
+- peugeot504.png
+- alfaspider.png
+- 911targa.png
+- xjs.png
+- ferrari400.png
+- mercsl.png
+- citroensm.png
+- rrcamargue.png
+- xj6.png
+- quattroporte3.png
+- w116.png
+- astonv8.png
+- 930turbo.png
+- 512bb.png
+- countachlp400.png
+
+Car grids live in library/car-grid-cars (one folder per grid; grid-01 is the size reference set).

@@ -1,0 +1,306 @@
+{
+ "about": "EB 20-car head-on reference set (Dec 2026). Every car sits on the same see-through 864x1152 canvas, tyres on the line y=870, body centred on x=432. To make any size later, scale the whole canvas by the same factor for every car, so they stay matched.",
+ "canvas": [
+  864,
+  1152
+ ],
+ "tyre_line_y": 870,
+ "centre_x": 432,
+ "grid": {
+  "file": "grid-headon.png",
+  "size": [
+   1536,
+   1920
+  ],
+  "layout": "4 across x 5 down",
+  "background": "#DDDDDD",
+  "numbers": "white, dark outline, Liberation Sans Bold 64",
+  "car_scale": 0.4167,
+  "crop_band_y": [
+   184,
+   874
+  ]
+ },
+ "cars": [
+  {
+   "no": 1,
+   "name": "VW Polo Mk1",
+   "file": "01_polo.png",
+   "car_box": [
+    31,
+    190,
+    833,
+    870
+   ],
+   "car_width": 802,
+   "car_height": 680,
+   "library_file": "heads/polo.png"
+  },
+  {
+   "no": 2,
+   "name": "Ford Fiesta Mk1",
+   "file": "02_fiesta.png",
+   "car_box": [
+    31,
+    203,
+    833,
+    870
+   ],
+   "car_width": 802,
+   "car_height": 667,
+   "library_file": "heads/fiesta.png"
+  },
+  {
+   "no": 3,
+   "name": "Peugeot 104",
+   "file": "03_peugeot104.png",
+   "car_box": [
+    32,
+    215,
+    834,
+    870
+   ],
+   "car_width": 802,
+   "car_height": 655,
+   "library_file": "heads/peugeot104.png"
+  },
+  {
+   "no": 4,
+   "name": "Fiat 127",
+   "file": "04_fiat127.png",
+   "car_box": [
+    66,
+    222,
+    801,
+    870
+   ],
+   "car_width": 735,
+   "car_height": 648,
+   "library_file": "heads/fiat127.png"
+  },
+  {
+   "no": 5,
+   "name": "Triumph TR6",
+   "file": "05_tr6.png",
+   "car_box": [
+    42,
+    292,
+    822,
+    863
+   ],
+   "car_width": 780,
+   "car_height": 571,
+   "library_file": "heads/tr6.png"
+  },
+  {
+   "no": 6,
+   "name": "Peugeot 504 Cabriolet",
+   "file": "06_peugeot504.png",
+   "car_box": [
+    44,
+    290,
+    820,
+    874
+   ],
+   "car_width": 776,
+   "car_height": 584,
+   "library_file": "heads/peugeot504.png"
+  },
+  {
+   "no": 7,
+   "name": "Alfa Romeo Spider",
+   "file": "07_alfaspider.png",
+   "car_box": [
+    43,
+    294,
+    821,
+    863
+   ],
+   "car_width": 778,
+   "car_height": 569,
+   "library_file": "heads/alfaspider.png"
+  },
+  {
+   "no": 8,
+   "name": "Porsche 911 Targa",
+   "file": "08_911targa.png",
+   "car_box": [
+    41,
+    289,
+    844,
+    863
+   ],
+   "car_width": 803,
+   "car_height": 574,
+   "library_file": "heads/911targa.png"
+  },
+  {
+   "no": 9,
+   "name": "Jaguar XJ-S",
+   "file": "09_xjs.png",
+   "car_box": [
+    35,
+    295,
+    829,
+    868
+   ],
+   "car_width": 794,
+   "car_height": 573,
+   "library_file": "heads/xjs.png"
+  },
+  {
+   "no": 10,
+   "name": "Ferrari 365 GT4 2+2 / 400",
+   "file": "10_ferrari400.png",
+   "car_box": [
+    31,
+    296,
+    833,
+    868
+   ],
+   "car_width": 802,
+   "car_height": 572,
+   "library_file": "heads/ferrari400.png"
+  },
+  {
+   "no": 11,
+   "name": "Mercedes-Benz SL (R107)",
+   "file": "11_mercsl.png",
+   "car_box": [
+    34,
+    302,
+    829,
+    868
+   ],
+   "car_width": 795,
+   "car_height": 566,
+   "library_file": "heads/mercsl.png"
+  },
+  {
+   "no": 12,
+   "name": "Citroen SM",
+   "file": "12_citroensm.png",
+   "car_box": [
+    39,
+    346,
+    824,
+    870
+   ],
+   "car_width": 785,
+   "car_height": 524,
+   "library_file": "heads/citroensm.png"
+  },
+  {
+   "no": 13,
+   "name": "Rolls-Royce Camargue",
+   "file": "13_rolls.png",
+   "car_box": [
+    39,
+    290,
+    824,
+    870
+   ],
+   "car_width": 785,
+   "car_height": 580,
+   "library_file": "heads/rrcamargue.png"
+  },
+  {
+   "no": 14,
+   "name": "Jaguar XJ6 Series II",
+   "file": "14_xj6.png",
+   "car_box": [
+    37,
+    291,
+    827,
+    874
+   ],
+   "car_width": 790,
+   "car_height": 583,
+   "library_file": "heads/xj6.png"
+  },
+  {
+   "no": 15,
+   "name": "Maserati Quattroporte III",
+   "file": "15_quattroporte.png",
+   "car_box": [
+    39,
+    291,
+    825,
+    874
+   ],
+   "car_width": 786,
+   "car_height": 583,
+   "library_file": "heads/quattroporte3.png"
+  },
+  {
+   "no": 16,
+   "name": "Mercedes-Benz S-Class (W116)",
+   "file": "16_w116.png",
+   "car_box": [
+    39,
+    309,
+    824,
+    870
+   ],
+   "car_width": 785,
+   "car_height": 561,
+   "library_file": "heads/w116.png"
+  },
+  {
+   "no": 17,
+   "name": "Aston Martin V8",
+   "file": "17_astonv8.png",
+   "car_box": [
+    12,
+    282,
+    852,
+    870
+   ],
+   "car_width": 840,
+   "car_height": 588,
+   "library_file": "heads/astonv8.png"
+  },
+  {
+   "no": 18,
+   "name": "Porsche 911 Turbo (930)",
+   "file": "18_930turbo.png",
+   "car_box": [
+    51,
+    310,
+    829,
+    870
+   ],
+   "car_width": 778,
+   "car_height": 560,
+   "library_file": "heads/930turbo.png"
+  },
+  {
+   "no": 19,
+   "name": "Ferrari 512 BB",
+   "file": "19_512bb.png",
+   "car_box": [
+    39,
+    365,
+    824,
+    870
+   ],
+   "car_width": 785,
+   "car_height": 505,
+   "library_file": "heads/512bb.png"
+  },
+  {
+   "no": 20,
+   "name": "Lamborghini Countach LP400",
+   "file": "20_countach.png",
+   "car_box": [
+    39,
+    394,
+    825,
+    870
+   ],
+   "car_width": 786,
+   "car_height": 476,
+   "library_file": "heads/countachlp400.png"
+  }
+ ]
+}
