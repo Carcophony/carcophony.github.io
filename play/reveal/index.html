@@ -31,9 +31,12 @@
   .stats b{font:400 26px 'Bebas Neue',sans-serif;letter-spacing:1px}
   .lives{color:var(--red)}
 
-  .pic{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#fff;
+  .pic{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#eef3fa;
     border:1px solid rgba(41,182,255,.45);box-shadow:0 0 34px rgba(30,107,255,.3)}
-  .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .tbar{background:#3a2a00;border:1px dashed var(--amber);border-radius:12px;padding:10px;margin-bottom:12px;text-align:center;font-size:13px;color:var(--amber)}
+  .tbar b{display:block;color:#fff;font-size:15px;margin:4px 0 8px}
+  .tbar button{font:700 13px Inter;padding:10px 12px;margin:3px;border-radius:9px;border:1px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer;min-height:42px}
   .cover{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr)}
   .cover div{background:linear-gradient(135deg,#163b8f,#0d2463);border:1px solid #0a1a45;transition:opacity .35s,transform .35s}
   .cover div:nth-child(odd){background:linear-gradient(135deg,#1a47a8,#0f2a70)}
@@ -80,7 +83,8 @@
     <div><small>GUESSES LEFT</small><b class="lives" id="lives">♥♥♥</b></div>
   </div>
 
-  <div class="pic"><img id="img" alt="Mystery car"><div class="cover" id="cover"></div></div>
+  <div class="tbar" id="tbar" hidden></div>
+  <div class="pic"><canvas id="img" width="1280" height="800" aria-label="Mystery car"></canvas><div class="cover" id="cover"></div></div>
   <button class="more" id="more">Show another piece</button>
   <p class="q">Name the car. Fewer pieces = better score. A wrong guess costs a life and shows 4 more pieces.</p>
   <div class="opts" id="opts"></div>
@@ -102,35 +106,56 @@
 <script>
 {
 /* ============================================================
-   THE CARS — add a new mystery car by adding a line and its picture in /cars.
-   Avoid pictures with the name or a number plate that gives it away.
+   THE CARS come straight from the EB car library (/library/heads).
+   Each day: one car, in one of the 12 house colours picked at random.
+   Every car comes up once before any repeats.
    ============================================================ */
-const CARS=[["Porsche 959","m01.jpg"],["Bugatti EB110","m02.jpg"],["BMW M1","m03.jpg"],["Jaguar XJ220","m04.jpg"],["McLaren F1","m05.jpg"],["Spyker C8","m06.jpg"],["Lamborghini Miura","m07.jpg"],["Bristol Fighter","m08.jpg"],["Ferrari 365 GTB/4 Daytona","m09.jpg"],["Ford GT40","m10.jpg"],["Ferrari F40","m11.jpg"],["Aston Martin Lagonda","m12.jpg"],["Ferrari Purosangue","m13.jpg"],["Ford RS200","m14.jpg"],["Nissan GT-R R35","m15.jpg"],["Ford Sierra RS Cosworth","m16.jpg"],["Mercedes 190E 2.5-16 Evo II","m17.jpg"],["Mercedes R63 AMG","m18.jpg"],["Renault 5 Turbo","m19.jpg"],["Lotus Esprit V8","m20.jpg"],["Ferrari FF","m21.jpg"],["Renault Avantime V6","m22.jpg"],["Ford Transit Mk1","m23.jpg"],["Cadillac CTS-V Wagon","m24.jpg"],["Yangwang U9 Xtreme","m25.jpg"],["Aston Martin Valkyrie","m26.jpg"],["Lamborghini Murcielago","m27.jpg"],["Ford Focus RS","m28.jpg"],["Porsche 911 GT3","m29.jpg"],["Ford Mustang Shelby GT500","m30.jpg"],["Alpine A110","m31.jpg"]];
+const CARS=[["Toyota 2000GT","2000gt",0,0,1013,692],["Mercedes 300SL Gullwing","300sl",0,0,980,717],["Ferrari 812 Superfast","812",0,0,1011,615],["Porsche 930 Turbo","930",0,0,945,671],["Porsche 959","959",0,0,1107,761],["Alfa Romeo 8C","alfa8c",0,0,972,634],["Alpine A110","alpine",0,0,977,692],["Bentley Arnage","arnage",0,0,1046,744],["Porsche Boxster Spyder","boxsterspyder",0,0,1202,782],["Rolls-Royce Camargue","camargue",0,0,1135,801],["Ford Capri","capri",0,0,977,821],["Chevrolet Corvette C1","corvette_c1",0,0,1104,777],["Lamborghini Countach","countach",0,0,929,576],["Aston Martin DB7","db7",1,1,1042,648],["Triumph Dolomite Sprint","dolomite",0,0,758,588],["Ferrari Enzo","enzo",0,0,948,523],["Ford Escort RS Cosworth","escortcosworth",0,0,1074,967],["Jaguar E-Type","etype",0,0,996,855],["McLaren F1","f1",0,0,1261,709],["Ferrari F40","f40",0,0,948,533],["Ferrari F430","f430",0,0,947,571],["Ferrari F50","f50",0,0,934,487],["Bentley Flying Spur","flyingspur",0,0,957,650],["Ford GT","fordgt",6,217,1012,589],["Porsche 911 GT2 RS","gt2rs",13,183,982,647],["Jensen Interceptor","interceptor",0,0,1191,818],["LaFerrari","laferrari",0,0,852,482],["Lexus LFA","lfa",0,0,1005,605],["Lamborghini LM002","lm002",8,76,881,748],["Lotus Omega","lotusomega",0,0,895,793],["Maserati MC20","mc20",0,0,979,790],["Mini 1275 GT","mini",0,0,731,622],["Lamborghini Miura","miura",0,0,1218,745],["Honda NSX","nsx",0,0,1037,831],["TVR Sagaris","sagaris",0,0,880,600],["Ford Sierra Cosworth","sierra",1,0,1000,797],["Rolls-Royce Silver Cloud","silvercloud",0,0,970,827],["Mercedes SLR McLaren","slr",0,0,959,590],["Mercedes SLS","sls",0,0,951,576],["Spyker C8","spyker",0,0,935,692],["Dodge Viper","viper",8,237,1081,625],["Jaguar XK150","xk150",6,151,1004,714]];  // [name, library file, crop x, y, w, h]
+const COLOURS=['red','blue','green','yellow','orange','purple','pink','lime','teal','brown','black','white'];
 const PIECES=40, OPTIONS=8, LIVES=3, PENALTY=4;
 
 function rngFrom(text){let h=1779033703^text.length;for(let i=0;i<text.length;i++){h=Math.imul(h^text.charCodeAt(i),3432918353);h=h<<13|h>>>19}
   let a=h>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
 
-const now=new Date(), DAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const TEST=location.pathname.includes('/test/');
+const OFFSET=TEST?(parseInt(new URLSearchParams(location.search).get('d'))||0):0;
+const now=new Date(Date.now()+OFFSET*864e5), DAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
 const dateText=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
 // Every car once before any repeats: a fixed shuffled order, one car per day
 const dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
-const order=shuf([...CARS.keys()],rngFrom('reveal-order-v1'));
+const order=shuf([...CARS.keys()],rngFrom('reveal-library-v1'));
 const answer=order[dayNum%CARS.length];
 const r=rngFrom('reveal-'+DAY);
+// Colours take turns: each block of 12 days uses all 12 house colours once, in a shuffled order
+const block=Math.floor(dayNum/12), prevOrder=shuf([...COLOURS],rngFrom('reveal-colours-'+(block-1)));
+let cOrder=shuf([...COLOURS],rngFrom('reveal-colours-'+block));
+if(cOrder[0]===prevOrder[11])cOrder.push(cOrder.shift()); // never the same colour two days running
+const colour=cOrder[dayNum%12];
 const pieceOrder=shuf([...Array(PIECES).keys()],r);
 const options=shuf([answer,...shuf([...CARS.keys()].filter(i=>i!==answer),r).slice(0,OPTIONS-1)],r);
 
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SAVE='ebReveal', RESULT='ebDailyResult:reveal';
+const SAVE=TEST?'ebRevealTest'+OFFSET:'ebRevealLib', RESULT=TEST?'ebRevealTestResult':'ebDailyResult:reveal';
 let st={day:DAY,shown:1,wrong:[],done:false,won:false};
 const saved=store.get(SAVE); if(saved&&saved.day===DAY)st=saved;
 const save=()=>store.set(SAVE,st);
 const $=id=>document.getElementById(id);
 
 $('date').textContent=dateText;
-$('img').src='cars/'+CARS[answer][1];
+(function(){const c=CARS[answer], cv=$('img'), g=cv.getContext('2d'), im=new Image();
+  const bg=colour==='white'?'#26304d':'#eef3fa';
+  g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);
+  im.onload=()=>{const m=0.05, W=cv.width*(1-2*m), H=cv.height*(1-2*m), k=Math.min(W/c[4],H/c[5]), w=c[4]*k, h=c[5]*k;
+    g.drawImage(im,c[2],c[3],c[4],c[5],(cv.width-w)/2,(cv.height-h)/2,w,h)};
+  im.src='/library/heads/'+c[1]+'_house'+colour+'.png';
+  cv.parentNode.style.background=bg;})();
+if(TEST){const t=$('tbar');t.hidden=false;
+  t.innerHTML=`TEST AREA · day ${OFFSET>=0?'+':''}${OFFSET} from today<b>${CARS[answer][0]} · ${colour}</b>
+  <button onclick="location.search='?d=${OFFSET-1}'">◀ Day before</button><button onclick="location.search='?d=${OFFSET+1}'">Next day ▶</button>
+  <button id="peek">Show whole car</button><button id="reset">Play this day again</button>`;
+  let peek=false;$('peek').onclick=()=>{peek=!peek;if(peek)[...$('cover').children].forEach(d=>d.classList.add('off'));else draw();$('peek').textContent=peek?'Hide car again':'Show whole car'};
+  $('reset').onclick=()=>{try{localStorage.removeItem(SAVE)}catch(e){}location.reload()};}
 $('cover').innerHTML='<div></div>'.repeat(PIECES);
 $('opts').innerHTML=options.map(i=>`<button class="opt" data-i="${i}">${CARS[i][0]}</button>`).join('');
 
@@ -152,7 +177,7 @@ $('opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||st.done)return;con
   save();draw();if(st.done)finish(false)};
 
 function finish(already){
-  if(!already)store.set(RESULT,{day:DAY,text:st.won?`${st.shown} pieces`:'missed it'});
+  if(!already&&!TEST)store.set(RESULT,{day:DAY,text:st.won?`${st.shown} pieces`:'missed it'});
   $('ovT').textContent=st.won?(st.shown<=5?'SHARP EYES!':'GOT IT!'):'MISSED IT!';
   $('ovCar').textContent=CARS[answer][0];
   $('ovS').textContent=already?'You’ve played today’s. A new mystery car tomorrow.':(st.won?'A new mystery car tomorrow.':'Out of guesses. Better luck tomorrow.');
