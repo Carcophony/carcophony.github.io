@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<title>EB's Magic Car · One Picture</title>
+<meta name="theme-color" content="#080f24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#ffd228;--soft:#d6deec}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#080f24;color:#fff;font:800 18px/1.3 Inter,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.wrap{max-width:760px;margin:0 auto;padding:12px 10px 30px}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{font:900 30px/1 Inter;color:var(--acc)}
+.top a{font-size:15px;color:#a9bbdf;text-decoration:none;border:2px solid rgba(41,182,255,.4);border-radius:20px;padding:6px 12px;white-space:nowrap}
+.lead{font-size:19px;color:var(--soft);margin:0 0 12px}
+.lead b{color:var(--acc)}
+
+/* the board */
+.board{display:flex;flex-direction:column;gap:8px}
+.row{border-radius:16px;padding:8px;background:var(--bg);border:3px solid var(--c)}
+.lab{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lab .sq{width:30px;height:30px;border-radius:8px;background:var(--c);flex:none}
+.lab b{font:900 21px/1.1 Inter;color:var(--a)}
+.lab span{font:800 17px/1.2 Inter;color:#fff}
+.lab img{height:54px;margin-left:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{position:relative;border-radius:12px;background:rgba(0,0,0,.32);border:3px solid rgba(255,255,255,.2);
+  min-height:70px;padding:6px 6px 6px 44px;display:flex;align-items:center;cursor:pointer;font:900 17px/1.15 Inter}
+.opt .let{position:absolute;left:6px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;border:3px solid var(--a);display:grid;place-items:center;font:900 18px Inter;background:rgba(0,0,0,.4)}
+.opt img{width:100%;max-height:70px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.opt.pic{padding:4px 4px 4px 40px}
+.opt.sel{border-color:#fff;background:rgba(255,255,255,.16)}
+.opt.sel .let{background:var(--a);color:#111}
+.locked .opt{cursor:default}
+.opt.eb{border-color:#7dff8a;box-shadow:0 0 0 3px rgba(125,255,138,.35)}
+.opt.no{border-color:#ff6b6b}
+.opt .ebt{position:absolute;right:-4px;top:-10px;background:#7dff8a;color:#111;font:900 13px/1 Inter;padding:4px 7px;border-radius:8px}
+.note{margin-top:6px;font:800 16px/1.3 Inter;color:var(--soft)}
+
+.code{position:sticky;bottom:0;margin-top:8px;padding:12px 0 6px;background:linear-gradient(0deg,#080f24 75%,transparent);text-align:center}
+.letters{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.letters i{width:46px;height:54px;border-radius:10px;display:grid;place-items:center;font:900 30px Inter;font-style:normal;background:rgba(255,255,255,.1);border:3px solid var(--c)}
+.big{width:100%;max-width:460px;min-height:68px;border:0;border-radius:18px;background:var(--acc);color:#111;font:900 25px Inter;cursor:pointer}
+.big:disabled{background:rgba(255,255,255,.14);color:rgba(255,255,255,.55);cursor:default}
+.end{text-align:center;margin-top:16px}
+.end h2{font:900 clamp(40px,11vw,60px)/1 Inter;color:var(--acc)}
+.share{font:800 24px/1.45 Inter;background:rgba(0,0,0,.4);border-radius:16px;padding:14px;margin:12px auto;max-width:460px;white-space:pre-line}
+.ghost{display:flex;align-items:center;justify-content:center;width:100%;max-width:460px;min-height:62px;margin:10px auto 0;border-radius:18px;border:3px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:900 19px Inter;cursor:pointer;text-decoration:none}
+
+/* ---------- POST MODE: the one picture for X (1080 x 1350) ---------- */
+body.post{width:1080px;height:1350px;overflow:hidden;background:#080f24}
+body.post .wrap{max-width:none;width:1080px;height:1350px;padding:26px 26px 20px;display:flex;flex-direction:column}
+body.post .top{margin-bottom:14px}
+body.post .top h1{font-size:58px;letter-spacing:-1px}
+body.post .top a,body.post .lead,body.post .code,body.post .end{display:none!important}
+body.post .tagline{display:block}
+.tagline{display:none;font:900 30px/1 Inter;color:#fff;text-align:right}
+.tagline em{font-style:normal;color:var(--acc)}
+body.post .board{flex:1;gap:10px}
+body.post .row{flex:1;display:grid;grid-template-columns:250px 1fr;gap:10px;padding:8px;border-width:4px;border-radius:20px}
+body.post .lab{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;margin:0;padding-left:4px}
+body.post .lab .sq{display:none}
+body.post .lab b{font-size:30px;line-height:1}
+body.post .lab span{font-size:24px}
+body.post .lab img{height:auto;width:236px;max-height:108px;object-fit:contain;object-position:left center;margin:4px 0 0}
+body.post .lab b{font-size:28px}
+body.post .lab span{font-size:22px}
+body.post .opts{grid-template-columns:repeat(4,1fr);gap:8px}
+body.post .opt{min-height:0;padding:8px 8px 8px 52px;font-size:25px;line-height:1.1;border-width:3px;border-radius:14px}
+body.post .opt.pic{padding:6px 6px 6px 48px}
+body.post .opt .let{width:40px;height:40px;font-size:24px;left:7px}
+body.post .opt img{max-height:120px}
+body.post .opt.txtsm{font-size:24px;padding:46px 10px 8px 12px;align-items:flex-start}
+body.post .opt.txtsm .let{top:8px;translate:none;width:34px;height:34px;font-size:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>EB'S MAGIC CAR</h1><a href="/reference/">◀ Reference games</a><div class="tagline">ONE PICTURE.<br><em>SIX LETTERS.</em></div></div>
+  <p class="lead"><b>The whole game in one picture.</b> Pick A, B, C or D in every colour. Your answer is just six letters.</p>
+  <div class="board" id="board"></div>
+  <div class="code" id="codebar">
+    <div class="letters" id="letters"></div>
+    <button class="big" id="lockin" disabled>Pick all six</button>
+  </div>
+  <section class="end hide" id="end">
+    <h2 id="total"></h2>
+    <div class="share" id="share"></div>
+    <button class="big" id="copy">Copy my result</button>
+    <a class="ghost" href="post.png" target="_blank">🖼️ See the picture for X</a>
+    <button class="ghost" id="again">Play again (reference copy)</button>
+  </section>
+</div>
+<script>
+/* ============================================================
+   THE SIX ROWS — Round 2 of Magic Car, cut down to fit one picture.
+   o: the four options (text, or {pic:'name'}). ans: 0=A 1=B 2=C 3=D
+   ============================================================ */
+const ROWS = [
+  {key:'blue', sq:'🟦', c:'#0f63dc', bg:'#0e1a3a', a:'#ffd228', title:'What on Earth is it?', q:'Name the car', pic:'2000gt_2',
+   o:['Datsun 240Z','Toyota 2000GT','Mazda Cosmo','Jaguar E-Type'], ans:1, note:'The Toyota 2000GT.'},
+  {key:'red', sq:'🟥', c:'#bc2127', bg:'#5c0e12', a:'#ffd63c', title:'The Fib', q:'Countach: spot the lie', pic:'countach_red', small:true,
+   o:['Its name means “wow!”','Launched at Geneva, 1971','V12 in front of the driver','Not named after a bull'], ans:2, note:'The V12 sits behind the driver.'},
+  {key:'yellow', sq:'🟨', c:'#e6bd1f', bg:'#2a2414', a:'#ffcd00', title:'By the Numbers', q:'Lotus Omega top speed?', pic:'lotusomega_black',
+   o:['198 mph','155 mph','212 mph','176 mph'], ans:3, note:'176 mph.'},
+  {key:'green', sq:'🟩', c:'#21873d', bg:'#103c22', a:'#bef05a', title:'Which is best?', q:'EB’s favourite of four',
+   o:[{pic:'f40_yellow'},{pic:'f50_green'},{pic:'enzo_blue'},{pic:'laferrari_red'}], names:['F40','F50','Enzo','LaFerrari'], ans:1, note:'EB says the F50. Because I say it is.'},
+  {key:'purple', sq:'🟪', c:'#7538a4', bg:'#2c1242', a:'#dcb4ff', title:'Odd One Out', q:'Which doesn’t belong?',
+   o:[{pic:'silvercloud_yellow'},{pic:'corvette_red'},{pic:'xk150_green'},{pic:'300sl_white'}], names:['Silver Cloud','Corvette','XK150','300SL'], ans:1, note:'The Corvette: glass-fibre, and the only American.'},
+  {key:'orange', sq:'🟧', c:'#e1721b', bg:'#4e2206', a:'#ffb43c', title:'Buy, Borrow, Flog or Scrap?', q:'Spyker C8', pic:'spyker_orange',
+   o:['Buy','Borrow','Flog','Scrap'], ans:0, note:'Buy it. Because I say it is.'}
+];
+const POST = new URLSearchParams(location.search).has('post');
+if (POST) document.body.classList.add('post');
+const L = 'ABCD', $ = id => document.getElementById(id);
+const img = n => `img/${n}.webp`;
+const STORE = 'ebMagicGridRef';
+let mine = Array(6).fill(null), locked = false;
+
+$('board').innerHTML = ROWS.map((r,ri)=>`
+  <div class="row" id="row${ri}" style="--c:${r.c};--bg:${r.bg};--a:${r.a}">
+    <div class="lab"><i class="sq"></i><div><b>${r.title}</b><br><span>${r.q}</span></div>${r.pic?`<img src="${img(r.pic)}" alt="">`:''}</div>
+    <div class="opts">${r.o.map((o,oi)=> typeof o==='string'
+      ? `<div class="opt ${r.small?'txtsm':''}" id="o${ri}_${oi}" data-r="${ri}" data-o="${oi}"><i class="let">${L[oi]}</i>${o}</div>`
+      : `<div class="opt pic" id="o${ri}_${oi}" data-r="${ri}" data-o="${oi}"><i class="let">${L[oi]}</i><img src="${img(o.pic)}" alt="${r.names[oi]}"></div>`).join('')}</div>
+    <div class="note hide" id="n${ri}"></div>
+  </div>`).join('');
+// in post mode, tidy the labels into one column
+if (POST) document.querySelectorAll('.lab').forEach(l => { const d=l.querySelector('div'); d.outerHTML = d.innerHTML.replace('<br>',''); });
+
+function paint(){
+  ROWS.forEach((r,ri)=> r.o.forEach((o,oi)=> $(`o${ri}_${oi}`).classList.toggle('sel', mine[ri]===oi)));
+  $('letters').innerHTML = ROWS.map((r,ri)=>`<i style="--c:${r.c}">${mine[ri]===null?'':L[mine[ri]]}</i>`).join('');
+  const left = mine.filter(x=>x===null).length;
+  $('lockin').disabled = left>0;
+  $('lockin').textContent = left ? `Pick ${left} more` : `Lock in ${mine.map(x=>L[x]).join('')}`;
+}
+document.querySelectorAll('.opt').forEach(el => el.addEventListener('click', () => {
+  if (locked || POST) return; mine[+el.dataset.r] = +el.dataset.o; paint();
+}));
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+async function reveal(animate){
+  locked = true; document.body.classList.add('locked'); $('codebar').classList.add('hide');
+  try { localStorage.setItem(STORE, JSON.stringify(mine)); } catch(e){}
+  let score = 0;
+  for (let ri=0; ri<6; ri++){
+    const r = ROWS[ri];
+    if (animate){ $('row'+ri).scrollIntoView({behavior:'smooth',block:'center'}); await wait(800); }
+    const ok = mine[ri]===r.ans; if (ok) score++;
+    const eb = $(`o${ri}_${r.ans}`); eb.classList.add('eb'); eb.insertAdjacentHTML('beforeend','<span class="ebt">EB</span>');
+    if (!ok) $(`o${ri}_${mine[ri]}`).classList.add('no');
+    const n = $('n'+ri); n.textContent = (ok?'✓ ':'✗ ') + r.note; n.classList.remove('hide');
+  }
+  $('total').textContent = `${score} OF 6`;
+  $('share').textContent = `EB’s Magic Car · one picture\n${mine.map(x=>L[x]).join('')}\n${ROWS.map((r,ri)=> mine[ri]===r.ans ? r.sq : '⬜').join('')}  ${score}/6`;
+  $('end').classList.remove('hide'); $('end').scrollIntoView({behavior: animate?'smooth':'auto'});
+}
+if (!POST){
+  try { const s = JSON.parse(localStorage.getItem(STORE)||'null'); if (s && s.every(x=>x!==null)) { mine = s; paint(); reveal(false); } } catch(e){}
+  paint();
+  $('lockin').addEventListener('click', () => { if (!mine.includes(null)) reveal(true); });
+  $('again').addEventListener('click', () => { try{localStorage.removeItem(STORE);}catch(e){} location.reload(); });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('share').textContent); $('copy').textContent = 'Copied ✓'; }
+    catch(e){ $('copy').textContent = 'Press and hold the box to copy'; }
+  });
+}
+</script>
+</body>
+</html>
