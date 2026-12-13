@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="EB Games">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>EB's Car Grid</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#060b1a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
@@ -92,7 +93,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
 </head>
 <body>
 <div class="wrap">
-  <header><h1>EB'S <span>CAR GRID</span></h1><a href="/">⚡ More games</a></header>
+  <header><h1>EB'S <span>CAR GRID</span></h1><a href="/reference/">◀ Reference games</a></header>
 
   <!-- START -->
   <section class="start" id="start">
@@ -116,7 +117,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:v
       <div class="acts">
         <button class="big" id="copy">Copy my result</button>
         <a class="ghost more" href="/">⚡ More EB games ▶</a>
-        <button class="ghost hide" id="again">Start the day again (test only)</button>
+        <button class="ghost hide" id="again">Play again (reference copy)</button>
       </div>
     </section>
   </section>
@@ -147,7 +148,7 @@ const PICKS = {
   // "2026-12-14": [2, 8, 12, 13, 20],
 };
 
-const IS_TEST = location.pathname.includes('/test/');
+const IS_TEST = /\/(test|reference)\//.test(location.pathname);
 const $ = id => document.getElementById(id);
 const d0 = new Date();
 const todayKey = d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');

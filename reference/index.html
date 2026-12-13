@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<title>EB's Reference Games</title>
+<meta name="theme-color" content="#060b1a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/900.css">
+<style>
+:root{--night:#060b1a;--electric:#29b6ff;--gold:#ffd23f;--white:#f2f6ff;--muted:#a9bbdf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--white);font:800 19px/1.4 Inter,system-ui,sans-serif;
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(30,107,255,.4),transparent 55%)}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+h1{font:400 clamp(48px,9vw,76px)/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:2px}
+h1 span{color:var(--gold)}
+.intro{color:#dbe6ff;font-size:20px;margin:10px 0 6px;max-width:720px}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.chip{display:inline-block;font:900 16px/1 Inter;padding:8px 12px;border-radius:12px;color:#06101f}
+.developing{background:#3ddc84}.parked{background:var(--gold)}.later{background:var(--electric)}.no{background:#ff6b6b}
+.card{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;background:rgba(255,255,255,.07);
+  border:2px solid rgba(255,255,255,.15);border-radius:22px;padding:18px;margin-bottom:18px}
+@media(max-width:640px){.card{grid-template-columns:1fr}}
+.card img{width:100%;border-radius:14px;display:block}
+.card h2{font:400 44px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1.5px;margin:2px 0 6px}
+.meta{color:var(--muted);font-size:16px;margin-bottom:10px}
+.card h3{font:900 17px/1 Inter;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin:16px 0 6px}
+.card p{color:#e4ecff}
+.card ul{padding-left:22px;color:#e4ecff}
+.card li{margin:4px 0}
+.play{display:inline-block;margin-top:16px;background:linear-gradient(180deg,#ffe066,#ffc21a);color:#1a1200;
+  font:900 22px/1 Inter;padding:16px 26px;border-radius:30px;text-decoration:none;box-shadow:0 6px 0 #b8860b}
+.note{margin-top:26px;color:var(--muted);font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>EB'S <span>REFERENCE GAMES</span></h1>
+  <p class="intro">Ideas given form. Each one is playable, so it can be judged, developed, parked, binned or come back to later.</p>
+  <div class="key">
+    <span class="chip developing">DEVELOPING</span>
+    <span class="chip parked">PARKED</span>
+    <span class="chip later">COME BACK LATER</span>
+    <span class="chip no">NICE IDEA BUT NO</span>
+  </div>
+
+  <div id="list"></div>
+
+  <p class="note">Private area. Not linked from the site and hidden from Google, but anyone with the address can open it.</p>
+</div>
+
+<script>
+/* ============================================================
+   THE REFERENCE GAMES — one block each, newest first.
+   status: developing / parked / later / no
+   ============================================================ */
+const GAMES = [
+  {
+    name: "EB's Car Grid",
+    folder: "car-grid",
+    picture: "car-grid/img/hero.webp",
+    added: "13 Dec 2026",
+    status: "parked",
+    idea: "20 classics in 5 rows of 4. Pick 1 from each row and match EB's 5 hidden picks. One go a day, reveal row by row, share the ticks.",
+    verdict: "Playable, but play-once and ho-hum as a web page. Probably one of the few better as a static X post, which is how it started (and worked).",
+    formats: [
+      "Static X post (the original): one grid picture, people reply with 5 numbers, EB reveals later.",
+      "More grids: Grid 2, 3, 4… by decade, by country, by colour.",
+      "Swap the subject: Tube stations, Norfolk pubs, F1 helmets, album covers.",
+      "Match the crowd, not EB: score for picking the most popular car in each row.",
+      "One row a day: Monday row 1 … Friday row 5, a week-long run.",
+      "X Live: EB reveals his picks row by row while people play along."
+    ]
+  }
+];
+const LABEL = {developing:"DEVELOPING", parked:"PARKED", later:"COME BACK LATER", no:"NICE IDEA BUT NO"};
+document.getElementById('list').innerHTML = GAMES.map(g => `
+  <div class="card">
+    <a href="${g.folder}/"><img src="${g.picture}" alt="${g.name}"></a>
+    <div>
+      <span class="chip ${g.status}">${LABEL[g.status]}</span>
+      <h2>${g.name}</h2>
+      <div class="meta">Added ${g.added}</div>
+      <p>${g.idea}</p>
+      <h3>EB's verdict</h3>
+      <p>${g.verdict}</p>
+      <h3>Other formats it could take</h3>
+      <ul>${g.formats.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <a class="play" href="${g.folder}/">PLAY IT ▶</a>
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>
