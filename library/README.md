@@ -158,7 +158,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - mgb_blue.png (MG MGB Roadster, aerial removed) + all 12 house colours
 - roverp5b_blue.png (Rover P5B, aerial removed) + all 12 house colours
 - streetwise_blue.png (Rover Streetwise, aerial removed) + all 12 house colours
-- imp_blue.png (Hillman Imp) + all 12 house colours
+- stiletto_blue.png (Sunbeam Stiletto Coupe) + all 12 house colours
 - fiestaxr2_blue.png (Ford Fiesta XR2 (Mk1)) + all 12 house colours
 - fiestaxr2mk2_blue.png (Ford Fiesta XR2 (Mk2)) + all 12 house colours
 
