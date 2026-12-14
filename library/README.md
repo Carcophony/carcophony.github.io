@@ -171,6 +171,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - 205gti_blue.png (Peugeot 205 GTi) + all 12 house colours
 - rcz_blue.png (Peugeot RCZ) + all 12 house colours
 - cullinan_blue.png (Rolls-Royce Cullinan) + all 12 house colours
+- citroends_blue.png (Citroen DS) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
