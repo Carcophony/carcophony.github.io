@@ -73,6 +73,10 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(180deg,#ffe066,#ffc21a);color:#1a1200;font:900 26px/1 Inter,sans-serif;letter-spacing:.5px;
   box-shadow:0 8px 0 #b8860b,0 14px 30px rgba(0,0,0,.4);transition:transform .1s,box-shadow .1s}
 .big:active{transform:translateY(6px);box-shadow:0 2px 0 #b8860b,0 6px 14px rgba(0,0,0,.4)}
+.playrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nowround{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border-radius:14px;background:var(--red);color:#fff;
+  font:400 30px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:1.5px;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(0,0,0,.45);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-4deg) scale(1.07)}}
 .feature .car{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6));animation:bob 3s ease-in-out infinite}
 
 /* ---------- Daily Blues (bigger text for this page) ---------- */
@@ -151,6 +155,7 @@ footer a{color:var(--electric)}
   .feature .car{order:-1;max-width:330px;margin-bottom:-6px}
   .squares{justify-content:center}
   .big{width:100%}
+  .playrow{flex-direction:column-reverse;gap:10px}
   .xbtn{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -182,7 +187,7 @@ footer a{color:var(--electric)}
       <h3>EB's Magic Car</h3>
       <p>Six rounds. Six colours. One finger.<br>Can you think like EB?</p>
       <div class="squares"><i style="background:#1e6bff"></i><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--purple)"></i><i style="background:var(--orange)"></i></div>
-      <span class="big">PLAY NOW ▶</span>
+      <div class="playrow"><span class="big">PLAY NOW ▶</span><span class="nowround" id="nowround" hidden></span></div>
     </div>
     <img class="car" src="/magic-car/img/eb_blue.webp" alt="EB's blue car">
   </a>
@@ -287,6 +292,8 @@ const ROUND_LIST = [
 ];
 (function(){
   const now = Date.now(), started = ROUND_LIST.filter(r => Date.parse(r.start) <= now);
+  const cur = started[started.length-1];
+  if (cur) { const b = document.getElementById('nowround'); b.textContent = `NEW · ROUND ${cur.n}`; b.hidden = false; }
   const past = started.slice(0, -1).reverse();          // everything except the current round, newest first
   if (!past.length) return;
   document.getElementById('past-wrap').hidden = false;
