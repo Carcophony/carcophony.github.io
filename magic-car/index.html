@@ -169,6 +169,7 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
 #pic .pls i{width:46px;height:54px;border-radius:10px;display:grid;place-items:center;font:900 30px Inter,sans-serif;font-style:normal;background:rgba(255,255,255,.1);border:3px solid var(--c)}
 #pic .pend{text-align:center;margin-top:18px}
 #pic .pend h2{font:700 clamp(44px,12vw,66px)/1 Fredoka,sans-serif;color:#ffd228;margin:0 0 6px}
+#pic .pshare{width:100%;min-height:70px;margin-bottom:10px;font-size:24px}
 #pic .xbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;border-radius:18px;background:#fff;color:#000;font:900 22px Inter,sans-serif;text-decoration:none;margin-bottom:10px}
 </style>
 <section id="pic" class="hide">
@@ -181,8 +182,9 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
     <h2 id="ptotal"></h2>
     <p class="sub" id="pverdict" style="font-size:20px;color:var(--soft);margin:0 0 14px"></p>
     <div class="share" id="pshare"></div>
+    <button class="big pshare" id="pshareb" type="button">📤 Share my score</button>
     <a class="xbtn" id="pxpost" target="_blank" rel="noopener">𝕏 Post my score to EB</a>
-    <div class="act" style="margin-top:0"><button class="big" id="pcopy" type="button">Copy result</button><button class="ghost" id="pagain" type="button">Play again</button></div>
+    <div class="act" style="margin-top:0"><button class="ghost" id="pcopy" type="button">Copy result</button><button class="ghost" id="pagain" type="button">Play again</button></div>
     <a class="more" href="/">⚡ More EB games ▶</a>
     <a class="pastlink" href="/#past">📜 Missed one? Play past rounds</a>
   </div>
@@ -516,6 +518,17 @@ if (ROUND.style === 'picture') {
   };
   $('plock').addEventListener('click', () => { if (!mine.includes(null)) { COUNT(CK + '-played'); preveal(true); } });
   $('pxpost').addEventListener('click', () => COUNT(CK + '-xpost'));
+  $('pshareb').addEventListener('click', async e => {
+    const b = e.currentTarget, link = 'https://only9built.com/magic-car/';
+    const text = $('pshare').textContent + '\nCan you beat me? Play EB’s Magic Car:';
+    COUNT(CK + '-share');
+    try {
+      if (navigator.share) { await navigator.share({title: 'EB’s Magic Car', text, url: link}); return; }
+    } catch (err) { if (err && err.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text + ' ' + link); b.textContent = 'Copied ✓ Paste it anywhere'; }
+    catch { b.textContent = 'Press and hold the box to copy'; }
+    setTimeout(() => b.textContent = '📤 Share my score', 3000);
+  });
   $('pagain').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch(e) {} location.reload(); });
   $('pcopy').addEventListener('click', async e => {
     const b = e.currentTarget;
