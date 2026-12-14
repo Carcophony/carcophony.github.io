@@ -152,6 +152,12 @@ Car grids live in library/car-grid-cars (one folder per grid; grid-01 is the siz
 Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be checked by EB). 911targa, citroensm, w116 and ferrari400 blues were supplied by EB (14 Dec 2026); the other 16 blues are still recoloured from the original paint.
 - purosangue.png
 - purosangue_blue.png
+- scimitar_blue.png (Reliant Scimitar GTE, aerial removed) + all 12 house colours
+- chevette_blue.png (Vauxhall Chevette, aerial removed) + all 12 house colours
+- metrotickford_blue.png (Metro Tickford, aerial removed) + all 12 house colours
+- mgb_blue.png (MG MGB Roadster, aerial removed) + all 12 house colours
+- roverp5b_blue.png (Rover P5B, aerial removed) + all 12 house colours
+- streetwise_blue.png (Rover Streetwise, aerial removed) + all 12 house colours
 
 ## ON HOLD - do not use in any game yet (13 Dec 2026)
 The 20 Car Grid 1 cars are on hold until EB has checked their colour versions one by one (some lighter colours show grey shadowing).
