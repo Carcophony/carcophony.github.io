@@ -159,6 +159,8 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - roverp5b_blue.png (Rover P5B, aerial removed) + all 12 house colours
 - streetwise_blue.png (Rover Streetwise, aerial removed) + all 12 house colours
 
+SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
+
 ## ON HOLD - do not use in any game yet (13 Dec 2026)
 The 20 Car Grid 1 cars are on hold until EB has checked their colour versions one by one (some lighter colours show grey shadowing).
 Do NOT add them to Reveal, Magic Car, Paint Shop, daily games or any random picker until EB says they are fixed:
