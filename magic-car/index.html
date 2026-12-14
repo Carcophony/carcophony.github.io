@@ -290,7 +290,9 @@ const IS_PAST = !_prev && ROUND.n !== LATEST.n;
 const R = ROUND.R;
 
 /* ---------- visitor counts (numbers only, no personal data) — read them at /reference/stats/ ---------- */
-const COUNT = k => { if (_prev) return; try { fetch('https://abacus.jasoncameron.dev/hit/only9built/' + k, {mode:'cors', keepalive:true}).catch(() => {}); } catch(e) {} };
+const COUNT = k => { if (_prev) return; const hit = key => { try { fetch('https://abacus.jasoncameron.dev/hit/only9built/' + key, {mode:'cors', keepalive:true}).catch(() => {}); } catch(e) {} };
+  hit(k); let yt = false; try { yt = sessionStorage.getItem('ebFrom') === 'yt' || /[?&]yt\b/.test(location.search); } catch(e) {}
+  if (yt && /-played$/.test(k)) hit(k + '-yt'); };
 const CK = 'magiccar-r' + ROUND.n;
 COUNT(CK + '-open');
 const ANG = [315, 45, 225, 135];
