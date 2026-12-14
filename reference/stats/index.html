@@ -21,6 +21,7 @@ button{width:100%;min-height:60px;border:0;border-radius:18px;background:#29b6ff
 <div class="wrap">
   <h1>EB's Counts</h1>
   <p>Running totals since counting started (13 Dec 2026). Numbers only: nobody's name or details are recorded. "Opened" counts every visit, including repeat visits and your own.</p>
+  <p id="note" style="color:#ffd23f;margin:0 0 12px"></p>
   <div id="list"></div>
   <button id="refresh">Refresh</button>
 </div>
@@ -34,13 +35,30 @@ const GROUPS = [
   {title:"Magic Car · Round 1", rows:[["Opened","magiccar-r1-open"],["Played","magiccar-r1-played"]]}
 ];
 async function get(k){
-  try { const r = await fetch('https://abacus.jasoncameron.dev/get/only9built/' + k); const j = await r.json(); return typeof j.value === 'number' ? j.value : 0; }
-  catch(e){ return '?'; }
+  for (let t = 0; t < 3; t++) {
+    try {
+      const r = await fetch('https://abacus.jasoncameron.dev/get/only9built/' + k, {cache:'no-store'});
+      if (r.status === 404) return 0;                       // nobody has done this yet
+      if (r.ok) { const j = await r.json(); if (typeof j.value === 'number') return j.value; }
+    } catch(e) {}
+    await new Promise(ok => setTimeout(ok, 1200 * (t + 1)));   // wait a moment and try again
+  }
+  return null;
 }
+let busy = false;
 async function load(){
-  const list = document.getElementById('list');
+  if (busy) return; busy = true;
+  const list = document.getElementById('list'), note = document.getElementById('note');
+  note.textContent = 'Fetching the numbers…';
   list.innerHTML = GROUPS.map((g,gi) => `<div class="card"><h2>${g.title}</h2>${g.rows.map((r,ri)=>`<div class="row"><span>${r[0]}</span><b id="v${gi}_${ri}">…</b></div>`).join('')}</div>`).join('');
-  GROUPS.forEach((g,gi) => g.rows.forEach(async (r,ri) => { document.getElementById(`v${gi}_${ri}`).textContent = await get(r[1]); }));
+  let failed = 0;
+  for (let gi = 0; gi < GROUPS.length; gi++) for (let ri = 0; ri < GROUPS[gi].rows.length; ri++) {
+    const v = await get(GROUPS[gi].rows[ri][1]);
+    document.getElementById(`v${gi}_${ri}`).textContent = v === null ? '?' : v;
+    if (v === null) failed++;
+  }
+  note.textContent = failed ? 'The counting service isn’t answering right now (shown as ?). The counts are safe: try Refresh in a few minutes.' : 'Up to date as of ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) + '.';
+  busy = false;
 }
 document.getElementById('refresh').addEventListener('click', load);
 load();
