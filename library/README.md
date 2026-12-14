@@ -145,6 +145,7 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - 930turbo.png
 - 512bb.png
 - countachlp400.png
+- lagonda_blue.png (Aston Martin Lagonda, EB's picture with the aerial removed; lagonda_raw.png is the original) + all 12 house colours
 
 Car grids live in library/car-grid-cars (one folder per grid; grid-01 is the size reference set).
 
