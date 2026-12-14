@@ -165,6 +165,12 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - etyperoadster_blue.png (Jaguar E-Type Series 1 Roadster) + all 12 house colours
 - etypev12_blue.png (Jaguar E-Type Series 3 V12) + all 12 house colours
 - styper_blue.png (Jaguar S-Type R) + all 12 house colours
+- mr2_blue.png (Toyota MR2 (Mk2)) + all 12 house colours
+- twingo_blue.png (Renault Twingo) + all 12 house colours
+- visagti_blue.png (Citroen Visa GTi) + all 12 house colours
+- 205gti_blue.png (Peugeot 205 GTi) + all 12 house colours
+- rcz_blue.png (Peugeot RCZ) + all 12 house colours
+- cullinan_blue.png (Rolls-Royce Cullinan) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
