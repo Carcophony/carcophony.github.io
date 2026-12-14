@@ -35,7 +35,7 @@
 <header><div class="w">
   <h1>Where we're up to</h1>
   <p>EB's notebook for every chat. Hidden page — not linked anywhere.</p>
-  <p class="updated">Last updated: Monday 14 December 2026, 19:15</p>
+  <p class="updated">Last updated: Tuesday 15 December 2026, 00:15 (EB Racing)</p>
 </div></header>
 <main>
 
@@ -149,6 +149,42 @@
 </section>
 
 <section>
+  <h2>EB Racing</h2>
+  <p>Live (old look, unlisted): <a href="https://only9built.com/play/eb-racing/">only9built.com/play/eb-racing</a> · <b>New simple version to try:</b> <a href="https://only9built.com/test/eb-racing/">only9built.com/test/eb-racing</a> <span class="tag wait">WAITING FOR EB'S OK</span></p>
+  <h3>Decided 14 Dec (EB Racing chat)</h3>
+  <ul>
+    <li>A low-key start: goes in the Classics / Daily Blues as another reason to drop by daily, like Battleships or CarJong. Keep it simple, see if folks get attached, build from there.</li>
+    <li>House colour: <b>teal</b> (unless EB hates it).</li>
+    <li>Scores stay in the <b>Supabase</b> project “eb-games” (already working). It will grow into the site-wide scorebook later.</li>
+    <li><b>Driving licence binned for now.</b> Straight to practice; a name (X handle) is only asked for at the first qualifying run.</li>
+    <li>Kept exactly as they were: the daily circuits (5–7 decisions a lap), the car feel, the corner ratings (Perfect, Too Cautious and so on), past circuits with ◀ in practice.</li>
+    <li>Board: today only — top 3, the player's own place, and EB in <b>blue</b> (handle only9built). EB's ghost car is blue with his bolt; the leader's ghost is gold; your own best is white. Player's car is teal.</li>
+    <li>End screen like Magic Car: Share my score first, then 𝕏, then Copy. Share line shows the time, place and one coloured square per corner of the best lap (🟪 perfect 🟩 good 🟨 edge 🟧 saved ⬜ too cautious 🟥 off).</li>
+    <li>Counters: racing-open, racing-open-yt, racing-practice, racing-played, racing-share, racing-xpost (the test copy counts as racingtest-…). On the stats page.</li>
+    <li>Daily Blues tile: id “racing”, shows today's time once qualified. To be added to dailies.js only at go-live.</li>
+  </ul>
+  <h3>To do before go-live</h3>
+  <ul>
+    <li>EB runs the small SQL add-on <i>eb-racing-add-eb-ghost.sql</i> in Supabase (adds the function that fetches EB's ghost; changes no times).</li>
+    <li>EB tries the test copy on phone and Mac and says OK. Then: copy test/eb-racing over play/eb-racing, add the Daily Blues line, update this page.</li>
+  </ul>
+  <h3>Parked — discussed, not dropped (come back to any of these)</h3>
+  <ul>
+    <li><b>Driving licence</b>: three tests on the training circuit (complete a lap; take the circled slowest corner; earn an edge/saved rating). Code is still in the old live version.</li>
+    <li><b>Training circuit</b> button (the licence circuit, for warming up).</li>
+    <li><b>Weekly championship</b> table with F1 points (25-18-15-12-10-8-6-4-2-1, then 1 for any time; ties on wins then best finish). The database already calculates it (racing_weekly).</li>
+    <li><b>Daily winner certificate</b> (announced next day) and a weekly champion.</li>
+    <li><b>Christmas Cup campaign</b> (shelved 14 Dec): 8-frame launch animations (box under the tree, one button, hold/lift, too hot/OFF, new every midnight, one shot, your name on the board, the Cup), daily “Round” posts replaying the winner's ghost lap, Beat the Blue Cap with 🧢 rewards, a share card, founders' weekend, a typeable address on the end frame.</li>
+    <li><b>Bigger camera view</b> (test/eb-racing-cam).</li>
+    <li><b>EB's own overhead car artwork</b> in the 12 colours (ask once the feel is locked; cars are drawn in code for now).</li>
+    <li>Variations: clean-streak (most laps without going off), distance in X minutes, different surfaces (tarmac, gravel, wet).</li>
+    <li><b>Before any real prizes</b>: handle checks (impersonation), tighter anti-cheat, and serving each day's circuit from the database at midnight (today a coder could work out tomorrow's circuit from the game file).</li>
+    <li><b>Live race nights</b> (only if popular): Supabase Realtime, 2–6 players racing live on their own phones, lobby with race code, EB's private Race Control page, X Live as the TV coverage, heats then a final, grid from the qualifying tables. Exhibition James May v Damon Hill — ask privately first, never name or tag without a yes.</li>
+    <li>EB's private preview of any future day: the claude.ai artifact “EB Racing · Private Preview”.</li>
+  </ul>
+</section>
+
+<section>
   <h2>Site plan (EB's outline, 14 Dec) — nothing built yet</h2>
   <p>No deadline. Watchword: <b>QUALITY</b> — everything must work, be easy to understand, scale, and have difficulty levels we can set. “Come for Magic Car, stay all day.”</p>
   <p>EB Racing brief for the EB Racing chat: <a href="https://only9built.com/notes/eb-racing-brief/">only9built.com/notes/eb-racing-brief</a></p>
@@ -182,6 +218,7 @@
   <h2>Waiting on EB</h2>
   <ul>
     <li>Post the Round 3 Short on YouTube (15 Dec).</li>
+    <li>EB Racing: run the ghost add-on SQL, try <a href="https://only9built.com/test/eb-racing/">the test copy</a>, then OK go-live.</li>
     <li>A verdict on Lottery Grid.</li>
     <li>Round 5 questions (daily rounds from now on).</li>
     <li>Compendium of old game threads from past chats — EB to say when (he wants to review forgotten elements).</li>
