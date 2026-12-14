@@ -17,12 +17,10 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - capri_daytona.png
 - db7_blue.png
 - db7_red.png
-- etype.png
 - enzo_blue.png
 - enzo_black.png
 - enzo_green.png
 - enzo_red.png
-- etype_orange.png
 - f50_blue.png
 - f50_red.png
 - f1.png
@@ -78,7 +76,6 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - laferrari_housered.png
 - laferrari_houseyellow.png
 - camargue_housebrown.png
-- etype_housepink.png
 - f1_housepurple.png
 - sagaris_houselime.png
 - 959_housered.png
@@ -167,7 +164,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - m3e30_blue.png (BMW M3 (E30)) + all 12 house colours
 - etyperoadster_blue.png (Jaguar E-Type Series 1 Roadster) + all 12 house colours
 - etypev12_blue.png (Jaguar E-Type Series 3 V12) + all 12 house colours
-- stype_blue.png (Jaguar S-Type) + all 12 house colours
+- styper_blue.png (Jaguar S-Type R) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
