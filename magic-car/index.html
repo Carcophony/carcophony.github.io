@@ -529,6 +529,8 @@ if (ROUND.style === 'picture') {
     catch { b.textContent = 'Press and hold the box to copy'; }
     setTimeout(() => b.textContent = '📤 Share my score', 3000);
   });
+  // one honest go on the live round; replays only on past rounds (and in EB's preview)
+  if (!IS_PAST && !_prev) $('pagain').classList.add('hide');
   $('pagain').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch(e) {} location.reload(); });
   $('pcopy').addEventListener('click', async e => {
     const b = e.currentTarget;
