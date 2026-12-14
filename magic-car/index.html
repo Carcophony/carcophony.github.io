@@ -124,6 +124,8 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
 .more{display:flex;align-items:center;justify-content:center;min-height:66px;margin-top:12px;border-radius:18px;background:#29b6ff;color:#04122e;font:900 20px Inter,sans-serif;text-decoration:none}
 .rlabel{font:900 20px Inter,sans-serif;color:#ffd228;margin:-4px 0 6px}
 .rlabel a{color:#29b6ff}
+.nextround{display:flex;align-items:center;justify-content:center;min-height:70px;margin-top:12px;border-radius:18px;background:#3ddc84;color:#06210f;font:900 24px Inter,sans-serif;text-decoration:none}
+.oxbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border-radius:18px;background:#fff;color:#000;font:900 20px Inter,sans-serif;text-decoration:none;margin-top:12px}
 .pastlink{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:12px;border-radius:18px;border:3px solid rgba(255,255,255,.4);color:#fff;font:900 19px Inter,sans-serif;text-decoration:none}
 .share{font:800 24px/1.4 Inter,sans-serif;background:rgba(0,0,0,.4);border-radius:14px;padding:14px 16px;margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere}
 </style>
@@ -133,6 +135,8 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
   <div class="tally" id="tally"></div>
   <div class="share" id="share"></div>
   <div class="act" style="margin-top:0"><button class="big" id="copy" type="button">Copy result</button><button class="ghost" id="again" type="button">Play again</button></div>
+  <a class="xbtn oxbtn" id="oxpost" target="_blank" rel="noopener">𝕏 Post my score to EB</a>
+  <a class="nextround hide" id="nextr1"></a>
   <a class="more" href="/">⚡ More EB games ▶</a>
   <a class="pastlink" href="/#past">📜 Missed one? Play past rounds</a>
 </section>
@@ -185,6 +189,7 @@ h2.t{font:700 clamp(34px,9.5vw,50px)/1.02 Fredoka,sans-serif;color:var(--acc);ma
     <button class="big pshare" id="pshareb" type="button">📤 Share my score</button>
     <a class="xbtn" id="pxpost" target="_blank" rel="noopener">𝕏 Post my score to EB</a>
     <div class="act" style="margin-top:0"><button class="ghost" id="pcopy" type="button">Copy result</button><button class="ghost" id="pagain" type="button">Play again</button></div>
+    <a class="nextround hide" id="nextr2"></a>
     <a class="more" href="/">⚡ More EB games ▶</a>
     <a class="pastlink" href="/#past">📜 Missed one? Play past rounds</a>
   </div>
@@ -297,6 +302,19 @@ const COUNT = k => { if (_prev) return; const hit = key => { try { fetch('https:
   if (yt && /-played$/.test(k)) hit(k + '-yt'); };
 const CK = 'magiccar-r' + ROUND.n;
 COUNT(CK + '-open');
+
+/* ---------- after a round: the next round to try, and where X scores go ---------- */
+const NEXT = (() => {
+  const prev = _live.find(x => x.n === ROUND.n - 1);
+  if (prev) return {href: '/magic-car/?round=' + prev.n, text: '▶ Now try Round ' + prev.n};
+  if (ROUND.n !== LATEST.n) return {href: '/magic-car/', text: '▶ Back to the latest round'};
+  return null;
+})();
+const fillNext = id => { const a = $(id); if (a && NEXT && !_prev) { a.href = NEXT.href; a.textContent = NEXT.text; a.classList.remove('hide'); } };
+const xHref = txt => {
+  const id = ((ROUND.x || '').match(/(\d{8,})/) || [])[1];
+  return 'https://x.com/intent/tweet?text=' + encodeURIComponent(id ? txt : txt + '\n@only9built') + (id ? '&in_reply_to=' + id : '');
+};
 const ANG = [315, 45, 225, 135];
 const LET = 'ABCD';
 const $ = id => document.getElementById(id);
@@ -451,6 +469,7 @@ function finish() {
     : (scores[i] ? r.sq : '⬛')).join('');
   const d = new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
   $('share').textContent = `EB’s Magic Car · Round ${ROUND.n}${IS_PAST ? '' : ' · ' + d}\n${line}\n${frac(total)}/6`;
+  $('oxpost').href = xHref($('share').textContent); fillNext('nextr1');
 }
 
 $('begin').addEventListener('click', () => { ri = 0; scores = []; startRound(); });
@@ -460,6 +479,7 @@ $('lock').addEventListener('click', () => {
 });
 $('undo').addEventListener('click', () => { if (!locked) { picks = []; paint(); } });
 $('again').addEventListener('click', () => { theme(R[0]); show('start'); });
+$('oxpost').addEventListener('click', () => COUNT(CK + '-xpost'));
 $('copy').addEventListener('click', async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText($('share').textContent); b.textContent = 'Copied ✓'; }
@@ -510,9 +530,9 @@ if (ROUND.style === 'picture') {
     $('pverdict').textContent = score >= 6 ? 'A perfect set. On EB’s wavelength entirely.' : score >= 4 ? 'Very handy. EB approves.' : score >= 2 ? 'Not bad at all.' : 'The Magic Car was not kind today.';
     const txt = `EB’s Magic Car · Round ${ROUND.n}\n${R.map((r,ri) => mine[ri] === r.ans ? r.sq : '⬛').join('')}\n${score}/6`;
     $('pshare').textContent = txt;
-    const id = ((ROUND.x || '').match(/(\d{8,})/) || [])[1];
-    $('pxpost').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(txt) + (id && !IS_PAST ? '&in_reply_to=' + id : '');
-    $('pxpost').textContent = id && !IS_PAST ? '𝕏 Post my score to EB' : '𝕏 Post my score';
+    $('pxpost').href = xHref(txt);
+    $('pxpost').textContent = '𝕏 Post my score to EB';
+    fillNext('nextr2');
     $('pend').classList.remove('hide');
     if (animate) $('pend').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
   };
