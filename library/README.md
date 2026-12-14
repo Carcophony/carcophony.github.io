@@ -148,7 +148,7 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 
 Car grids live in library/car-grid-cars (one folder per grid; grid-01 is the size reference set).
 
-Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be checked by EB). Blue for 911targa, citroensm and w116 was tinted from the original paint; ferrari400_blue was supplied by EB.
+Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be checked by EB). 911targa, citroensm, w116 and ferrari400 blues were supplied by EB (14 Dec 2026); the other 16 blues are still recoloured from the original paint.
 
 ## ON HOLD - do not use in any game yet (13 Dec 2026)
 The 20 Car Grid 1 cars are on hold until EB has checked their colour versions one by one (some lighter colours show grey shadowing).
