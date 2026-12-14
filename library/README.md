@@ -153,8 +153,8 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - purosangue.png
 - purosangue_blue.png
 - scimitar_blue.png (Reliant Scimitar GTE, aerial removed) + all 12 house colours
-- chevette_blue.png (Vauxhall Chevette, aerial removed) + all 12 house colours
-- metrotickford_blue.png (Metro Tickford, aerial removed) + all 12 house colours
+- firenza_blue.png (Vauxhall Firenza HP "Droop Snoot", aerial removed) + all 12 house colours; firenza_silverstarfire.png = its only factory colour, Silver Starfire
+- frazertickford_blue.png (Frazer Tickford Metro, aerial removed) + all 12 house colours
 - mgb_blue.png (MG MGB Roadster, aerial removed) + all 12 house colours
 - roverp5b_blue.png (Rover P5B, aerial removed) + all 12 house colours
 - streetwise_blue.png (Rover Streetwise, aerial removed) + all 12 house colours
