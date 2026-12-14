@@ -281,7 +281,9 @@ const ROUND_LIST = [
   {n:2, start:"2026-12-12T19:00:00Z", game:"EB's Magic Car", dates:"12–13 Dec", link:"/magic-car/?round=2",
    cars:["2000gt_0","countach_red","lotusomega_black","spyker_orange"]},
   {n:3, start:"2026-12-13T21:00:00Z", game:"EB's Magic Car", dates:"From 13 Dec", link:"/magic-car/?round=3",
-   cars:["r3_dolomite_hidden_t","r3_f1_orange_t","r3_mini_orange_t","r3_arnage_brown_t"]}
+   cars:["r3_dolomite_hidden_t","r3_f1_orange_t","r3_mini_orange_t","r3_arnage_brown_t"]},
+  {n:4, start:"2099-01-01T00:00:00Z", game:"EB's Magic Car", dates:"From 14 Dec", link:"/magic-car/?round=4",
+   cars:["r4_xjs_hidden_t","r4_citroensm_white_t","r4_camargue_teal_t","r4_w116_silver_t"]}
 ];
 (function(){
   const now = Date.now(), started = ROUND_LIST.filter(r => Date.parse(r.start) <= now);
