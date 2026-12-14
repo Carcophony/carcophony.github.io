@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EB Racing · brief</title>
+<style>
+  body{margin:0;background:#f4f6fa;color:#14161c;font:500 19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  header{background:#BC2127;color:#fff;padding:26px 20px 22px}
+  header .w,main{max-width:860px;margin:0 auto}
+  h1{margin:0;font-size:38px;font-weight:900;line-height:1.1}
+  header p{margin:8px 0 0}
+  main{padding:16px 16px 60px}
+  section{background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:18px 22px;margin:16px 0}
+  h2{margin:0 0 10px;font-size:25px;font-weight:900;color:#BC2127}
+  li{margin:6px 0}
+  a{color:#0F63DC;font-weight:700}
+  code{font-size:15px;background:#f0f2f6;padding:1px 5px;border-radius:4px}
+  .box{background:#fff4e6;border-left:6px solid #E1721B;padding:12px 16px;border-radius:8px}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>EB Racing — brief</h1>
+  <p>Written 14 Dec 2026 from the Magic Car chat, for the EB Racing chat. Hidden page.</p>
+</div></header>
+<main>
+
+<section>
+  <h2>Read this first</h2>
+  <ul>
+    <li>Also read <a href="https://only9built.com/notes/">only9built.com/notes</a> — EB's “Where we're up to” page. It has the site plan, house rules and technical notes.</li>
+    <li>The game already exists at <code>play/eb-racing/</code> (camera test version at <code>test/eb-racing-cam/</code>). It works on phone and computer. EB: “some work on the graphic and presentation and we are good to go.”</li>
+    <li>Nothing here is a deadline. EB's watchword is <b>QUALITY</b>: it must work, be easy to understand, and look excellent. No half-finished releases.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What EB decided (14 Dec)</h2>
+  <ul>
+    <li>EB Games (only9built.com) is <b>cars only</b>, and focused: Magic Car (daily main game) + the Classics, plus add-ons that serve them.</li>
+    <li><b>EB Racing goes in the Classics</b> (alongside Battleships, Car Sudoku, CarJong, Snap etc.), because it doesn't fit one of Magic Car's six colour categories.</li>
+    <li>It's a <b>cheap test</b> of racing before investing big time and energy in it.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The format</h2>
+  <ul>
+    <li><b>A new circuit every day.</b></li>
+    <li><b>Practice as much as you like.</b></li>
+    <li>Then <b>qualifying: 4 laps</b> — an out-lap, then the best of 3 timed laps counts.</li>
+    <li>One qualifying go per person per day.</li>
+    <li><b>Name on the board.</b> The player's name is simply their <b>X handle</b> (one name for every game on the site).</li>
+    <li>Scores shared the same way as the other games (Share button first, X button second, like Magic Car's end screen).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Look and brand rules</h2>
+  <ul>
+    <li><b>House style</b>: the comic-book head-on library cars and the 12 house colours (see <code>library/README.md</code>).</li>
+    <li><b>Every game belongs to one house colour.</b> Magic Car uses blue, red, yellow, green, purple and orange for its categories. Free colours: pink, lime, teal, brown, black, white. Ask EB which one EB Racing gets.</li>
+    <li>Common brand feel across the site, but never samey and boring.</li>
+    <li>EB's audience is older: <b>big, heavy, plain text</b>, everything as large and clear as possible.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>The leaderboard (the big piece)</h2>
+  <div class="box">EB Racing is meant to be the <b>first user of the site-wide “scorebook”</b>. Build it so every game can use it later, not as a one-off for racing.</div>
+  <ul>
+    <li>Sketch of the idea (made-up names): <a href="https://only9built.com/reference/scorebook/">only9built.com/reference/scorebook</a></li>
+    <li>One online scorebook. Games write to it automatically when someone finishes. Nobody keeps tables by hand.</li>
+    <li>Every board is worked out fresh from it, so it's never out of date.</li>
+    <li><b>Today's board first</b>: everyone starts at zero each day.</li>
+    <li><b>EB's own time on every board</b> in blue — “EB — beat him!” — so a board never looks empty while numbers are small.</li>
+    <li>Show the top 3, then the player's own position (“9th, 0.4s off 8th”), not a long list.</li>
+    <li>Later, not now: weekly league counting best 4 days, a crown per game, seasons and a Hall of Fame, EB's car awards.</li>
+    <li>Impersonation (typing someone else's handle) doesn't matter to start; before real prizes there'll need to be a simple check.</li>
+    <li>The site is plain GitHub Pages — there is <b>no backend yet</b>. The only online service in use is the Abacus counter (abacus.jasoncameron.dev). A real scorebook needs a proper free online store; talk EB through the options in plain English before choosing.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Practical</h2>
+  <ul>
+    <li>Repo <code>Carcophony/carcophony.github.io</code>. Other chats push to it too: always <code>git pull --ff-only</code> first, and only touch EB Racing files (plus the front page or notes when EB asks).</li>
+    <li>New versions go in <code>test/</code> first; EB tries them; they go live on his OK.</li>
+    <li>Add counters like the other games (Abacus, namespace <code>only9built</code>, e.g. <code>racing-open</code>, <code>racing-played</code>) and add them to <code>reference/stats/</code>.</li>
+    <li>EB can't code. Give him links to try, never code to paste. Hand-hold every step.</li>
+    <li>When done, update the notes page.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
