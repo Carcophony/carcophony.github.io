@@ -158,6 +158,9 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - mgb_blue.png (MG MGB Roadster, aerial removed) + all 12 house colours
 - roverp5b_blue.png (Rover P5B, aerial removed) + all 12 house colours
 - streetwise_blue.png (Rover Streetwise, aerial removed) + all 12 house colours
+- imp_blue.png (Hillman Imp) + all 12 house colours
+- fiestaxr2_blue.png (Ford Fiesta XR2 (Mk1)) + all 12 house colours
+- fiestaxr2mk2_blue.png (Ford Fiesta XR2 (Mk2)) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
