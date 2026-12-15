@@ -53,23 +53,23 @@ dt,dd{margin:0}
 </div>
 <script>
 const CARS=[
- {"mk": "Jaguar", "nm": "XJ-S", "two": 0, "img": "xjs", "w": 794, "h": 573, "p": "#1a5236", "hi": "#37845a", "lo": "#07241a", "ink": "#fff", "f": ["5.3 V12", "285 bhp", "6.9 sec", "153 mph", "£8,900", "115,413"]},
- {"mk": "Mercedes", "nm": "R63", "two": 0, "img": "rclass", "w": 785, "h": 664, "p": "#3a3d44", "hi": "#767b85", "lo": "#0e0f12", "ink": "#fff", "f": ["6.2 V8", "503 bhp", "4.9 sec", "155 mph", "£74,115", "200"]},
- {"mk": "Mercedes", "nm": "SLS", "two": 0, "img": "sls", "w": 951, "h": 576, "p": "#a0a5ac", "hi": "#d8dbdf", "lo": "#676c74", "ink": "#15171b", "f": ["6.2 V8", "563 bhp", "3.8 sec", "197 mph", "£157,500", "Not known"]},
- {"mk": "Rolls-Royce", "nm": "Camargue", "two": 0, "img": "camargue", "w": 1135, "h": 801, "p": "#643d27", "hi": "#a06a48", "lo": "#2b170c", "ink": "#fff", "f": ["6.75 V8", "Adequate", "11.3 sec", "120 mph", "£29,250", "531"]},
- {"mk": "Aston Martin", "nm": "DB7", "two": 0, "img": "db7", "w": 1044, "h": 651, "p": "#98101a", "hi": "#c93a40", "lo": "#4d0509", "ink": "#fff", "f": ["Supercharged 3.2", "335 bhp", "5.7 sec", "165 mph", "£78,500", "7,000"]},
- {"mk": "Ford", "nm": "Sierra Cosworth", "two": 1, "img": "sierra", "w": 1000, "h": 746, "p": "#27376a", "hi": "#5268a6", "lo": "#0d1533", "ink": "#fff", "f": ["2.0 turbo four", "204 bhp", "6.2 sec", "149 mph", "£15,950", "5,545"]},
- {"mk": "Spyker", "nm": "C8", "two": 0, "img": "spyker", "w": 935, "h": 692, "p": "#d95d0c", "hi": "#f88f3e", "lo": "#943a02", "ink": "#fff", "f": ["4.2 V8", "400 bhp", "4.5 sec", "187 mph", "£190,000", "250"]},
- {"mk": "Toyota", "nm": "2000GT", "two": 0, "img": "2000gt", "w": 1013, "h": 692, "p": "#d3d1c9", "hi": "#f7f5ef", "lo": "#a3a198", "ink": "#15171b", "f": ["2.0 straight-six", "150 bhp", "10 sec", "135 mph", "$6,800", "351"]},
- {"mk": "Mini", "nm": "1275 GT", "two": 0, "img": "mini", "w": 731, "h": 622, "p": "#d8581c", "hi": "#f58a4b", "lo": "#8f3308", "ink": "#fff", "f": ["1275cc four", "59 bhp", "14.2 sec", "87 mph", "£834", "110,673"]},
- {"mk": "Frazer Tickford", "nm": "Metro", "two": 0, "img": "frazertickford", "w": 785, "h": 684, "p": "#8f959d", "hi": "#cdd1d6", "lo": "#4b5058", "ink": "#15171b", "f": ["1.3 four", "80 bhp", "11 sec", "100 mph", "£11,600", "26"]},
- {"mk": "Aston Martin", "nm": "Lagonda", "two": 0, "img": "lagonda", "w": 785, "h": 582, "p": "#701728", "hi": "#ab3a4e", "lo": "#330710", "ink": "#fff", "f": ["5.3 V8", "289 bhp", "8.8 sec", "143 mph", "Not known", "645"]},
- {"mk": "Reliant", "nm": "Scimitar GTE", "two": 2, "img": "scimitar", "w": 785, "h": 635, "p": "#587896", "hi": "#8fadc6", "lo": "#2c4259", "ink": "#fff", "f": ["3.0 V6", "138 bhp", "10.7 sec", "120 mph", "£1,759", "4,311"]}];
+ {"mk": "Jaguar", "nm": "XJ-S", "two": 0, "img": "xjs", "v": "83496b02", "w": 794, "h": 573, "p": "#1a5236", "hi": "#37845a", "lo": "#07241a", "ink": "#fff", "f": ["5.3 V12", "285 bhp", "6.9 sec", "153 mph", "£8,900", "115,413"]},
+ {"mk": "Mercedes", "nm": "R63", "two": 0, "img": "rclass", "v": "d3a1ac49", "w": 785, "h": 664, "p": "#3a3d44", "hi": "#767b85", "lo": "#0e0f12", "ink": "#fff", "f": ["6.2 V8", "503 bhp", "4.9 sec", "155 mph", "£74,115", "200"]},
+ {"mk": "Mercedes", "nm": "SLS", "two": 0, "img": "sls", "v": "8621345c", "w": 951, "h": 576, "p": "#a0a5ac", "hi": "#d8dbdf", "lo": "#676c74", "ink": "#15171b", "f": ["6.2 V8", "563 bhp", "3.8 sec", "197 mph", "£157,500", "Not known"]},
+ {"mk": "Rolls-Royce", "nm": "Camargue", "two": 0, "img": "camargue", "v": "3d958f15", "w": 1135, "h": 801, "p": "#643d27", "hi": "#a06a48", "lo": "#2b170c", "ink": "#fff", "f": ["6.75 V8", "Adequate", "11.3 sec", "120 mph", "£29,250", "531"]},
+ {"mk": "Aston Martin", "nm": "DB7", "two": 0, "img": "db7", "v": "ec591319", "w": 1044, "h": 651, "p": "#98101a", "hi": "#c93a40", "lo": "#4d0509", "ink": "#fff", "f": ["Supercharged 3.2", "335 bhp", "5.7 sec", "165 mph", "£78,500", "7,000"]},
+ {"mk": "Ford", "nm": "Sierra Cosworth", "two": 1, "img": "sierra", "v": "7ff8eace", "w": 1000, "h": 746, "p": "#27376a", "hi": "#5268a6", "lo": "#0d1533", "ink": "#fff", "f": ["2.0 turbo four", "204 bhp", "6.2 sec", "149 mph", "£15,950", "5,545"]},
+ {"mk": "Spyker", "nm": "C8", "two": 0, "img": "spyker", "v": "01e1f0ed", "w": 935, "h": 692, "p": "#d95d0c", "hi": "#f88f3e", "lo": "#943a02", "ink": "#fff", "f": ["4.2 V8", "400 bhp", "4.5 sec", "187 mph", "£190,000", "250"]},
+ {"mk": "Toyota", "nm": "2000GT", "two": 0, "img": "2000gt", "v": "66bb313c", "w": 1013, "h": 692, "p": "#d3d1c9", "hi": "#f7f5ef", "lo": "#a3a198", "ink": "#15171b", "f": ["2.0 straight-six", "150 bhp", "10 sec", "135 mph", "$6,800", "351"]},
+ {"mk": "Mini", "nm": "1275 GT", "two": 0, "img": "mini", "v": "61a33505", "w": 731, "h": 622, "p": "#d8581c", "hi": "#f58a4b", "lo": "#8f3308", "ink": "#fff", "f": ["1275cc four", "59 bhp", "14.2 sec", "87 mph", "£834", "110,673"]},
+ {"mk": "Frazer Tickford", "nm": "Metro", "two": 0, "img": "frazertickford", "v": "263ffb18", "w": 785, "h": 684, "p": "#8f959d", "hi": "#cdd1d6", "lo": "#4b5058", "ink": "#15171b", "f": ["1.3 four", "80 bhp", "11 sec", "100 mph", "£11,600", "26"]},
+ {"mk": "Aston Martin", "nm": "Lagonda", "two": 0, "img": "lagonda", "v": "41c6d60a", "w": 785, "h": 582, "p": "#701728", "hi": "#ab3a4e", "lo": "#330710", "ink": "#fff", "f": ["5.3 V8", "289 bhp", "8.8 sec", "143 mph", "Not known", "645"]},
+ {"mk": "Reliant", "nm": "Scimitar GTE", "two": 2, "img": "scimitar", "v": "cde7d867", "w": 785, "h": 635, "p": "#587896", "hi": "#8fadc6", "lo": "#2c4259", "ink": "#fff", "f": ["3.0 V6", "138 bhp", "10.7 sec", "120 mph", "£1,759", "4,311"]}];
 const L=['Engine','Power','0–60','Top speed','Price new','Number built'];
 const pad=n=>String(n).padStart(3,'0');
 const facts=c=>'<dl>'+L.map((l,i)=>`<div><dt>${l}</dt><dd class="${i==0||c.f[i].length>8?'l':''}">${c.f[i]}</dd></div>`).join('')+'</dl>';
 const H=c=>92*c.h/c.w;               /* car height, in hundredths of card width */
-const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp" style="bottom:${bot}cqw">`;
+const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp?v=${c.v}" style="bottom:${bot}cqw">`;
 const name=(n,end,h,o)=>`<span class="nm" data-w="88" data-x="6" data-end="${end}" data-h="${h}" data-o="${o}">${n.toUpperCase()}</span>`;
 const front=c=>{const top=140-9-H(c),n=c.nm.split(' ');return `<i class="gl"></i><div class="mk"><span>${c.mk}</span></div>${c.two==1?name(n[0],top-18,top-35,0)+name(n[1],top,20,1):c.two==2?name(n[0],top-23,17,0)+name(n[1],top,26,1):name(c.nm,top,top-10,1)}<i class="sh" style="bottom:6.5cqw;background:#000a"></i>${img(c,9)}`};
 const back=c=>`<i class="gl"></i><div class="hd"><small>${c.mk}</small>${c.nm}</div>${facts(c)}`;

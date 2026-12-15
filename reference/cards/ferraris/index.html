@@ -53,21 +53,21 @@ dt,dd{margin:0}
 <script>
 const P={mk:'Ferrari',col:'Rosso Corsa',p:'#b90f0c',hi:'#e4372c',lo:'#6f0604',ink:'#fff'};
 const CARS=[
- {nm:'288 GTO',img:'288gto',w:785,h:523,f:['2.9 twin-turbo V8','400 bhp','4.9 sec','189 mph','£73,000','272']},
- {nm:'400',img:'ferrari400',w:802,h:574,f:['4.8 V12','340 bhp','6.7 sec','153 mph','£23,999','502']},
- {nm:'512 BB',img:'512bb',w:785,h:505,f:['4.9 flat-12','360 bhp','5.5 sec','176 mph','£30,000','929']},
- {nm:'812 Superfast',two:1,img:'812',w:1011,h:615,f:['6.5 V12','789 bhp','2.9 sec','211 mph','£253,000','Not known']},
- {nm:'Enzo',img:'enzo',w:948,h:523,f:['6.0 V12','651 bhp','3.6 sec','217 mph','£450,000','400']},
- {nm:'F40',img:'f40',w:947,h:533,f:['2.9 twin-turbo V8','471 bhp','3.8 sec','201 mph','£193,000','1,311']},
- {nm:'F430',img:'f430',w:947,h:571,f:['4.3 V8','483 bhp','4.0 sec','196 mph','£117,500','15,000']},
- {nm:'F50',img:'f50',w:934,h:487,f:['4.7 V12','513 bhp','3.7 sec','202 mph','£342,700','349']},
- {nm:'LaFerrari',img:'laferrari',w:852,h:482,f:['6.3 V12 hybrid','950 bhp','2.9 sec','217 mph','£1 million','499']},
- {nm:'Purosangue',img:'purosangue',w:785,h:593,f:['6.5 V12','715 bhp','3.3 sec','193 mph','£313,120','Not known']}].map(c=>({...P,...c}));
+ {nm:'288 GTO',img:'288gto', v:'8948e5e9',w:785,h:523,f:['2.9 twin-turbo V8','400 bhp','4.9 sec','189 mph','£73,000','272']},
+ {nm:'400',img:'ferrari400', v:'c56b78f2',w:802,h:574,f:['4.8 V12','340 bhp','6.7 sec','153 mph','£23,999','502']},
+ {nm:'512 BB',img:'512bb', v:'974a0764',w:785,h:505,f:['4.9 flat-12','360 bhp','5.5 sec','176 mph','£30,000','929']},
+ {nm:'812 Superfast',two:1,img:'812', v:'cd7cc1e9',w:1011,h:615,f:['6.5 V12','789 bhp','2.9 sec','211 mph','£253,000','Not known']},
+ {nm:'Enzo',img:'enzo', v:'dd5c24ad',w:948,h:523,f:['6.0 V12','651 bhp','3.6 sec','217 mph','£450,000','400']},
+ {nm:'F40',img:'f40', v:'56be600e',w:947,h:533,f:['2.9 twin-turbo V8','471 bhp','3.8 sec','201 mph','£193,000','1,311']},
+ {nm:'F430',img:'f430', v:'9025463b',w:947,h:571,f:['4.3 V8','483 bhp','4.0 sec','196 mph','£117,500','15,000']},
+ {nm:'F50',img:'f50', v:'560d0a0d',w:934,h:487,f:['4.7 V12','513 bhp','3.7 sec','202 mph','£342,700','349']},
+ {nm:'LaFerrari',img:'laferrari', v:'f763f12d',w:852,h:482,f:['6.3 V12 hybrid','950 bhp','2.9 sec','217 mph','£1 million','499']},
+ {nm:'Purosangue',img:'purosangue', v:'7e0eb12c',w:785,h:593,f:['6.5 V12','715 bhp','3.3 sec','193 mph','£313,120','Not known']}].map(c=>({...P,...c}));
 const L=['Engine','Power','0–60','Top speed','Price new','Number built'];
 const pad=n=>String(n).padStart(3,'0');
 const facts=c=>'<dl>'+L.map((l,i)=>`<div><dt>${l}</dt><dd class="${i==0||c.f[i].length>8?'l':''}">${c.f[i]}</dd></div>`).join('')+'</dl>';
 const H=c=>92*c.h/c.w;               /* car height, in hundredths of card width */
-const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp" style="bottom:${bot}cqw">`;
+const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp?v=${c.v}" style="bottom:${bot}cqw">`;
 const name=(n,end,h,o)=>`<span class="nm" data-w="88" data-x="6" data-end="${end}" data-h="${h}" data-o="${o}">${n.toUpperCase()}</span>`;
 const front=c=>{const top=140-9-H(c),n=c.nm.split(' ');return `<i class="gl"></i><div class="mk"><span>${c.mk}</span></div>${c.two?name(n[0],top-16,top-34,0)+name(n[1],top,20,1):name(c.nm,top,top-10,1)}<i class="sh" style="bottom:6.5cqw;background:#000a"></i>${img(c,9)}`};
 const back=c=>`<i class="gl"></i><div class="hd"><small>${c.mk}</small>${c.nm}</div>${facts(c)}`;
