@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Magic Car · automatic plan</title>
+<style>body{margin:0;background:#f4f6fa;color:#14161c;font:500 19px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}header{background:#0F63DC;color:#fff;padding:24px 20px}header div,main{max-width:860px;margin:0 auto}h1{margin:0;font-size:36px;font-weight:900}main{padding:14px 16px 60px}section{background:#fff;border:1px solid #dfe3ea;border-radius:14px;padding:18px 22px;margin:16px 0}h2{margin:0 0 10px;font-size:24px;font-weight:900;color:#0F63DC}li{margin:6px 0}code{font-size:15px;background:#f0f2f6;padding:1px 5px;border-radius:4px}a{color:#0F63DC;font-weight:700}</style></head><body>
+<header><div><h1>Magic Car — running it automatically</h1><p>EB's decision, 15 Dec 2026. Hidden page. Read with <a style="color:#fff" href="https://only9built.com/notes/">only9built.com/notes</a>.</p></div></header>
+<main>
+<section><h2>What EB decided</h2><ul>
+<li>A new round <b>every day</b>. EB is happy to leave the questions to Claude for a week at a time: “Your random is not much different to mine as long as there is logic.” The subjective colours (green, purple, orange) are Claude's call, made with clear logic.</li>
+<li>The one thing that trips it up: <b>repeating the same cars</b>. Every round must use cars not used before (see the list below), until the library runs out.</li>
+<li>Claude makes the six X cards for each round and <b>pings EB an hour before show time</b>. EB loads the cards on X, posts, and sends Claude the post link. Claude connects the link (so scores reply under his post) and does the rest.</li>
+</ul></section>
+<section><h2>How each round is made (checklist)</h2><ul>
+<li>Same six colours and question types as Rounds 3–5: 🟦 What on Earth is it? (silhouette) · 🟥 The Fib · 🟨 By the Numbers · 🟩 Which is best? (EB's favourite) · 🟪 Odd One Out (names under cars) · 🟧 Buy, Borrow, Flog or Scrap.</li>
+<li>Clever, not rivet-counting. Fun facts in the reveal. Check every fact.</li>
+<li>Cars from the library in house colours, every car a different colour, none matching its row background.</li>
+<li>Add the round to <code>ROUNDS</code> in <code>magic-car/index.html</code> with its start time; add it to <code>ROUND_LIST</code> in <code>index.html</code>; <b>add it to the stats page</b> (<code>reference/stats/</code>); add answers to the notes page.</li>
+<li>Test it with <code>?preview=N</code> before it goes live.</li>
+<li>Make the six 1080×1350 cards (template from Rounds 4–5) and the X post text (real sentences, no links, no hashtags).</li>
+</ul></section>
+<section><h2>Cars already used (don't reuse)</h2>
+<p>812 · 911 Targa · 930 Turbo · 959 · Alfa 8C · Arnage · Aston V8 · Boxster · Camargue · Citroën SM · Capri · Dolomite · Enzo · Escort Cosworth · F1 · F430 · Ferrari 400 · Fiat 127 · Fiesta · Firenza · Interceptor · Lagonda · LFA · LM002 · Mercedes SL · Metro Tickford · Mini · Omega · Sagaris · Scimitar · Sierra Cosworth · Streetwise · W116 · XJ-S. (Rounds 1–2 may have used others: check them too.) Update this list with every round.</p></section>
+<section><h2>Still to settle</h2><ul>
+<li>Daily show time (Round 5 went at 20:00 and lasted well overnight).</li>
+<li>The “ping an hour before” needs a scheduled task (a daily job that prepares the round and alerts EB). Set it up when EB has usage to spare.</li>
+</ul></section>
+</main></body></html>
