@@ -132,7 +132,7 @@ pre.share{white-space:pre-wrap;font:800 17px/1.4 Inter;background:rgba(0,0,0,.35
   <h1>EB Racing</h1>
   <p class="sub">A new circuit every day. One button: hold to go, lift to slow.</p>
   <div class="card">
-    <h3>Today’s circuit <small id="dayName"></small></h3>
+    <h3><span id="cName">Today’s circuit</span> <small id="dayName"></small></h3>
     <canvas class="mini" id="mini"></canvas>
     <div class="legend"><span><i style="background:#ff6b6b"></i>brake</span><span><i style="background:#ffd228"></i>lift</span><span><i style="background:#7dff8a"></i>feather</span></div>
   </div>
@@ -204,6 +204,20 @@ const IS_TEST = location.pathname.indexOf('/test/') >= 0;
 // The licence circuit (parked with the licence test; see the notes page)
 const TRAINING_CP=[[160,520],[330,545],[520,545],[700,540],[840,520],[915,455],[905,375],[835,335],[760,330],[700,300],[690,240],[740,185],[820,150],[860,95],[810,55],[690,55],[560,75],[470,120],[430,190],[380,250],[300,265],[215,236],[178,205],[140,193],[108,207],[92,240],[80,330],[90,430]];
 const CAR = '#0D8E8A';                  // the player's car: EB Racing teal
+// Circuit names: North Norfolk and the Broads, one a day in a shuffled order, no repeats until all have been used
+const PLACES = ['Cromer','Sheringham','Happisburgh','Wroxham','Mundesley','Overstrand','West Runton','East Runton','Blakeney','Cley',
+  'Wells-next-the-Sea','Holt','North Walsham','Aylsham','Stalham','Bacton','Walcott','Sea Palling','Horsey','Hickling',
+  'Weybourne','Salthouse','Stiffkey','Morston','Burnham Market','Holkham','Fakenham','Walsingham','Northrepps','Southrepps',
+  'Trimingham','Sidestrand','Felbrigg','Aldborough','Reepham','Briston','Melton Constable','Letheringsett','Glandford','Kelling',
+  'Beeston Regis','Ludham','Potter Heigham','Horning','Coltishall','Paston','Knapton','Trunch','Gimingham','Erpingham',
+  'Itteringham','Wiveton','Binham','Langham','Hindringham','Thornage','Edgefield','Hunworth','Bodham','Gresham',
+  'Roughton','Antingham','Ridlington','Eccles-on-Sea','Waxham','Wighton','Saxlingham','Baconsthorpe','Matlask','Plumstead'];
+const NAME_START='2026-12-15';             // Cromer on this day, then the shuffled order
+const NAME_ORDER=(()=>{const r=window.EBR.rngFrom('eb-circuit-names');const a=PLACES.slice(1);
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return [PLACES[0]].concat(a)})();
+function circuitName(day){if(day==='training')return 'Training';
+  const n=Math.round((Date.UTC(...day.split('-').map((x,i)=>i===1?x-1:+x))-Date.UTC(...NAME_START.split('-').map((x,i)=>i===1?x-1:+x)))/864e5);
+  return NAME_ORDER[((n%NAME_ORDER.length)+NAME_ORDER.length)%NAME_ORDER.length]}
 const KINDS = {perfect:'🟪',good:'🟩',edge:'🟨',saved:'🟧',slow:'⬜',off:'🟥'};
 
 const E=window.EBR, T=E.T, TW=E.TW;
@@ -255,7 +269,7 @@ const Q={token:null,phase:null,laps:[],kinds:[],sending:Promise.resolve(),failed
 
 function setTrack(cp){const tr=E.buildTrack(cp);TR=tr;CORNERS=E.corners(tr);
   SECTORS=[0,Math.round(TR.LEN/3),Math.round(TR.LEN*2/3)];
-  wb=null;miniPath=null;BOARDS=[];CORNERS.forEach(cn=>{if(cn.type==='feather')return;
+  wb=null;miniPath=null;freeGrid=null;BOARDS=[];CORNERS.forEach(cn=>{if(cn.type==='feather')return;
     const d=Math.min(330,Math.max(60,(T.vmax*T.vmax-cn.v*cn.v)/(2*T.brake)*0.85));
     [1,2,3].forEach(i=>BOARDS.push({s:cn.s-20-d*(1-(i-1)/3),n:4-i,side:-cn.dir}))});
   bg=null}
@@ -288,6 +302,32 @@ function drawStatic(){
   bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');
   g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#2f6b32';g.fillRect(0,0,W,H);
   g.save();toWorld(g);drawTrack(g);g.restore()}
+/* the circuit's name painted on the infield, Daytona style: find the roomiest grass inside the circuit and fit the biggest lettering */
+function inside(x,y){const P=TR.pts;let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];
+  if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+let freeGrid=null; // grass inside the circuit with room to paint, on a 10-unit grid (worked out once per circuit)
+function buildFree(){freeGrid=new Uint8Array(101*63);const m=TW/2+18;
+  const marks=CORNERS.map(cn=>{const q=TR.at(cn.s),nx=-Math.sin(q.a)*cn.dir,ny=Math.cos(q.a)*cn.dir;return [q.x+nx*(TW/2+30),q.y+ny*(TW/2+30)]});
+  for(let gy=0;gy<63;gy++)for(let gx=0;gx<101;gx++){const x=gx*10,y=gy*10;let ok=inside(x,y);
+    if(ok)for(let j=0;j<TR.N;j++){const p=TR.pts[j];if(Math.abs(p[0]-x)<m&&Math.abs(p[1]-y)<m&&Math.hypot(p[0]-x,p[1]-y)<m){ok=false;break}}
+    if(ok&&marks.some(q=>Math.hypot(q[0]-x,q[1]-y)<26))ok=false;freeGrid[gy*101+gx]=ok?1:0}}
+function clear(x,y){const gx=Math.round(x/10),gy=Math.round(y/10);if(gx<0||gx>100||gy<0||gy>62)return false;return freeGrid[gy*101+gx]===1}
+function fits(cx0,cy0,hw,hh){for(let i=0;i<=8;i++)for(let j=0;j<=4;j++){if(!clear(cx0-hw+2*hw*i/8,cy0-hh+2*hh*j/4))return false}return true}
+function paintName(g){
+  if(!freeGrid)buildFree();
+  const name=circuitName(DAY).toUpperCase();if(!name)return null;
+  g.save();g.font="700 100px Fredoka,sans-serif";const w100=g.measureText(name).width;g.restore();
+  let best=null;
+  for(let size=96;size>=26&&!best;size-=6){
+    const tw=w100*size/100/2+8,th=size*0.42+6;const hw=rot?th:tw,hh=rot?tw:th;
+    for(let y=60;y<=560&&!best;y+=20)for(let x=80;x<=920;x+=20){if(fits(x,y,hw,hh)){
+      // nudge towards the middle of the free space
+      let bx=x,by=y;for(let k=0;k<12;k++){if(fits(bx+20,by,hw,hh))bx+=20;else break}bx=(x+bx)/2;
+      best={x:bx,y,size,hw,hh};break}}}
+  if(!best)return null;
+  g.save();g.translate(best.x,best.y);if(rot)g.rotate(Math.PI/2);g.font="700 "+best.size+"px Fredoka,sans-serif";g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='rgba(0,0,0,.18)';g.fillText(name,3,4);g.fillStyle='rgba(255,255,255,.82)';g.fillText(name,0,0);g.restore();
+  return best}
 function drawTrack(g){
   for(let x=-1500;x<2500;x+=60){g.fillStyle=(Math.floor(x/60)%2)?'#346f36':'#2c6530';g.fillRect(x,-1500,30,3600)}
   const pts=TR.pts,N=TR.N;
@@ -314,9 +354,11 @@ function drawTrack(g){
   for(let r=0;r<2;r++)for(let c=-6;c<6;c++){g.fillStyle=(r+c)%2?'#fff':'#111';g.fillRect(-4+r*4,c*TW/12,4,TW/12)}
   g.fillStyle='rgba(0,0,0,.35)';g.fillRect(6,-TW/2-16,6,TW+32);g.fillStyle=CAR;g.fillRect(2,-TW/2-18,6,TW+36);g.restore();
   [1,2].forEach(n=>{const q=TR.at(SECTORS[n]);g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle='rgba(255,210,40,.9)';g.fillRect(-1,-TW/2-8,2,6);g.fillRect(-1,TW/2+2,2,6);g.restore()});
+  const nm=paintName(g);
   const seed=TR.LEN;const rnd=i=>{const x=Math.sin(i*99.13+seed)*43758.5;return x-Math.floor(x)};
   for(let i=0;i<90;i++){const x=rnd(i)*1000,y=rnd(i+300)*620;let near=false;for(let j=0;j<N;j+=6){if(Math.hypot(pts[j][0]-x,pts[j][1]-y)<TW+34){near=true;break}}if(near)continue;
     if(CORNERS.some(cn=>Math.hypot(cn.x-x,cn.y-y)<70))continue;
+    if(nm&&Math.abs(x-nm.x)<nm.hw+14&&Math.abs(y-nm.y)<nm.hh+14)continue;
     g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.arc(x+4,y+4,9,0,7);g.fill();g.fillStyle=i%3?'#1f5a27':'#24662c';g.beginPath();g.arc(x,y,9,0,7);g.fill()}
 }
 function drawCar(g,x,y,a,col,alpha,bolt){
@@ -471,10 +513,14 @@ function frame(now){
   if(TR){if(S.off)drawCar(cx,S.off.x,S.off.y,S.off.a,myCol,1,myBolt);
     else{const p=TR.at(S.s);const side=p.k>0?1:-1;const over=Math.max(0,S.ratio-1),wig=S.st.uns>0?Math.sin(now/45)*Math.min(.12,S.st.uns*.4):0;
       drawCar(cx,p.x,p.y,p.a+Math.min(.55,over*2.4)*side+wig,myCol,1,myBolt)}}
-  for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}
+  if(!closeUp)for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}
     cx.globalAlpha=Math.min(1,2*(1.6-age));uprightText(cx,L.x,L.y-age*10,L.txt,"700 "+Math.round(24/zEff())+"px Fredoka,sans-serif",L.col,'rgba(3,35,33,.95)',3/zEff());cx.globalAlpha=1}
   cx.restore();
   if(closeUp&&TR)drawMap(now,lapT,timed);
+  if(closeUp){for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}}
+    const L=labels[labels.length-1];if(L){const age=(now-L.t)/1000;cx.globalAlpha=Math.min(1,2*(1.6-age));
+      cx.font="700 34px Fredoka,sans-serif";cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=6;cx.strokeStyle='rgba(3,35,33,.95)';
+      cx.strokeText(L.txt,W/2,H*0.78-age*12);cx.fillStyle=L.col;cx.fillText(L.txt,W/2,H*0.78-age*12);cx.globalAlpha=1}}
   const r=S.v/T.vmax;cx.fillStyle='rgba(3,35,33,.6)';cx.fillRect(10,H-16,W-20,7);cx.fillStyle=S.sliding?'#ff6b6b':S.st.uns>0?'#ffd228':'#3fe0d4';cx.fillRect(10,H-16,(W-20)*r,7);
   if(!S.running&&lights){const e=now-lights;const n=Math.min(3,Math.floor(e/300)+1);for(let i=0;i<3;i++){cx.fillStyle=i<n?'#ff3b3b':'rgba(255,255,255,.15)';cx.beginPath();cx.arc(W/2-34+i*34,36,12,0,7);cx.fill()}}
   if(!S.running&&!lights){cx.fillStyle='rgba(3,35,33,.75)';const t='Hold the button to start';cx.font="700 26px Fredoka,sans-serif";const w=cx.measureText(t).width+36;cx.fillRect(W/2-w/2,H/2-28,w,56);cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,W/2,H/2)}
@@ -511,7 +557,7 @@ setInterval(()=>{if($('startOv').classList.contains('show')||$('endOv').classLis
 const show=(id,on)=>$(id).classList.toggle('show',on);
 function myQuali(){return store.get('ebQuali:'+TODAY)}
 function renderStart(){
-  $('dayName').textContent=dayLabel(TODAY);
+  $('dayName').textContent='Today · '+dayLabel(TODAY);$('cName').textContent=circuitName(TODAY);
   const q=myQuali();const btns=[];
   btns.push(`<button class="big" data-a="practice">Practise today’s circuit<small>As many laps as you like, with ghost cars</small></button>`);
   if(q&&q.best)btns.push(`<button class="big alt" data-a="result">My result today: ${fmt(q.best)}<small>Share it, and see the board</small></button>`);
@@ -535,7 +581,7 @@ function goDay(d){
   if(d!=='training'){if(!ANY_DAY&&d>TODAY)d=TODAY;if(!ANY_DAY&&d<ARCHIVE_FROM&&TODAY>=ARCHIVE_FROM)d=ARCHIVE_FROM}
   DAY=d;loadDailyTrack();loadGhosts();resetCar();lights=0;
   const tr=d==='training';
-  $('title').textContent=tr?'TRAINING CIRCUIT':d===TODAY?'PRACTICE · TODAY':d<TODAY?'PAST CIRCUIT · '+dayLabel(d):'PREVIEW · '+dayLabel(d);
+  $('title').textContent=tr?'TRAINING CIRCUIT':d===TODAY?circuitName(d).toUpperCase()+' · PRACTICE':circuitName(d).toUpperCase()+' · '+dayLabel(d);
   $('prev').hidden=$('next').hidden=tr;
   $('prev').disabled=!ANY_DAY&&d<=ARCHIVE_FROM;$('next').disabled=!ANY_DAY&&d>=TODAY}
 
@@ -561,7 +607,7 @@ $('qYes').onclick=async()=>{
   Q.token=r.token;Q.phase='out';Q.laps=[];Q.kinds=[];Q.failed=0;
   show('qOv',false);show('startOv',false);
   MODE='quali';DAY=TODAY;loadDailyTrack();loadGhosts();resetCar();
-  $('title').textContent='QUALIFYING · @'+handle;$('lapLbl').textContent='OUT LAP';$('go').classList.add('quali');$('restart').disabled=true;$('prev').hidden=$('next').hidden=true;
+  $('title').textContent=circuitName(TODAY).toUpperCase()+' · QUALIFYING';$('lapLbl').textContent='OUT LAP';$('go').classList.add('quali');$('restart').disabled=true;$('prev').hidden=$('next').hidden=true;
   $('split').innerHTML='<span class="q">OUT LAP: build your speed, the clock starts at the line</span>';
   lights=performance.now();beep(440,.12)};
 function sendLap(ms,ghost){
@@ -593,7 +639,7 @@ async function openResult(){
   let place=me?'P'+me.pos+' of '+rows.length+' today':'';
   if(me&&ebRow&&!isEB(handle))place+=me.pos<ebRow.pos?' · you beat EB! 🧢':' · EB’s ahead of you';
   $('endPlace').textContent=place;
-  const txt='EB Racing · '+dayLabel(TODAY)+'\n⏱ '+fmt(q.best)+(me?' · P'+me.pos+' of '+rows.length:'')+(q.squares?'\n'+q.squares:'');
+  const txt='EB Racing · '+circuitName(TODAY)+' · '+dayLabel(TODAY)+'\n⏱ '+fmt(q.best)+(me?' · P'+me.pos+' of '+rows.length:'')+(q.squares?'\n'+q.squares:'');
   $('shareTxt').textContent=txt;
   $('xBtn').href='https://x.com/intent/tweet?text='+encodeURIComponent(txt+'\n@'+EB_HANDLE);
 }
@@ -637,6 +683,7 @@ addEventListener('beforeunload',e=>{if(MODE==='quali'&&Q.phase&&Q.phase!=='done'
 
 /* ================= START ================= */
 DAY=TODAY;loadDailyTrack();renderStart();loadGhosts();loadBoard();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{bg=null;wb=null;drawMini()});
 COUNT(/[?&]yt\b/.test(location.search)?'open-yt':'open');
 requestAnimationFrame(frame);
 if(window.EB_TEST)window.__eb={S,Q,E,get MODE(){return MODE},get TR(){return TR},get CORNERS(){return CORNERS},get DAY(){return DAY},get TODAY(){return TODAY},get ebGhost(){return ebGhost},get leader(){return leader},startPractice,goDay,openMenu,openResult};
