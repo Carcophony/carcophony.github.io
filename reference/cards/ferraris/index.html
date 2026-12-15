@@ -69,7 +69,7 @@ const facts=c=>'<dl>'+L.map((l,i)=>`<div><dt>${l}</dt><dd class="${i==0||c.f[i].
 const H=c=>92*c.h/c.w;               /* car height, in hundredths of card width */
 const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp" style="bottom:${bot}cqw">`;
 const name=(n,end,h,o)=>`<span class="nm" data-w="88" data-x="6" data-end="${end}" data-h="${h}" data-o="${o}">${n.toUpperCase()}</span>`;
-const front=c=>{const top=140-16-H(c),n=c.nm.split(' ');return `<i class="gl"></i><div class="mk"><span>${c.mk}</span></div>${c.two?name(n[0],top-16,top-34,0)+name(n[1],top,20,1):name(c.nm,top,top-10,1)}<i class="sh" style="bottom:13.5cqw;background:#000a"></i>${img(c,16)}<div class="ft"><span>${c.col}</span></div>`};
+const front=c=>{const top=140-9-H(c),n=c.nm.split(' ');return `<i class="gl"></i><div class="mk"><span>${c.mk}</span></div>${c.two?name(n[0],top-16,top-34,0)+name(n[1],top,20,1):name(c.nm,top,top-10,1)}<i class="sh" style="bottom:6.5cqw;background:#000a"></i>${img(c,9)}`};
 const back=c=>`<i class="gl"></i><div class="hd"><small>${c.mk}</small>${c.nm}</div>${facts(c)}`;
 out.innerHTML=CARS.map(c=>{const v=`--p:${c.p};--hi:${c.hi};--lo:${c.lo};--ink:${c.ink}`;return `<button class="card" aria-label="${c.mk} ${c.nm}. Turn over"><span class="in"><span class="s paint" style="${v}">${front(c)}</span><span class="s paint bk" style="${v}">${back(c)}</span></span></button>`}).join('');
 
