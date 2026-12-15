@@ -176,7 +176,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - evo6_blue.png (Mitsubishi Lancer Evo VI) + all 12 house colours
 - esprits3_blue.png (Lotus Esprit S3 / Turbo) + all 12 house colours
 - hustler_blue.png (Towns Hustler) + all 12 house colours
-- alfa155_blue.png (Alfa Romeo 155) + all 12 house colours
+- alfa75_blue.png (Alfa Romeo 75) + all 12 house colours
 - golfgti2_blue.png (VW Golf GTI (Mk2)) + all 12 house colours
 - hondas800_blue.png (Honda S800) + all 12 house colours
 - alfa164sw_blue.png (Alfa Romeo 164 Sportwagon (prototype)) + all 12 house colours
