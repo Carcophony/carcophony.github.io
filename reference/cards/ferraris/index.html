@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>The Ferraris in Rosso Corsa</title>
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}
+body{background:#d3d7de;color:#16181d;font:500 20px/1.5 Archivo,Arial,sans-serif}
+.wrap{max-width:1760px;margin:0 auto;padding:36px 22px 80px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.02em}
+.wrap>p{max-width:700px;margin-top:14px}
+section{margin-top:64px}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.top div{max-width:740px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:900}
+.turn{font:800 19px Archivo,Arial,sans-serif;padding:14px 22px;border:0;border-radius:10px;background:#0F63DC;color:#fff;cursor:pointer}
+:focus-visible{outline:4px solid #0F63DC;outline-offset:5px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:30px;margin-top:30px}
+@media(max-width:1300px){.row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,400px);justify-content:center;gap:30px}}
+
+/* ---------- the card ---------- */
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;aspect-ratio:5/7;perspective:1400px;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:4px solid #0F63DC;outline-offset:8px;border-radius:16px}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--f,0deg)))}
+.card{position:relative}.card.live .in{transition-duration:.12s}.card.b{--f:180deg}
+.s{position:absolute;inset:0;border-radius:4.2cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1cqw 2cqw #0003,0 5cqw 11cqw #0005}
+.bk{transform:rotateY(180deg)}
+.s>*{position:absolute}
+.car{left:4%;width:92%;display:block}
+.nm{white-space:nowrap;line-height:1;left:0;top:0;transform-origin:0 0}
+.sh{left:7%;width:86%;height:7cqw;border-radius:50%;filter:blur(2cqw)}
+.gl{inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,#fff0 calc(var(--g,38%) - 24%),#fffd var(--g,38%),#fff0 calc(var(--g,38%) + 13%))}
+dl{left:7cqw;right:7cqw}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+dt,dd{margin:0}
+
+/* 1. PAINT */
+.paint{background:radial-gradient(95% 62% at 50% 52%,var(--hi),var(--p) 58%,var(--lo));color:var(--ink);font-family:Archivo}
+.paint .nm{font-weight:900;letter-spacing:-.01em}
+.paint .ft,.paint .mk{left:6.5cqw;right:6.5cqw;display:flex;justify-content:space-between;font-weight:800;font-size:6.4cqw;line-height:1}
+.paint .ft{bottom:5.4cqw}.paint .mk{top:6cqw}
+.paint .hd{left:6.5cqw;top:7cqw;right:6.5cqw;font-weight:900;font-size:9.6cqw;line-height:1.05}
+.paint .hd small{display:block;font-size:5.4cqw;font-weight:700}
+.paint dl{top:31cqw;bottom:4cqw;display:flex;flex-direction:column}.paint dl div{flex:1;align-items:center;border-top:.5cqw solid currentColor}
+.paint dt{font-size:5.2cqw;font-weight:700}.paint dd{font-size:8.6cqw;font-weight:900;line-height:1.1;font-stretch:88%;white-space:nowrap}.paint dd.l{font-size:7.9cqw;font-stretch:78%}
+
+@media(prefers-reduced-motion:reduce){.in{transition:none}}
+</style></head><body><div class="wrap">
+<h1>The Ferraris</h1>
+<p>All ten in the library, in the Paint design and Rosso Corsa. Tap a card to turn it over.</p>
+<p><button class="turn">Turn them all over</button></p>
+<div class="row" id="out"></div>
+<p style="margin-top:44px">Number built: about 15,000 is a common estimate for the F430. There was no figure everyone agrees on for the 812 or the Purosangue, so those say “Not known”.</p>
+</div>
+<script>
+const P={mk:'Ferrari',col:'Rosso Corsa',p:'#b90f0c',hi:'#e4372c',lo:'#6f0604',ink:'#fff'};
+const CARS=[
+ {nm:'288 GTO',img:'288gto',w:785,h:523,f:['2.9 twin-turbo V8','400 bhp','4.9 sec','189 mph','£73,000','272']},
+ {nm:'400',img:'ferrari400',w:802,h:574,f:['4.8 V12','340 bhp','6.7 sec','153 mph','£23,999','502']},
+ {nm:'512 BB',img:'512bb',w:785,h:505,f:['4.9 flat-12','360 bhp','5.5 sec','176 mph','£30,000','929']},
+ {nm:'812 Superfast',two:1,img:'812',w:1011,h:615,f:['6.5 V12','789 bhp','2.9 sec','211 mph','£253,000','Not known']},
+ {nm:'Enzo',img:'enzo',w:948,h:523,f:['6.0 V12','651 bhp','3.6 sec','217 mph','£450,000','400']},
+ {nm:'F40',img:'f40',w:947,h:533,f:['2.9 twin-turbo V8','471 bhp','3.8 sec','201 mph','£193,000','1,311']},
+ {nm:'F430',img:'f430',w:947,h:571,f:['4.3 V8','483 bhp','4.0 sec','196 mph','£117,500','15,000']},
+ {nm:'F50',img:'f50',w:934,h:487,f:['4.7 V12','513 bhp','3.7 sec','202 mph','£342,700','349']},
+ {nm:'LaFerrari',img:'laferrari',w:852,h:482,f:['6.3 V12 hybrid','950 bhp','2.9 sec','217 mph','£1 million','499']},
+ {nm:'Purosangue',img:'purosangue',w:785,h:593,f:['6.5 V12','715 bhp','3.3 sec','193 mph','£313,120','Not known']}].map(c=>({...P,...c}));
+const L=['Engine','Power','0–60','Top speed','Price new','Number built'];
+const pad=n=>String(n).padStart(3,'0');
+const facts=c=>'<dl>'+L.map((l,i)=>`<div><dt>${l}</dt><dd class="${i==0||c.f[i].length>8?'l':''}">${c.f[i]}</dd></div>`).join('')+'</dl>';
+const H=c=>92*c.h/c.w;               /* car height, in hundredths of card width */
+const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp" style="bottom:${bot}cqw">`;
+const name=(n,end,h,o)=>`<span class="nm" data-w="88" data-x="6" data-end="${end}" data-h="${h}" data-o="${o}">${n.toUpperCase()}</span>`;
+const front=c=>{const top=140-16-H(c),n=c.nm.split(' ');return `<i class="gl"></i><div class="mk"><span>${c.mk}</span></div>${c.two?name(n[0],top-16,top-34,0)+name(n[1],top,20,1):name(c.nm,top,top-10,1)}<i class="sh" style="bottom:13.5cqw;background:#000a"></i>${img(c,16)}<div class="ft"><span>${c.col}</span></div>`};
+const back=c=>`<i class="gl"></i><div class="hd"><small>${c.mk}</small>${c.nm}</div>${facts(c)}`;
+out.innerHTML=CARS.map(c=>{const v=`--p:${c.p};--hi:${c.hi};--lo:${c.lo};--ink:${c.ink}`;return `<button class="card" aria-label="${c.mk} ${c.nm}. Turn over"><span class="in"><span class="s paint" style="${v}">${front(c)}</span><span class="s paint bk" style="${v}">${back(c)}</span></span></button>`}).join('');
+
+/* Make each name fill the width it is given, without squashing the letters */
+const cv=document.createElement('canvas').getContext('2d');
+function fit(){document.querySelectorAll('.nm').forEach(e=>{
+  const W=+e.dataset.w,mh=+e.dataset.h,fam=getComputedStyle(e).fontFamily,wide=/Archivo/.test(fam);
+  e.style.fontSize='100px';e.style.fontStretch=wide?'62%':'';e.style.transform='none';
+  cv.font=`${getComputedStyle(e).fontWeight} 100px ${fam}`;const m=cv.measureText('H'),cap=m.actualBoundingBoxAscent,asc=m.fontBoundingBoxAscent,desc=m.fontBoundingBoxDescent;
+  const w=()=>e.offsetWidth; let size=Math.min(mh/cap*100,W/w()*100), st=62;
+  if(wide){let a=62,b=125;for(let k=0;k<9;k++){st=(a+b)/2;e.style.fontStretch=st+'%';(w()*size/100>W)?b=st:a=st}st=a;e.style.fontStretch=st+'%'}
+  const ww=w()*size/100, base=(100-(asc+desc))/2+asc;
+  e.style.fontSize=size+'cqw';
+  e.style.left=(e.dataset.x=='c'?(100-ww)/2:+e.dataset.x+(W-ww)/2)+'cqw';
+  const y=e.dataset.end?+e.dataset.end+(+e.dataset.o?Math.min(8,cap*size/100*.2):0)-cap*size/100:+e.dataset.y;
+  e.style.top=(y-(base-cap)*size/100)+'cqw';
+})}
+document.fonts.load('900 50px Archivo').then(fit,fit);
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.card').forEach(c=>{
+  c.onclick=()=>c.classList.toggle('b');
+  if(calm)return;
+  c.onpointermove=e=>{if(e.pointerType!='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.classList.add('live');c.style.setProperty('--ry',(x-.5)*16+'deg');c.style.setProperty('--rx',(.5-y)*12+'deg');c.style.setProperty('--g',x*100+'%')};
+  c.onpointerleave=()=>{c.classList.remove('live');['--rx','--ry','--g'].forEach(p=>c.style.removeProperty(p))};
+});
+document.querySelector('.turn').onclick=e=>{const k=[...document.querySelectorAll('.card')],on=!k.every(c=>c.classList.contains('b'));k.forEach(c=>c.classList.toggle('b',on));e.target.textContent=on?'Turn them back':'Turn them all over'};
+</script></body></html>
