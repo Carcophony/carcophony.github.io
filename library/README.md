@@ -194,6 +194,10 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - hondabeat_blue.png (Honda Beat) + all 12 house colours
 - transit_blue.png (Ford Transit (Mk1)) + all 12 house colours
 - rs200_blue.png (Ford RS200) + all 12 house colours
+- dawn_blue.png (Rolls-Royce Dawn) + all 12 house colours
+- dinocoupe_blue.png (Fiat Dino Coupe) + all 12 house colours
+- dinospider_blue.png (Fiat Dino Spider) + all 12 house colours
+- stratos_blue.png (Lancia Stratos) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
