@@ -40,8 +40,8 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - lm002.png
 - mc20.png
 - mc20_red.png
-- miura.png
-- miura_raw.jpg
+- miura.png + miura_blue.png (Lamborghini Miura, replaced 15 Dec 2026 with new drawing) + all 12 house colours
+- miura_raw.jpg (original source of the OLD Miura drawing, kept for reference)
 - nsx.png
 - nsx_yellow.png
 - sagaris_black.png
