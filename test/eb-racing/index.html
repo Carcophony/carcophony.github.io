@@ -285,11 +285,16 @@ let viewPref=store.get('ebView'),closeUp=false,Z=1.7,camX=500,camY=310,wb=null,m
 const WS=2.5; // detail of the close-up track picture
 function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;
   closeUp=viewPref?viewPref==='close':Math.min(innerWidth,innerHeight)<600; // phones follow the car; bigger screens see the whole circuit
-  rot=!closeUp&&H>W*1.1;const ew=rot?690:1070,eh=rot?1070:690;scale=Math.min(W/ew,H/eh);
+  rot=false;fitWhole();
   Z=0.675*Math.min(2.3,Math.max(1.4,Math.min(W,H)/230)); // EB's chosen sweet spot (15 Dec): 25% out, then another 10%bg=null;
   $('viewBtn').textContent=closeUp?'🔍 Whole track':'🔍 Close-up'}
 new ResizeObserver(resize).observe(cv);
-function toWorld(g){if(closeUp){g.translate(W/2,H/2);g.scale(Z,Z);g.translate(-camX,-camY);return}g.translate(W/2,H/2);g.scale(scale,scale);if(rot)g.rotate(-Math.PI/2);g.translate(-500,-310)}
+let fitX=500,fitY=310;
+function fitWhole(){if(closeUp||!TR||!W)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;TR.pts.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
+  const m=TW/2+46,bw=x1-x0+2*m,bh=y1-y0+2*m;fitX=(x0+x1)/2;fitY=(y0+y1)/2;
+  const s1=Math.min(W/bw,H/bh),s2=Math.min(W/bh,H/bw);rot=s2>s1*1.05;scale=rot?s2:s1}
+function toWorld(g){if(closeUp){g.translate(W/2,H/2);g.scale(Z,Z);g.translate(-camX,-camY);return}g.translate(W/2,H/2);g.scale(scale,scale);if(rot)g.rotate(-Math.PI/2);g.translate(-fitX,-fitY)}
+const carK=()=>closeUp?1:Math.max(1,Math.min(2.2,0.8/scale)); // on a small whole-track view, draw the cars bigger so they can be seen
 const zEff=()=>closeUp?Z:scale;
 function uprightText(g,x,y,txt,font,fill,stroke,lw){g.save();g.translate(x,y);if(rot)g.rotate(Math.PI/2);g.font=font;g.textAlign='center';g.textBaseline='middle';
   if(stroke){g.lineWidth=lw||3;g.strokeStyle=stroke;g.strokeText(txt,0,0)}g.fillStyle=fill;g.fillText(txt,0,0);g.restore()}
@@ -299,7 +304,7 @@ function drawStatic(){
     if(!wb){wb=document.createElement('canvas');wb.width=1200*WS;wb.height=820*WS;const g=wb.getContext('2d');
       g.scale(WS,WS);g.translate(100,100);g.fillStyle='#2f6b32';g.fillRect(-100,-100,1200,820);drawTrack(g)}
     bg=wb;return}
-  bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');
+  fitWhole();bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');
   g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#2f6b32';g.fillRect(0,0,W,H);
   g.save();toWorld(g);drawTrack(g);g.restore()}
 /* the circuit's name painted on the infield, Daytona style: find the roomiest grass inside the circuit and fit the biggest lettering */
@@ -362,7 +367,7 @@ function drawTrack(g){
     g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.arc(x+4,y+4,9,0,7);g.fill();g.fillStyle=i%3?'#1f5a27':'#24662c';g.beginPath();g.arc(x,y,9,0,7);g.fill()}
 }
 function drawCar(g,x,y,a,col,alpha,bolt){
-  g.save();g.globalAlpha=alpha;g.translate(x,y);g.rotate(a);
+  g.save();g.globalAlpha=alpha;g.translate(x,y);g.rotate(a);{const k=carK();g.scale(k,k)}
   if(alpha>0.9){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(-11,-5,24,13)}
   g.fillStyle='#111';[[-8,-7],[5,-7],[-8,5],[5,5]].forEach(([u,v])=>g.fillRect(u,v,6,2.4));
   g.fillStyle=col;g.beginPath();g.moveTo(13,0);g.quadraticCurveTo(12,-6,4,-6.2);g.lineTo(-10,-6);g.quadraticCurveTo(-13,-5,-13,0);
@@ -512,14 +517,15 @@ function frame(now){
   }
   for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.l-=dt;if(q.l<=0){parts.splice(i,1);continue}q.x+=q.vx*dt;q.y+=q.vy*dt;cx.fillStyle=q.c+q.l+')';cx.beginPath();cx.arc(q.x,q.y,2.2,0,7);cx.fill()}
   const myCol=isEB(handle)?'#0F63DC':CAR,myBolt=isEB(handle);
+  if(TR&&!closeUp){const q=S.off?{x:S.off.x,y:S.off.y}:TR.at(S.s);cx.beginPath();cx.arc(q.x,q.y,20*carK(),0,7);cx.lineWidth=3/scale;cx.strokeStyle='rgba(255,255,255,.85)';cx.stroke()}
   if(TR){if(S.off)drawCar(cx,S.off.x,S.off.y,S.off.a,myCol,1,myBolt);
     else{const p=TR.at(S.s);const side=p.k>0?1:-1;const over=Math.max(0,S.ratio-1),wig=S.st.uns>0?Math.sin(now/45)*Math.min(.12,S.st.uns*.4):0;
       drawCar(cx,p.x,p.y,p.a+Math.min(.55,over*2.4)*side+wig,myCol,1,myBolt)}}
-  if(!closeUp)for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}
+  if(false)for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}
     cx.globalAlpha=Math.min(1,2*(1.6-age));uprightText(cx,L.x,L.y-age*10,L.txt,"700 "+Math.round(24/zEff())+"px Fredoka,sans-serif",L.col,'rgba(3,35,33,.95)',3/zEff());cx.globalAlpha=1}
   cx.restore();
   if(closeUp&&TR)drawMap(now,lapT,timed);
-  if(closeUp){for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}}
+  {for(let i=labels.length-1;i>=0;i--){const L=labels[i],age=(now-L.t)/1000;if(age>1.6){labels.splice(i,1);continue}}
     const L=labels[labels.length-1];if(L){const age=(now-L.t)/1000;cx.globalAlpha=Math.min(1,2*(1.6-age));
       cx.font="700 34px Fredoka,sans-serif";cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=6;cx.strokeStyle='rgba(3,35,33,.95)';
       cx.strokeText(L.txt,W/2,H*0.78-age*12);cx.fillStyle=L.col;cx.fillText(L.txt,W/2,H*0.78-age*12);cx.globalAlpha=1}}
