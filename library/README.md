@@ -173,6 +173,25 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - cullinan_blue.png (Rolls-Royce Cullinan) + all 12 house colours
 - citroends_blue.png (Citroen DS) + all 12 house colours
 - tz3_blue.png (Alfa Romeo TZ3 Stradale) + all 12 house colours
+- evo6_blue.png (Mitsubishi Lancer Evo VI) + all 12 house colours
+- esprits3_blue.png (Lotus Esprit S3 / Turbo) + all 12 house colours
+- hustler_blue.png (Towns Hustler) + all 12 house colours
+- alfa155_blue.png (Alfa Romeo 155) + all 12 house colours
+- golfgti2_blue.png (VW Golf GTI (Mk2)) + all 12 house colours
+- hondas800_blue.png (Honda S800) + all 12 house colours
+- alfa33sw_blue.png (Alfa Romeo 33 Sportwagon) + all 12 house colours
+- volvo850_blue.png (Volvo 850 Estate) + all 12 house colours
+- espritv8_blue.png (Lotus Esprit V8) + all 12 house colours
+- e34touring_blue.png (BMW 5 Series Touring (E34)) + all 12 house colours
+- 288gto_blue.png (Ferrari 288 GTO) + all 12 house colours
+- w124estate_blue.png (Mercedes-Benz W124 Estate) + all 12 house colours
+- thema832_blue.png (Lancia Thema 8.32) + all 12 house colours
+- saab900_blue.png (Saab 900) + all 12 house colours
+- r5gtturbo_blue.png (Renault 5 GT Turbo) + all 12 house colours
+- az1_blue.png (Autozam AZ-1) + all 12 house colours
+- sambar_blue.png (Subaru Sambar 4WD) + all 12 house colours
+- jimny_blue.png (Suzuki Jimny LJ80) + all 12 house colours
+- hondabeat_blue.png (Honda Beat) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
