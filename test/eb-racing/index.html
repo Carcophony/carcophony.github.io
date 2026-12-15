@@ -321,7 +321,7 @@ function treeSpots(c){const {TR}=c,out=[],seed=TR.LEN;const rnd=i=>{const x=Math
 
 /* the circuit picture: track, verge, kerbs, boards, trees and start line, on a transparent background.
    Drawn once per circuit at a resolution good enough for the close-up, then placed by the camera every frame. */
-function paintPicture(c,k){
+function paintPicture(c,k,slim){ // slim: small whole-track view (phones) gets narrower verges
   const b=c.bbox,w=Math.ceil((b.x1-b.x0)*k),h=Math.ceil((b.y1-b.y0)*k);
   const pic=document.createElement('canvas');pic.width=w;pic.height=h;const g=pic.getContext('2d');
   g.scale(k,k);g.translate(-b.x0,-b.y0);
@@ -329,8 +329,9 @@ function paintPicture(c,k){
   const path=()=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
   c.trees.forEach(([x,y,col])=>{g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.arc(x+4,y+4,9,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(x,y,9,0,7);g.fill()});
   g.lineJoin='round';g.lineCap='round';
-  path();g.strokeStyle='#c9b88a';g.lineWidth=TW+34;g.stroke();
-  path();g.strokeStyle='#bfae80';g.lineWidth=TW+30;g.setLineDash([2,5]);g.stroke();g.setLineDash([]);
+  const VERGE=slim?16:34;
+  path();g.strokeStyle='#c9b88a';g.lineWidth=TW+VERGE;g.stroke();
+  path();g.strokeStyle='#bfae80';g.lineWidth=TW+VERGE-4;g.setLineDash([2,5]);g.stroke();g.setLineDash([]);
   for(let i=0;i<N;i++){const kk=Math.abs(TR.curv[i]);if(kk<0.006)continue;const p=pts[i],a=TR.ang[i],side=TR.curv[i]>0?1:-1;
     const nx=-Math.sin(a)*side,ny=Math.cos(a)*side;g.fillStyle=(Math.floor(i/5)%2)?'#e8e8e8':'#d3242f';
     g.save();g.translate(p[0]+nx*(TW/2+3),p[1]+ny*(TW/2+3));g.rotate(a);g.fillRect(-E.STEP,-3,E.STEP*2,6);g.restore()}
@@ -369,8 +370,8 @@ function closeZoom(){return CLOSE_ZOOM*Math.min(2.3,Math.max(1.4,Math.min(W,H)/2
 function ensurePicture(){ // a picture for the current view, at the detail that view needs (device pixels per world unit)
   const b=C.bbox,cap=Math.sqrt(9e6/((b.x1-b.x0)*(b.y1-b.y0)));
   const k=Math.min(cap,3.2,Math.max(0.5,(closeUp?closeZoom():wholeFit().z)*DPR));
-  const key=closeUp?'pc':'pw';C.pics=C.pics||{};
-  const have=C.pics[key];if(!have||Math.abs(have.k-k)>k*0.15)C.pics[key]={k,pic:paintPicture(C,k)};
+  const slim=!closeUp&&wholeFit().z<0.7,key=closeUp?'pc':slim?'pws':'pw';C.pics=C.pics||{};
+  const have=C.pics[key];if(!have||Math.abs(have.k-k)>k*0.15)C.pics[key]={k,pic:paintPicture(C,k,slim)};
   C.pic=C.pics[key].pic}
 function wholeFit(){const b=C.bbox,bw=b.x1-b.x0,bh=b.y1-b.y0,z1=Math.min(W/bw,H/bh),z2=Math.min(W/bh,H/bw);
   const rot=z2>z1*1.05;return {x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2,z:rot?z2:z1,rot}}
@@ -382,7 +383,7 @@ function frameCamera(snap,dt){if(!C)return;
   if(snap){cam.x=tx;cam.y=ty}else{const k=Math.min(1,(dt||0.016)*6);cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k}}
 function applyCam(g){g.translate(W/2,H/2);g.scale(cam.z,cam.z);if(cam.rot)g.rotate(-Math.PI/2);g.translate(-cam.x,-cam.y)}
 function toScreen(x,y){let dx=(x-cam.x)*cam.z,dy=(y-cam.y)*cam.z;if(cam.rot){const t=dx;dx=dy;dy=-t}return [W/2+dx,H/2+dy]}
-const carK=()=>closeUp?1:Math.max(1,Math.min(2.2,0.8/cam.z));   // small whole-track view: draw cars bigger so they can be seen
+const carK=()=>closeUp?1:Math.max(1,Math.min(1.35,0.6/cam.z));  // small whole-track view: cars a little bigger so they can be seen, but never filling the track
 
 function drawCar(g,x,y,a,col,alpha,bolt){
   g.save();g.globalAlpha=alpha;g.translate(x,y);g.rotate(a);const k=carK();g.scale(k,k);
