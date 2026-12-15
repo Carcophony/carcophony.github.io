@@ -456,7 +456,7 @@ function step(now){
   if(MODE==='menu')return;
   if(!S.running){if(lights&&now-lights>900){S.running=true;startLap(now);recT=0;beep(990,.2)}return}
   if(MODE==='quali'&&Q.phase==='done'){S.v=Math.max(0,S.v-T.brake*2*DT);S.s+=S.v*DT;return}
-  if(S.off){const o=S.off;o.t+=DT;o.vx*=0.985;o.vy*=0.985;o.x+=o.vx*DT;o.y+=o.vy*DT;o.spin*=0.985;o.a+=o.spin*DT;
+  if(S.off){const o=S.off;o.t+=DT;o.vx*=0.985;o.vy*=0.985;o.x=Math.max(-30,Math.min(1030,o.x+o.vx*DT));o.y=Math.max(-30,Math.min(650,o.y+o.vy*DT)); // never slides out of viewo.spin*=0.985;o.a+=o.spin*DT;
     if(Math.random()<.6)parts.push({x:o.x,y:o.y,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*40,l:.6,c:'rgba(201,184,138,'});
     if(o.t>T.offTime){S.off=null;S.v=0;S.st={slide:0,uns:0};flash('BACK ON')}
     recT+=DT;if(recT>=1/30){recT-=1/30;S.rec.push(Math.round(S.s))}
@@ -492,9 +492,11 @@ function frame(now){
   cx.setTransform(DPR,0,0,DPR,0,0);
   const sh=S.shake>0?(Math.random()-.5)*S.shake:0,sh2=S.shake>0?(Math.random()-.5)*S.shake:0;S.shake=Math.max(0,S.shake-dt*30);cx.translate(sh,sh2);
   if(closeUp&&TR){ // follow the car, looking ahead along the track
-    const me=S.off?{x:S.off.x,y:S.off.y}:TR.at(S.s),ah=TR.at(S.s+40+S.v*0.45);
+    const me=TR.at(S.s),ah=TR.at(S.s+40+S.v*0.45); // the camera stays on the track, even when the car flies off it
     const tx=me.x+(ah.x-me.x)*0.6,ty=me.y+(ah.y-me.y)*0.6,k=Math.min(1,dt*6);camX+=(tx-camX)*k;camY+=(ty-camY)*k;
     cx.fillStyle='#2f6b32';cx.fillRect(0,0,W,H)}
+  if(closeUp){cx.save();toWorld(cx);const x0=camX-W/Z,x1=camX+W/Z,y0=camY-H/Z,y1=camY+H/Z;
+    for(let x=Math.floor(x0/60)*60;x<x1;x+=60){cx.fillStyle=(Math.floor(x/60)%2)?'#346f36':'#2c6530';cx.fillRect(x,y0,30,y1-y0)}cx.restore()}
   else if(bg)cx.drawImage(bg,0,0,W,H);
   cx.save();toWorld(cx);
   if(closeUp&&bg)cx.drawImage(bg,-100,-100,1200,820);
