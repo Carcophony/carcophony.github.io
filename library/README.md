@@ -179,7 +179,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - alfa155_blue.png (Alfa Romeo 155) + all 12 house colours
 - golfgti2_blue.png (VW Golf GTI (Mk2)) + all 12 house colours
 - hondas800_blue.png (Honda S800) + all 12 house colours
-- alfa33sw_blue.png (Alfa Romeo 33 Sportwagon) + all 12 house colours
+- alfa164sw_blue.png (Alfa Romeo 164 Sportwagon (prototype)) + all 12 house colours
 - volvo850_blue.png (Volvo 850 Estate) + all 12 house colours
 - espritv8_blue.png (Lotus Esprit V8) + all 12 house colours
 - e34touring_blue.png (BMW 5 Series Touring (E34)) + all 12 house colours
