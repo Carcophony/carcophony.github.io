@@ -272,7 +272,7 @@ const WS=2.5; // detail of the close-up track picture
 function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;
   closeUp=viewPref?viewPref==='close':Math.min(innerWidth,innerHeight)<600; // phones follow the car; bigger screens see the whole circuit
   rot=!closeUp&&H>W*1.1;const ew=rot?690:1070,eh=rot?1070:690;scale=Math.min(W/ew,H/eh);
-  Z=Math.min(2.3,Math.max(1.4,Math.min(W,H)/230));bg=null;
+  Z=0.75*Math.min(2.3,Math.max(1.4,Math.min(W,H)/230)); // 0.75: EB asked for 25% further out (15 Dec)bg=null;
   $('viewBtn').textContent=closeUp?'🔍 Whole track':'🔍 Close-up'}
 new ResizeObserver(resize).observe(cv);
 function toWorld(g){if(closeUp){g.translate(W/2,H/2);g.scale(Z,Z);g.translate(-camX,-camY);return}g.translate(W/2,H/2);g.scale(scale,scale);if(rot)g.rotate(-Math.PI/2);g.translate(-500,-310)}
