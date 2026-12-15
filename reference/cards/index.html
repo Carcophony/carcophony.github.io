@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Master card designs</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Shoulders;src:url(fonts/shoulders.woff2) format("woff2");font-weight:900}
+*{box-sizing:border-box;margin:0}
+body{background:#d3d7de;color:#16181d;font:500 20px/1.5 Archivo,Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 22px 80px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.02em}
+.wrap>p{max-width:700px;margin-top:14px}
+section{margin-top:64px}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.top div{max-width:740px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:900}
+.turn{font:800 19px Archivo,Arial,sans-serif;padding:14px 22px;border:0;border-radius:10px;background:#0F63DC;color:#fff;cursor:pointer}
+:focus-visible{outline:4px solid #0F63DC;outline-offset:5px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,400px);justify-content:center;gap:30px}}
+
+/* ---------- the card ---------- */
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;aspect-ratio:5/7;perspective:1400px;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:4px solid #0F63DC;outline-offset:8px;border-radius:16px}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--f,0deg)))}
+.card{position:relative}.card.live .in{transition-duration:.12s}.card.b{--f:180deg}
+.s{position:absolute;inset:0;border-radius:4.2cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1cqw 2cqw #0003,0 5cqw 11cqw #0005}
+.bk{transform:rotateY(180deg)}
+.s>*{position:absolute}
+.car{left:4%;width:92%;display:block}
+.nm{white-space:nowrap;line-height:1;left:0;top:0;transform-origin:0 0}
+.sh{left:7%;width:86%;height:7cqw;border-radius:50%;filter:blur(2cqw)}
+.gl{inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,#fff0 calc(var(--g,38%) - 24%),#fffd var(--g,38%),#fff0 calc(var(--g,38%) + 13%))}
+dl{left:7cqw;right:7cqw}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+dt,dd{margin:0}
+
+/* 1. PAINT */
+.paint{background:radial-gradient(95% 62% at 50% 52%,var(--hi),var(--p) 58%,var(--lo));color:var(--ink);font-family:Archivo}
+.paint .nm{font-weight:900;letter-spacing:-.01em}
+.paint .ft,.paint .mk{left:6.5cqw;right:6.5cqw;display:flex;justify-content:space-between;font-weight:800;font-size:6.4cqw;line-height:1}
+.paint .ft{bottom:5.4cqw}.paint .mk{top:6cqw}
+.paint .hd{left:6.5cqw;top:7cqw;right:6.5cqw;font-weight:900;font-size:9.6cqw;line-height:1.05}
+.paint .hd small{display:block;font-size:5.4cqw;font-weight:700}
+.paint dl{top:31cqw;bottom:4cqw;display:flex;flex-direction:column}.paint dl div{flex:1;align-items:center;border-top:.5cqw solid currentColor}
+.paint dt{font-size:5.2cqw;font-weight:700}.paint dd{font-size:8.6cqw;font-weight:900;line-height:1.1;font-stretch:88%;white-space:nowrap}.paint dd.l{font-size:7.9cqw;font-stretch:78%}
+
+/* 2. AFTER DARK */
+.dark{--brass:linear-gradient(105deg,#8d6a35,#f4dfae calc(var(--g,38%) - 5%),#fff6dc var(--g,38%),#c99f5c calc(var(--g,38%) + 12%),#8d6a35);background:#050506;color:#f1e3c2;font-family:Bodoni}
+.dark .glow{inset:0;background:radial-gradient(62% 34% at 50% 49%,color-mix(in srgb,var(--p) 78%,#fff 6%),color-mix(in srgb,var(--p) 34%,#0000) 55%,#0000 100%);opacity:.85}
+.dark .lamp{left:0;right:0;top:0;height:100cqw;background:conic-gradient(from 140deg at 50% -12cqw,#0000 0deg,#ffffff2b 26deg,#ffffff4d 40deg,#ffffff2b 54deg,#0000 80deg,#0000 360deg);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000)}
+.dark .car{left:6%;width:88%}
+.dark .floor{left:0;right:0;bottom:0;height:20cqw;background:linear-gradient(#0a0a0c00,#050506 80%)}
+.dark .rim{inset:2.4cqw;border-radius:2.6cqw;padding:.75cqw;background:var(--brass);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dark .foil{background:var(--brass);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .nm{font-weight:700}
+.dark .mk{left:0;right:0;text-align:center;top:8cqw;font-size:7cqw;line-height:1.1;font-weight:600}
+.dark .ft{left:8cqw;right:8cqw;bottom:7.2cqw;display:flex;justify-content:space-between;font-size:6cqw;font-weight:600;line-height:1.1}
+.dark .refl{transform:scaleY(-1);opacity:.3;-webkit-mask:linear-gradient(#0000 62%,#000);mask:linear-gradient(#0000 62%,#000);filter:blur(.5cqw)}
+.dark .hd{left:5cqw;right:5cqw;top:10.5cqw;text-align:center;font-weight:700;font-size:10cqw;line-height:1.05}
+.dark dl{left:9cqw;right:9cqw;top:27cqw;bottom:6cqw;display:flex;flex-direction:column}.dark dl div{flex:1;align-items:center;border-top:.3cqw solid #a98349}
+.dark dt{font-size:5.6cqw;font-weight:500}.dark dd{font-size:8.2cqw;font-weight:700;line-height:1.1;color:#fff;white-space:nowrap}.dark dd.l{font-size:7cqw}
+
+/* 3. RACE DAY */
+.race{background:#fbfbfa;color:#111;font-family:Shoulders}
+.race .st{top:0;bottom:0;width:17cqw;background:var(--n)}.race .s1{left:30cqw}.race .s2{right:30cqw}
+.race .no{left:50%;top:5.5cqw;width:44cqw;height:44cqw;margin-left:-22cqw;border-radius:50%;background:#fff;border:1.7cqw solid #111;display:grid;place-items:center;font-size:35cqw;line-height:1;padding-bottom:1cqw}
+.race .base{left:0;right:0;bottom:0;background:#111;color:#fff;height:27cqw}
+.race .ft{left:6cqw;right:6cqw;bottom:3.2cqw;text-align:center;color:#fff;font:800 5.4cqw/1.1 Archivo}
+.race .nm{color:#fff}
+.race.bk .band{left:0;right:0;top:0;height:30cqw;background:#111}
+.race.bk .hd{left:6cqw;top:6cqw;right:30cqw;color:#fff;font-size:12cqw;line-height:.95}
+.race.bk .no{left:auto;right:5cqw;top:5cqw;margin:0;width:22cqw;height:22cqw;font-size:17cqw;border:0;color:#111}
+.race dl{left:0;right:0;top:30cqw;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:.9cqw;background:var(--n);border-top:2.4cqw solid var(--n)}
+.race dl div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;background:#fbfbfa;padding:0 4cqw 0 5cqw;text-align:left}
+.race dt{font:700 5.2cqw/1.2 Archivo}.race dd{font-size:11.6cqw;line-height:1.05;white-space:nowrap}.race dd.l{font-size:10cqw;line-height:.98;white-space:normal}.race dl div:last-child dd.l{font-size:9.6cqw;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.in{transition:none}}
+</style></head><body><div class="wrap">
+<h1>Master card designs</h1>
+<p>Three ideas, each tried on the same three cars: an exotic, a runabout and an oddball. If a design flatters all three, it should suit most of the library. Tap any card to turn it over.</p>
+<div id="out"></div>
+<section><h2>About these samples</h2><p style="max-width:740px;margin-top:12px">The card shape is 5 by 7, the same as a normal trading card (2½ × 3½ inches), so they could be printed one day. Card numbers are made up. The facts came from car magazines and club histories, but sources disagree on some. The Firenza's 0–60, for instance, is quoted anywhere from 7.5 to 9.4 seconds.</p></section>
+</div>
+<script>
+const CARS=[
+ {mk:'Ferrari',nm:'F40',col:'Rosso Corsa',no:1,img:'f40_red',w:947,h:533,p:'#c01511',hi:'#e5352b',lo:'#7d0806',ink:'#fff',n:'#c8141b',
+  f:['2.9 twin-turbo V8','471 bhp','3.8 sec','201 mph','£193,000','1,311']},
+ {mk:'Fiat',nm:'127',col:'Brown',no:2,img:'fiat127',w:735,h:648,p:'#8f5428',hi:'#bf7c43',lo:'#552c10',ink:'#fff',n:'#c8141b',
+  f:['903cc four','47 bhp','17 sec','82 mph','£799','3.7 million']},
+ {mk:'Vauxhall',nm:'Firenza',sub:' HP',col:'Silver Starfire',no:3,img:'firenza_silverstarfire',w:785,h:639,p:'#a3a7af',hi:'#d4d7dc',lo:'#6b7079',ink:'#15171b',n:'#0b4a2f',
+  f:['2.3 slant-four','131 bhp','7.6 sec','120 mph','£2,625','204']}];
+const L=['Engine','Power','0–60','Top speed','Price new','Number built'];
+const pad=n=>String(n).padStart(3,'0');
+const facts=c=>'<dl>'+L.map((l,i)=>`<div><dt>${l}</dt><dd class="${i==0||c.f[i].length>8?'l':''}">${c.f[i]}</dd></div>`).join('')+'</dl>';
+const H=c=>92*c.h/c.w;               /* car height, in hundredths of card width */
+const img=(c,bot,x='')=>`<img class="car ${x}" alt="" src="img/${c.img}.webp" style="bottom:${bot}cqw">`;
+const D=[
+ {id:'paint',t:'Paint',d:"The card is the car's own colour, edge to edge, like a sheet of freshly sprayed metal. The name stands behind the car as big as the card allows. Lay the whole set out and you get the world's best paint chart.",
+  a:c=>{const top=140-16-H(c);return `<i class="gl"></i><div class="mk"><span>${c.mk}</span><span>${pad(c.no)}</span></div><span class="nm" data-w="88" data-x="6" data-end="${top}" data-h="${top+6-16}">${c.nm.toUpperCase()}</span><i class="sh" style="bottom:13.5cqw;background:#000a"></i>${img(c,16)}<div class="ft"><span>${c.col}</span></div>`},
+  b:c=>`<i class="gl"></i><div class="hd"><small>${c.mk}</small>${c.nm}${c.sub||''}</div>${facts(c)}`},
+ {id:'dark',t:'After Dark',d:"A motor show stand the night before the doors open. Black lacquer, one lamp, the car's paint glowing off the walls, and a brass edge that catches the light. This one grows out of the black and gold edge you loved on the Car Sudoku prize card.",
+  a:c=>{const top=140-21-H(c)*.957;return `<i class="glow"></i><i class="lamp"></i>${img(c,21-H(c)*.957+.8,'refl')}<i class="floor"></i><i class="sh" style="bottom:18cqw;background:#000"></i>${img(c,21)}<div class="mk foil">${c.mk}</div><span class="nm foil" data-w="80" data-x="c" data-y="17.5" data-h="${Math.min(24,top-19.5)}">${c.nm}</span><div class="ft"><span>${c.col}</span><span>${pad(c.no)}</span></div><i class="rim"></i>`},
+  b:c=>`<div class="hd foil">${c.mk} ${c.nm}</div>${facts(c)}<i class="rim"></i>`},
+ {id:'race',t:'Race Day',d:"The card number becomes a race number on a proper roundel, over stripes in the country's racing colour. That's the idea from your very first cards: red for Italy, green for Britain. Loud, sporting and easy to read across a room.",
+  a:c=>{const r=Math.min(46,140-28-H(c)-5+5);return `<i class="st s1"></i><i class="st s2"></i><i class="gl"></i><div class="no" style="width:${r}cqw;height:${r}cqw;margin-left:${-r/2}cqw;font-size:${r*.8}cqw">${c.no}</div><i class="base"></i><i class="sh" style="bottom:25cqw;background:#0007"></i>${img(c,28)}<span class="nm" data-w="88" data-x="6" data-y="116" data-h="13">${(c.mk+' '+c.nm).toUpperCase()}</span><div class="ft"><span>${c.col}</span></div>`},
+  b:c=>`<i class="band"></i><div class="hd">${c.mk}<br>${c.nm}${c.sub||''}</div><div class="no">${c.no}</div>${facts(c)}`}];
+out.innerHTML=D.map((d,i)=>`<section><div class="top"><div><h2>${i+1}. ${d.t}</h2><p>${d.d}</p></div><button class="turn">Turn all three over</button></div><div class="row">${CARS.map(c=>{const v=`--p:${c.p};--hi:${c.hi};--lo:${c.lo};--ink:${c.ink};--n:${c.n}`;return `<button class="card" aria-label="${c.mk} ${c.nm}, ${d.t} design. Turn over"><span class="in"><span class="s ${d.id}" style="${v}">${d.a(c)}</span><span class="s ${d.id} bk" style="${v}">${d.b(c)}</span></span></button>`}).join('')}</div></section>`).join('');
+
+/* Make each name fill the width it is given, without squashing the letters */
+const cv=document.createElement('canvas').getContext('2d');
+function fit(){document.querySelectorAll('.nm').forEach(e=>{
+  const W=+e.dataset.w,mh=+e.dataset.h,fam=getComputedStyle(e).fontFamily,wide=/Archivo/.test(fam);
+  e.style.fontSize='100px';e.style.fontStretch=wide?'62%':'';e.style.transform='none';
+  cv.font=`${getComputedStyle(e).fontWeight} 100px ${fam}`;const m=cv.measureText('H'),cap=m.actualBoundingBoxAscent,asc=m.fontBoundingBoxAscent,desc=m.fontBoundingBoxDescent;
+  const w=()=>e.offsetWidth; let size=Math.min(mh/cap*100,W/w()*100), st=62;
+  if(wide){let a=62,b=125;for(let k=0;k<9;k++){st=(a+b)/2;e.style.fontStretch=st+'%';(w()*size/100>W)?b=st:a=st}st=a;e.style.fontStretch=st+'%'}
+  const ww=w()*size/100, base=(100-(asc+desc))/2+asc;
+  e.style.fontSize=size+'cqw';
+  e.style.left=(e.dataset.x=='c'?(100-ww)/2:+e.dataset.x+(W-ww)/2)+'cqw';
+  const y=e.dataset.end?+e.dataset.end+Math.min(8,cap*size/100*.2)-cap*size/100:+e.dataset.y;
+  e.style.top=(y-(base-cap)*size/100)+'cqw';
+})}
+Promise.all([document.fonts.load('900 50px Archivo'),document.fonts.load('700 50px Bodoni'),document.fonts.load('900 50px Shoulders')]).then(fit,fit);
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.card').forEach(c=>{
+  c.onclick=()=>c.classList.toggle('b');
+  if(calm)return;
+  c.onpointermove=e=>{if(e.pointerType!='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.classList.add('live');c.style.setProperty('--ry',(x-.5)*16+'deg');c.style.setProperty('--rx',(.5-y)*12+'deg');c.style.setProperty('--g',x*100+'%')};
+  c.onpointerleave=()=>{c.classList.remove('live');['--rx','--ry','--g'].forEach(p=>c.style.removeProperty(p))};
+});
+document.querySelectorAll('.turn').forEach(b=>b.onclick=()=>{const k=[...b.closest('section').querySelectorAll('.card')],on=!k.every(c=>c.classList.contains('b'));k.forEach(c=>c.classList.toggle('b',on));b.textContent=on?'Turn them back':'Turn all three over'});
+</script></body></html>
