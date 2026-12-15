@@ -35,7 +35,7 @@
 <header><div class="w">
   <h1>Where we're up to</h1>
   <p>EB's notebook for every chat. Hidden page — not linked anywhere.</p>
-  <p class="updated">Last updated: Tuesday 15 December 2026, 14:50 (EB Racing)</p>
+  <p class="updated">Last updated: Tuesday 15 December 2026, 15:20 (EB Racing)</p>
 </div></header>
 <main>
 
@@ -165,6 +165,7 @@
     <li><b>Circuit names designed in</b>: 70 North Norfolk / Broads places, one a day, shuffled, no repeats for 10 weeks, 15 Dec = Cromer. Painted upright on the infield, on the start screen, title, result and share line. List is PLACES in the game file.</li>
     <li><b>15 Dec, after EB's first test of the rebuild</b>: view button moved out of the track area (into the sector row); white ring removed; close-up 10% further out (CLOSE_ZOOM 0.6075); ratings — holding the button through a bend is never 'too cautious' (only lifting is); whole track was slow on phones (about 9 frames a second, which slowed the game clock) — now drawn once per screen size, 60 frames a second, and the game clock keeps true time even on a slow phone.</li>
     <li><b>15 Dec, phone whole-track look</b>: EB found the car 'in a tube'. Small whole-track views (phones) now use slimmer verges and a car only up to 1.35× size (was 2.2×). Close-up and the Mac unchanged. EB: 'all looks good and works on Mac and phone'.</li>
+    <li><b>Records kept (15 Dec)</b>: every qualifying run is stored for good in Supabase table racing_runs — day (which fixes the circuit), X handle, all 3 laps, best lap, when, and the best lap's ghost. Practice times stay only on players' own phones. Circuit names are now fixed in table <b>racing_circuits</b> (day → name, 7 Dec 2026 to 31 Dec 2028, checked identical to the game). <b>If the name list is ever edited: change only future days in that table, never past ones, and extend it before the end of 2028.</b></li>
     <li><b>Testing rule from 15 Dec</b>: every change is tested in Safari's own engine (WebKit) as well as Chrome's, at phone and Mac sizes, with an automatic check that the car stays on the drawn track all lap, through crashes and screen-size changes, plus the full qualifying run. Nothing reaches EB until it all passes.</li>
     <li>Board: today only — top 3, the player's own place, and EB in <b>blue</b> (handle only9built). EB's ghost car is blue with his bolt; the leader's ghost is gold; your own best is white. Player's car is teal.</li>
     <li>End screen like Magic Car: Share my score first, then 𝕏, then Copy. Share line shows the time, place and one coloured square per corner of the best lap (🟪 perfect 🟩 good 🟨 edge 🟧 saved ⬜ too cautious 🟥 off).</li>
