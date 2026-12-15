@@ -49,7 +49,8 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--acc);outline-offset
 .hud small{display:block;font:800 11px Inter;letter-spacing:.5px;color:var(--soft)}
 .hud b{font:700 clamp(21px,5.2vw,30px)/1.1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
 .hud .beat b{color:var(--acc)}
-.split{display:flex;gap:6px;justify-content:center;margin-bottom:6px;min-height:26px;flex-wrap:wrap}
+.split{display:flex;gap:6px;justify-content:center;margin-bottom:6px;height:26px;flex-wrap:nowrap;overflow:hidden} /* one fixed line: the track picture must never change size mid-lap */
+.split span{white-space:nowrap}
 .split span{font:800 14px Inter;padding:3px 10px;border-radius:8px;background:var(--tile);color:var(--soft)}
 .split .g{background:#0f5b33;color:#a6ffcb}.split .r{background:#6b1824;color:#ffc2ca}.split .p{background:#3d2a78;color:#ddd0ff}.split .q{background:#5a4200;color:var(--acc)}
 #wrap{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;border:3px solid rgba(255,255,255,.22)}
@@ -364,10 +365,10 @@ function resetCar(){if(TR){const p=TR.at(0);camX=p.x;camY=p.y}S.s=0;S.v=0;S.off=
 function restart(){if(MODE==='quali')return;resetCar();lights=performance.now();beep(440,.12)}
 function startLap(now){S.lapStart=now;S.rec=[];S.sec=[];S.cRate={};S.kinds={}}
 function crossSector(i,now){if(MODE==='quali'&&Q.phase==='out')return;const t=now-S.lapStart;S.sec[i-1]=t;const segT=t-(i>1?S.sec[i-2]:0);const ref=S.bestSecCum?S.bestSecCum[i-1]:null;
-  let cls='',txt='S'+i+' '+fmt(t);if(ref!=null){const d=t-ref;cls=d<=0?'g':'r';txt+=' ('+(d<=0?'−':'+')+(Math.abs(d)/1000).toFixed(3)+')'}
+  let cls='',txt='S'+i+' '+fmt(t);if(ref!=null){const d=t-ref;cls=d<=0?'g':'r';txt='S'+i+' '+(d<=0?'−':'+')+(Math.abs(d)/1000).toFixed(3)}
   if(S.bestSec[i-1]==null||segT<S.bestSec[i-1]){S.bestSec[i-1]=segT;if(cls!=='r')cls='p'}
   $('split').insertAdjacentHTML('beforeend',`<span class="${cls}">${txt}</span>`)}
-function lapSummary(t){let cls='',txt='LAP '+fmt(t);if(S.best!=null){const d=t-S.best;cls=d<=0?'p':'r';txt+=' ('+(d<=0?'−':'+')+(Math.abs(d)/1000).toFixed(3)+')'}
+function lapSummary(t){let cls='',txt='LAP '+fmt(t);if(S.best!=null){const d=t-S.best;cls=d<=0?'p':'r';txt='LAP '+(d<=0?'−':'+')+(Math.abs(d)/1000).toFixed(3)}
   $('split').innerHTML=`<span class="${cls}">${txt}</span>`}
 const lapSquares=k=>CORNERS.map(cn=>KINDS[k[cn.n]]||'').join('');
 function finishLap(now){
@@ -446,6 +447,7 @@ function frame(now){
   let dt=Math.min(0.1,(now-lastT)/1000);lastT=now;acc+=dt;
   while(acc>=DT){step(now);acc-=DT}
   if(MODE!=='menu'){
+  if(Math.abs(cv.clientWidth-W)>0.5||Math.abs(cv.clientHeight-H)>0.5)resize(); // safety net: if the picture's size changed, redraw before drawing the car
   if(!bg&&W&&TR)drawStatic();
   cx.setTransform(DPR,0,0,DPR,0,0);
   const sh=S.shake>0?(Math.random()-.5)*S.shake:0,sh2=S.shake>0?(Math.random()-.5)*S.shake:0;S.shake=Math.max(0,S.shake-dt*30);cx.translate(sh,sh2);
@@ -562,7 +564,7 @@ $('qYes').onclick=async()=>{
   show('qOv',false);show('startOv',false);
   MODE='quali';DAY=TODAY;loadDailyTrack();loadGhosts();resetCar();
   $('title').textContent='QUALIFYING · @'+handle;$('lapLbl').textContent='OUT LAP';$('go').classList.add('quali');$('restart').disabled=true;$('prev').hidden=$('next').hidden=true;
-  $('split').innerHTML='<span class="q">OUT LAP: build your speed, the clock starts at the line</span>';
+  $('split').innerHTML='<span class="q">OUT LAP: the clock starts at the line</span>';
   lights=performance.now();beep(440,.12)};
 function sendLap(ms,ghost){
   const g=ghost.length>1600?ghost.filter((_,i)=>i%2===0):ghost;
