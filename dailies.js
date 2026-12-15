@@ -5,6 +5,7 @@
    id: optional; lets the game report today's result back to this panel.
    ============================================================ */
 const DAILIES = [
+  {name:"EB Racing",            icon:"🏎️", link:"play/eb-racing/index.html",   blurb:"Hold to go, lift to slow. A new circuit every day.", id:"racing"},
   {name:"Supercar Battleships", icon:"🚢", link:"play/battleships/index.html", blurb:"Find today's hidden squads."},
   {name:"Car Sudoku",           icon:"🔢", link:"play/car-sudoku/index.html",  blurb:"One fresh grid a day.",        id:"sudoku"},
   {name:"CarJong",              icon:"🀄", link:"play/carjong/index.html#daily", blurb:"Today's board, same for all.", id:"carjong"},
