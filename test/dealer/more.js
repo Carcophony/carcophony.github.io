@@ -228,7 +228,23 @@ w116:"It shut the door behind you, very quietly. You felt handled.",
 w124estate:"It's done half a million miles. It's just getting comfy.",
 xj6:"It's purring. You've checked. It's the cat.",
 xjs:"It's got a cigar lighter, a cigar and an alibi.",
-xk150:"It's dressed for dinner. It's ten in the morning."};
+xk150:"It's dressed for dinner. It's ten in the morning.",
+astondb6:"A man in a dinner jacket asked which button was the ejector seat. You said not to press any of them.",
+astondbs:"It's raised an eyebrow. You didn't know it could do that.",
+bmw850:"Its headlights keep popping up to see who's looking.",
+bristolfighter:"A man asked what it was. You told him. He asked again.",
+daytona:"It's telling everybody about the time it crossed America. Nobody asked.",
+defender:"It's been through the sheep dip. It's asked to go again.",
+dino246:"People kept stroking it, so you put up a sign. Now they stroke the sign.",
+discovery4:"You folded the back seats down and found three more. And a child.",
+evoque:"It saw some gravel once. It doesn't like to talk about it.",
+freelander:"It's gone to the garden centre. It knows the way.",
+m1:"It indicated. Everybody stopped what they were doing.",
+nsx1:"It only wants to be driven in loafers.",
+r390:"They only made the one for the road. You've parked it very, very carefully.",
+rrclassic:"There's straw in the back and a duke in the front.",
+sd1:"It's been in a chase. There were a lot of cardboard boxes.",
+xj220:"It was promised twelve cylinders and got six. Don't bring it up."};
 
 /* What they say at the bell. {n} is the car that went worst. */
 W.end={
