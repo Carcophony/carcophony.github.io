@@ -14,7 +14,8 @@ const PAIRS=[['citroensm','esprits3','gearbox'],['dinocoupe','stratos','engine']
 const WANTED=[...PAIRS.map(p=>p[0]),'interceptor','ferrari400','fiestaxr2','stiletto','m5touring','rclass'];
 const RARE='rs200 lagonda hustler frazertickford lotusomega m5touring stratos firenza sagaris miura 2000gt camargue alfa8c'.split(' ');
 const lift=p=>tidy(p*(p<30000?2.2:p<80000?1.6:p<150000?1.35:1.2));
-const FITS=k=>CAR[k].bay=='X'?['P','C']:[CAR[k].bay];
+/* A car can always use a posher bay than it needs, never a humbler one */
+const FITS=k=>({X:['P','C'],P:['P'],C:['C','P'],R:['R','C','P']})[CAR[k].bay];
 
 /* A random number machine that gives the same run for the same seed */
 function rnd(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -134,6 +135,12 @@ function round(g){const r=g.r,U=g.U,rep=[];let ask=null;
     rep.push(L)}
   g.ask=ask;g.phase='garage';
   rep.sort((a,b)=>BAYS.indexOf(a.bay)-BAYS.indexOf(b.bay));
+  /* The cars you owe have a life of their own: up, down, or nothing, every turn after the one you borrowed them on */
+  const mine=BAYS.filter(b=>g.bays[b]).map(b=>g.bays[b].car);
+  for(const k of new Set(g.owes.map(o=>o.car))){if(k==g.deck[g.i].car||mine.includes(k))continue;
+    const L={owe:1,car:k,kind:'oflat',from:g.price[k]},x=r();
+    if(x<.8){const up=x<.4;g.price[k]=tidy(L.from*(up?U(1.08,1.32):U(.72,.93)));if(g.price[k]!=L.from)L.kind=up?'oup':'odown'}
+    L.to=g.price[k];rep.push(L)}
   return g.rep={lines:rep,ask}}
 /* A bill: pay (it might not be the end of it) or take the hit */
 function bill(g,c,L){const v=g.price[c.car];L.to=tidy(v*g.U(.7,.86));if(L.to>=v)L.to=Math.max(500,v-500);L.cost=small((v-L.to)*g.U(.35,1.05));L.more=CAR[c.car].t==2?.4:.2}
