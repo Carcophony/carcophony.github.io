@@ -15,6 +15,7 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-
 .bar small{display:block;font-size:16px;line-height:1.2;color:#c9d3e4}
 .bar b{display:block;font-weight:900;font-size:40px;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .bar .r{display:flex;gap:30px;text-align:right;white-space:nowrap}.bar .r b{font-size:27px;line-height:1.25}
+.bar .sum{display:block;padding-top:0;padding-bottom:9px;margin-top:-4px;font-size:18px;line-height:1.25;font-weight:600;color:#c9d3e4;font-variant-numeric:tabular-nums}.bar .sum b{display:inline;font-size:inherit;font-weight:800;color:#fff;letter-spacing:0}
 .track{height:10px;background:#3a3f49}.track i{display:block;height:100%;width:0;background:var(--line);transition:width .6s}
 .track.won i{background:#37d67a}
 
@@ -156,11 +157,11 @@ dialog::backdrop{background:#0009}
  .strip{grid-template-columns:repeat(2,1fr)}.strip img{height:66px}
 }
 @media(max-height:720px){#dl img{width:auto!important;max-width:100%;height:84px!important;object-fit:contain;display:block;margin-left:auto;margin-right:auto}#dl h2{font-size:24px}#dl p{font-size:17px;margin-top:6px;margin-bottom:6px}}
-@media(max-width:420px){#dl .sums b{font-size:19px}#dl .sums p{font-size:16.5px;padding:8px 5px}#dl .steps li{font-size:17.5px;padding:7px 0}#dl .steps{margin-top:8px}}
+@media(max-width:420px){.bar .sum{font-size:15.5px;padding-bottom:6px;margin-top:-3px;font-stretch:88%}#dl .sums b{font-size:19px}#dl .sums p{font-size:16.5px;padding:8px 5px}#dl .steps li{font-size:17.5px;padding:7px 0}#dl .steps{margin-top:8px}}
 @media(max-width:375px){.bill h2{font-size:31px}.deal{grid-template-columns:118px 1fr}.price{font-size:33px}.bar .r{gap:11px}.bar b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="bar" id="bar" hidden><div class="w"><div><small id="wl">If the bell rang now</small><b id="worth">£0</b></div><div class="r"><div><small>Cash</small><b id="cash">£0</b></div><div><small>Card</small><b id="no">1 of 10</b></div></div></div><div class="track" id="track" role="img" aria-label="How close you are to your best score"><i></i></div></header>
+<header class="bar" id="bar" hidden><div class="w"><div><small id="wl">If the bell rang now</small><b id="worth">£0</b></div><div class="r"><div><small>Cash</small><b id="cash">£0</b></div><div><small>Card</small><b id="no">1 of 10</b></div></div></div><div class="sum w" id="sum"></div><div class="track" id="track" role="img" aria-label="How close you are to your best score"><i></i></div></header>
 <div class="telly" id="telly" hidden><div class="w"></div></div>
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
 <section class="floor" id="floor" hidden><div class="w"><div><h3>Your garage: tap a car to flog it</h3><div class="bays" id="bays"></div></div><div><h3>You owe: buy back by the bell</h3><div class="owes" id="owes"></div></div></div></section>
@@ -226,6 +227,7 @@ function telly(){const s=G&&G.story,e=$('#telly');e.hidden=!s;if(!s)return;
 function floor(){telly();
  tick($('#worth'),D.worth(G));tick($('#cash'),G.cash);$('#no').textContent=Math.min(G.i+1,D.CARDS)+' of '+D.CARDS;
  const w=D.worth(G);const B=bestYet();$('#track').hidden=!B;$('#track i').style.width=B?Math.max(0,Math.min(100,w/B*100))+'%':0;$('#track').classList.toggle('won',B>0&&w>B);$('#wl').textContent=B&&w>B?'Beating your best':'If the bell rang now';
+ const cv=D.BAYS.reduce((s,b)=>s+(G.bays[b]?D.val(G,G.bays[b]):0),0),ov=G.owes.reduce((s,o)=>s+G.price[o.car],0);$('#sum').innerHTML=`<b>${nf(G.cash)}</b> cash${cv?` + <b>${nf(cv)}</b> cars`:''}${ov?` − <b>${nf(ov)}</b> owed`:''}`;
  $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="lab">${BN[b]}</span><span class="mt">Empty</span></div>`;
   if(c.heap)return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, somebody left it here"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now">${nf(G.price[c.car])}</span><span class="${c.lock?'warn':'more'}">${c.lock?'Can’t flog it':'Flog it now'}</span></button>`;
   const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span>${tagFor(c.car)}<span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':G.bits[c.car]>G.price[c.car]?'more':'paid'}">${c.big?'Dead':c.mot?'No MOT':c.stuck?'Stuck':G.bits[c.car]>G.price[c.car]?'More in bits':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
