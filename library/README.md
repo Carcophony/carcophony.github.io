@@ -36,8 +36,7 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - laferrari_red.png
 - lfa.png + lfa_blue.png (Lexus LFA, replaced 16 Dec 2026 with new drawing) + all 12 house colours; lfa_old.png / lfa_clean_old.png = previous drawing
 - lm002.png
-- mc20.png
-- mc20_red.png
+- mc20.png + mc20_blue.png (Maserati MC20, replaced 16 Dec 2026 with new drawing) + all 12 house colours; mc20_old.png and mc20_red.png = previous drawing
 - miura.png + miura_blue.png (Lamborghini Miura, replaced 15 Dec 2026 with new drawing) + all 12 house colours
 - miura_raw.jpg (original source of the OLD Miura drawing, kept for reference)
 - nsx.png
@@ -193,7 +192,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - rs200_blue.png (Ford RS200) + all 12 house colours
 - dawn_blue.png (Rolls-Royce Dawn) + all 12 house colours
 - dinocoupe_blue.png (Fiat Dino Coupe) + all 12 house colours
-- dinospider_blue.png (Fiat Dino Spider) + all 12 house colours
+- dinospider_blue.png (Fiat Dino Spider, redrawn 16 Dec 2026 with correct Fiat badge) + all 12 house colours
 - stratos_blue.png (Lancia Stratos) + all 12 house colours
 - daytona_blue.png (Ferrari 365 GTB/4 Daytona) + all 12 house colours
 - xj220_blue.png (Jaguar XJ220) + all 12 house colours
