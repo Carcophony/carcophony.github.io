@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>The rest of the library</title>
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}
+body{background:#d3d7de;color:#16181d;font:500 20px/1.5 Archivo,Arial,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:36px 22px 80px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;font-weight:900;letter-spacing:-.02em}
+.wrap>p{max-width:820px;margin-top:14px}
+section{margin-top:64px}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.top div{max-width:740px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:900}
+.turn{font:800 19px Archivo,Arial,sans-serif;padding:14px 22px;border:0;border-radius:10px;background:#0F63DC;color:#fff;cursor:pointer}
+:focus-visible{outline:4px solid #0F63DC;outline-offset:5px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:30px}
+@media(max-width:1300px){.row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,400px);justify-content:center;gap:30px}}
+
+/* ---------- the card ---------- */
+.card{all:unset;box-sizing:border-box;display:block;cursor:pointer;aspect-ratio:5/7;perspective:1400px;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.card:focus-visible{outline:4px solid #0F63DC;outline-offset:8px;border-radius:16px}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--f,0deg)))}
+.card{position:relative}.card.live .in{transition-duration:.12s}.card.b{--f:180deg}
+.s{position:absolute;inset:0;border-radius:4.2cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1cqw 2cqw #0003,0 5cqw 11cqw #0005}
+.bk{transform:rotateY(180deg)}
+.s>*{position:absolute}
+.car{left:4%;width:92%;display:block}
+.nm{white-space:nowrap;line-height:1;left:0;top:0;transform-origin:0 0}
+.sh{left:7%;width:86%;height:7cqw;border-radius:50%;filter:blur(2cqw)}
+.gl{inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,#fff0 calc(var(--g,38%) - 24%),#fffd var(--g,38%),#fff0 calc(var(--g,38%) + 13%))}
+dl{left:7cqw;right:7cqw}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw}
+dt,dd{margin:0}
+
+/* 1. PAINT */
+.paint{background:radial-gradient(95% 62% at 50% 52%,var(--hi),var(--p) 58%,var(--lo));color:var(--ink);font-family:Archivo}
+.paint .nm{font-weight:900;letter-spacing:-.01em}
+.paint .ft,.paint .mk{left:6.5cqw;right:6.5cqw;display:flex;justify-content:space-between;font-weight:800;font-size:6.4cqw;line-height:1}
+.paint .ft{bottom:5.4cqw}.paint .mk{top:6cqw}
+.paint .hd{left:6.5cqw;top:7cqw;right:6.5cqw;font-weight:900;font-size:9.6cqw;line-height:1.05}
+.paint .hd small{display:block;font-size:5.4cqw;font-weight:700}
+.paint dl{top:31cqw;bottom:4cqw;display:flex;flex-direction:column}.paint dl div{flex:1;align-items:center;border-top:.5cqw solid currentColor}
+.paint dt{font-size:5.2cqw;font-weight:700}.paint dd{font-size:8.6cqw;font-weight:900;line-height:1.1;font-stretch:88%;white-space:nowrap}.paint dd.l{font-size:7.9cqw;font-stretch:78%}
+
+@media(prefers-reduced-motion:reduce){.in{transition:none}}
+</style></head><body><div class="wrap">
+<h1>The rest of the library</h1>
+<p>The 68 cards added on 16 December. Tap a card to turn it over.</p>
+<p><button class="turn">Turn them all over</button></p>
+<div class="row" id="out"></div>
+<p style="margin-top:44px"><b>Provisional.</b> Claude chose the colours. Figures were looked up for 20 of these cars; the others still need checking. “Not known” means there is no figure yet.</p>
+</div>
+<script>
+const CARS=[
+ {"mk": "Mercedes", "nm": "300SL", "two": 0, "img": "300sl", "v": "1db0d97b", "w": 980, "h": 717, "p": "#a7abb1", "hi": "#e2e4e7", "lo": "#808488", "ink": "#15171b", "f": ["3.0 straight-six", "215 bhp", "8.8 sec", "160 mph", "$6,820", "1,400"]},
+ {"mk": "Porsche", "nm": "911 Targa", "two": 1, "img": "911targa", "v": "e4a0b78a", "w": 803, "h": 574, "p": "#282e37", "hi": "#85898e", "lo": "#15181d", "ink": "#fff", "f": ["3.2 flat-six", "231 bhp", "5.6 sec", "152 mph", "Not known", "Not known"]},
+ {"mk": "Porsche", "nm": "911 Turbo", "two": 1, "img": "930turbo", "v": "9b1909ed", "w": 778, "h": 560, "p": "#b6171b", "hi": "#df7a7c", "lo": "#600c0e", "ink": "#fff", "f": ["3.3 turbo flat-six", "300 bhp", "5.2 sec", "162 mph", "Not known", "21,589"]},
+ {"mk": "Porsche", "nm": "959", "two": 0, "img": "959", "v": "3c9acee1", "w": 1107, "h": 761, "p": "#a8acb1", "hi": "#e3e5e7", "lo": "#828488", "ink": "#15171b", "f": ["2.8 twin-turbo six", "444 bhp", "3.6 sec", "197 mph", "£155,266", "337"]},
+ {"mk": "Alfa Romeo", "nm": "164 Sportwagon", "two": 1, "img": "alfa164sw", "v": "3d6024fa", "w": 785, "h": 648, "p": "#214037", "hi": "#80948e", "lo": "#11221d", "ink": "#fff", "f": ["Not known", "Not known", "Not known", "Not known", "Never sold", "1"]},
+ {"mk": "Alfa Romeo", "nm": "75", "two": 0, "img": "alfa75", "v": "9448531f", "w": 785, "h": 625, "p": "#a71017", "hi": "#d6767a", "lo": "#58090c", "ink": "#fff", "f": ["3.0 V6", "188 bhp", "7.3 sec", "137 mph", "Not known", "386,767"]},
+ {"mk": "Alfa Romeo", "nm": "8C", "two": 0, "img": "alfa8c", "v": "69cc7d8e", "w": 972, "h": 633, "p": "#870f19", "hi": "#c1747b", "lo": "#47080d", "ink": "#fff", "f": ["4.7 V8", "444 bhp", "4.1 sec", "181 mph", "£111,000", "500"], "full": "8C Competizione"},
+ {"mk": "Alfa Romeo", "nm": "Spider", "two": 0, "img": "alfaspider", "v": "2351381b", "w": 778, "h": 569, "p": "#0e6f4e", "hi": "#74b29d", "lo": "#073b29", "ink": "#fff", "f": ["2.0 four", "131 bhp", "Not known", "Not known", "Not known", "83,396"]},
+ {"mk": "Bentley", "nm": "Arnage", "two": 0, "img": "arnage", "v": "817659ca", "w": 1046, "h": 744, "p": "#6f3f23", "hi": "#b29381", "lo": "#3b2112", "ink": "#fff", "f": ["6.75 twin-turbo V8", "450 bhp", "5.5 sec", "168 mph", "Not known", "Not known"], "full": "Arnage T"},
+ {"mk": "Aston Martin", "nm": "V8", "two": 0, "img": "astonv8", "v": "27339a98", "w": 840, "h": 588, "p": "#2866a7", "hi": "#85acd6", "lo": "#153658", "ink": "#fff", "f": ["5.3 V8", "380 bhp", "5.3 sec", "170 mph", "£20,000", "534"], "full": "V8 Vantage"},
+ {"mk": "Porsche", "nm": "Boxster Spyder", "two": 1, "img": "boxsterspyder", "v": "d32182dd", "w": 1202, "h": 782, "p": "#d9dada", "hi": "#f8f9f9", "lo": "#a7a8a8", "ink": "#15171b", "f": ["3.8 flat-six", "370 bhp", "4.3 sec", "180 mph", "£60,459", "Not known"]},
+ {"mk": "Ford", "nm": "Capri", "two": 0, "img": "capri", "v": "b4fa995b", "w": 969, "h": 658, "p": "#dfb409", "hi": "#fbe89d", "lo": "#ac8b07", "ink": "#15171b", "f": ["3.0 V6", "138 bhp", "8.5 sec", "122 mph", "Not known", "1,886,647"], "full": "Capri 3.0 S"},
+ {"mk": "Citroën", "nm": "SM", "two": 0, "img": "citroensm", "v": "99b46abc", "w": 785, "h": 524, "p": "#d6d3ce", "hi": "#f7f6f3", "lo": "#a4a29e", "ink": "#15171b", "f": ["2.7 Maserati V6", "170 bhp", "8.5 sec", "137 mph", "£5,500", "12,920"]},
+ {"mk": "Lamborghini", "nm": "Countach", "two": 0, "img": "countach", "v": "4aac5111", "w": 929, "h": 574, "p": "#191a1e", "hi": "#7b7c7e", "lo": "#0d0e10", "ink": "#fff", "f": ["5.2 V12", "455 bhp", "4.9 sec", "180 mph", "£82,000", "610"], "full": "Countach QV"},
+ {"mk": "Lamborghini", "nm": "Countach LP400", "two": 2, "img": "countachlp400", "v": "30d711da", "w": 786, "h": 476, "p": "#6ea41c", "hi": "#c9e1a5", "lo": "#557e16", "ink": "#15171b", "f": ["3.9 V12", "375 bhp", "5.6 sec", "180 mph", "Not known", "157"]},
+ {"mk": "Rolls-Royce", "nm": "Cullinan", "two": 0, "img": "cullinan", "v": "b678dcd3", "w": 785, "h": 679, "p": "#191a1e", "hi": "#7b7c7e", "lo": "#0d0e10", "ink": "#fff", "f": ["6.75 twin-turbo V12", "563 bhp", "5 sec", "155 mph", "£264,000", "Not known"]},
+ {"mk": "Rolls-Royce", "nm": "Dawn", "two": 0, "img": "dawn", "v": "4d9af009", "w": 785, "h": 602, "p": "#18274b", "hi": "#7a849b", "lo": "#0c1527", "ink": "#fff", "f": ["6.6 twin-turbo V12", "563 bhp", "4.9 sec", "155 mph", "£264,000", "Not known"]},
+ {"mk": "Fiat", "nm": "Dino Coupe", "two": 1, "img": "dinocoupe", "v": "08e75e8a", "w": 785, "h": 613, "p": "#5c1621", "hi": "#a67980", "lo": "#300c11", "ink": "#fff", "f": ["2.4 V6", "180 bhp", "Not known", "130 mph", "Not known", "6,043"]},
+ {"mk": "Fiat", "nm": "Dino Spider", "two": 1, "img": "dinospider", "v": "998164c5", "w": 785, "h": 581, "p": "#a51219", "hi": "#d4777b", "lo": "#570a0d", "ink": "#fff", "f": ["2.0 V6", "158 bhp", "Not known", "130 mph", "Not known", "1,583"]},
+ {"mk": "Triumph", "nm": "Dolomite", "two": 0, "img": "dolomite", "v": "8a12af9d", "w": 758, "h": 588, "p": "#dcac14", "hi": "#fae5a2", "lo": "#a9840f", "ink": "#15171b", "f": ["2.0 sixteen-valve", "127 bhp", "8.4 sec", "119 mph", "£1,740", "22,941"], "full": "Dolomite Sprint"},
+ {"mk": "Ford", "nm": "Escort Cosworth", "two": 1, "img": "escortcosworth", "v": "69d7bdf6", "w": 1074, "h": 816, "p": "#0e4842", "hi": "#749995", "lo": "#072623", "ink": "#fff", "f": ["2.0 turbo four", "227 bhp", "5.7 sec", "144 mph", "£21,380", "7,145"]},
+ {"mk": "Lotus", "nm": "Esprit V8", "two": 2, "img": "espritv8", "v": "860143af", "w": 785, "h": 510, "p": "#c49314", "hi": "#efd9a2", "lo": "#96710f", "ink": "#15171b", "f": ["3.5 twin-turbo V8", "350 bhp", "4.8 sec", "175 mph", "Not known", "1,237"]},
+ {"mk": "Jaguar", "nm": "E-Type V12", "two": 2, "img": "etypev12", "v": "62a0396c", "w": 785, "h": 580, "p": "#d9ce95", "hi": "#f9f3db", "lo": "#a79e73", "ink": "#15171b", "f": ["5.3 V12", "272 bhp", "6.4 sec", "146 mph", "£3,369", "15,287"]},
+ {"mk": "Mitsubishi", "nm": "Evo VI", "two": 0, "img": "evo6", "v": "5ffdf7cc", "w": 785, "h": 592, "p": "#8197a7", "hi": "#d2dbe3", "lo": "#637481", "ink": "#15171b", "f": ["2.0 turbo four", "276 bhp", "4.4 sec", "150 mph", "Not known", "Not known"], "full": "Lancer Evo VI"},
+ {"mk": "Fiat", "nm": "127", "two": 0, "img": "fiat127", "v": "b782528f", "w": 735, "h": 648, "p": "#995f2b", "hi": "#cda786", "lo": "#513217", "ink": "#fff", "f": ["903cc four", "45 bhp", "18 sec", "84 mph", "£811", "3,730,000"]},
+ {"mk": "Ford", "nm": "Fiesta", "two": 0, "img": "fiesta", "v": "4ebf5761", "w": 802, "h": 667, "p": "#c92124", "hi": "#eb8082", "lo": "#6a1113", "ink": "#fff", "f": ["957cc four", "45 bhp", "17.8 sec", "85 mph", "£1,856", "Not known"]},
+ {"mk": "Ford", "nm": "Fiesta XR2", "two": 1, "img": "fiestaxr2", "v": "530e3108", "w": 785, "h": 639, "p": "#1b1c20", "hi": "#7c7d7f", "lo": "#0e0f11", "ink": "#fff", "f": ["1.6 four", "84 bhp", "9.3 sec", "105 mph", "£5,500", "Not known"], "full": "Fiesta XR2 Mk1"},
+ {"mk": "Ford", "nm": "XR2", "two": 0, "img": "fiestaxr2mk2", "v": "41192af6", "w": 785, "h": 643, "p": "#d7d9d8", "hi": "#f7f8f8", "lo": "#a5a7a6", "ink": "#15171b", "f": ["1.6 four", "95 bhp", "8.7 sec", "110 mph", "Not known", "Not known"], "full": "Fiesta XR2 Mk2"},
+ {"mk": "Bentley", "nm": "Flying Spur", "two": 1, "img": "flyingspur", "v": "53ea0e80", "w": 957, "h": 650, "p": "#1c3a2f", "hi": "#7d9089", "lo": "#0f1f19", "ink": "#fff", "f": ["6.0 twin-turbo W12", "626 bhp", "3.7 sec", "207 mph", "£168,300", "Not known"]},
+ {"mk": "Ford", "nm": "GT", "two": 0, "img": "fordgt", "v": "055762e3", "w": 1012, "h": 589, "p": "#0956cc", "hi": "#71a2ed", "lo": "#052e6c", "ink": "#fff", "f": ["5.4 blown V8", "550 bhp", "3.7 sec", "205 mph", "£120,900", "4,038"]},
+ {"mk": "Lamborghini", "nm": "Gallardo", "two": 0, "img": "gallardo", "v": "9b794020", "w": 785, "h": 477, "p": "#dcb00b", "hi": "#fae69e", "lo": "#a98708", "ink": "#15171b", "f": ["5.0 V10", "493 bhp", "4.1 sec", "192 mph", "Not known", "14,022"]},
+ {"mk": "Volkswagen", "nm": "Golf GTI", "two": 1, "img": "golfgti2", "v": "e9638a13", "w": 785, "h": 652, "p": "#b01319", "hi": "#db777b", "lo": "#5d0a0d", "ink": "#fff", "f": ["1.8 four", "112 bhp", "8.7 sec", "119 mph", "Not known", "Not known"], "full": "Golf GTI Mk2"},
+ {"mk": "Porsche", "nm": "GT2 RS", "two": 0, "img": "gt2rs", "v": "7b9667bb", "w": 785, "h": 525, "p": "#1395ba", "hi": "#77cae1", "lo": "#0a4f62", "ink": "#15171b", "f": ["3.8 twin-turbo six", "691 bhp", "2.7 sec", "211 mph", "£207,506", "Not known"], "full": "911 GT2 RS"},
+ {"mk": "Honda", "nm": "S800", "two": 0, "img": "hondas800", "v": "944615ac", "w": 785, "h": 608, "p": "#d5a40f", "hi": "#f7e19f", "lo": "#a47e0b", "ink": "#15171b", "f": ["791cc four", "70 bhp", "13.4 sec", "100 mph", "£779", "11,536"]},
+ {"mk": "Lexus", "nm": "LFA", "two": 0, "img": "lfa", "v": "9dcf1874", "w": 785, "h": 468, "p": "#d9dadb", "hi": "#f8f9f9", "lo": "#a7a8a9", "ink": "#15171b", "f": ["4.8 V10", "552 bhp", "3.6 sec", "202 mph", "£336,000", "500"]},
+ {"mk": "Lamborghini", "nm": "LM002", "two": 0, "img": "lm002", "v": "9862a02e", "w": 881, "h": 748, "p": "#d7d5ce", "hi": "#f7f7f3", "lo": "#a5a49e", "ink": "#15171b", "f": ["5.2 V12", "444 bhp", "7.7 sec", "125 mph", "Not known", "328"]},
+ {"mk": "Lotus", "nm": "Omega", "two": 0, "img": "lotusomega", "v": "09d69b43", "w": 895, "h": 710, "p": "#0f2e26", "hi": "#748983", "lo": "#081814", "ink": "#fff", "f": ["3.6 twin-turbo six", "377 bhp", "5.1 sec", "176 mph", "£48,000", "950"]},
+ {"mk": "BMW", "nm": "M5 Touring", "two": 1, "img": "m5touring", "v": "fdff5205", "w": 785, "h": 632, "p": "#1a54a0", "hi": "#7ca0d1", "lo": "#0e2c54", "ink": "#fff", "f": ["3.8 straight-six", "340 bhp", "5.9 sec", "155 mph", "Not known", "891"]},
+ {"mk": "Maserati", "nm": "MC20", "two": 0, "img": "mc20", "v": "1fd06d2a", "w": 969, "h": 592, "p": "#d9dad9", "hi": "#f8f9f8", "lo": "#a7a8a7", "ink": "#15171b", "f": ["3.0 twin-turbo V6", "621 bhp", "2.9 sec", "202 mph", "£187,230", "Not known"]},
+ {"mk": "Mercedes", "nm": "SL", "two": 0, "img": "mercsl", "v": "450498d6", "w": 794, "h": 566, "p": "#643926", "hi": "#ab9083", "lo": "#351e14", "ink": "#fff", "f": ["3.5 V8", "200 bhp", "9.3 sec", "126 mph", "Not known", "237,287"], "full": "350 SL"},
+ {"mk": "MG", "nm": "MGB", "two": 0, "img": "mgb", "v": "5ddd04b5", "w": 785, "h": 640, "p": "#c53e19", "hi": "#e9937b", "lo": "#68210d", "ink": "#fff", "f": ["1.8 four", "84 bhp", "14 sec", "104 mph", "Not known", "523,836"]},
+ {"mk": "MINI", "nm": "Cooper S", "two": 0, "img": "minicoopers", "v": "57e5cd76", "w": 785, "h": 644, "p": "#a5101a", "hi": "#d4767c", "lo": "#57090e", "ink": "#fff", "f": ["1.6 supercharged", "161 bhp", "7.2 sec", "135 mph", "£14,500", "Not known"]},
+ {"mk": "Lamborghini", "nm": "Miura", "two": 0, "img": "miura", "v": "eed4c46f", "w": 785, "h": 519, "p": "#d3550e", "hi": "#f2a174", "lo": "#6f2d07", "ink": "#fff", "f": ["3.9 V12", "350 bhp", "6.7 sec", "171 mph", "$20,000", "764"]},
+ {"mk": "Toyota", "nm": "MR2", "two": 0, "img": "mr2", "v": "1fffa941", "w": 785, "h": 518, "p": "#aa1119", "hi": "#d8767b", "lo": "#5a090d", "ink": "#fff", "f": ["2.0 four", "158 bhp", "7.6 sec", "137 mph", "Not known", "Not known"]},
+ {"mk": "Honda", "nm": "NSX", "two": 0, "img": "nsx", "v": "52b4c123", "w": 1032, "h": 613, "p": "#e0bc09", "hi": "#fbec9d", "lo": "#ac9107", "ink": "#15171b", "f": ["3.5 hybrid V6", "573 bhp", "2.9 sec", "191 mph", "£137,950", "2,908"]},
+ {"mk": "Peugeot", "nm": "104", "two": 0, "img": "peugeot104", "v": "a5c8e6f3", "w": 802, "h": 655, "p": "#185437", "hi": "#7aa08e", "lo": "#0c2c1d", "ink": "#fff", "f": ["954cc four", "44 bhp", "20.3 sec", "84 mph", "Not known", "1,624,992"]},
+ {"mk": "Peugeot", "nm": "504", "two": 0, "img": "peugeot504", "v": "eb45623f", "w": 776, "h": 584, "p": "#995f37", "hi": "#cda78e", "lo": "#51321d", "ink": "#fff", "f": ["2.0 four", "104 bhp", "Not known", "Not known", "Not known", "8,191"], "full": "504 Cabriolet"},
+ {"mk": "Volkswagen", "nm": "Polo", "two": 0, "img": "polo", "v": "36aa762a", "w": 802, "h": 680, "p": "#74a7c1", "hi": "#cce3ee", "lo": "#598194", "ink": "#15171b", "f": ["895cc four", "40 bhp", "20.5 sec", "81 mph", "Not known", "768,200"]},
+ {"mk": "Maserati", "nm": "Quattroporte", "two": 0, "img": "quattroporte3", "v": "c9e442ee", "w": 786, "h": 583, "p": "#4d5d39", "hi": "#9ca690", "lo": "#29311e", "ink": "#fff", "f": ["4.9 V8", "276 bhp", "Not known", "143 mph", "Not known", "2,145"]},
+ {"mk": "Renault", "nm": "5 GT Turbo", "two": 0, "img": "r5gtturbo", "v": "a69b4d23", "w": 785, "h": 707, "p": "#2659a0", "hi": "#83a4d1", "lo": "#142f54", "ink": "#fff", "f": ["1.4 turbo four", "120 bhp", "7.3 sec", "125 mph", "£7,360", "Not known"]},
+ {"mk": "Peugeot", "nm": "RCZ", "two": 0, "img": "rcz", "v": "0cc46c03", "w": 785, "h": 602, "p": "#66141f", "hi": "#ac787f", "lo": "#360b10", "ink": "#fff", "f": ["1.6 turbo four", "197 bhp", "7.3 sec", "146 mph", "Not known", "Not known"]},
+ {"mk": "Ford", "nm": "RS200", "two": 0, "img": "rs200", "v": "bd5fa590", "w": 785, "h": 532, "p": "#d9dad9", "hi": "#f9f9f9", "lo": "#a7a8a7", "ink": "#15171b", "f": ["1.8 turbo four", "250 bhp", "5 sec", "140 mph", "£49,950", "200"]},
+ {"mk": "Subaru", "nm": "Sambar", "two": 0, "img": "sambar", "v": "bea8451e", "w": 785, "h": 863, "p": "#94b4c5", "hi": "#dae8ef", "lo": "#728b97", "ink": "#15171b", "f": ["544cc twin", "Not known", "Not known", "Not known", "Not known", "Not known"]},
+ {"mk": "Rolls-Royce", "nm": "Silver Cloud", "two": 1, "img": "silvercloud", "v": "9cd0b65f", "w": 970, "h": 827, "p": "#a4a7aa", "hi": "#e1e3e4", "lo": "#7e8183", "ink": "#15171b", "f": ["4.9 straight-six", "155 bhp", "13.5 sec", "103 mph", "£5,000", "2,238"]},
+ {"mk": "Mercedes", "nm": "SLR", "two": 0, "img": "slr", "v": "2608082b", "w": 959, "h": 590, "p": "#9a9ea4", "hi": "#dddfe1", "lo": "#767a7e", "ink": "#15171b", "f": ["5.4 blown V8", "617 bhp", "3.7 sec", "208 mph", "£313,465", "2,157"], "full": "SLR McLaren"},
+ {"mk": "Sunbeam", "nm": "Stiletto", "two": 0, "img": "stiletto", "v": "1595080c", "w": 785, "h": 673, "p": "#557e66", "hi": "#a1bbac", "lo": "#2d4236", "ink": "#fff", "f": ["875cc four", "51 bhp", "16.5 sec", "90 mph", "Not known", "10,000"]},
+ {"mk": "Lancia", "nm": "Stratos", "two": 0, "img": "stratos", "v": "1269c113", "w": 785, "h": 583, "p": "#cc320e", "hi": "#ed8b74", "lo": "#6c1a07", "ink": "#fff", "f": ["2.4 Ferrari V6", "190 bhp", "6.8 sec", "143 mph", "Not known", "492"]},
+ {"mk": "Rover", "nm": "Streetwise", "two": 0, "img": "streetwise", "v": "26101bb7", "w": 785, "h": 632, "p": "#b2a284", "hi": "#e7e0d3", "lo": "#897d66", "ink": "#15171b", "f": ["1.4 four", "82 bhp", "11.8 sec", "102 mph", "£9,195", "Not known"]},
+ {"mk": "Jaguar", "nm": "S-Type R", "two": 0, "img": "styper", "v": "3388fbbe", "w": 785, "h": 609, "p": "#52565a", "hi": "#9fa2a5", "lo": "#2b2d30", "ink": "#fff", "f": ["4.2 blown V8", "395 bhp", "5.3 sec", "155 mph", "£47,400", "Not known"]},
+ {"mk": "Triumph", "nm": "TR6", "two": 0, "img": "tr6", "v": "e41f47dc", "w": 780, "h": 571, "p": "#8e1823", "hi": "#c67a81", "lo": "#4b0c12", "ink": "#fff", "f": ["2.5 straight-six", "150 bhp", "8.2 sec", "120 mph", "£1,334", "94,619"]},
+ {"mk": "Ford", "nm": "Transit", "two": 0, "img": "transit", "v": "d2f2adea", "w": 785, "h": 718, "p": "#d7d9d3", "hi": "#f7f8f6", "lo": "#a5a7a2", "ink": "#15171b", "f": ["1.7 V4", "63 bhp", "Not known", "Not known", "£542", "Not known"]},
+ {"mk": "Alfa Romeo", "nm": "TZ3", "two": 0, "img": "tz3", "v": "4c0d1d0b", "w": 785, "h": 472, "p": "#800e18", "hi": "#bd747a", "lo": "#44070c", "ink": "#fff", "f": ["8.4 V10", "600 bhp", "Not known", "Not known", "Not known", "9"], "full": "TZ3 Stradale"},
+ {"mk": "Dodge", "nm": "Viper", "two": 0, "img": "viper", "v": "8e192d56", "w": 1081, "h": 625, "p": "#a80f18", "hi": "#d6747a", "lo": "#59080c", "ink": "#fff", "f": ["8.4 V10", "600 bhp", "3.7 sec", "202 mph", "Not known", "Not known"]},
+ {"mk": "Citroën", "nm": "Visa GTi", "two": 1, "img": "visagti", "v": "a0bcc58e", "w": 785, "h": 652, "p": "#55595f", "hi": "#a1a4a7", "lo": "#2d2f32", "ink": "#fff", "f": ["1.6 four", "115 bhp", "8.8 sec", "117 mph", "£6,274", "Not known"]},
+ {"mk": "Mercedes", "nm": "S-Class", "two": 0, "img": "w116", "v": "ae3a4eda", "w": 785, "h": 561, "p": "#a5a7a9", "hi": "#e1e2e3", "lo": "#7f8082", "ink": "#15171b", "f": ["4.5 V8", "225 bhp", "9.5 sec", "134 mph", "£13,600", "473,035"], "full": "S-Class 450 SEL"},
+ {"mk": "Mercedes", "nm": "300TE", "two": 0, "img": "w124estate", "v": "3c6e5a1a", "w": 785, "h": 639, "p": "#9c9586", "hi": "#dddbd4", "lo": "#787367", "ink": "#15171b", "f": ["3.0 straight-six", "180 bhp", "Not known", "Not known", "Not known", "Not known"]},
+ {"mk": "Jaguar", "nm": "XJ6", "two": 0, "img": "xj6", "v": "f7fadf9b", "w": 790, "h": 583, "p": "#1f3a60", "hi": "#7f90a9", "lo": "#101f33", "ink": "#fff", "f": ["4.2 straight-six", "170 bhp", "8.9 sec", "125 mph", "Not known", "91,227"], "full": "XJ6 Series 2"},
+ {"mk": "Jaguar", "nm": "XK150", "two": 0, "img": "xk150", "v": "09468901", "w": 1004, "h": 714, "p": "#d6ccb2", "hi": "#f7f3e7", "lo": "#a49d89", "ink": "#15171b", "f": ["3.4 straight-six", "190 bhp", "8.5 sec", "124 mph", "£1,764", "9,382"]}];
+const L=['Engine','Power','0–60','Top speed','Price new','Number built'];
+const pad=n=>String(n).padStart(3,'0');
+const facts=c=>'<dl>'+L.map((l,i)=>`<div><dt>${l}</dt><dd class="${i==0||c.f[i].length>8?'l':''}">${c.f[i]}</dd></div>`).join('')+'</dl>';
+const WD=c=>Math.min(92,84*c.w/c.h), H=c=>WD(c)*c.h/c.w;               /* car height, in hundredths of card width */
+const img=(c,bot,x='')=>`<img class="car ${x}" alt="" loading="lazy" src="${c.d||"img/"}${c.img}.webp?v=${c.v}" style="bottom:${bot}cqw;width:${WD(c)}%;left:${50-WD(c)/2}%">`;
+const name=(n,end,h,o)=>`<span class="nm" data-w="88" data-x="6" data-end="${end}" data-h="${h}" data-o="${o}">${n.toUpperCase()}</span>`;
+const front=c=>{const top=140-9-H(c),n=c.nm.split(' ');return `<i class="gl"></i><div class="mk"><span>${c.mk}</span></div>${c.two==1?name(n[0],top-18,top-35,0)+name(n[1],top,20,1):c.two==2?name(n[0],top-23,17,0)+name(n[1],top,26,1):name(c.nm,top,top-10,1)}<i class="sh" style="bottom:6.5cqw;background:#000a"></i>${img(c,9)}`};
+const back=c=>`<i class="gl"></i><div class="hd"><small>${c.mk}</small>${c.full||c.nm}</div>${facts(c)}`;
+out.innerHTML=CARS.map(c=>{const v=`--p:${c.p};--hi:${c.hi};--lo:${c.lo};--ink:${c.ink}`;return `<button class="card" aria-label="${c.mk} ${c.nm}. Turn over"><span class="in"><span class="s paint" style="${v}">${front(c)}</span><span class="s paint bk" style="${v}">${back(c)}</span></span></button>`}).join('');
+
+/* Make each name fill the width it is given, without squashing the letters */
+const cv=document.createElement('canvas').getContext('2d');
+function fit(){document.querySelectorAll('.nm').forEach(e=>{
+  const W=+e.dataset.w,mh=+e.dataset.h,fam=getComputedStyle(e).fontFamily,wide=/Archivo/.test(fam);
+  e.style.fontSize='100px';e.style.fontStretch=wide?'62%':'';e.style.transform='none';
+  cv.font=`${getComputedStyle(e).fontWeight} 100px ${fam}`;const m=cv.measureText('H'),cap=m.actualBoundingBoxAscent,asc=m.fontBoundingBoxAscent,desc=m.fontBoundingBoxDescent;
+  const w=()=>e.offsetWidth; let size=Math.min(mh/cap*100,W/w()*100), st=62;
+  if(wide){let a=62,b=125;for(let k=0;k<9;k++){st=(a+b)/2;e.style.fontStretch=st+'%';(w()*size/100>W)?b=st:a=st}st=a;e.style.fontStretch=st+'%'}
+  const ww=w()*size/100, base=(100-(asc+desc))/2+asc;
+  e.style.fontSize=size+'cqw';
+  e.style.left=(e.dataset.x=='c'?(100-ww)/2:+e.dataset.x+(W-ww)/2)+'cqw';
+  const y=e.dataset.end?+e.dataset.end+(+e.dataset.o?Math.min(8,cap*size/100*.2):0)-cap*size/100:+e.dataset.y;
+  e.style.top=(y-(base-cap)*size/100)+'cqw';
+})}
+document.fonts.load('900 50px Archivo').then(fit,fit);
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.card').forEach(c=>{
+  c.onclick=()=>c.classList.toggle('b');
+  if(calm)return;
+  c.onpointermove=e=>{if(e.pointerType!='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.classList.add('live');c.style.setProperty('--ry',(x-.5)*16+'deg');c.style.setProperty('--rx',(.5-y)*12+'deg');c.style.setProperty('--g',x*100+'%')};
+  c.onpointerleave=()=>{c.classList.remove('live');['--rx','--ry','--g'].forEach(p=>c.style.removeProperty(p))};
+});
+document.querySelector('.turn').onclick=e=>{const k=[...document.querySelectorAll('.card')],on=!k.every(c=>c.classList.contains('b'));k.forEach(c=>c.classList.toggle('b',on));e.target.textContent=on?'Turn them back':'Turn them all over'};
+</script></body></html>
