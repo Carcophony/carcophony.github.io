@@ -49,6 +49,7 @@ body[data-ph=intro] .wall,body[data-ph=end] .wall{flex:1 0 auto;border:0}body[da
 .also b{font-weight:900;font-size:24px;display:block;line-height:1.15}
 .upshot{margin-top:16px;font-size:24px;font-weight:800;line-height:1.3;text-align:center}
 .upshot .p{display:block;font-size:34px;font-weight:900}
+.af{display:block;text-wrap:balance;font-weight:600;margin-top:5px}
 .chip{display:inline-block;border-radius:8px;padding:1px 11px;background:#fff;font-weight:900;white-space:nowrap}
 .u{color:var(--good)}.n{color:var(--bad)}
 .news .go,.walk .go{width:100%}.news>.go{margin-top:18px}
@@ -175,7 +176,8 @@ const GROUPS=[{id:'petrol',up:tiny,down:big},{id:'cheap',up:big,down:tiny,after:
 let bag={};try{bag=JSON.parse(localStorage.getItem('bbfsSaid'))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem('bbfsSaid',JSON.stringify(bag))}catch(e){}};
 function mix(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function draw(id,a){let b=bag[id];if(!b||!b.l||!b.l.length||b.n!=a.length)b=bag[id]={n:a.length,l:mix(a.map((_,i)=>i))};const x=a[b.l.pop()];keep();return x}
+/* Never repeats until everything's been said, and the last few said never come straight back after a shuffle */
+function draw(id,a){let b=bag[id];if(!b||!b.l||!b.l.length||b.n!=a.length){const h=b&&b.n==a.length&&b.h||[],all=mix(a.map((_,i)=>i));b=bag[id]={n:a.length,l:[...all.filter(i=>h.includes(i)),...all.filter(i=>!h.includes(i))],h}}const i=b.l.pop();b.h=[...(b.h||[]),i].slice(-Math.floor(a.length/3)||a.length);keep();return a[i]}
 
 const ICON={bloke:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 10h30l-3 46H17z" fill="#d98a14" stroke="#15171b" stroke-width="4" stroke-linejoin="round"/><path d="M13 8h32l-1 13H14z" fill="#fffdf6" stroke="#15171b" stroke-width="4" stroke-linejoin="round"/><path d="M43 24h6a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-7" fill="none" stroke="#15171b" stroke-width="5"/></svg>',
 auct:'<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#15171b" stroke-width="4" stroke-linejoin="round"><path d="m30 28 24 24-6 6-24-24z" fill="#b87534"/><path d="M8 26 26 8l14 14-18 18z" fill="#8c4f1d"/><path d="M6 56h24" stroke-width="7" stroke-linecap="round"/></g></svg>',
@@ -240,13 +242,13 @@ async function act(a,bay){if(lock||G.phase!='card')return;const c=D.can(G),d=G.d
 const bang=()=>G.i>=D.CARDS-1;
 function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G.news,t=d.tip;let h,s;
  if(o.kind=='flat')[h,s]=draw('flat',W.flat);else{[h,s]=o.right?t[3]:t[4];if(o.kind=='slip')s=draw('slip',W.slip);if(o.kind=='soar')s=draw('soar',W.soar)}
- const ch=o.to-o.from,up=ch>0,a=d.call,bb=G.bits[k]||0,inBits=bb>o.to,bg=bb-o.from;let me;
- if(inBits&&a=='buy')me=`You bought it. But it’s worth ${nf(bb)} in bits, so you’re <span class="chip ${bg<0?'n':'u'}">${bg?nf(Math.abs(bg))+(bg<0?' down':' up'):'level'}</span>`;
- else if(inBits&&bg>0&&a=='walk'&&!d.no.buy)me=`You walked. It was worth ${nf(bb)} in bits. Buying it would have made you ${nf(bg)}.`;
- else if(!ch&&a!='borrow')me=a=='walk'?'You didn’t miss a thing.':'Nothing gained, nothing lost.';
- else if(a=='buy')me=`You bought it. You’re <span class="chip ${up?'u':'n'}">${nf(Math.abs(ch))} ${up?'up':'down'}</span>`;
- else if(a=='borrow'){const n=-ch-d.fee;me=`You borrowed it and flogged it. After the ${nf(d.fee)} fee, you’re <span class="chip ${n<0?'n':'u'}">${n?nf(Math.abs(n))+(n<0?' down':' up'):'level'}</span>`}
- else me=up?d.no.buy=='short'?'You didn’t have the money anyway.':d.no.buy?'You had nowhere to put it anyway.':`You walked. Buying it would have made you ${nf(ch)}.`:`You walked. ${-ch>d.no.fee&&!d.no.borrow?`Borrowing it would have made you ${nf(-ch-d.no.fee)}.`:'Good call.'}`;
+ const ch=o.to-o.from,up=ch>0,a=d.call,bb=G.bits[k]||0,inBits=bb>o.to,bg=bb-o.from,af=c=>d.af=d.af||draw('af'+c,W.after[c]),q=c=>` <span class="af">${af(c)}</span>`;let me;
+ if(inBits&&a=='buy')me=`You bought it. But it’s worth ${nf(bb)} in bits, so you’re <span class="chip ${bg<0?'n':'u'}">${bg?nf(Math.abs(bg))+(bg<0?' down':' up'):'level'}</span>${q(bg<0?'buyDown':bg?'buyUp':'flat')}`;
+ else if(inBits&&bg>0&&a=='walk'&&!d.no.buy)me=`You walked. It was worth ${nf(bb)} in bits. Buying it would have made you ${nf(bg)}.${q('walkMissed')}`;
+ else if(!ch&&a!='borrow')me=a=='walk'?`You walked. ${af('flat')}`:`You bought it. Nothing gained, nothing lost.${q('flat')}`;
+ else if(a=='buy')me=`You bought it. You’re <span class="chip ${up?'u':'n'}">${nf(Math.abs(ch))} ${up?'up':'down'}</span>${q(up?'buyUp':'buyDown')}`;
+ else if(a=='borrow'){const n=-ch-d.fee;me=`You borrowed it and flogged it. After the ${nf(d.fee)} fee, you’re <span class="chip ${n<0?'n':'u'}">${n?nf(Math.abs(n))+(n<0?' down':' up'):'level'}</span>${q(n<0?'owedDown':n?'owedUp':'flat')}`}
+ else me=up?d.no.buy=='short'?af('noMoney'):d.no.buy?af('noRoom'):`You walked. Buying it would have made you ${nf(ch)}.${q('walkMissed')}`:`You walked. ${-ch>d.no.fee&&!d.no.borrow?`Borrowing it would have made you ${nf(-ch-d.no.fee)}.${q('borrowMissed')}`:af('walkGood')}`;
  const big=o.also&&(o.also.w=o.also.w||draw('big'+o.also.id,[W.groups[o.also.id],...(W.groupsMore[o.also.id]||[])]));
  const al=o.also?`<div class="also"><b>${esc(big[0])}</b>${esc(big[1])}${o.also.moves.map(([c,x,y])=>`<br>${G.owes.some(q=>q.car==c)?'The '+short(c)+' you borrowed':'Your '+short(c)}: ${nf(x)} to ${nf(y)}`).join('')}</div>`:'';
  const dead=D.broke(G);floor();
