@@ -31,8 +31,8 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - f40_raw.png
 - fordgt.png
 - fordgt_white.png
-- gt2rs.png
-- gt2rs_miami.png
+- gt2rs.png + gt2rs_blue.png (Porsche 911 GT2 RS, replaced 16 Dec 2026 with new Grok drawing) + all 12 house colours; gt2rs_old.png = previous drawing
+- gt2rs_miami.png (Miami Blue, from the OLD drawing)
 - laferrari_blue.png
 - laferrari_red.png
 - lfa.png
