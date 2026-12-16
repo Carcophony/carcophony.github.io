@@ -5,7 +5,7 @@
    temperament: 0 never goes wrong, 1 average, 2 trouble */
 const T=`2000gt 250 X 1|205gti 14 R 1|288gto 300 P 1|300sl 280 X 1|512bb 170 X 2|812 190 P 1|911targa 65 C 0|930turbo 110 X 1|959 290 P 1|alfa164sw 8 R 2|alfa75 9 C 2|alfa8c 180 P 1|alfaspider 26 C 2|alpine 85 C 1|arnage 30 P 2|astonv8 140 X 2|az1 16 R 1|boxsterspyder 75 P 0|camargue 55 X 1|capri 20 C 1|citroends 35 C 2|citroensm 48 C 2|corvette_c1 75 C 1|countach 180 P 2|countachlp400 240 X 2|cullinan 210 P 0|dawn 170 P 1|db7 32 P 2|dinocoupe 38 C 2|dinospider 95 X 2|dolomite 12 C 2|enzo 320 P 1|escortcosworth 70 C 1|esprits3 38 C 2|espritv8 40 P 2|etyperoadster 130 X 1|etypev12 75 C 2|evo6 42 C 1|f1 340 P 1|f40 260 P 1|f430 95 P 1|f50 310 P 1|ferrari400 45 X 2|fiat127 5 R 2|fiesta 6 R 1|fiestaxr2 12 R 1|fiestaxr2mk2 9 R 1|firenza 28 C 1|flyingspur 110 P 1|fordgt 230 P 0|frazertickford 7 R 2|gallardo 85 P 1|golfgti2 13 R 0|gt2rs 200 P 0|hondabeat 8 R 0|hondas800 30 C 1|hustler 8 R 2|interceptor 60 X 2|jimny 11 R 1|laferrari 330 P 1|lagonda 45 X 2|lfa 280 P 0|lm002 190 P 2|lotusomega 65 C 1|m3e30 72 C 0|m5touring 48 C 1|mc20 130 P 1|mercsl 28 C 0|mgb 11 C 1|mini 15 R 1|minicoopers 5 R 1|miura 270 X 2|mr2 9 R 0|nsx 120 P 0|peugeot104 4 R 1|peugeot504 45 C 1|polo 6 R 0|purosangue 240 P 1|quattroporte3 22 C 2|r5gtturbo 14 R 2|rclass 22 P 2|rcz 7 R 1|roverp5b 15 C 1|rs200 160 X 1|saab900 12 R 1|sagaris 60 P 2|sambar 5 R 0|scimitar 10 C 1|sierra 80 C 1|silvercloud 70 X 1|slr 190 P 1|sls 160 P 1|spyker 180 P 2|stiletto 7 R 2|stratos 210 X 2|streetwise 2 R 2|styper 9 C 2|thema832 18 C 2|tr6 22 C 2|transit 18 R 1|twingo 4 R 1|tz3 250 P 1|viper 70 P 1|visagti 8 R 2|volvo850 9 R 0|w116 24 C 0|w124estate 14 R 0|xj6 14 C 2|xjs 12 C 2|xk150 85 C 1`;
 const CAR={};T.split('|').forEach(r=>{const[k,p,b,t]=r.split(' ');CAR[k]={p:p*1000,bay:b,t:+t}});
-const BAYS=['P','C','R'],TARGET=200000,CARDS=10,OWE_MAX=2,SCRAP=500,HIRE=.025,FEE=.02;
+const BAYS=['P','C','R'],TARGET=200000,CARDS=10,OWE_MAX=2,SCRAP=500;
 const FITS=k=>CAR[k].bay=='X'?['P','C']:[CAR[k].bay];
 
 /* A random number machine that gives the same run for the same seed */
@@ -15,7 +15,7 @@ const small=n=>n<2000?Math.max(100,Math.round(n/100)*100):n<20000?Math.round(n/5
 
 const TRUTH={bloke:.3,auct:.6,eb:.82};
 function newGame(seed,groups){
-  const r=rnd(seed),g={seed,r,groups:groups||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],hire:0,fees:0,used:{}};
+  const r=rnd(seed),g={seed,r,groups:groups||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],used:{}};
   const U=(a,b)=>a+(b-a)*r(),pick=a=>a[Math.floor(r()*a.length)];g.U=U;g.pick=pick;
   for(const k in CAR)g.price[k]=CAR[k].p;
   const keys=Object.keys(CAR),take=f=>{const c=pick(keys.filter(k=>!g.used[k]&&f(CAR[k],k)));g.used[c]=1;return c};
@@ -65,29 +65,26 @@ function news(g,before){const d=g.deck[g.i],U=g.U,r=g.r,p=d.at,o={};let m;
   o.before=before;o.after=worth(g);o.gain=o.after-before;d.out=o;g.phase='news';
   g.log.push({car:d.car,call:d.call,at:p,to:o.to,who:d.who,right:o.right});return o}
 
-/* The walk round the garage: hire money in, fees out, a line on every car, one decision at most */
+/* The walk round the garage: a line on every car, one decision at most */
 function round(g){const r=g.r,U=g.U,rep=[];let ask=null;
-  if(g.i>=CARDS-1){g.phase='last';return g.rep={lines:[],hire:0,fee:0,ask:null,last:true}}
-  let hire=0,fee=0;
+  if(g.i>=CARDS-1){g.phase='last';return g.rep={lines:[],ask:null,last:true}}
   const list=BAYS.filter(b=>g.bays[b]).sort((a,b)=>g.price[g.bays[b].car]-g.price[g.bays[a].car]);
   for(const b of list){const c=g.bays[b],v=g.price[c.car],t=CAR[c.car].t;c.turns++;
     const L={bay:b,car:c.car,kind:'fine'};
     if(c.mot){L.kind='motwait'}
     else if(c.stuck){if(r()<.4){c.stuck=0;L.kind='part'}else{c.stuck++;L.kind='stuck2'}}
     else if(c.again&&!ask){L.kind='bill';L.again=1;bill(g,c,L);ask=L;c.again=0}
-    else{const x=r(),bad=[0,.36,.62][t];
+    else{const x=r(),bad=[.08,.55,.78][t];
       if(x<bad){const y=r();
-        if(y<.2&&CAR[c.car].bay!='P'&&!ask&&c.turns>1&&v<130000){L.kind='mot';L.cost=small(v<30000?v*U(.25,1.25):v*U(.15,.4));c.mot=L.cost;ask=L}
+        if(y<.24&&CAR[c.car].bay!='P'&&!ask&&c.turns>1&&v<130000){L.kind='mot';L.cost=small(v<30000?v*U(.25,1.25):v*U(.15,.4));c.mot=L.cost;ask=L}
         else if(y<.68&&!ask){L.kind='bill';bill(g,c,L);ask=L}
-        else if(y<.88){L.kind='rot';const n=tidy(v*U(.9,.96));L.lost=v-n;if(!L.lost){L.kind='fine'}else g.price[c.car]=n}
+        else if(y<.88){L.kind='rot';const n=tidy(v*U(.85,.95));L.lost=v-n;if(!L.lost){L.kind='fine'}else g.price[c.car]=n}
         else{L.kind='stuck';c.stuck=1}}
-      else if(r()<.07){const n=tidy(v*U(1.1,1.25));L.kind='nice';L.won=n-v;g.price[c.car]=n;if(!L.won)L.kind='fine'}}
-    if(!c.stuck&&!c.mot&&!(ask===L)){L.hire=Math.max(100,Math.round(v*HIRE/100)*100);hire+=L.hire}
+      else if(r()<.2){const n=tidy(v*U(1.1,1.25));L.kind='nice';L.won=n-v;g.price[c.car]=n;if(!L.won)L.kind='fine'}}
     rep.push(L)}
-  for(const o of g.owes){o.fee=Math.max(100,Math.round(g.price[o.car]*FEE/100)*100);o.paid=(o.paid||0)+o.fee;fee+=o.fee}
-  g.cash+=hire-fee;g.hire+=hire;g.fees+=fee;g.ask=ask;g.phase='garage';
+  g.ask=ask;g.phase='garage';
   rep.sort((a,b)=>BAYS.indexOf(a.bay)-BAYS.indexOf(b.bay));
-  return g.rep={lines:rep,hire,fee,ask}}
+  return g.rep={lines:rep,ask}}
 /* A bill: pay (it might not be the end of it) or take the hit */
 function bill(g,c,L){const v=g.price[c.car];L.to=tidy(v*g.U(.7,.86));if(L.to>=v)L.to=Math.max(500,v-500);L.cost=small((v-L.to)*g.U(.35,1.05));L.more=CAR[c.car].t==2?.4:.2}
 function decide(g,pay){const L=g.ask;if(!L)return null;const c=g.bays[L.bay];
