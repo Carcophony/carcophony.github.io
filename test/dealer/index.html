@@ -149,7 +149,7 @@ dialog::backdrop{background:#0009}
 </style></head><body>
 <header class="bar" id="bar" hidden><div class="w"><div><small>If the bell rang now</small><b id="worth">£0</b></div><div class="r"><div><small>Cash</small><b id="cash">£0</b></div><div><small>Card</small><b id="no">1 of 10</b></div></div></div><div class="track" id="track" role="img" aria-label="How close you are to £200,000"><i></i></div></header>
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
-<section class="floor" id="floor" hidden><div class="w"><div><h3>Your garage: tap a car to flog it</h3><div class="bays" id="bays"></div></div><div><h3>Borrowed: these go back at the bell</h3><div class="owes" id="owes"></div></div></div></section>
+<section class="floor" id="floor" hidden><div class="w"><div><h3>Your garage: tap a car to flog it</h3><div class="bays" id="bays"></div></div><div><h3>You owe: buy back by the bell</h3><div class="owes" id="owes"></div></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
 <script src="cars.js"></script><script src="words.js"></script><script src="engine.js"></script>
 <script>
@@ -203,14 +203,14 @@ function floor(){
  $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="lab">${BN[b]}</span><span class="mt">Empty</span></div>`;
   const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':'paid'}">${c.mot?'No MOT':c.stuck?'Stuck':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
  $('#owes').innerHTML=[0,1].map(j=>{const o=G.owes[j];if(!o)return `<div class="owe none">${j?'Room for another':'You owe nobody anything'}</div>`;const d=o.got-G.price[o.car];
-  return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>Flogged for ${nf(o.got)}<br>Costs ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
+  return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>You got ${nf(o.got)}<br>To give back ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
 }
 function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>60)scrollTo({top:0,behavior:calm?'auto':'smooth'});stage.focus({preventScroll:true})}}
 
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];let best=0;try{best=+localStorage.getItem('dealerBest')||0}catch(e){}
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You've got £100,000, two cars and ten cards to turn. Get to <b>£200,000</b>.</p><ol>
- <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. You flog it now, and buy one back later for less. You hope.</li><li><b>Flog or scrap</b> what's in your garage whenever you like. Cars you own earn hire money. Cars you've borrowed cost you a fee.</li><li><b>Ring the bell</b> and take the money, or turn one more card.</li></ol>
+ <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. It's flogged on the spot and you keep the money, but you have to buy one back by the bell.</li><li><b>Flog or scrap</b> what's in your garage whenever you like. Look after it: something always goes wrong.</li><li><b>Ring the bell</b> and take the money, or turn one more card.</li></ol>
  <button class="go y" id="start">Open the garage</button>${best?`<p>Your best so far: ${nf(best)}</p>`:''}</div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');G=D.newGame(seed||+q||Math.floor(Math.random()*1e9),GROUPS);for(const k in shown)delete shown[k];msg='';
@@ -240,7 +240,7 @@ function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G
  const ch=o.to-o.from,up=ch>0,a=d.call;let me;
  if(!ch)me=a=='walk'?'You didn’t miss a thing.':'Nothing gained, nothing lost.';
  else if(a=='buy')me=`You bought it. You’re <span class="chip ${up?'u':'n'}">${nf(Math.abs(ch))} ${up?'up':'down'}</span>`;
- else if(a=='borrow')me=`You owe one. You’re <span class="chip ${up?'n':'u'}">${nf(Math.abs(ch))} ${up?'down':'up'}</span>`;
+ else if(a=='borrow')me=`You flogged a borrowed one, and now you owe one back. You’re <span class="chip ${up?'n':'u'}">${nf(Math.abs(ch))} ${up?'down':'up'}</span>`;
  else me=up?`You walked. Buying it would have made you ${nf(ch)}.`:`You walked. Borrowing it would have made you ${nf(-ch)}.`;
  const al=o.also?`<div class="also"><b>${esc(W.groups[o.also.id][0])}</b>${esc(W.groups[o.also.id][1])}${o.also.moves.map(([c,x,y])=>`<br>${G.owes.some(q=>q.car==c)?'The '+short(c)+' you owe':'Your '+short(c)}: ${nf(x)} to ${nf(y)}`).join('')}</div>`:'';
  const dead=D.broke(G);floor();
@@ -248,13 +248,13 @@ function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G
  anim($('.bill'),[{transform:'translateY(-60px) rotate(-7deg)',opacity:0},{transform:'rotate(-1deg)',opacity:1}],420);
  $('#on').onclick=()=>{if(lock)return;if(dead)return finish();const r=D.round(G);r.last?finish():garage(true)}}
 function line(L){const k=L.car,t=D.CAR[k].t,c=x=>esc(x);
- if(L.txt)return L.txt;let s=L.kind=='fine'?(L.hire>=500&&Math.random()<.6?draw('hire',W.hire):draw('fine'+t,W.fine[t])):L.again?draw('again',W.again):draw(L.kind,W[L.kind]);return L.txt=c(s)}
+ if(L.txt)return L.txt;let s=L.kind=='fine'?draw('fine'+t,W.fine[t]):L.again?draw('again',W.again):draw(L.kind,W[L.kind]);return L.txt=c(s)}
 function garage(enter){document.body.dataset.ph='garage';const R=G.rep,q=G.ask;floor();
- const li=R.lines.filter(L=>L!==q).map(L=>`<li><b>${short(L.car)}:</b> ${line(L)}${L.done=='paid'?` <i>You paid ${nf(L.cost)}.</i>`:L.done=='hit'?` <i>Now worth ${nf(D.worth&&G.price[L.car])}.</i>`:L.done=='wait'?' <i>No MOT: you can’t flog it.</i>':L.done=='scrap'?' <i>Scrapped.</i>':''}${L.lost?` <i>${nf(L.lost)} off its value.</i>`:''}${L.won?` <i>${nf(L.won)} on its value.</i>`:''}${L.hire?` <i>Earned ${nf(L.hire)}.</i>`:''}</li>`).join('');
- const fee=R.fee?`<li><b>Borrowing fees:</b> <i>${nf(R.fee)} gone.</i></li>`:'',w=D.worth(G);let top='';
+ const li=R.lines.filter(L=>L!==q).map(L=>`<li><b>${short(L.car)}:</b> ${line(L)}${L.done=='paid'?` <i>You paid ${nf(L.cost)}.</i>`:L.done=='hit'?` <i>Now worth ${nf(D.worth&&G.price[L.car])}.</i>`:L.done=='wait'?' <i>No MOT: you can’t flog it.</i>':L.done=='scrap'?' <i>Scrapped.</i>':''}${L.lost?` <i>${nf(L.lost)} off its value.</i>`:''}${L.won?` <i>${nf(L.won)} on its value.</i>`:''}</li>`).join('');
+ const w=D.worth(G);let top='';
  if(q){const k=q.car,poor=G.cash<q.cost;top=`<div class="ask"><p><b>${short(k)}:</b> ${line(q)}</p><div class="acts ${q.kind=='mot'?'':'two'}"><button class="go ${poor?'d':''}" data-d="pay">Pay ${nf(q.cost)}<small>${poor?'You haven’t got it':q.kind=='mot'?`Stays worth ${nf(G.price[k])}`:q.more>.3?'Might be the end of it':'Should be the end of it'}</small></button>${q.kind=='mot'?`<button class="go" data-d="scrap">Scrap it<small>Get ${nf(D.SCRAP)}</small></button><button class="go" data-d="wait">Leave it<small>You can’t flog it</small></button>`:`<button class="go" data-d="hit">Take the hit<small>Worth ${nf(q.to)}, not ${nf(G.price[k])}</small></button>`}</div></div>`}
- show(`<div class="walk"><h2>A walk round the garage</h2>${top}<ul>${li||(q?'':`<li>${R.empty=R.empty||draw('empty',W.empty)}</li>`)}${fee}</ul>${q?'':D.broke(G)?'<button class="go y" id="dead">Oh dear</button>':`<div class="acts two" style="margin-top:14px"><button class="go y" id="turn">Turn card ${G.i+2}<small>${D.CARDS-1-G.i} to go</small></button><button class="go k" id="bell">Ring the bell<small>Take ${nf(w)}</small></button></div>`}</div>`,enter);
- if($('#turn'))$('#turn').onclick=()=>{if(!lock&&D.next(G))offer(true)};
+ show(`<div class="walk"><h2>A walk round the garage</h2>${top}<ul>${li||(q?'':`<li>${R.empty=R.empty||draw('empty',W.empty)}</li>`)}</ul>${msg?`<p class="tip" role="status">${msg}</p>`:''}${q?'':D.broke(G)?'<button class="go y" id="dead">Oh dear</button>':`<div class="acts two" style="margin-top:14px"><button class="go y" id="turn">Turn card ${G.i+2}<small>${D.CARDS-1-G.i} to go</small></button><button class="go k" id="bell">Ring the bell<small>Take ${nf(w)}</small></button></div>`}</div>`,enter);
+ if($('#turn'))$('#turn').onclick=()=>{if(!lock&&D.next(G)){msg='';offer(true)}};
  if($('#dead'))$('#dead').onclick=finish;
  if($('#bell'))$('#bell').onclick=()=>{if(lock)return;w>=D.TARGET?finish():ask(`<h2>Ring the bell?</h2><p>You've got ${nf(w)}. You need ${nf(D.TARGET)}, so this would be a loss.</p><button class="go y" data-x>Keep going</button><button class="go" id="yes">Ring it anyway</button>`,()=>{$('#yes').onclick=()=>{$('#dlg').close();finish()}})}}
 async function choose(x){if(lock||!G.ask)return;const q=G.ask;
@@ -276,8 +276,8 @@ function tapCar(b){const c=G.bays[b];if(!c||lock||!D.open(G))return;const k=c.ca
   if($('#mot'))$('#mot').onclick=()=>{d.close();D.payMot(G,b);redraw()};
   if($('#scrap'))$('#scrap').onclick=async e=>{if(!c.mot&&v>1000&&!e.currentTarget.dataset.s){e.currentTarget.dataset.s=1;e.currentTarget.classList.add('r');e.currentTarget.innerHTML=`Really scrap it?<small>You'd throw away ${nf(v-D.SCRAP)}</small>`;return}d.close();await leave(b,true);D.scrap(G,b);msg=`${short(k)} scrapped for ${nf(D.SCRAP)}.`;redraw()}})}
 function tapOwe(j){const o=G.owes[j];if(!o||lock||!D.open(G))return;const k=o.car,p=G.price[k],d=o.got-p,ok=G.cash>=p;
- ask(`<img alt="" src="${src(k)}"><h2>You owe ${an(short(k))+short(k)}</h2><p>You flogged it for ${nf(o.got)}. One costs <b>${nf(p)}</b> now, so you're <b class="${d<0?'n':'u'}">${d?nf(Math.abs(d))+(d>0?' up':' down'):'level'}</b>.</p><p>It has to go back at the bell, whatever it costs by then.</p>${ok?`<button class="go y" id="gb">Buy one and give it back<small>${nf(p)}</small></button>`:`<p class="n">You're ${nf(p-G.cash)} short of giving it back now.</p>`}<button class="go" data-x>Keep owing it</button>`,dl=>{
-  if(ok)$('#gb').onclick=async()=>{dl.close();lock=true;await anim(document.querySelector(`.owe[data-o="${j}"]`),[{},{transform:'translateX(60px)',opacity:0}],300);lock=false;D.giveBack(G,j);msg=`${short(k)} given back.`;redraw()}})}
+ ask(`<img alt="" src="${src(k)}"><h2>You owe ${an(short(k))+short(k)}</h2><p>You flogged it for ${nf(o.got)}. To give one back now you'd pay <b>${nf(p)}</b>, so you're <b class="${d<0?'n':'u'}">${d?nf(Math.abs(d))+(d>0?' up':' down'):'level'}</b>.</p><p>It has to go back at the bell, whatever it costs by then.</p>${ok?`<button class="go y" id="gb">Pay ${nf(p)} and give it back<small>${d==0?"Break even":(d>0?"Make ":"Lose ")+nf(Math.abs(d))}</small></button>`:`<p class="n">You're ${nf(p-G.cash)} short of giving it back now.</p>`}<button class="go" data-x>Keep owing it</button>`,dl=>{
+  if(ok)$('#gb').onclick=async()=>{dl.close();lock=true;await anim(document.querySelector(`.owe[data-o="${j}"]`),[{},{transform:'translateX(60px)',opacity:0}],300);lock=false;D.giveBack(G,j);msg=`You paid ${nf(p)} to give the ${short(k)} back. ${d==0?'You broke even.':`You ${d>0?'made':'lost'} ${nf(Math.abs(d))} on it.`}`;redraw()}})}
 
 /* ---- the bell ---- */
 function verdicts(){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.names){const l=dk.filter(d=>d.who==w&&d.call!='walk');const fol=l.filter(d=>(d.call=='buy')==d.up),ag=l.filter(d=>(d.call=='buy')!=d.up),gn=d=>d.call=='buy'?d.out.to-d.at:d.at-d.out.to;
@@ -290,7 +290,7 @@ function finish(){const bust=D.broke(G),e=D.ring(G);document.body.dataset.ph='en
  const t=e.total,h=bust?'Bust. The bank rang the bell.':t==D.TARGET?'You did it. To the penny.':e.won?(e.early&&e.left?'You rang it. You won.':'You did it.'):t>=180000?'So close.':t>=G.start?'You made money. Not enough.':'You lost. Magnificently.';
  const row=r=>r.got!=null?`<tr><td>Give back the ${short(r.car)}</td><td>${nf(r.v)}</td></tr>`:`<tr><td>${r.mot?'Scrap':'Flog'} the ${short(r.car)}</td><td>+ ${nf(r.v)}</td></tr>`;
  const st=G.deck.filter(d=>d.call).map(d=>{const ch=d.call=='buy'?d.out.to-d.at:d.call=='borrow'?d.at-d.out.to:0;return `<div><img alt="" loading="lazy" src="${src(d.car)}"><b>${short(d.car)}</b>${{buy:'Bought',borrow:'Borrowed',walk:'Walked'}[d.call]}<br>${d.call=='walk'||!ch?'':`<span class="chip ${ch>0?'u':'n'}">${ch>0?'+ ':''}${nf(ch)}</span>`}</div>`}).join('');
- show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(t)}</div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>Final total</td><td>${nf(t)}</td></tr></table><p style="margin-top:12px">Hire money earned: ${nf(G.hire)}. Borrowing fees: ${nf(G.fees)}.${best&&t>best?' <b>Your best yet.</b>':best?' Your best: '+nf(best)+'.':''}</p></div><div>${verdicts().map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><div class="strip">${st}</div></div>`);
+ show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(t)}</div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>Final total</td><td>${nf(t)}</td></tr></table><p style="margin-top:12px">${best&&t>best?' <b>Your best yet.</b>':best?' Your best: '+nf(best)+'.':''}</p></div><div>${verdicts().map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><div class="strip">${st}</div></div>`);
  $('#again').onclick=()=>start()}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G)return;if(t.dataset.a)act(t.dataset.a);else if(t.dataset.bay)t.dataset.bay=='x'?acts():act('buy',t.dataset.bay);else if(t.dataset.d)choose(t.dataset.d);else if(t.dataset.b)tapCar(t.dataset.b);else if(t.dataset.o)tapOwe(+t.dataset.o)});
