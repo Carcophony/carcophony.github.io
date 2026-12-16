@@ -75,13 +75,13 @@ function round(g){const r=g.r,U=g.U,rep=[];let ask=null;
     if(c.mot){L.kind='motwait'}
     else if(c.stuck){if(r()<.4){c.stuck=0;L.kind='part'}else{c.stuck++;L.kind='stuck2'}}
     else if(c.again&&!ask){L.kind='bill';L.again=1;bill(g,c,L);ask=L;c.again=0}
-    else{const x=r(),bad=[0,.36,.62][t];
+    else{const x=r(),bad=[.08,.55,.78][t];
       if(x<bad){const y=r();
-        if(y<.2&&CAR[c.car].bay!='P'&&!ask&&c.turns>1&&v<130000){L.kind='mot';L.cost=small(v<30000?v*U(.25,1.25):v*U(.15,.4));c.mot=L.cost;ask=L}
+        if(y<.24&&CAR[c.car].bay!='P'&&!ask&&c.turns>1&&v<130000){L.kind='mot';L.cost=small(v<30000?v*U(.25,1.25):v*U(.15,.4));c.mot=L.cost;ask=L}
         else if(y<.68&&!ask){L.kind='bill';bill(g,c,L);ask=L}
-        else if(y<.88){L.kind='rot';const n=tidy(v*U(.9,.96));L.lost=v-n;if(!L.lost){L.kind='fine'}else g.price[c.car]=n}
+        else if(y<.88){L.kind='rot';const n=tidy(v*U(.85,.95));L.lost=v-n;if(!L.lost){L.kind='fine'}else g.price[c.car]=n}
         else{L.kind='stuck';c.stuck=1}}
-      else if(r()<.07){const n=tidy(v*U(1.1,1.25));L.kind='nice';L.won=n-v;g.price[c.car]=n;if(!L.won)L.kind='fine'}}
+      else if(r()<.2){const n=tidy(v*U(1.1,1.25));L.kind='nice';L.won=n-v;g.price[c.car]=n;if(!L.won)L.kind='fine'}}
     rep.push(L)}
   g.ask=ask;g.phase='garage';
   rep.sort((a,b)=>BAYS.indexOf(a.bay)-BAYS.indexOf(b.bay));
