@@ -35,8 +35,7 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - gt2rs_miami.png (Miami Blue, from the OLD drawing)
 - laferrari_blue.png
 - laferrari_red.png
-- lfa.png
-- lfa_clean.png
+- lfa.png + lfa_blue.png (Lexus LFA, replaced 16 Dec 2026 with new drawing) + all 12 house colours; lfa_old.png / lfa_clean_old.png = previous drawing
 - lm002.png
 - mc20.png
 - mc20_red.png
