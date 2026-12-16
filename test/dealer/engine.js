@@ -5,7 +5,7 @@
    temperament: 0 never goes wrong, 1 average, 2 trouble */
 const T=`2000gt 250 X 1|205gti 14 R 1|288gto 300 P 1|300sl 280 X 1|512bb 170 X 2|812 190 P 1|911targa 65 C 0|930turbo 110 X 1|959 290 P 1|alfa164sw 8 R 2|alfa75 9 C 2|alfa8c 180 P 1|alfaspider 26 C 2|alpine 85 C 1|arnage 30 P 2|astonv8 140 X 2|az1 16 R 1|boxsterspyder 75 P 0|camargue 55 X 1|capri 20 C 1|citroends 35 C 2|citroensm 48 C 2|corvette_c1 75 C 1|countach 180 P 2|countachlp400 240 X 2|cullinan 210 P 0|dawn 170 P 1|db7 32 P 2|dinocoupe 38 C 2|dinospider 95 X 2|dolomite 12 C 2|enzo 320 P 1|escortcosworth 70 C 1|esprits3 38 C 2|espritv8 40 P 2|etyperoadster 130 X 1|etypev12 75 C 2|evo6 42 C 1|f1 340 P 1|f40 260 P 1|f430 95 P 1|f50 310 P 1|ferrari400 45 X 2|fiat127 5 R 2|fiesta 6 R 1|fiestaxr2 12 R 1|fiestaxr2mk2 9 R 1|firenza 28 C 1|flyingspur 110 P 1|fordgt 230 P 0|frazertickford 7 R 2|gallardo 85 P 1|golfgti2 13 R 0|gt2rs 200 P 0|hondabeat 8 R 0|hondas800 30 C 1|hustler 8 R 2|interceptor 60 X 2|jimny 11 R 1|laferrari 330 P 1|lagonda 45 X 2|lfa 280 P 0|lm002 190 P 2|lotusomega 65 C 1|m3e30 72 C 0|m5touring 48 C 1|mc20 130 P 1|mercsl 28 C 0|mgb 11 C 1|mini 15 R 1|minicoopers 5 R 1|miura 270 X 2|mr2 9 R 0|nsx 120 P 0|peugeot104 4 R 1|peugeot504 45 C 1|polo 6 R 0|purosangue 240 P 1|quattroporte3 22 C 2|r5gtturbo 14 R 2|rclass 22 P 2|rcz 7 R 1|roverp5b 15 C 1|rs200 160 X 1|saab900 12 R 1|sagaris 60 P 2|sambar 5 R 0|scimitar 10 C 1|sierra 80 C 1|silvercloud 70 X 1|slr 190 P 1|sls 160 P 1|spyker 180 P 2|stiletto 7 R 2|stratos 210 X 2|streetwise 2 R 2|styper 9 C 2|thema832 18 C 2|tr6 22 C 2|transit 18 R 1|twingo 4 R 1|tz3 250 P 1|viper 70 P 1|visagti 8 R 2|volvo850 9 R 0|w116 24 C 0|w124estate 14 R 0|xj6 14 C 2|xjs 12 C 2|xk150 85 C 1`;
 const CAR={};T.split('|').forEach(r=>{const[k,p,b,t]=r.split(' ');CAR[k]={p:p*1000,bay:b,t:+t}});
-const BAYS=['P','C','R'],TARGET=200000,CARDS=10,OWE_MAX=2,FEE=.1;
+const BAYS=['P','C','R'],CARDS=10,OWE_MAX=2,FEE=.1;
 /* Borrowing costs a one-off fee, paid up front */
 const feeOn=p=>Math.max(100,Math.round(p*FEE/100)*100);
 /* Real donors: [the car you break, the car that needs the part, the part] */
@@ -157,7 +157,7 @@ function next(g){if(g.phase!='garage'||g.ask)return 0;
 function ring(g){if(g.phase=='end')return g.end;if(g.phase=='card'&&g.i)return 0;const e={cash:g.cash,rows:[],early:g.i<CARDS-1||g.phase=='garage',left:CARDS-1-g.i};
   BAYS.forEach(b=>{const c=g.bays[b];if(c)e.rows.push({car:c.car,v:val(g,c),paid:c.paid,mot:!!c.mot||g.bits[c.car]>g.price[c.car],own:c.own})});
   g.owes.forEach(o=>e.rows.push({car:o.car,v:-g.price[o.car],got:o.got}));
-  e.total=worth(g);e.won=e.total>=TARGET;g.phase='end';return g.end=e}
+  e.total=worth(g);g.phase='end';return g.end=e}
 const broke=g=>worth(g)<=0;
-root.Dealer={CAR,BAYS,TARGET,CARDS,OWE_MAX,PAIRS,WANTED,FITS,match,tagOf,pairIn,donate,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,next,ring,broke,busy,open,rnd};
+root.Dealer={CAR,BAYS,CARDS,OWE_MAX,PAIRS,WANTED,FITS,match,tagOf,pairIn,donate,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,next,ring,broke,busy,open,rnd};
 })(typeof module=='object'?module.exports:window);
