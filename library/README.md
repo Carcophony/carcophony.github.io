@@ -53,8 +53,7 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - sls_red.png
 - sls_yellow.png
 - viper.png + viper_blue.png (Dodge Viper, replaced 16 Dec 2026 with new drawing) + all 12 house colours; viper_old.png and viper_silver.png = previous drawing
-- xk150.png
-- xk150_oew.png
+- xk150.png + xk150_blue.png (Jaguar XK150, replaced 16 Dec 2026 with new drawing) + all 12 house colours; xk150_old.png and xk150_oew.png = previous drawing
 - enzo_houseblue.png
 - enzo_housegreen.png
 - enzo_housered.png
