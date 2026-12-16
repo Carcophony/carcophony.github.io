@@ -195,6 +195,20 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - stratos_blue.png (Lancia Stratos) + all 12 house colours
 - daytona_blue.png (Ferrari 365 GTB/4 Daytona) + all 12 house colours
 - xj220_blue.png (Jaguar XJ220) + all 12 house colours
+- astondb5_blue.png (Aston Martin DB5) + all 12 house colours
+- nsx1_blue.png (Honda NSX (1st gen)) + all 12 house colours
+- sd1_blue.png (Rover SD1) + all 12 house colours
+- bmw850_blue.png (BMW 8 Series (E31)) + all 12 house colours
+- r390_blue.png (Nissan R390 GT1) + all 12 house colours
+- m1_blue.png (BMW M1) + all 12 house colours
+- bristolfighter_blue.png (Bristol Fighter) + all 12 house colours
+- dino246_blue.png (Ferrari Dino 246 GT) + all 12 house colours
+- astondbs_blue.png (Aston Martin DBS) + all 12 house colours
+- rrclassic_blue.png (Range Rover Classic) + all 12 house colours
+- discovery4_blue.png (Land Rover Discovery 4) + all 12 house colours
+- defender_blue.png (Land Rover Defender) + all 12 house colours
+- evoque_blue.png (Range Rover Evoque) + all 12 house colours
+- freelander_blue.png (Land Rover Freelander) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
