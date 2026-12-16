@@ -13,7 +13,7 @@ const PAIRS=[['citroensm','esprits3','gearbox'],['dinocoupe','stratos','engine']
 /* Cars that a man with a trailer might want for one good part */
 const WANTED=[...PAIRS.map(p=>p[0]),'interceptor','ferrari400','fiestaxr2','stiletto','m5touring','rclass'];
 /* An empty showroom looks bad, so somebody leaves one of these in it. You can't flog it until you've bought something. */
-const HEAPS='streetwise peugeot104 twingo fiat127 fiesta polo sambar transit volvo850 saab900 dolomite styper'.split(' ').filter(k=>CAR[k]);
+const HEAPS='streetwise peugeot104 twingo fiat127 fiesta polo sambar transit volvo850 dolomite'.split(' ').filter(k=>CAR[k]);
 const RARE='rs200 lagonda hustler frazertickford lotusomega m5touring stratos firenza sagaris miura 2000gt camargue alfa8c'.split(' ');
 const lift=p=>tidy(p*(p<30000?2.2:p<80000?1.6:p<150000?1.35:1.2));
 /* A car can always use a posher bay than it needs, never a humbler one */
