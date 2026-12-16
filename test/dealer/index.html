@@ -111,10 +111,10 @@ dt{font-size:5.2cqw;font-weight:700}dd{font-size:8.6cqw;font-weight:900;line-hei
 .end table{width:100%;border-collapse:collapse;font-size:20px}.end td{padding:6px 0;border-top:2px solid #ffffff55}.end td+td{text-align:right;font-weight:900;white-space:nowrap;padding-left:12px}
 .end tr.x td{border-top:4px solid #fff;font-size:25px;font-weight:900}
 .quip{background:#fff;color:var(--ink);border-radius:4px 16px 16px 16px;padding:11px 16px 13px;font-size:20px;line-height:1.3;font-weight:600;margin-bottom:12px}.quip b{display:block;font-size:16px;color:var(--deep);font-weight:800}
-.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
+.sth{font-size:27px;font-weight:900;margin:28px 0 10px}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.strip small{display:block;font-size:16px;margin-top:4px}
 .strip div{background:#ffffff22;border-radius:10px;padding:8px 8px 9px;text-align:center;font-size:17px;line-height:1.2;font-weight:700;min-width:0}
 .strip img{width:100%;height:74px;object-fit:contain;display:block}.strip b{display:block;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.strip .chip{margin-top:4px;font-size:17px;padding:0 7px}
+.strip .chip:not(.u):not(.n){color:var(--ink)}.strip .chip{margin-top:4px;font-size:17px;padding:0 7px}
 
 dialog{border:0;padding:0;margin:auto;border-radius:18px;width:min(460px,calc(100vw - 28px));color:var(--ink);box-shadow:0 20px 60px #0008}
 dialog::backdrop{background:#0009}
@@ -142,7 +142,7 @@ dialog::backdrop{background:#0009}
  .owes{grid-template-columns:1fr 1fr;gap:9px}.owe{grid-template-columns:1fr;gap:3px;text-align:center;padding:7px 8px;font-size:15.5px;min-height:74px}.owe img{max-height:46px}.owe b,.owe .now{font-size:17px}.owe.none{padding-top:22px}
  .intro{grid-template-columns:1fr}.intro h1{font-size:42px}.intro li{font-size:18px;padding:7px 0}.intro p{font-size:19px}.fan{display:none}.intro .go{width:100%}
  .end h2{font-size:38px}.end .tot{font-size:62px}.end .g{grid-template-columns:1fr;gap:18px}.end table{font-size:18px}.end tr.x td{font-size:21px}
- .strip{grid-template-columns:repeat(2,1fr)}.strip img{height:66px}
+ .sth{font-size:23px}.strip b{font-stretch:84%}.strip{grid-template-columns:repeat(2,1fr)}.strip img{height:66px}
 }
 @media(max-width:420px){.end .tot small{display:block;margin:2px 0 0}}
 @media(max-width:375px){.bill h2{font-size:31px}.deal{grid-template-columns:118px 1fr}.price{font-size:33px}.bar .r{gap:11px}.bar b{font-size:28px}}
@@ -286,18 +286,18 @@ function tapOwe(j){const o=G.owes[j];if(!o||lock||!D.open(G))return;const k=o.ca
   if(ok)$('#gb').onclick=async()=>{dl.close();lock=true;await anim(document.querySelector(`.owe[data-o="${j}"]`),[{},{transform:'translateX(60px)',opacity:0}],300);lock=false;D.giveBack(G,j);msg=`You paid the owner ${nf(p)} for the ${short(k)}. ${d==0?'You broke even.':`You ${d>0?'made':'lost'} ${nf(Math.abs(d))} on it.`}`;redraw()}})}
 
 /* ---- the bell ---- */
-function verdicts(){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.names){const l=dk.filter(d=>d.who==w&&d.call!='walk');const fol=l.filter(d=>(d.call=='buy')==d.up),ag=l.filter(d=>(d.call=='buy')!=d.up),gn=d=>d.call=='buy'?Math.max(d.out.to,G.bits[d.car]||0)-d.at:d.at-d.out.to-d.fee;
+function verdicts(made){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.names){const l=dk.filter(d=>d.who==w&&d.call!='walk');const fol=l.filter(d=>(d.call=='buy')==d.up),ag=l.filter(d=>(d.call=='buy')!=d.up),gn=d=>made[d.car].gain;
   sum[w]={f:fol.length,a:ag.length,fg:fol.reduce((s,d)=>s+gn(d),0),ag:ag.reduce((s,d)=>s+gn(d),0),worst:[...l].sort((x,y)=>gn(x)-gn(y))[0],gn}}
  const b=sum.bloke,a=sum.auct,e=sum.eb,n=s=>s.worst?short(s.worst.car):'';
  const v=(w,k,s)=>[w,'“'+draw('end'+w+k,W.end[w][k]).replace(/\{n\}/g,n(s))+'”'];
  return[v('bloke',b.f&&b.fg<-3000?'bad':b.f&&b.fg>3000?'good':b.a&&b.ag<-3000?'spite':b.a?'proved':'none',b),
  v('auct',a.f&&a.fg<-3000?'bad':a.f&&a.fg>3000?'good':a.a?'other':'none',a),
  v('eb',e.f&&e.fg>3000?'good':e.f&&e.fg<-3000?'bad':e.a&&e.ag<0?'spite':e.a?'proved':'none',e)]}
-function finish(){const bust=D.broke(G),e=D.ring(G);document.body.dataset.ph='end';floor();$('#floor').hidden=true;
+function finish(){const bust=D.broke(G),e=D.ring(G),made=D.tally(G);document.body.dataset.ph='end';floor();$('#floor').hidden=true;
  const t=e.total,p=e.profit,rk=bust?'bust':p<0?'loss':p<25000?'bit':p<75000?'good':p<150000?'great':'mad',h=p==0&&!bust?'Dead level. All that for nothing.':draw('res'+rk,W.result[rk]);
  const row=r=>r.got!=null?`<tr><td>Pay the owner for the ${short(r.car)}</td><td>${nf(r.v)}</td></tr>`:`<tr><td>${r.mot||r.bits?'Scrap':'Flog'} the ${short(r.car)}</td><td>+ ${nf(r.v)}</td></tr>`;
- const st=G.deck.filter(d=>d.call).map(d=>{const ch=d.call=='buy'?Math.max(d.out.to,G.bits[d.car]||0)-d.at:d.call=='borrow'?d.at-d.out.to-d.fee:0;return `<div><img alt="" loading="lazy" src="${src(d.car)}"><b>${short(d.car)}</b>${{buy:'Bought',borrow:'Borrowed',walk:'Walked'}[d.call]}<br>${d.call=='walk'||!ch?'':`<span class="chip ${ch>0?'u':'n'}">${ch>0?'+ ':''}${nf(ch)}</span>`}</div>`}).join('');
- show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(Math.abs(p))}<small>${p<0?"loss":"profit"}</small></div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>What you’re left with</td><td>${nf(t)}</td></tr><tr><td>Less what you started with</td><td>− ${nf(D.START)}</td></tr><tr class="x"><td>${p<0?"Your loss":"Your profit"}</td><td>${nf(Math.abs(p))}</td></tr></table></div><div>${verdicts().map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><div class="strip">${st}</div></div>`);
+ const st=[...Object.keys(made).filter(k=>made[k].own).map(k=>[k,'Yours already']),...G.deck.filter(d=>d.call).map(d=>[d.car,{buy:'Bought',borrow:'Borrowed',walk:'Walked'}[d.call]])].map(([k,w])=>{const m=made[k],ch=m?m.gain:0;return `<div><img alt="" src="${src(k)}"><b>${short(k)}</b>${w}${m?`<br><span class="chip ${ch>0?'u':ch<0?'n':''}">${ch>0?'+ ':''}${ch?nf(ch):'Level'}</span>${m.spent?`<small>after ${nf(m.spent)} in repairs</small>`:''}`:''}</div>`}).join('');
+ show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(Math.abs(p))}<small>${p<0?"loss":"profit"}</small></div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>What you’re left with</td><td>${nf(t)}</td></tr><tr><td>Less what you started with</td><td>− ${nf(D.START)}</td></tr><tr class="x"><td>${p<0?"Your loss":"Your profit"}</td><td>${nf(Math.abs(p))}</td></tr></table></div><div>${verdicts(made).map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><h3 class="sth">What each car made you</h3><div class="strip">${st}</div></div>`);
  $('#again').onclick=()=>start()}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G)return;if(t.dataset.a)act(t.dataset.a);else if(t.dataset.d)choose(t.dataset.d);else if(t.dataset.b)tapCar(t.dataset.b);else if(t.dataset.o)tapOwe(+t.dataset.o)});

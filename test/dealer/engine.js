@@ -101,9 +101,9 @@ function decide(g,pay){const L=g.ask;if(!L)return null;const c=g.bays[L.bay];
   L.done=pay?'paid':'hit';g.ask=null;return L}
 function payMot(g,b){const c=g.bays[b];if(!c||!c.mot||g.cash<c.mot)return 0;g.cash-=c.mot;c.spent=(c.spent||0)+c.mot;c.mot=0;return 1}
 const busy=(g,b)=>g.ask&&g.ask.bay==b;
-function flog(g,b){const c=g.bays[b];if(!c||c.mot||c.stuck||busy(g,b)||!open(g))return 0;const v=g.price[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'flog',at:v,paid:c.paid,own:c.own});return v}
-function scrap(g,b){const c=g.bays[b];if(!c||!open(g))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}const v=bitsOf(g,c.car);g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'scrap',at:v,paid:c.paid});return v}
-function giveBack(g,j){const o=g.owes[j];if(!o||!open(g)||g.cash<g.price[o.car])return 0;const v=g.price[o.car];g.cash-=v;g.owes.splice(j,1);g.log.push({car:o.car,call:'back',at:v,got:o.got});return v}
+function flog(g,b){const c=g.bays[b];if(!c||c.mot||c.stuck||busy(g,b)||!open(g))return 0;const v=g.price[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'flog',at:v,paid:c.paid,own:c.own,spent:c.spent||0});return v}
+function scrap(g,b){const c=g.bays[b];if(!c||!open(g))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}const v=bitsOf(g,c.car);g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'scrap',at:v,paid:c.paid,own:c.own,spent:c.spent||0});return v}
+function giveBack(g,j){const o=g.owes[j];if(!o||!open(g)||g.cash<g.price[o.car])return 0;const v=g.price[o.car];g.cash-=v;g.owes.splice(j,1);g.log.push({car:o.car,call:'back',at:v,got:o.got,fee:o.fee});return v}
 const open=g=>g.phase=='card'||g.phase=='garage'||g.phase=='news';
 function next(g){if(g.phase!='garage'||g.ask)return 0;
   const inplay=[...BAYS.filter(b=>g.bays[b]).map(b=>g.bays[b].car),...g.owes.map(o=>o.car)];
@@ -115,6 +115,11 @@ function ring(g){if(g.phase=='end')return g.end;if(g.phase=='card'&&g.i)return 0
   e.total=worth(g);e.profit=e.total-START;g.phase='end';return g.end=e}
 /* How a borrowed car is doing: what you got, less the fee, less what it's worth now */
 const net=(g,o)=>o.got-o.fee-g.price[o.car];
+/* What every car really made you: the two you started with, then the ones you dealt in. They add up to your profit. */
+function tally(g){const m={};
+  g.log.forEach(l=>{if(l.call=='flog'||l.call=='scrap')m[l.car]={gain:l.at-l.paid-l.spent,spent:l.spent,own:l.own};else if(l.call=='back')m[l.car]={gain:l.got-l.fee-l.at,spent:0}});
+  BAYS.forEach(b=>{const c=g.bays[b];if(c)m[c.car]={gain:val(g,c)-c.paid-(c.spent||0),spent:c.spent||0,own:c.own}});
+  g.owes.forEach(o=>m[o.car]={gain:net(g,o),spent:0});return m}
 const broke=g=>worth(g)<=0;
-root.Dealer={CAR,BAYS,START,CARDS,OWE_MAX,SCRAP,FITS,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,bitsOf,next,ring,broke,busy,open,rnd};
+root.Dealer={CAR,BAYS,START,CARDS,OWE_MAX,SCRAP,FITS,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,tally,bitsOf,next,ring,broke,busy,open,rnd};
 })(typeof module=='object'?module.exports:window);
