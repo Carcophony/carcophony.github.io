@@ -197,6 +197,8 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - dinocoupe_blue.png (Fiat Dino Coupe) + all 12 house colours
 - dinospider_blue.png (Fiat Dino Spider) + all 12 house colours
 - stratos_blue.png (Lancia Stratos) + all 12 house colours
+- daytona_blue.png (Ferrari 365 GTB/4 Daytona) + all 12 house colours
+- xj220_blue.png (Jaguar XJ220) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
