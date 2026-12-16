@@ -7,7 +7,8 @@ const T=`2000gt 250 X 1|205gti 14 R 1|288gto 300 P 1|300sl 280 X 1|512bb 170 X 2
 const CAR={};T.split('|').forEach(r=>{const[k,p,b,t]=r.split(' ');CAR[k]={p:p*1000,bay:b,t:+t}});
 const BAYS=['P','C','R'],START=100000,CARDS=10,OWE_MAX=2,SCRAP=500,FEE=.1;
 const feeOn=p=>Math.max(100,Math.round(p*FEE/100)*100);
-const FITS=k=>CAR[k].bay=='X'?['P','C']:[CAR[k].bay];
+/* Any car goes in any space. The types stay with the cars above for a later version; to bring them back: k=>CAR[k].bay=='X'?['P','C']:[CAR[k].bay] */
+const FITS=k=>BAYS;
 
 /* A random number machine that gives the same run for the same seed */
 function rnd(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -20,7 +21,7 @@ function newGame(seed,groups){
   const U=(a,b)=>a+(b-a)*r(),pick=a=>a[Math.floor(r()*a.length)];g.U=U;g.pick=pick;
   for(const k in CAR)g.price[k]=CAR[k].p;
   const keys=Object.keys(CAR),take=f=>{const c=pick(keys.filter(k=>!g.used[k]&&f(CAR[k],k)));g.used[c]=1;return c};
-  put(g,'R',take(c=>c.bay=='R'&&c.p<=12000&&c.p>=4000),0);
+  put(g,'P',take(c=>c.bay=='R'&&c.p<=12000&&c.p>=4000),0);
   put(g,'C',take(c=>c.bay=='C'&&c.p>=10000&&c.p<=28000),0);
   /* The two cars are part of your £100,000, so everybody starts level */
   g.cash=START-BAYS.reduce((s,b)=>s+(g.bays[b]?g.price[g.bays[b].car]:0),0);
