@@ -195,7 +195,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - stratos_blue.png (Lancia Stratos) + all 12 house colours
 - daytona_blue.png (Ferrari 365 GTB/4 Daytona) + all 12 house colours
 - xj220_blue.png (Jaguar XJ220) + all 12 house colours
-- astondb5_blue.png (Aston Martin DB5) + all 12 house colours
+- astondb6_blue.png (Aston Martin DB6) + all 12 house colours
 - nsx1_blue.png (Honda NSX (1st gen)) + all 12 house colours
 - sd1_blue.png (Rover SD1) + all 12 house colours
 - bmw850_blue.png (BMW 8 Series (E31)) + all 12 house colours
