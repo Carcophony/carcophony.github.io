@@ -209,6 +209,11 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - defender_blue.png (Land Rover Defender) + all 12 house colours
 - evoque_blue.png (Range Rover Evoque) + all 12 house colours
 - freelander_blue.png (Land Rover Freelander) + all 12 house colours
+- mx5_blue.png (Mazda MX-5 (Mk1)) + all 12 house colours
+- sec_blue.png (Mercedes-Benz SEC (C126)) + all 12 house colours
+- beetle_blue.png (VW Beetle) + all 12 house colours
+- monzagse_blue.png (Opel Monza GSE) + all 12 house colours
+- abarth500_blue.png (Fiat Abarth 595) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
