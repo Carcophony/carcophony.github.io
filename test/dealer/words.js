@@ -40,6 +40,22 @@ tips:[
 slip:["We all knew that on Monday, say dealers.","Everyone who wanted one had already bought one.","The price had been climbing for days. Now it's getting its breath back."],
 soar:["And then it went completely mad.","Grown men seen weeping at auction.","Nobody can remember anything like it."],
 flat:[["No news today","The {c} is exactly where you left it."],["{c} fails to make headlines","Weather: damp."],["Man in Cromer loses car park ticket","Nothing at all to report on the {c}."]],
+/* On the telly, before it happens: [what he says, the label on cars it would push up, the label on cars it would push down, the headline if he's wrong, and the line under it] */
+telly:{
+petrol:["Oil's going up. Anything thirsty is in trouble.","Frugal","Thirsty","Oil goes down","“I had the chart upside down,” says bloke on telly."],
+cheap:["Petrol's coming down. Big engines will be back.","Big engine","Small engine","Petrol stays exactly where it is","Bloke on telly moved to the weather."],
+brown:["I'm seeing a lot of brown this year.","Brown","","Brown stays brown","It was the lighting in the studio."],
+brownover:["I think we've all had enough of brown.","","Brown","Nobody has had enough of brown","“More, please,” says everyone."],
+lambo:["There's a dealer with a shed full of Lamborghinis. He's getting nervous.","","Lamborghini","Dealer keeps his Lamborghinis","“I like looking at them,” he explains."],
+ferrari:["Ferrari look good for the weekend.","Ferrari","","Ferrari have not won anything","The strategy was “brave”."],
+porsche:["Porsche prices can't go on like this.","","Porsche","Porsche prices go on like this","Man with nine of them buys a tenth."],
+jag:["There's a big Jaguar programme coming up.","Jaguar","","Jaguar programme cancelled","It wouldn't start."],
+french:["France is about to do something about its old cars.","French","","France does nothing","It was lunchtime."],
+italy:["I wouldn't want to own Italian electrics this week.","","Italian","Italian electrics “absolutely fine”","Reporter then loses sound and picture."],
+japan:["Japan wants its cars back. All of them.","Japanese","","Japan happy with the ones it's got","“They still work,” says Japan."],
+hot:["It's going to be a scorcher. Roofs off.","No roof","","It rains","For a fortnight. Sideways."],
+hatch:["Keep an eye on hot hatches.","Hot hatch","","Hot hatches go cold","Bloke on telly seen selling his."]},
+other:["“Might be nothing,” says other bloke on telly.","“He said that last year,” says other bloke on telly.","“I'd take the bus,” says other bloke on telly.","“Some will be fine,” says other bloke on telly.","“Who let him in?” says other bloke on telly."],
 /* Things that move a whole group of cars. Groups are listed in the page. */
 groups:{
 petrol:["Petrol doubles overnight","Big engines drop. Small cars are “like gold dust”, says man with small car."],
