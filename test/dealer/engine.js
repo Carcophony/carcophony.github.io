@@ -87,7 +87,7 @@ function call(g,what,bay){const d=g.deck[g.i],c=can(g);if(g.phase!='card')return
   if(what=='buy'){if(!c.buy)return null;bay=c.bays.includes(bay)?bay:c.bays[0];g.cash-=d.at;put(g,bay,d.car,d.at)}
   else if(what=='borrow'){if(!c.borrow)return null;g.cash+=d.at-c.fee;g.fees+=c.fee;g.owes.push({car:d.car,got:d.at,fee:c.fee})}
   else if(what=='build'){const m=match(g);if(!m||!m.ok)return null;g.cash+=m.left-d.at;if(m.role=='rec'){g.bays[m.bay]=null;put(g,m.into,d.car,d.at)}g.used['built'+m.rec]=1;d.build=m}
-  const before=worth(g);d.call=what;d.wfee=c.fee;d.fee=what=='borrow'?c.fee:0;return g.news=news(g,before)}
+  const before=worth(g);d.call=what;d.no={buy:c.short?'short':c.full?'full':'',borrow:!c.borrow};d.wfee=c.fee;d.fee=what=='borrow'?c.fee:0;return g.news=news(g,before)}
 
 function news(g,before){const d=g.deck[g.i],U=g.U,r=g.r,p=d.at,o={};let m;
   o.truth=r()<TRUTH[d.who];
