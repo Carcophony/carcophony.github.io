@@ -202,15 +202,15 @@ function floor(){
  const w=D.worth(G);$('#track i').style.width=Math.max(0,Math.min(100,w/D.TARGET*100))+'%';$('#track').classList.toggle('won',w>=D.TARGET);
  $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="lab">${BN[b]}</span><span class="mt">Empty</span></div>`;
   const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':'paid'}">${c.mot?'No MOT':c.stuck?'Stuck':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
- $('#owes').innerHTML=[0,1].map(j=>{const o=G.owes[j];if(!o)return `<div class="owe none">${j?'Room for another':'You owe nobody anything'}</div>`;const d=o.got-G.price[o.car];
-  return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>You got ${nf(o.got)}<br>To give back ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
+ $('#owes').innerHTML=[0,1].map(j=>{const o=G.owes[j];if(!o)return `<div class="owe none">${j?'Room for another':'You owe nobody anything'}</div>`;const d=D.net(G,o);
+  return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>You got ${nf(o.got-o.fee)}<br>To give back ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
 }
 function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>60)scrollTo({top:0,behavior:calm?'auto':'smooth'});stage.focus({preventScroll:true})}}
 
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];let best=0;try{best=+localStorage.getItem('dealerBest')||0}catch(e){}
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You've got £100,000, two cars and ten cards to turn. Get to <b>£200,000</b>.</p><ol>
- <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. It's flogged on the spot and you keep the money, but you have to buy one back by the bell.</li><li><b>Flog or scrap</b> what's in your garage whenever you like. Look after it: something always goes wrong.</li><li><b>Ring the bell</b> and take the money, or turn one more card.</li></ol>
+ <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. It's flogged on the spot for a 10% fee, and you keep the money. But you have to buy one back by the bell.</li><li><b>Flog or scrap</b> what's in your garage whenever you like. Look after it: something always goes wrong.</li><li><b>Ring the bell</b> and take the money, or turn one more card.</li></ol>
  <button class="go y" id="start">Open the garage</button>${best?`<p>Your best so far: ${nf(best)}</p>`:''}</div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');G=D.newGame(seed||+q||Math.floor(Math.random()*1e9),GROUPS);for(const k in shown)delete shown[k];msg='';
@@ -222,7 +222,7 @@ function offer(turn){const d=G.deck[G.i],k=d.car;tip=d.tip=d.tip||pickTip(d);doc
  acts();const cb=$('.deal .cardbox');cb.onclick=()=>cb.classList.toggle('b');
  if(turn)anim(cb,[{transform:'translateY(-40px) rotateY(90deg)',opacity:0},{transform:'none',opacity:1}],420)}
 function acts(){const c=D.can(G),d=G.deck[G.i],b=D.FITS(d.car),buysub=c.full?`${b.length>1?'Both bays':BN[b[0]]+' bay'} full`:c.short?`${nf(c.short)} short`:'It’s going up';
- $('#do').innerHTML=`<div class="acts"><button class="go y ${c.buy?'':'d'}" data-a="buy">Buy<small>${buysub}</small></button><button class="go y ${c.borrow?'':'d'}" data-a="borrow">Borrow<small>${c.borrow?'It’s going down':'You owe two already'}</small></button><button class="go" data-a="walk">Walk<small>Not today</small></button></div><p class="tip" role="status">${msg}</p>`}
+ $('#do').innerHTML=`<div class="acts"><button class="go y ${c.buy?'':'d'}" data-a="buy">Buy<small>${buysub}</small></button><button class="go y ${c.borrow?'':'d'}" data-a="borrow">Borrow<small>${c.borrow?'It’s going down<br>Fee '+nf(c.fee):'You owe two already'}</small></button><button class="go" data-a="walk">Walk<small>Not today</small></button></div><p class="tip" role="status">${msg}</p>`}
 const bayOf=b=>document.querySelector(`.bay[data-b="${b}"]`);
 async function act(a,bay){if(lock||G.phase!='card')return;const c=D.can(G),d=G.deck[G.i],fits=D.FITS(d.car);
  const flash=l=>l.forEach(b=>{const e=bayOf(b);e.classList.remove('hot');void e.offsetWidth;e.classList.add('hot')});
@@ -238,10 +238,10 @@ const bang=()=>G.i>=D.CARDS-1;
 function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G.news,t=d.tip;let h,s;
  if(o.kind=='flat')[h,s]=draw('flat',W.flat);else{[h,s]=o.right?t[3]:t[4];if(o.kind=='slip')s=draw('slip',W.slip);if(o.kind=='soar')s=draw('soar',W.soar)}
  const ch=o.to-o.from,up=ch>0,a=d.call;let me;
- if(!ch)me=a=='walk'?'You didn’t miss a thing.':'Nothing gained, nothing lost.';
+ if(!ch&&a!='borrow')me=a=='walk'?'You didn’t miss a thing.':'Nothing gained, nothing lost.';
  else if(a=='buy')me=`You bought it. You’re <span class="chip ${up?'u':'n'}">${nf(Math.abs(ch))} ${up?'up':'down'}</span>`;
- else if(a=='borrow')me=`You flogged a borrowed one, and now you owe one back. You’re <span class="chip ${up?'n':'u'}">${nf(Math.abs(ch))} ${up?'down':'up'}</span>`;
- else me=up?`You walked. Buying it would have made you ${nf(ch)}.`:`You walked. Borrowing it would have made you ${nf(-ch)}.`;
+ else if(a=='borrow'){const n=-ch-d.fee;me=`You flogged a borrowed one, and now you owe one back. After the ${nf(d.fee)} fee, you’re <span class="chip ${n<0?'n':'u'}">${n?nf(Math.abs(n))+(n<0?' down':' up'):'level'}</span>`}
+ else me=up?`You walked. Buying it would have made you ${nf(ch)}.`:`You walked. ${-ch>d.wfee?`Borrowing it would have made you ${nf(-ch-d.wfee)}.`:'Good call.'}`;
  const al=o.also?`<div class="also"><b>${esc(W.groups[o.also.id][0])}</b>${esc(W.groups[o.also.id][1])}${o.also.moves.map(([c,x,y])=>`<br>${G.owes.some(q=>q.car==c)?'The '+short(c)+' you owe':'Your '+short(c)}: ${nf(x)} to ${nf(y)}`).join('')}</div>`:'';
  const dead=D.broke(G);floor();
  show(`<div class="news"><div class="bill"><div class="t"><span>The Daily Blue</span><span>Late news</span></div><h2>${say(h,k)}</h2><p>${say(s,k)}</p></div>${al}<div class="upshot"><span class="p">${short(k)}: ${ch?nf(o.from)+' to '+nf(o.to):'still '+nf(o.to)}</span>${me}</div><button class="go y" id="on">${dead?'Oh dear':bang()?'And there goes the bell':'Walk round the garage'}</button></div>`);
@@ -275,12 +275,12 @@ function tapCar(b){const c=G.bays[b];if(!c||lock||!D.open(G))return;const k=c.ca
   if($('#flog'))$('#flog').onclick=async()=>{d.close();await leave(b);D.flog(G,b);msg=`${short(k)} gone for ${nf(v)}.`;redraw()};
   if($('#mot'))$('#mot').onclick=()=>{d.close();D.payMot(G,b);redraw()};
   if($('#scrap'))$('#scrap').onclick=async e=>{if(!c.mot&&v>1000&&!e.currentTarget.dataset.s){e.currentTarget.dataset.s=1;e.currentTarget.classList.add('r');e.currentTarget.innerHTML=`Really scrap it?<small>You'd throw away ${nf(v-D.SCRAP)}</small>`;return}d.close();await leave(b,true);D.scrap(G,b);msg=`${short(k)} scrapped for ${nf(D.SCRAP)}.`;redraw()}})}
-function tapOwe(j){const o=G.owes[j];if(!o||lock||!D.open(G))return;const k=o.car,p=G.price[k],d=o.got-p,ok=G.cash>=p;
- ask(`<img alt="" src="${src(k)}"><h2>You owe ${an(short(k))+short(k)}</h2><p>You flogged it for ${nf(o.got)}. To give one back now you'd pay <b>${nf(p)}</b>, so you're <b class="${d<0?'n':'u'}">${d?nf(Math.abs(d))+(d>0?' up':' down'):'level'}</b>.</p><p>It has to go back at the bell, whatever it costs by then.</p>${ok?`<button class="go y" id="gb">Pay ${nf(p)} and give it back<small>${d==0?"Break even":(d>0?"Make ":"Lose ")+nf(Math.abs(d))}</small></button>`:`<p class="n">You're ${nf(p-G.cash)} short of giving it back now.</p>`}<button class="go" data-x>Keep owing it</button>`,dl=>{
+function tapOwe(j){const o=G.owes[j];if(!o||lock||!D.open(G))return;const k=o.car,p=G.price[k],d=D.net(G,o),ok=G.cash>=p;
+ ask(`<img alt="" src="${src(k)}"><h2>You owe ${an(short(k))+short(k)}</h2><p>You flogged it for ${nf(o.got)} and paid a ${nf(o.fee)} fee. To give one back now you'd pay <b>${nf(p)}</b>, so you're <b class="${d<0?'n':'u'}">${d?nf(Math.abs(d))+(d>0?' up':' down'):'level'}</b>.</p><p>It has to go back at the bell, whatever it costs by then.</p>${ok?`<button class="go y" id="gb">Pay ${nf(p)} and give it back<small>${d==0?"Break even":(d>0?"Make ":"Lose ")+nf(Math.abs(d))}</small></button>`:`<p class="n">You're ${nf(p-G.cash)} short of giving it back now.</p>`}<button class="go" data-x>Keep owing it</button>`,dl=>{
   if(ok)$('#gb').onclick=async()=>{dl.close();lock=true;await anim(document.querySelector(`.owe[data-o="${j}"]`),[{},{transform:'translateX(60px)',opacity:0}],300);lock=false;D.giveBack(G,j);msg=`You paid ${nf(p)} to give the ${short(k)} back. ${d==0?'You broke even.':`You ${d>0?'made':'lost'} ${nf(Math.abs(d))} on it.`}`;redraw()}})}
 
 /* ---- the bell ---- */
-function verdicts(){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.names){const l=dk.filter(d=>d.who==w&&d.call!='walk');const fol=l.filter(d=>(d.call=='buy')==d.up),ag=l.filter(d=>(d.call=='buy')!=d.up),gn=d=>d.call=='buy'?d.out.to-d.at:d.at-d.out.to;
+function verdicts(){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.names){const l=dk.filter(d=>d.who==w&&d.call!='walk');const fol=l.filter(d=>(d.call=='buy')==d.up),ag=l.filter(d=>(d.call=='buy')!=d.up),gn=d=>d.call=='buy'?d.out.to-d.at:d.at-d.out.to-d.fee;
   sum[w]={f:fol.length,a:ag.length,fg:fol.reduce((s,d)=>s+gn(d),0),ag:ag.reduce((s,d)=>s+gn(d),0),worst:[...l].sort((x,y)=>gn(x)-gn(y))[0],gn}}
  const b=sum.bloke,a=sum.auct,e=sum.eb,n=s=>s.worst?short(s.worst.car):'';
  return[['bloke',b.f&&b.fg<-3000?`“Swings and roundabouts. Same again tomorrow?”`:b.f&&b.fg>3000?`“I TOLD you. Who told you? I told you. Mine's a pint.”`:b.a&&b.ag<-3000?`“Did you listen? Did you hell. The ${n(b)}! I said!”`:b.a?`“You did the opposite of everything I said. I'm not speaking to you.”`:`“You never asked me. Nobody ever asks me.”`],
@@ -289,7 +289,7 @@ function verdicts(){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.na
 function finish(){const bust=D.broke(G),e=D.ring(G);document.body.dataset.ph='end';floor();$('#floor').hidden=true;let best=0;try{best=+localStorage.getItem('dealerBest')||0;if(e.total>best)localStorage.setItem('dealerBest',e.total)}catch(x){}
  const t=e.total,h=bust?'Bust. The bank rang the bell.':t==D.TARGET?'You did it. To the penny.':e.won?(e.early&&e.left?'You rang it. You won.':'You did it.'):t>=180000?'So close.':t>=G.start?'You made money. Not enough.':'You lost. Magnificently.';
  const row=r=>r.got!=null?`<tr><td>Give back the ${short(r.car)}</td><td>${nf(r.v)}</td></tr>`:`<tr><td>${r.mot?'Scrap':'Flog'} the ${short(r.car)}</td><td>+ ${nf(r.v)}</td></tr>`;
- const st=G.deck.filter(d=>d.call).map(d=>{const ch=d.call=='buy'?d.out.to-d.at:d.call=='borrow'?d.at-d.out.to:0;return `<div><img alt="" loading="lazy" src="${src(d.car)}"><b>${short(d.car)}</b>${{buy:'Bought',borrow:'Borrowed',walk:'Walked'}[d.call]}<br>${d.call=='walk'||!ch?'':`<span class="chip ${ch>0?'u':'n'}">${ch>0?'+ ':''}${nf(ch)}</span>`}</div>`}).join('');
+ const st=G.deck.filter(d=>d.call).map(d=>{const ch=d.call=='buy'?d.out.to-d.at:d.call=='borrow'?d.at-d.out.to-d.fee:0;return `<div><img alt="" loading="lazy" src="${src(d.car)}"><b>${short(d.car)}</b>${{buy:'Bought',borrow:'Borrowed',walk:'Walked'}[d.call]}<br>${d.call=='walk'||!ch?'':`<span class="chip ${ch>0?'u':'n'}">${ch>0?'+ ':''}${nf(ch)}</span>`}</div>`}).join('');
  show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(t)}</div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>Final total</td><td>${nf(t)}</td></tr></table><p style="margin-top:12px">${best&&t>best?' <b>Your best yet.</b>':best?' Your best: '+nf(best)+'.':''}</p></div><div>${verdicts().map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><div class="strip">${st}</div></div>`);
  $('#again').onclick=()=>start()}
 
