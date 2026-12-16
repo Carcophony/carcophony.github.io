@@ -174,10 +174,19 @@ const GROUPS=[{id:'petrol',up:tiny,down:big},{id:'cheap',up:big,down:tiny,after:
 
 /* Nobody says the same thing twice until they've said everything */
 let bag={};try{bag=JSON.parse(localStorage.getItem('bbfsSaid'))||{}}catch(e){}
-const keep=()=>{try{localStorage.setItem('bbfsSaid',JSON.stringify(bag))}catch(e){}};
 function mix(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-/* Never repeats until everything's been said, and the last few said never come straight back after a shuffle */
-function draw(id,a){let b=bag[id];if(!b||!b.l||!b.l.length||b.n!=a.length){const h=b&&b.n==a.length&&b.h||[],all=mix(a.map((_,i)=>i));b=bag[id]={n:a.length,l:[...all.filter(i=>h.includes(i)),...all.filter(i=>!h.includes(i))],h}}const i=b.l.pop();b.h=[...(b.h||[]),i].slice(-Math.floor(a.length/3)||a.length);keep();return a[i]}
+/* Remembers what you've heard by its words, so adding new lines never makes it start again. Nothing comes back until its list is used up, and then the oldest come back first. */
+let heard={};try{heard=JSON.parse(localStorage.getItem('bbfsHeard'))||{}}catch(e){}
+const hash=x=>{const s=typeof x=='string'?x:JSON.stringify(x);let h=5381;for(let i=0;i<s.length;i++)h=h*33^s.charCodeAt(i);return(h>>>0).toString(36)};
+/* Carries over what was heard before this way of remembering came in */
+const before=(id,a)=>{const b=bag[id];return b&&b.l&&b.n<=a.length?a.slice(0,b.n).filter((_,i)=>!b.l.includes(i)).map(hash):[]};
+const list=(id,a)=>heard[id]=heard[id]||(id=='fine'?[0,1,2].flatMap(t=>before('fine'+t,W.fine[t])):before(id,a));
+function draw(id,a){const h=list(id,a),k=a.map(hash);let o=a.filter((_,i)=>!h.includes(k[i]));
+ if(!o.length){const old=h.filter(x=>k.includes(x)).slice(0,Math.ceil(a.length/3));o=a.filter((_,i)=>old.includes(k[i]))}
+ const x=o[Math.floor(Math.random()*o.length)],c=hash(x);heard[id]=[...h.filter(y=>y!=c),c].slice(-400);hear();return x}
+const hear=()=>{try{localStorage.setItem('bbfsHeard',JSON.stringify(heard))}catch(e){}}
+/* A car's own gag comes once, then not again until forty others have had a turn */
+function ownGag(k){const g=W.car[k];if(!g||(heard.own||[]).includes(k))return'';heard.own=[...(heard.own||[]),k].slice(-40);return Array.isArray(g)?draw('car'+k,g):g}
 
 const ICON={bloke:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 10h30l-3 46H17z" fill="#d98a14" stroke="#15171b" stroke-width="4" stroke-linejoin="round"/><path d="M13 8h32l-1 13H14z" fill="#fffdf6" stroke="#15171b" stroke-width="4" stroke-linejoin="round"/><path d="M43 24h6a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-7" fill="none" stroke="#15171b" stroke-width="5"/></svg>',
 auct:'<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#15171b" stroke-width="4" stroke-linejoin="round"><path d="m30 28 24 24-6 6-24-24z" fill="#b87534"/><path d="M8 26 26 8l14 14-18 18z" fill="#8c4f1d"/><path d="M6 56h24" stroke-width="7" stroke-linecap="round"/></g></svg>',
@@ -222,7 +231,7 @@ function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').h
 function start(seed){const q=new URLSearchParams(location.search).get('seed');G=D.newGame(seed||+q||Math.floor(Math.random()*1e9),GROUPS);for(const k in shown)delete shown[k];msg='';
  $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
 function pickTip(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
- const key='tip'+d.who+d.up,ix=t=>W.tips.indexOf(t);let s=bag[key];if(!s||s.n!=W.tips.length)s=bag[key]={n:W.tips.length,l:[]};let o=l.filter(t=>!s.l.includes(ix(t)));if(!o.length){s.l=[];o=l}const t=o[Math.floor(Math.random()*o.length)];s.l.push(ix(t));keep();return t}
+ return draw('tip'+d.who+d.up,l)}
 function offer(turn){const d=G.deck[G.i],k=d.car;tip=d.tip=d.tip||pickTip(d);document.body.dataset.ph='card';floor();
  show(`<div class="deal"><div class="cc">${card(k)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.at)}</div>${d.was?`<div class="was">Up from ${nf(d.was)} last week</div>`:''}${G.bits[k]>d.at?`<div class="inbits">Worth ${nf(G.bits[k])} in bits</div>`:''}</div><div class="say">${ICON[d.who]}<p><b>${W.names[d.who]}</b>“${say(tip[2],k)}”</p></div><div class="do" id="do"></div></div></div>`,turn);
  acts();const cb=$('.deal .cardbox');cb.onclick=()=>cb.classList.toggle('b');
@@ -256,7 +265,7 @@ function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G
  anim($('.bill'),[{transform:'translateY(-60px) rotate(-7deg)',opacity:0},{transform:'rotate(-1deg)',opacity:1}],420);
  $('#on').onclick=()=>{if(lock)return;if(dead)return finish();const r=D.round(G);r.last?finish():garage(true)}}
 function line(L){const k=L.car,t=D.CAR[k].t,c=x=>esc(x);
- if(L.txt)return L.txt;G.told=G.told||{};let s=L.kind=='fine'&&W.car[k]&&!G.told[k]&&Math.random()<.65?(G.told[k]=1,Array.isArray(W.car[k])?draw('car'+k,W.car[k]):W.car[k]):L.kind=='fine'?draw('fine'+t,W.fine[t]):L.again?draw('again',W.again):draw(L.kind,W[L.kind]);return L.txt=c(s)}
+ if(L.txt)return L.txt;G.told=G.told||{};let s=L.kind=='fine'?(!G.told[k]&&Math.random()<.65&&(G.told[k]=1)&&ownGag(k))||draw('fine',[...W.fine[t],...W.fineAny]):L.again?draw('again',W.again):draw(L.kind,W[L.kind]);return L.txt=c(s)}
 function garage(enter){document.body.dataset.ph='garage';const R=G.rep,q=G.ask;floor();
  const li=R.lines.filter(L=>L!==q).map(L=>`<li><b>${short(L.car)}:</b> ${line(L)}${L.done=='paid'?` <i>You paid ${nf(L.cost)}.</i>`:L.done=='hit'?` <i>Now worth ${nf(D.worth&&G.price[L.car])}.</i>`:L.done=='wait'?' <i>No MOT: you can’t flog it.</i>':L.done=='scrap'?' <i>Scrapped.</i>':''}${L.lost?` <i>${nf(L.lost)} off its value.</i>`:''}${L.won?` <i>${nf(L.won)} on its value.</i>`:''}</li>`).join('');
  const w=D.worth(G);let top='';
