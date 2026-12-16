@@ -69,15 +69,14 @@ body[data-ph=intro] .wall,body[data-ph=end] .wall{flex:1 0 auto;border:0}body[da
 .floor .w{display:grid;grid-template-columns:3fr 2fr;gap:26px}
 .floor h3{font-weight:900;font-size:21px;margin-bottom:8px}
 .bays{display:grid;grid-template-columns:repeat(3,1fr);border-right:7px solid var(--line)}
-.bay{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;min-height:206px;border-left:7px solid var(--line);padding:0 8px 4px;position:relative;text-align:center}
+.bay{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;min-height:184px;border-left:7px solid var(--line);padding:0 8px 4px;position:relative;text-align:center}
 button.bay{cursor:pointer}button.bay:hover{background:#ffffff40}.bay:focus-visible{outline:4px solid var(--blue);outline-offset:-4px}
-.bay .lab{font-weight:900;font-size:20px;color:#4d535e;margin-bottom:auto;padding-bottom:5px}
 .bay img{display:block;max-width:100%;max-height:108px;filter:drop-shadow(0 7px 5px #0005)}
 .bay .nm2{font-weight:900;font-size:19px;line-height:1.1;margin-top:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bay .now{font-weight:900;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
 .bay .paid{font-size:16px;font-weight:600;line-height:1.2;color:#3d424c}
 .bay .warn{background:var(--bad);color:#fff;font-weight:800;font-size:16px;border-radius:6px;padding:1px 8px;margin-top:2px}
-.bay .mt{color:#5d636e;font-weight:700;font-size:18px;margin-bottom:auto}
+.bay .mt{color:#5d636e;font-weight:700;font-size:18px;margin:auto 0}
 .bay.hot{animation:hot .5s 3 alternate}@keyframes hot{to{background:#ffd21f99}}
 .owes{display:grid;gap:12px}
 .owe{all:unset;box-sizing:border-box;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;background:#fffdf6;box-shadow:0 4px 10px #0003;padding:9px 13px;min-height:98px;cursor:pointer;font-size:17px;line-height:1.25;font-weight:600}
@@ -138,7 +137,7 @@ dialog::backdrop{background:#0009}
  .upshot{font-size:19px;margin-top:15px}.upshot .p{font-size:26px}.news>.go{margin-top:13px}
  .walk h2{font-size:30px}.walk ul{margin-top:8px}.walk li{font-size:18px;padding:7px 0}.ask{padding:12px 14px 16px;margin-top:10px}.ask p{font-size:19px}
  .floor{padding-top:10px}.floor .w{grid-template-columns:1fr;gap:14px}.floor h3{font-size:18px;margin-bottom:4px}
- .bays{border-width:5px}.bay{border-left-width:5px;min-height:158px;padding:0 4px 3px}.bay .lab{font-size:16px}.bay img{max-height:72px}
+ .bays{border-width:5px}.bay{border-left-width:5px;min-height:142px;padding:4px 4px 3px}.bay img{max-height:72px}
  .bay .nm2{font-size:16px;margin-top:4px;font-stretch:82%}.bay .now{font-size:19px}.bay .paid{font-size:14.5px;font-stretch:88%}.bay .warn{font-size:14.5px;padding:0 5px}.bay .mt{font-size:16px}
  .owes{grid-template-columns:1fr 1fr;gap:9px}.owe{grid-template-columns:1fr;gap:3px;text-align:center;padding:7px 8px;font-size:15.5px;min-height:74px}.owe img{max-height:46px}.owe b,.owe .now{font-size:17px}.owe.none{padding-top:22px}
  .intro{grid-template-columns:1fr}.intro h1{font-size:42px}.intro li{font-size:18px;padding:7px 0}.intro p{font-size:19px}.fan{display:none}.intro .go{width:100%}
@@ -163,7 +162,6 @@ const an=n=>(/^(8|11\b|18\b)/.test(n)||/^[AEIO][a-z]/.test(n)||/^[AEFHILMNORSX](
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const say=(s,k)=>esc(s).replace(/\{c\}/g,short(k)).replace(/\{a\}/g,an(short(k))+short(k)).replace(/\{m\}/g,CARS[k].mk).replace(/^./,c=>c.toUpperCase()).replace(/(“)([a-z])/g,(m,q,c,i)=>i==0?q+c.toUpperCase():m);
 const pl=w=>w==D.START?'dead level':nf(Math.abs(w-D.START))+(w>D.START?' up':' down');
-const BN={P:'Prestige',C:'Classic',R:'Runabout'};
 
 /* Who gets hit when a whole group moves */
 const is=f=>({test:k=>CARS[k]&&f(CARS[k],k)}),no=is(()=>false),mk=(...m)=>is(c=>m.includes(c.mk)),some=s=>{const l=s.split(' ');return is((c,k)=>l.includes(k))};
@@ -206,8 +204,8 @@ let G,tip,msg='';
 function floor(){
  tick($('#worth'),D.worth(G));tick($('#cash'),G.cash);$('#no').textContent=Math.min(G.i+1,D.CARDS)+' of '+D.CARDS;
  const cv=D.BAYS.reduce((s,b)=>s+(G.bays[b]?D.val(G,G.bays[b]):0),0),ov=G.owes.reduce((s,o)=>s+G.price[o.car],0);$('#sum').innerHTML=`<b>${nf(G.cash)}</b> cash${cv?` + <b>${nf(cv)}</b> cars`:''}${ov?` − <b>${nf(ov)}</b> owed`:''}`;
- $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="lab">${BN[b]}</span><span class="mt">Empty</span></div>`;
-  const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':'paid'}">${c.mot?'No MOT':c.stuck?'Stuck':v>G.price[c.car]?'In bits':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
+ $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="mt">Empty</span></div>`;
+  const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':'paid'}">${c.mot?'No MOT':c.stuck?'Stuck':v>G.price[c.car]?'In bits':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
  $('#owes').innerHTML=[0,1].map(j=>{const o=G.owes[j];if(!o)return `<div class="owe none">${j?'Room for another':'You owe nobody anything'}</div>`;const d=D.net(G,o);
   return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>You got ${nf(o.got-o.fee)}<br>You owe ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
 }
@@ -227,14 +225,13 @@ function offer(turn){const d=G.deck[G.i],k=d.car;tip=d.tip=d.tip||pickTip(d);doc
  show(`<div class="deal"><div class="cc">${card(k)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.at)}</div>${d.was?`<div class="was">Up from ${nf(d.was)} last week</div>`:''}${G.bits[k]>d.at?`<div class="inbits">Worth ${nf(G.bits[k])} in bits</div>`:''}</div><div class="say">${ICON[d.who]}<p><b>${W.names[d.who]}</b>“${say(tip[2],k)}”</p></div><div class="do" id="do"></div></div></div>`,turn);
  acts();const cb=$('.deal .cardbox');cb.onclick=()=>cb.classList.toggle('b');
  if(turn)anim(cb,[{transform:'translateY(-40px) rotateY(90deg)',opacity:0},{transform:'none',opacity:1}],420)}
-function acts(){const c=D.can(G),d=G.deck[G.i],b=D.FITS(d.car),buysub=c.full?`${b.length>1?'Both bays':BN[b[0]]+' bay'} full`:c.short?`${nf(c.short)} short`:'It’s going up';
+function acts(){const c=D.can(G),d=G.deck[G.i],buysub=c.full?'Garage full':c.short?`${nf(c.short)} short`:'It’s going up';
  $('#do').innerHTML=`<div class="acts"><button class="go y ${c.buy?'':'d'}" data-a="buy">Buy<small>${buysub}</small></button><button class="go y ${c.borrow?'':'d'}" data-a="borrow">Borrow<small>${c.borrow?'It’s going down<br>Fee '+nf(c.fee):'You owe two already'}</small></button><button class="go" data-a="walk">Walk<small>Not today</small></button></div><p class="tip" role="status">${msg}</p>`}
 const bayOf=b=>document.querySelector(`.bay[data-b="${b}"]`);
 async function act(a,bay){if(lock||G.phase!='card')return;const c=D.can(G),d=G.deck[G.i],fits=D.FITS(d.car);
  const flash=l=>l.forEach(b=>{const e=bayOf(b);e.classList.remove('hot');void e.offsetWidth;e.classList.add('hot')});
- if(a=='buy'&&!c.buy){if(c.full){msg=`It needs a ${fits.map(b=>BN[b]).join(' or ')} bay. Flog or scrap something first.`;acts();flash(fits)}else{msg=`You're ${nf(c.short)} short. Flog something, or walk.`;acts();flash(D.BAYS.filter(b=>G.bays[b]))}return}
+ if(a=='buy'&&!c.buy){if(c.full){msg='Your garage is full. Flog or scrap something first.';acts();flash(fits)}else{msg=`You're ${nf(c.short)} short. Flog something, or walk.`;acts();flash(D.BAYS.filter(b=>G.bays[b]))}return}
  if(a=='borrow'&&!c.borrow){msg='Nobody will lend you a third. Pay for one first: tap what you owe.';acts();return}
- if(a=='buy'&&c.bays.length>1&&!bay){$('#do').innerHTML=`<p class="tip" style="margin:0 0 8px">A prestige classic fits either bay. Which one?</p><div class="acts">${c.bays.map(b=>`<button class="go y" data-bay="${b}">${BN[b]}</button>`).join('')}<button class="go" data-bay="x">Back</button></div>`;return}
  lock=true;msg='';const el=$('.deal .cardbox');
  await anim(el,a=='buy'?[{},{transform:'translateY(190px) scale(.45)',opacity:0}]:a=='borrow'?[{},{transform:'translate(130%,20px) rotate(9deg)',opacity:0}]:[{},{transform:'translateX(-130%) rotate(-7deg)',opacity:0}],360,'ease-in');
  const had=G.owes.length;D.call(G,a,bay);const b=a=='buy'&&D.BAYS.find(b=>G.bays[b]&&G.bays[b].car==d.car);paper();lock=false;
@@ -303,7 +300,7 @@ function finish(){const bust=D.broke(G),e=D.ring(G);document.body.dataset.ph='en
  show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(Math.abs(p))}<small>${p<0?"loss":"profit"}</small></div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>What you’re left with</td><td>${nf(t)}</td></tr><tr><td>Less what you started with</td><td>− ${nf(D.START)}</td></tr><tr class="x"><td>${p<0?"Your loss":"Your profit"}</td><td>${nf(Math.abs(p))}</td></tr></table></div><div>${verdicts().map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><div class="strip">${st}</div></div>`);
  $('#again').onclick=()=>start()}
 
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G)return;if(t.dataset.a)act(t.dataset.a);else if(t.dataset.bay)t.dataset.bay=='x'?acts():act('buy',t.dataset.bay);else if(t.dataset.d)choose(t.dataset.d);else if(t.dataset.b)tapCar(t.dataset.b);else if(t.dataset.o)tapOwe(+t.dataset.o)});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G)return;if(t.dataset.a)act(t.dataset.a);else if(t.dataset.d)choose(t.dataset.d);else if(t.dataset.b)tapCar(t.dataset.b);else if(t.dataset.o)tapOwe(+t.dataset.o)});
 $('#dlg').onclick=e=>{if(e.target==$('#dlg'))$('#dlg').close()};
 document.fonts.load('900 50px Archivo').then(fit,fit);intro();
 </script></body></html>
