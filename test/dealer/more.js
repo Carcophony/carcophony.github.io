@@ -1,0 +1,256 @@
+/* More of everything anybody says. Add to any list, as many as you like. Nobody hears one twice until they've all been used. */
+(function(W){
+W.tips.push(
+/* the bloke, talking it up: [says, if he's right, if he's wrong] */
+...[
+["A fella at work's cousin put one in a container. Sold it in Dubai for triple.",["Dubai can't get enough of the {c}","The container's been sold as well."],["Container returns from Dubai","The {c} is still in it. So is the cousin."]],
+["It's the new gold, {a}. And you can't drive gold to the shops.",["{c} does better than gold","Gold still can't do the school run."],["Gold does better than {c}","Gold also doesn't leak."]],
+["My barber's got one. My barber doesn't make mistakes.",["Barber right about the {c}","The wait for a haircut is now three weeks."],["Barber makes a mistake","Customers seen checking mirrors."]],
+["I had one of them. Wish I'd kept it. Wish I'd kept all of them.",["Everybody wishes they'd kept theirs","Nation stares into empty garage."],["Everybody glad they got rid of theirs","Man in pub asked to describe his. He can't."]],
+["Get one before the Americans find out.",["The Americans have found out","They'd like all of them. And some chips."],["The Americans found out","“We're good, thanks,” say the Americans."]],
+["Bloke on the market says they'll rocket. He does fruit, but he knows.",["Fruit man calls it right on the {c}","He also says buy plums."],["Fruit man wrong about the {c}","He was right about the plums."]],
+["My dog won't walk past one. He knows.",["Dog picks another winner","He's asked not to be named."],["Dog was looking at a cat","The {c} was just in the way."]],
+["There's a waiting list for {a} now. I'm on it. I'm near the top.",["Waiting list for {a} hits four years","Man in pub has slipped to 611th."],["Waiting list for {a} has one name on it","It's his. He's written it twice."]],
+["I read it in a magazine. At the dentist.",["Magazine was right about the {c}","It was from this year, for once."],["Dentist's magazine was from 1987","It also said to buy a video shop."]],
+["If it goes down I'll eat my hat.",["{c} goes up. Hat safe","The hat says it was never worried."],["Man eats hat","“Bit dry,” he reports."]],
+["I'd put the kids' inheritance on it. I have, actually.",["Children thrilled about the {c}","They'd been told it was a pony."],["Children to inherit {a}","They've asked who else is in the will."]],
+["The bloke who does my gutters has got two. Two! On gutters!",["Gutter man cashes in on the {c}","He won't be doing your gutters."],["Gutter man selling both","Ladder also available."]],
+["They had one on that programme. The one with the man. You know.",["Programme with the man sends {c} soaring","It was the other man, but same thing."],["Man on the programme hated it","You know. That man."]],
+["Listen, I was nearly in the trade.",["Man nearly in the trade nearly buys {a}","It got away from him. It's always the way."],["Man “nearly in the trade” worked opposite it","It was a carpet shop."]],
+["My horoscope said wheels. What else has got wheels?",["Stars line up for the {c}","Every Capricorn in the country wants one."],["Horoscope meant a bicycle","Or a cheese."]],
+["It's supply and demand, innit. They've got no supply.",["Demand for the {c} meets no supply","Man in pub says “economics” all night."],["Plenty of supply of the {c}","It was the demand they'd run out of."]]
+].map(t=>['bloke',1,...t]),
+/* the bloke, talking it down */
+...[
+["My neighbour's got one. It's never moved. It's got a robin in it.",["{c} prices won't move either","The robin's left. It had heard things."],["{c} sells for a fortune, robin included","The robin's said to be delighted."]],
+["Bottom's about to fall out of the market. And out of the car.",["Bottom falls out of the {c} market","The floor went first."],["Bottom stays in the {c} market","Man in pub checks underneath. Bangs head."]],
+["I wouldn't have one if you gave it me. Are you giving it me?",["{c} owners start giving them away","Still no takers. One man took the mats."],["{c} owners are keeping them","“We were never going to give you one,” they add."]],
+["They all catch fire. Every one. It was on the internet.",["{c} prices go up in smoke","The cars are fine. It's just the prices."],["Nothing wrong with the {c}, says fire brigade","The chief's bought one."]],
+["The bloke who designed it went on to do wheelie bins.",["Public notices the {c} has a lid","Collection is every other Tuesday."],["Wheelie bin wins design award","The {c} goes up with it."]],
+["Ask yourself why he's selling. Exactly.",["He was selling for a reason","For eleven reasons. There's a list."],["He was selling because he's moving","To a bigger house. The {c} paid for it."]],
+["My mum had one. She went back to the bus.",["Thousands go back to the bus","{a} was seen waiting at the stop."],["Bus passengers switch to the {c}","His mum's bought hers back."]],
+["It's all electric now. That's finished, that is.",["The {c} is finished, says plug","The price has dropped to a hum."],["Power cut","Everybody suddenly wants {a}."]],
+["There's a curse on them. Pharaoh's tomb, the lot.",["Curse strikes the {c}","Three owners have lost their keys."],["Curse lifted from the {c}","Pharaoh turns out to be a fan."]],
+["I've seen better built sheds. I've BUILT better sheds.",["{c} falls apart under questioning","The shed's still standing."],["Man's shed falls down","The {c} parked next to it is fine."]],
+["Dealers can't shift them. There's a field.",["The field is real","It's a big field."],["Field found to be full of sheep","“What {c}?” says farmer."]],
+["They only look good in photos. Dark photos.",["Somebody turns the lights on","The {c} has looked better."],["{c} even better in person","Photographer apologises."]],
+["I give it a week.",["It lasted a week","Man in pub was being generous."],["It lasted the week, and the one after","Man in pub gives it another week."]],
+["The wife says no.",["Nation's wives say no to the {c}","That's that, then."],["His wife's bought one","It wasn't the car she was saying no to."]]
+].map(t=>['bloke',0,...t]),
+/* the auctioneer, who has never talked anything down */
+...[
+["The reserve is merely a formality, sir.",["{c} flies past its reserve","The reserve has been offered a lie down."],["{c} fails to meet its reserve","They're no longer on speaking terms."]],
+["Barely run in, sir.",["Hardly driven {c} wows the room","It's still got the plastic on. So has the owner."],["{c} has been to the moon and back","“Twice,” admits auctioneer. “Barely.”"]],
+["It's a gentleman's car, sir.",["Gentlemen fight over {c}","Very politely. One lost a glove."],["Gentleman wants his money back","He used an ungentlemanly word."]],
+["The catalogue doesn't do it justice, sir.",["{c} better than its picture","Catalogue sacked."],["Catalogue “very kind” to the {c}","The photo was taken from a long way off. In fog."]],
+["I really shouldn't tell you this, sir.",["Secret's out on the {c}","He told everybody. He really shouldn't have."],["He really shouldn't have told you","“I did say,” says auctioneer."]],
+["There's a telephone bidder, sir. He's very excited.",["Telephone bidder pays the lot","He's now asked what it is."],["Telephone bidder was ordering a pizza","He's still waiting for it."]],
+["Sir has a very good eye.",["Sir did have a very good eye","The other one's not bad either."],["Sir should have that eye looked at","Auctioneer says it to everybody."]],
+["It belonged to a vicar, sir.",["Vicar's {c} called a miracle","Congregation bids on its knees."],["Vicar confesses","It took most of Sunday."]],
+["A little patina, sir. Buyers adore patina.",["Buyers adore patina","Rust is to be renamed."],["Patina turns out to be rust","There's a good deal of it. There's less of the car."]],
+["Provenance, sir. You can't put a price on it.",["Somebody puts a price on it","It's a big one."],["Provenance found to be in biro","Some of it's on a napkin."]],
+["It's been in the same family for years, sir.",["Family {c} starts a bidding war","Between cousins. Christmas is off."],["Family can't wait to see the back of it","They've changed the locks."]],
+["I've seen grown men cry over one of these, sir.",["Grown men cry at {c} auction","They were outbid."],["Grown men cry over {c}","They were the owners."]],
+["It'll be twice that next week, sir.",["It's on its way to twice that","Auctioneer smiles. It's unsettling."],["It's on its way to half that","“I said twice,” says auctioneer. “I didn't say which way.”"]],
+["Matching numbers, sir.",["Numbers match. Room goes wild","Nobody's sure which numbers."],["Numbers do match","They match the ones on a lawnmower."]],
+["I'm almost embarrassed to ask so little, sir.",["Auctioneer embarrassed","He should have asked for more. He's gone quite pink."],["Auctioneer not embarrassed at all","It turns out he can't be."]],
+["One could always sell it to another sir, sir.",["Another sir arrives","And a lord. They've brought their cheque books."],["No other sirs","Just the one. You."]]
+].map(t=>['auct',1,...t]),
+/* EB, for */
+...[
+["I had the poster.",["So did everybody","They've all got money now."],["EB should have stuck with the poster","It never needed a clutch."]],
+["Park it outside the chip shop. That's the test.",["{c} passes the chip shop test","Two people came out to look. One left his chips."],["{c} fails the chip shop test","A seagull looked. Then it looked away."]],
+["Buy it for the noise.",["Nation opens its windows for the {c}","A man in a dressing gown applauded."],["Noise was the exhaust falling off","“Still,” says EB. “What a noise.”"]],
+["I looked back at it when I walked away. You know what that means.",["Everybody looks back at the {c}","Three walked into lamp posts."],["EB had dropped his keys","That's why he looked back."]],
+["You'd make excuses for it. That's how you know.",["Nation makes excuses for the {c}","“It does that,” they say, fondly."],["{c} runs out of excuses","It did have a very good one about the rain."]],
+["The right people are starting to wave at them.",["The right people wave, then buy","The wave's become a nod. It's got serious."],["They weren't waving","They were pointing at the smoke."]],
+["I'd park it where I could see it from the kitchen.",["{c} now seen from all the best kitchens","Washing up has never taken so long."],["EB closes the kitchen blind","He'd rather not say why."]],
+["Everybody laughed at the last one I said this about.",["Nobody's laughing now","One man's trying to. He sold his."],["They're laughing again","EB says he's used to it."]],
+["One of these drove past my school once. Once.",["Men of a certain age go quiet, buy {a}","Then they go home and say it was a bargain."],["It was a different car","EB was nine. It was a long way off."]],
+["It's wrong in all the right ways.",["{c} is the right sort of wrong","Experts nod. They couldn't tell you why."],["{c} just wrong","“In all the ways,” experts confirm."]]
+].map(t=>['eb',1,...t]),
+/* EB, against */
+...[
+["Buy the jacket instead. It's cheaper and it starts.",["Jacket outsells the {c}","It's warmer, too."],["Nobody wants the jacket","They've all got the car."]],
+["Great car. For somebody else.",["Somebody else isn't sure either","The {c} is being passed on like a cold."],["Somebody else makes a killing on {a}","EB has been shown the photos."]],
+["I like it. That's usually a bad sign.",["EB likes it. Nobody else does","“Told you,” says EB, still liking it."],["EB and the public agree for once","Both are said to be shaken."]],
+["They're all coming out of garages at once. Have you noticed?",["Everybody sells {a} on the same day","It was bin day. There's been some confusion."],["They've all gone back in","The doors are locked."]],
+["It's been polished. What are they hiding?",["They were hiding something","It was under the polish. It was filler."],["They were hiding how good it was","“Didn't like to show off,” says seller."]],
+["Everybody at the show walked past it to get to the burger van.",["Burger van up, {c} down","The onions were excellent."],["Burger van breaks down","With nothing else to do, everybody falls for the {c}."]],
+["Too many people have told me it's a good idea.",["It wasn't a good idea","Too many people unavailable for comment."],["Too many people were right","EB to start listening to fewer."]],
+["I know a man who'll sell you his. Quickly.",["Man sells his {c} quickly","The buyer sold it quicker."],["Man changes his mind about his {c}","He's not answering the door, either."]],
+["Lovely on a sunny day. This is Cromer.",["Nation checks forecast, sells {a}","It's the wind, mainly."],["Sun comes out in Cromer","Crowds gather. Nobody knows what it is."]],
+["Somebody's about to find out what the parts cost.",["Somebody finds out what {c} parts cost","He's been given a chair."],["{c} parts cheaper than expected","Somebody's ordered two of everything, to celebrate."]]
+].map(t=>['eb',0,...t]));
+
+const add=(k,...l)=>W[k].push(...l);
+add('slip',"Buyers arrived. So did eleven more for sale.","It was good news. It was old good news.","“We'd heard,” say people who'd heard.","The man who wanted one has been and gone.");
+add('soar',"Two dealers have had to be separated.","The auctioneer dropped his hammer. Somebody bid on it.","Somebody's remortgaged a boat.","A hush fell. Then a cheque book did.","“I only came in for a sandwich,” says buyer.");
+add('flat',["Slow news day","The {c} was asked for a comment. It's a car."],["Nothing happens to {c}","It happened quite slowly."],["Cat rescued from tree","No change in the {c}. No change in the cat, either."],["{c} expert “still thinking”","He's had his eyes closed for an hour."],["Local man finishes crossword","Seven across was not “{c}”. It was “nothing doing”."]);
+W.fine[0].push("Fine. You've stopped asking.","Fine. It seems to be looking after you.","Fine. It's put itself down for overtime.","Fine. You've nothing to do, so you dusted it.","Fine. It's the one you tell people about.","Fine. If it were a person, you'd want it to marry your sister.","Fine. It's got the radio on low.","Fine. It's done nothing wrong, and it's done it all day.");
+W.fine[1].push("Fine. You touched some wood. It wasn't the car's.","Fine. It made a noise, then thought better of it.","Fine. You've agreed not to talk about last time.","Fine. It's had a wash and it's feeling itself again.","Fine. The warning light went off on its own. So did you.","Fine. Two people have asked what it'll do. You've said it's doing it.","Fine. Somebody kicked a tyre. It didn't kick back.","Fine. A man sucked his teeth at it, but he does that.","Fine. It started second time. You've told people first.");
+W.fine[2].push("Fine. It's lulling you.","Fine. You've been told not to say that out loud.","Fine. It's up to something.","Fine. You've put the recovery man's number on the fridge, all the same.","It's working. All of it. At once. You've taken a photo.","Fine. You slept well. That's what it wants.","Fine. It only leaks when you're looking.","Fine. The mechanic rang to ask if you were all right.","Fine, if you don't open the bonnet. So don't open the bonnet.");
+add('bill',"The mechanic's called his wife in to look at it.","It's only running on three. It's got more than three.","The gearstick's come out. You've put it back. It isn't attached to anything.","The wipers work. They work all the time.","There's a smell of burning. There's nothing on.","The alternator's gone. You'd never met it.","It's dropped a bolt. It looks like an important one.","The door's opened. It won't be closing.","The steering's a bit vague. It's more of a conversation.","The radiator's got a hole in it. The hole's got a hole in it.","The horn goes off when you turn left. You've been turning right.","The head gasket's gone. The mechanic took his cap off to tell you.","The boot won't open. Your lunch is in there.","The mechanic said “Ah.” Just that. “Ah.”","It's gone into limp mode. So has the mechanic.","The fuel gauge says full. It's been saying full since March.","The suspension's collapsed on one side. It looks like it's listening for something.","Something's fallen out of the bottom. Nobody's owning up to it.","The indicators have fused. You're signalling with your hat.","The speedo's stuck on ninety. It's been parked all day.");
+add('again',"Same car. Same man. Different bit.","“Good news and bad news,” he says. There isn't any good news.","They've fixed the noise. You can now hear the other noise.","It came back with a part left over. He says it's fine. He's put it in a jar.","He's found who worked on it last. It was you.");
+add('rot',"The paint's faded. Only where the sun is. And where it isn't.","Somebody's written “clean me” on it. They've scratched it in.","A wheel trim's gone. It's on a better car now.","The chrome's started to bubble. You're calling it texture.","It's shed a badge. People are guessing.","A cat's had kittens on the back seat. You've been told to keep your voice down.","The headlining's come down. You've got hair like a monk.","A tree's been leaning on it. Or the other way round.","The seats have split. So has your coat.","A pigeon's taken against it.","Somebody's reversed into it and left a note. It says “Not me.”","The sun's cracked the dashboard. In Norfolk.");
+add('stuck',"The immobiliser's working. It's the only thing that is.","The gearbox has chosen reverse. The wall's behind it.","You've lost the key. It's in the car. You can see it.","The handbrake's seized on. It's the safest car in Norfolk.","The battery died in the night. It left a small puddle and no note.","It's locked itself. You're in it.");
+add('stuck2',"The part's in stock. In Osaka.","They've sent the part. It's for a tractor. It's quite a nice part.","The part's arrived. It's the wrong hand. You didn't know they had hands.","The man says Thursday. He didn't say which.","You've been put through to somebody. You've been put back.","It's been so long you've had post for it.","You gave it a shove. You're now stuck as well.","The last person who understood it has retired. He laughed for quite a while.");
+add('part',"It's going again. Nobody's to touch anything. Nobody's to breathe.","It started when you swore at it. You should have opened with that.","The part turned up. It was holding a door open in the office.","The old boy from next door had a look, hit it once and went home.","It's fixed. It was in neutral.");
+add('mot',"It's failed its MOT. He only went in to borrow a pen.","It's failed its MOT. He's asked to be left alone with his thoughts.","It's failed its MOT on “general attitude”.","It's failed its MOT. The seatbelts passed. Both of them were very good.","It's failed its MOT. He wrote “see other sheet”. There are nine other sheets.","It's failed its MOT. He got halfway round and put the kettle on.","It's failed its MOT. He's put a cone in front of it. And behind it.","It's failed its MOT. “How did you get it here?” he said. He wasn't making conversation.");
+add('motwait',"No MOT. It's started a vegetable patch.","No MOT. You've hung your coat on it.","Still no MOT. You've told people it's a sculpture.","No MOT. It's facing the wall. It did that itself.","No MOT. Somebody's asked if it's being delivered or collected. Neither.","Still no MOT. The moss is coming on nicely.");
+add('nice',"The mileage is right. You checked twice. So did the mechanic. He had a sit down.","There's a receipt for everything. There's a receipt for the receipts.","A magazine's asked to photograph it. Its good side. It's got one.","You found the spare key. And a spare engine.","The stain came out. It was gravy. It was good gravy.","It turns out that isn't a dent. It's a rare option.","A man offered you his house for it. You've seen his house. But still.","Somebody's grandad built it. He's signed it. Under the carpet, in pencil.","It's the only one in that colour. Nobody else dared.","There's a matching set of luggage in the boot. It's never been further than Sheringham.");
+add('empty',"Empty. You've swept it. Twice.","Empty. Somebody came in to ask if you do carpets.","Empty. You said hello and it echoed.","Nothing in. You can hear the sea.","Empty. You've parked your own car in it, to look busy.","Empty. A man looked in, looked at you, and went away.","Nobody home. The kettle's on, though.");
+
+/* other ways of putting the big news */
+W.groupsMore={
+petrol:[["Oil up, spirits down","Anything with a big engine is parked and thinking about it. Small cars are unbearable."],["Petrol now served by the glass","Big engines drop. Small cars ask for a straw."]],
+cheap:[["Petrol station gives it away","Not quite. But men with big engines are weeping."],["Fill up and don't look down","Big engines climb. Small cars pretend not to mind."]],
+brown:[["Every cover model in brown","“It goes with everything that's brown,” says editor."],["Nation falls for beige's big brother","Anything the colour of tea goes up."]],
+brownover:[["Brown “had a good run”","It was about a week."],["Painters work through the night","Nobody will admit to having owned a brown one."]],
+lambo:[["Footballer clears out his garage","It was mostly Lamborghinis. It was mostly orange."]],
+ferrari:[["Man in red overalls cries on television","Happy ones. Ferraris climb."]],
+porsche:[["Porsche owners' club splits in two","Both halves are selling."]],
+jag:[["Detective drives Jaguar into every scene","Viewers couldn't tell you who did it. They've all bought Jaguars."]],
+french:[["France wins at something","It wasn't cooking. French cars climb, shrugging."]],
+italy:[["Rain in Milan","Every Italian car in the world has sensed it."]],
+japan:[["Tokyo collectors book whole aeroplane","It's coming here. It's going back full."]],
+hot:[["Hottest day since the last one","Every car with its top off is suddenly a good idea."]],
+hatch:[["Man, 54, still got it","It's a hot hatch. Everybody wants theirs back."]]};
+
+/* What each car's like to live with, when there's nothing wrong with it */
+W.car={
+'2000gt':"Fourteen people have asked to sit in it. No.",
+'205gti':"It keeps lifting a back wheel. It's parked.",
+'288gto':"The postman's started delivering by hand. Twice a day.",
+'300sl':"Somebody left the doors up. A pigeon's moved in.",
+'512bb':"It takes so long to warm up that you've started going in earlier.",
+'812':"You started it. A greengrocer three streets away waved.",
+'911targa':"Fine. It's always fine. It's quite smug about it.",
+'930turbo':"You gave it a look. It gave you one back.",
+'959':"It's got more computers than the office. It's asked for its own desk.",
+alfa164sw:"It's an estate, it's an Alfa, and it started. You've written down the date.",
+alfa75:"It's working. You're not sure if you should ring somebody.",
+alfa8c:"You've been standing in front of it for forty minutes. The phone's been ringing.",
+alfaspider:"Roof down. Roof stuck down. Same thing, in June.",
+alpine:"It's so low you tripped over it.",
+arnage:"It's had its carpet cleaned. It's bigger than your carpet.",
+astonv8:"It looks as if it's just come from a fight, and won.",
+az1:"You lost it. It was behind the bin.",
+boxsterspyder:"The roof takes twenty minutes to put up. The rain took four.",
+camargue:"A man asked if it was meant to look like that. It was.",
+capri:"Somebody's left a driving glove in it. Just the one.",
+citroends:"It went up. Then it went down. Nobody had touched it.",
+citroensm:"You sneezed, and it changed lanes. It's parked.",
+corvette_c1:"A jukebox has turned up. Nobody ordered it.",
+countach:"You can't see out of the back. You've decided that's everybody else's problem.",
+countachlp400:"Three children and a bishop have had their photo taken with it.",
+cullinan:"It's blocking out the light. The plants have complained.",
+dawn:"The door shut itself. You apologised to it.",
+db7:"People keep telling you it's a lovely shape. It knows.",
+dinocoupe:"Everybody asks if it's a Ferrari. It likes to leave a pause.",
+dinospider:"It's the prettiest thing in the building. That includes you.",
+dolomite:"It's got a wooden dashboard and some firm views on young people.",
+enzo:"You've put a rope round it. Then you put a rope round the rope.",
+escortcosworth:"Somebody's dried their washing on the spoiler. It's come up lovely.",
+esprits3:"A man asked if it goes underwater. You said not on purpose.",
+espritv8:"You got in. You're waiting for somebody to help you get out.",
+etyperoadster:"The bonnet arrived this morning. The rest should be here by lunch.",
+etypev12:"It's done four miles to the gallon. It was downhill.",
+evo6:"You sent it out for milk. It came back sideways.",
+f1:"You sat in the middle. You felt like a very fast bus driver.",
+f40:"There's no carpet, no radio and no door handles. You've never been happier.",
+f430:"It revved when a Porsche went past. You weren't in it.",
+f50:"Everybody says they prefer the other one. It's heard them.",
+ferrari400:"There's room for four, and a cigar.",
+fiat127:"It's leaning on the wall. You don't know which one's helping.",
+fiesta:"It's taught nine people to drive. It still flinches.",
+fiestaxr2:"Somebody revved at it at the lights. It was on a trailer.",
+fiestaxr2mk2:"You found a cassette. One side's a mixtape. The other's an apology.",
+firenza:"It's all nose. It's been in everybody's business.",
+flyingspur:"A man got in the back and asked for the airport.",
+fordgt:"Half the roof comes off with the door. You've got a bruise to prove it.",
+frazertickford:"It's a Metro in a dinner jacket. It's asking about canapés.",
+gallardo:"The neighbours know when you get in. And when you think about going out.",
+golfgti2:"Fine. It's always fine. It's got nothing to talk about.",
+gt2rs:"It wants to go out. It always wants to go out.",
+hondabeat:"You parked it in the stationery cupboard. There was room.",
+hondas800:"It revs like a wasp that's had good news.",
+hustler:"It's got more windows than your house.",
+interceptor:"It's had a full tank for lunch. It's asking about pudding.",
+jimny:"It's been up a mountain. You only sent it for bread.",
+laferrari:"It's asked to be introduced with the “the”.",
+lagonda:"The dashboard's lit up like a casino. You haven't won.",
+lfa:"You started it, and a wine glass broke. In the pub.",
+lm002:"It's parked on the kerb. And the wall. And a smaller car.",
+lotusomega:"It looks like a minicab and leaves like a bank robbery.",
+m3e30:"You asked it to move up a bit. It went round the block sideways.",
+m5touring:"There was a wardrobe in the back. It's had a frightening afternoon.",
+mc20:"The doors went up and took the light out. Worth it.",
+mercsl:"It's waiting for somebody to bring it a headscarf.",
+mgb:"An owners' club has formed round it. They've brought flasks.",
+mini:"You got eight people in it. You can only get seven out.",
+minicoopers:"It's been round the roundabout nine times. It was enjoying itself.",
+miura:"You've turned a chair round to face it. It's your chair now.",
+mr2:"People keep putting the shopping on the engine.",
+nsx:"It's been completely reasonable all day. It's unsettling.",
+peugeot104:"It takes up so little room you've rented out the rest of the bay.",
+peugeot504:"It makes everywhere look like the south of France. Even the bins.",
+polo:"It's been polite to everybody. It's having a nice sit down.",
+purosangue:"You called it a big car with four doors. It's not speaking to you.",
+quattroporte3:"It's got four doors. A different one works each day.",
+r5gtturbo:"It's got its elbows out. It hasn't got elbows.",
+rclass:"You've found a third row of seats. There was somebody in it.",
+rcz:"The roof's got two bumps in it. People keep patting them.",
+roverp5b:"It looks as if it's about to resign on a matter of principle.",
+rs200:"It's flicked gravel at the cat. You don't have gravel.",
+saab900:"An architect came to look at it. He's suggested moving the door.",
+sagaris:"It growled at a customer. He apologised.",
+sambar:"It's made six deliveries. You've only sold two things.",
+scimitar:"It's waiting for two dogs and some wellies.",
+sierra:"Somebody asked what it's “really” worth, in a very quiet voice.",
+silvercloud:"There's been a wedding in it. You weren't told.",
+slr:"The exhaust comes out of the side. The cat's got a new parting.",
+sls:"You opened both doors. It tried to take off.",
+spyker:"There are so many switches you've put a blanket over them.",
+stiletto:"Small, sharp, and you wouldn't want to stand on it.",
+stratos:"You went to turn it round. It had already done it.",
+streetwise:"It's definitely street. You're less sure about wise.",
+styper:"It overtook the rest of the garage. It was in the end bay.",
+thema832:"It's got a Ferrari engine and a cardigan. It's enjoying both.",
+tr6:"It's got a voice like a rugby club on a coach.",
+transit:"It's moved three houses since breakfast. You've only sold it one.",
+twingo:"It's smiling. It's been smiling all day. You've turned it to face the wall.",
+tz3:"The back's been chopped off. That's how it comes. You did ring and check.",
+viper:"You burned your leg getting out. Everybody does. You get a badge.",
+visagti:"It's wearing every bit of plastic it owns.",
+volvo850:"It's moved a sofa, two dogs and a piano. It's wondering what's next.",
+w116:"It shut the door behind you, very quietly. You felt handled.",
+w124estate:"It's done half a million miles. It's just getting comfy.",
+xj6:"It's purring. You've checked. It's the cat.",
+xjs:"It's got a cigar lighter, a cigar and an alibi.",
+xk150:"It's dressed for dinner. It's ten in the morning."};
+
+/* What they say at the bell. {n} is the car that went worst. */
+W.end={
+bloke:{bad:["Swings and roundabouts. Same again tomorrow?","Ah. Right. You listened to me, did you? Nobody does that.","I said “might”. I definitely said “might”. About the {n}? “Might.”"],
+good:["I TOLD you. Who told you? I told you. Mine's a pint.","I should charge. I'm going to charge. That's forty quid.","I've told everybody in here it was me. They want to meet you."],
+spite:["Did you listen? Did you hell. The {n}! I said!","I'm not one to say I told you so. I'm having it printed on a shirt.","You had it on a plate. The {n}. On a plate!"],
+proved:["You did the opposite of everything I said. I'm not speaking to you.","Everybody does the opposite. It's hurtful. How much did you make?","I was testing you. You passed. Mine's a pint."],
+none:["You never asked me. Nobody ever asks me.","I was here all day. I was by the fruit machine."]},
+auct:{bad:["A pleasure doing business over the {n}, sir. A real pleasure.","I believe the expression is “sold as seen”, sir.","I've named my boat after you, sir. It's called The {n}."],
+good:["I seem to have let a few go rather cheaply, sir.","Sir has cost me a holiday. A small one. In Wales.","Well played, sir. We shall be moving the decimal point."],
+other:["Sir borrowed from me. Sir is not invited back.","One doesn't bet against the house, sir. One certainly did."],
+none:["Sir did a great deal of looking.","The sandwiches were for bidders, sir."]},
+eb:{good:["Good ears on that one.","See? It's all in the front end.","Don't tell anybody. They'll all want to come."],
+bad:["I was as surprised as you were. The {n}. Honestly.","In my defence, the {n} is still a lovely thing to look at.","I'd have done the same. I did do the same."],
+spite:["I said what I said. You did the other thing. I've nothing to add.","I'm not cross about the {n}. I'm just going to bring it up every Christmas."],
+proved:["You ignored me and got away with it. Don't make a habit of it.","Fair enough. I'll get my coat. It's the blue one."],
+none:["I had plenty to say. You walked past.","I was right there. In the hat."]}};
+W.result={
+bust:["Bust. The bank rang the bell.","Bust. They've taken the kettle.","Bust. You can keep the hat."],
+loss:["You lost. Magnificently.","It was going so well. Then it started.","You've had a lovely day out. That's what it cost.","To make a small fortune in old cars, start with a large one.","The cars all went to good homes. So did your money."],
+bit:["You made money. Just.","A profit. Don't spend it all at once. You couldn't.","You're up. Put the good biscuits out."],
+good:["A good day's dealing.","Tidy. Very tidy.","They've started calling you “sir”.","That's a holiday. A proper one, with a pool."],
+great:["You've done this before.","Other dealers have gone quiet.","Somebody's asked if you do courses."],
+mad:["The taxman would like a word.","They're naming a roundabout after you.","You've bought everybody in the pub a drink. And the pub."]};
+})(window.WORDS);
