@@ -12,6 +12,8 @@ const feeOn=p=>Math.max(100,Math.round(p*FEE/100)*100);
 const PAIRS=[['citroensm','esprits3','gearbox'],['dinocoupe','stratos','engine'],['capri','scimitar','engine'],['visagti','205gti','engine'],['roverp5b','mgb','engine'],['xj6','etyperoadster','engine'],['xjs','etypev12','engine'],['lagonda','astonv8','engine'],['mini','hustler','everything']];
 /* Cars that a man with a trailer might want for one good part */
 const WANTED=[...PAIRS.map(p=>p[0]),'interceptor','ferrari400','fiestaxr2','stiletto','m5touring','rclass'];
+/* An empty showroom looks bad, so somebody leaves one of these in it. You can't flog it until you've bought something. */
+const HEAPS='streetwise peugeot104 twingo fiat127 fiesta polo sambar transit volvo850 saab900 dolomite styper'.split(' ').filter(k=>CAR[k]);
 const RARE='rs200 lagonda hustler frazertickford lotusomega m5touring stratos firenza sagaris miura 2000gt camargue alfa8c'.split(' ');
 const lift=p=>tidy(p*(p<30000?2.2:p<80000?1.6:p<150000?1.35:1.2));
 /* A car can always use a posher bay than it needs, never a humbler one */
@@ -23,8 +25,8 @@ const tidy=n=>n<20000?Math.max(500,Math.round(n/500)*500):n<100000?Math.round(n/
 const small=n=>n<2000?Math.max(100,Math.round(n/100)*100):n<20000?Math.round(n/500)*500:Math.round(n/1000)*1000;
 
 const TRUTH={bloke:.3,auct:.6,eb:.82};
-function newGame(seed,groups){
-  const r=rnd(seed),g={seed,r,groups:groups||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],fees:0,used:{},bits:{}};
+function newGame(seed,groups,rumours){
+  const r=rnd(seed),g={seed,r,groups:groups||[],rumours:rumours||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],fees:0,used:{},bits:{}};
   const U=(a,b)=>a+(b-a)*r(),pick=a=>a[Math.floor(r()*a.length)];g.U=U;g.pick=pick;
   for(const k in CAR)g.price[k]=CAR[k].p;
   const keys=Object.keys(CAR),take=f=>{const c=pick(keys.filter(k=>!g.used[k]&&f(CAR[k],k)));g.used[c]=1;return c};
@@ -61,33 +63,34 @@ function deal(g){const d=g.deck[g.i];if(d.run){d.was=g.price[d.car];g.price[d.ca
   if(!g.story&&g.i<CARDS-1&&g.r()<.7&&g.groups.length){const soon=[...mineOf(g),...g.deck.slice(g.i,g.i+3).map(x=>x.car)];
     const live=g.groups.filter(x=>!g.used['ev'+x.id]&&(!x.after||g.used['ev'+x.after]=='hit')&&soon.filter(k=>x.up.test(k)||x.down.test(k)).length>1);
     if(live.length){const x=g.pick(live);g.story={id:x.id,x,due:Math.min(CARDS-1,g.i+(g.r()<.6?0:1)),truth:g.r()<.75}}}}
-const mineOf=g=>[...BAYS.filter(b=>g.bays[b]).map(b=>g.bays[b].car),...g.owes.map(x=>x.car)];
+const mineOf=g=>[...BAYS.filter(b=>g.bays[b]&&!g.bays[b].heap).map(b=>g.bays[b].car),...g.owes.map(x=>x.car)];
 /* Which way the story says this car will go: 1 up, -1 down, 0 not in it */
-const tagOf=(g,k)=>!g.story?0:g.story.x.up.test(k)?1:g.story.x.down.test(k)?-1:0;
+const tagOf=(g,k)=>!g.story?0:g.story.x.up.test(k)?1:g.story.x.down&&g.story.x.down.test(k)?-1:0;
 
 /* What a car in the garage would bring at the bell */
-const val=(g,c)=>c.mot?g.bits[c.car]:Math.max(g.price[c.car],g.bits[c.car]);
+const val=(g,c)=>c.lock?0:c.mot?g.bits[c.car]:Math.max(g.price[c.car],g.bits[c.car]);
 const worth=g=>g.cash+BAYS.reduce((s,b)=>s+(g.bays[b]?val(g,g.bays[b]):0),0)-g.owes.reduce((s,o)=>s+g.price[o.car],0);
 
 function can(g){const d=g.deck[g.i],p=d.at,free=FITS(d.car).filter(b=>!g.bays[b]);
   return{bays:free,buy:p<=g.cash&&free.length>0,short:Math.max(0,p-g.cash),full:!free.length,borrow:g.owes.length<OWE_MAX,fee:feeOn(p)}}
 /* Is this card the missing half of something you own? */
 function match(g){const d=g.deck[g.i];
-  const tw=BAYS.find(x=>g.bays[x]&&g.bays[x].car==d.car);
+  const tw=BAYS.find(x=>g.bays[x]&&!g.bays[x].heap&&g.bays[x].car==d.car);
   if(tw&&!g.bays[tw].mot&&!g.used['built'+d.car])return{donor:d.car,rec:d.car,part:'twin',role:'donor',bay:tw,left:g.bits[d.car],from:g.price[d.car],to:lift(g.price[d.car]),ok:g.cash>=d.at,short:d.at-g.cash};
   for(const [a,b,part] of PAIRS){if(g.used['built'+b])continue;
-    if(d.car==a){const w=BAYS.find(x=>g.bays[x]&&g.bays[x].car==b);if(w&&!g.bays[w].mot)return{donor:a,rec:b,part,role:'donor',bay:w,left:tidy(g.bits[a]/2),from:g.price[b],to:lift(g.price[b]),ok:g.cash>=d.at,short:d.at-g.cash}}
-    if(d.car==b){const w=BAYS.find(x=>g.bays[x]&&g.bays[x].car==a);if(w&&!g.bays[w].big&&!busy(g,w)){const f=FITS(b),into=f.includes(w)?w:f.find(x=>!g.bays[x]),left=tidy(g.bits[a]/2);if(into)return{donor:a,rec:b,part,role:'rec',bay:w,into,left,from:d.at,to:lift(d.at),ok:g.cash+left>=d.at,short:d.at-g.cash-left}}}}
+    if(d.car==a){const w=BAYS.find(x=>g.bays[x]&&!g.bays[x].heap&&g.bays[x].car==b);if(w&&!g.bays[w].mot)return{donor:a,rec:b,part,role:'donor',bay:w,left:tidy(g.bits[a]/2),from:g.price[b],to:lift(g.price[b]),ok:g.cash>=d.at,short:d.at-g.cash}}
+    if(d.car==b){const w=BAYS.find(x=>g.bays[x]&&!g.bays[x].heap&&g.bays[x].car==a);if(w&&!g.bays[w].big&&!busy(g,w)){const f=FITS(b),into=f.includes(w)?w:f.find(x=>!g.bays[x]),left=tidy(g.bits[a]/2);if(into)return{donor:a,rec:b,part,role:'rec',bay:w,into,left,from:d.at,to:lift(d.at),ok:g.cash+left>=d.at,short:d.at-g.cash-left}}}}
   return null}
 /* Or have you got both halves in the garage already? */
-function pairIn(g,b){const c=g.bays[b];if(!c||c.big)return null;
-  const tw=BAYS.find(x=>x!=b&&g.bays[x]&&g.bays[x].car==c.car);if(tw&&!g.bays[tw].mot&&!g.used['built'+c.car])return{donor:c.car,rec:c.car,part:'twin',left:g.bits[c.car],from:g.price[c.car],to:lift(g.price[c.car])};
-  for(const [a,z,part] of PAIRS){if(a!=c.car||g.used['built'+z])continue;const w=BAYS.find(x=>g.bays[x]&&g.bays[x].car==z);if(w&&!g.bays[w].mot)return{donor:a,rec:z,part,left:tidy(g.bits[a]/2),from:g.price[z],to:lift(g.price[z])}}return null}
+function pairIn(g,b){const c=g.bays[b];if(!c||c.big||c.heap)return null;
+  const tw=BAYS.find(x=>x!=b&&g.bays[x]&&!g.bays[x].heap&&g.bays[x].car==c.car);if(tw&&!g.bays[tw].mot&&!g.used['built'+c.car])return{donor:c.car,rec:c.car,part:'twin',left:g.bits[c.car],from:g.price[c.car],to:lift(g.price[c.car])};
+  for(const [a,z,part] of PAIRS){if(a!=c.car||g.used['built'+z])continue;const w=BAYS.find(x=>g.bays[x]&&!g.bays[x].heap&&g.bays[x].car==z);if(w&&!g.bays[w].mot)return{donor:a,rec:z,part,left:tidy(g.bits[a]/2),from:g.price[z],to:lift(g.price[z])}}return null}
 function donate(g,b){const m=pairIn(g,b);if(!m||!open(g)||busy(g,b))return null;g.cash+=m.left;g.bays[b]=null;g.price[m.rec]=m.to;g.used['built'+m.rec]=1;g.log.push({car:m.donor,call:'donor',at:m.left});return m}
 function call(g,what,bay){const d=g.deck[g.i],c=can(g);if(g.phase!='card')return null;
   if(what=='buy'){if(!c.buy)return null;bay=c.bays.includes(bay)?bay:c.bays[0];g.cash-=d.at;put(g,bay,d.car,d.at)}
   else if(what=='borrow'){if(!c.borrow)return null;g.cash+=d.at-c.fee;g.fees+=c.fee;g.owes.push({car:d.car,got:d.at,fee:c.fee})}
   else if(what=='build'){const m=match(g);if(!m||!m.ok)return null;g.cash+=m.left-d.at;if(m.role=='rec'){g.bays[m.bay]=null;put(g,m.into,d.car,d.at)}g.used['built'+m.rec]=1;d.build=m}
+  if(what=='buy'||what=='build')BAYS.forEach(b=>{if(g.bays[b]&&g.bays[b].lock)g.bays[b].lock=0});
   const before=worth(g);d.call=what;d.no={buy:c.short?'short':c.full?'full':'',borrow:!c.borrow};d.wfee=c.fee;d.fee=what=='borrow'?c.fee:0;return g.news=news(g,before)}
 
 function news(g,before){const d=g.deck[g.i],U=g.U,r=g.r,p=d.at,o={};let m;
@@ -107,12 +110,19 @@ function news(g,before){const d=g.deck[g.i],U=g.U,r=g.r,p=d.at,o={};let m;
   /* What was on the telly comes true, or doesn't. Some cars shrug it off. */
   o.also=null;const s=g.story;
   if(s&&g.i>=s.due){g.used['ev'+s.id]=s.truth?'hit':'miss';const mv=[],u=U(1.25,1.55),w=U(.6,.78),mine=[...new Set(mineOf(g))];
-    if(s.truth)for(const k in g.price){const f=s.x.up.test(k)?u:s.x.down.test(k)?w:0;if(!f)continue;const a=g.price[k],shrug=r()<(f<1&&a>150000?.4:.15);if(!shrug)g.price[k]=tidy(a*f);if(mine.includes(k)||k==d.car)mv.push([k,a,g.price[k],shrug])}
+    if(s.rum){const f=s.res=='hit'?u:s.res=='fall'?U(.72,.88):1;
+      for(const k in g.price){if(!s.x.up.test(k))continue;const a=g.price[k],shrug=f!=1&&r()<.15;if(!shrug&&f!=1)g.price[k]=tidy(a*f);if(mine.includes(k)||k==d.car)mv.push([k,a,g.price[k],shrug])}}
+    else if(s.truth)for(const k in g.price){const f=s.x.up.test(k)?u:s.x.down.test(k)?w:0;if(!f)continue;const a=g.price[k],shrug=r()<(f<1&&a>150000?.4:.15);if(!shrug)g.price[k]=tidy(a*f);if(mine.includes(k)||k==d.car)mv.push([k,a,g.price[k],shrug])}
     else mine.concat(d.car).forEach(k=>{if((s.x.up.test(k)||s.x.down.test(k))&&!mv.some(v=>v[0]==k))mv.push([k,g.price[k],g.price[k],false])});
-    o.also={id:s.id,hit:s.truth,moves:mv};g.story=null}
+    o.also={id:s.id,rum:s.rum,res:s.res,hit:s.rum?s.res!='flat':s.truth,moves:mv};g.story=null}
   if(d.build){const m=d.build;m.from=g.price[m.rec];m.to=g.price[m.rec]=lift(m.from)}
   o.end=g.price[d.car];o.before=before;o.after=worth(g);o.gain=o.after-before;d.out=o;g.phase='news';
-  g.log.push({car:d.car,call:d.call,at:p,to:o.to,who:d.who,right:o.right});return o}
+  g.log.push({car:d.car,call:d.call,at:p,to:o.to,who:d.who,right:o.right});
+  /* Just as you're about to flog it: a rumour about something in your garage. Half of them come true. */
+  const own=BAYS.filter(b=>g.bays[b]&&!g.bays[b].heap).map(b=>g.bays[b].car);
+  if(!g.story&&g.i<CARDS-1&&own.length&&g.rumours.length&&r()<.6){const k=d.call=='buy'?d.car:g.pick(own),l=g.rumours.filter(x=>x.up.test(k)&&!g.used['ru'+x.id]);
+    if(l.length){const x=g.pick(l),y=r();g.used['ru'+x.id]=1;g.story={id:'ru'+x.id,rum:x.id,x,about:k,due:Math.min(CARDS-1,g.i+(r()<.65?1:2)),res:y<.5?'hit':y<.75?'flat':'fall'}}}
+  return o}
 
 /* The walk round the garage: a line on every car, one decision at most */
 function round(g){const r=g.r,U=g.U,rep=[];let ask=null;
@@ -120,6 +130,10 @@ function round(g){const r=g.r,U=g.U,rep=[];let ask=null;
   const list=BAYS.filter(b=>g.bays[b]).sort((a,b)=>g.price[g.bays[b].car]-g.price[g.bays[a].car]);
   for(const b of list){const c=g.bays[b],v=g.price[c.car],t=CAR[c.car].t;c.turns++;
     const L={bay:b,car:c.car,kind:'fine'};
+    if(c.heap){L.heap=1;L.kind='hfine';const x=r(),cost=small(U(500,2500));
+      if(!c.gem&&x<.1){c.gem=1;L.kind='hgem';L.to=g.price[c.car]=tidy(U(14000,32000));L.lock=c.lock}
+      else if(x<.78&&g.cash>cost){L.kind='hcost';L.cost=cost;g.cash-=cost}
+      rep.push(L);continue}
     if(c.mot){L.kind='motwait'}
     else if(c.stuck){if(r()<.4){c.stuck=0;L.kind='part'}else{c.stuck++;L.kind='stuck2'}}
     else if(c.again&&!ask){L.kind='bill';L.again=1;bill(g,c,L);ask=L;c.again=0}
@@ -152,19 +166,22 @@ function decide(g,pay){const L=g.ask;if(!L)return null;const c=g.bays[L.bay];
   L.done=pay?'paid':'hit';g.ask=null;return L}
 function payMot(g,b){const c=g.bays[b];if(!c||!c.mot||g.cash<c.mot)return 0;g.cash-=c.mot;c.spent=(c.spent||0)+c.mot;c.mot=0;c.big=0;return 1}
 const busy=(g,b)=>g.ask&&g.ask.bay==b;
-function flog(g,b){const c=g.bays[b];if(!c||c.mot||c.stuck||busy(g,b)||!open(g))return 0;const v=g.price[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'flog',at:v,paid:c.paid,own:c.own});return v}
-function scrap(g,b){const c=g.bays[b];if(!c||!open(g))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}const v=g.bits[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'scrap',at:v,paid:c.paid});return v}
+function flog(g,b){const c=g.bays[b];if(!c||c.lock||c.mot||c.stuck||busy(g,b)||!open(g))return 0;const v=g.price[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'flog',at:v,paid:c.paid,own:c.own});return v}
+function scrap(g,b){const c=g.bays[b];if(!c||c.heap||!open(g))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}const v=g.bits[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'scrap',at:v,paid:c.paid});return v}
 function giveBack(g,j){const o=g.owes[j];if(!o||!open(g)||g.cash<g.price[o.car])return 0;const v=g.price[o.car];g.cash-=v;g.owes.splice(j,1);g.log.push({car:o.car,call:'back',at:v,got:o.got});return v}
 const net=(g,o)=>o.got-o.fee-g.price[o.car];
 const open=g=>g.phase=='card'||g.phase=='garage'||g.phase=='news';
 function next(g){if(g.phase!='garage'||g.ask)return 0;
-  const inplay=[...BAYS.filter(b=>g.bays[b]).map(b=>g.bays[b].car),...g.owes.map(o=>o.car)];
+  const inplay=[...BAYS.filter(b=>g.bays[b]&&!g.bays[b].heap).map(b=>g.bays[b].car),...g.owes.map(o=>o.car)];
   inplay.forEach(k=>g.price[k]=tidy(g.price[k]*g.U(.96,1.04)));
-  g.i++;deal(g);return 1}
+  g.i++;deal(g);g.arrived=null;
+  if(!BAYS.some(b=>g.bays[b])&&(g.heaps||0)<3){const l=HEAPS.filter(k=>!g.used[k]&&!g.deck.some(d=>d.car==k)&&!g.owes.some(o=>o.car==k));
+    if(l.length){const k=g.pick(l);g.used[k]=1;g.heaps=(g.heaps||0)+1;g.price[k]=g.pick([500,500,1000]);g.bits[k]=0;g.bays.R={car:k,paid:0,turns:0,stuck:0,mot:0,own:1,heap:1,lock:1};g.arrived=k}}
+  return 1}
 function ring(g){if(g.phase=='end')return g.end;if(g.phase=='card'&&g.i)return 0;const e={cash:g.cash,rows:[],early:g.i<CARDS-1||g.phase=='garage',left:CARDS-1-g.i};
-  BAYS.forEach(b=>{const c=g.bays[b];if(c)e.rows.push({car:c.car,v:val(g,c),paid:c.paid,mot:!!c.mot||g.bits[c.car]>g.price[c.car],own:c.own})});
+  BAYS.forEach(b=>{const c=g.bays[b];if(c)e.rows.push({car:c.car,v:val(g,c),paid:c.paid,lock:c.lock,mot:!!c.mot||g.bits[c.car]>g.price[c.car],own:c.own})});
   g.owes.forEach(o=>e.rows.push({car:o.car,v:-g.price[o.car],got:o.got}));
   e.total=worth(g);g.phase='end';return g.end=e}
 const broke=g=>worth(g)<=0;
-root.Dealer={CAR,BAYS,CARDS,OWE_MAX,PAIRS,WANTED,FITS,match,tagOf,pairIn,donate,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,next,ring,broke,busy,open,rnd};
+root.Dealer={CAR,BAYS,HEAPS,CARDS,OWE_MAX,PAIRS,WANTED,FITS,match,tagOf,pairIn,donate,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,next,ring,broke,busy,open,rnd};
 })(typeof module=='object'?module.exports:window);
