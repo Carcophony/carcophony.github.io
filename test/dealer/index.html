@@ -20,10 +20,8 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-
 .track.won i{background:#37d67a}
 
 .telly{background:#232833;color:#fff;border-bottom:4px solid var(--line)}.telly .w{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:9px;font-size:20px;line-height:1.28;font-weight:700}.telly svg{flex:none;width:44px;height:44px}.telly span{color:#c9d3e4;font-weight:600}
-.tag{display:inline-block;background:var(--line);color:var(--ink);font-weight:900;border-radius:7px;padding:0 9px;font-size:18px;line-height:1.45;white-space:nowrap}
-.bay .tag{font-size:15px;padding:0 6px;margin-top:3px}.owe .tag{font-size:15px;padding:0 6px}
 
-.pw .price{display:inline-block;margin-right:12px}.pw>.tag{vertical-align:12px}
+.pw .price{display:inline-block;margin-right:12px}
 /* the wall: where things happen */
 .wall{background:linear-gradient(#1b72ee,var(--blue) 60%,#0c56c4);color:#fff;border-bottom:12px solid #0a2f6d;flex:none}
 #stage{min-height:420px;padding-top:22px;padding-bottom:22px;outline:0}
@@ -139,8 +137,8 @@ dialog::backdrop{background:#0009}
  .bar small{font-size:15px}.bar b{font-size:33px}.bar .r{gap:16px}.bar .r b{font-size:20px;line-height:1.35;font-stretch:85%}.bar .w{padding-top:6px;padding-bottom:6px}.track{height:8px}
  #stage{min-height:366px;padding-top:14px;padding-bottom:18px}
  .deal{grid-template-columns:146px 1fr;gap:12px 14px;align-items:start}
- .telly .w{font-size:16.5px;gap:9px;padding-top:6px;padding-bottom:7px;line-height:1.24}.telly svg{width:34px;height:34px}.tag{font-size:15.5px;padding:0 7px}.bay .tag,.owe .tag{font-size:13.5px;padding:0 5px;font-stretch:88%}
- .price{font-size:39px}.pw .price{margin-right:8px}.pw>.tag{vertical-align:7px}.was{font-size:16px;line-height:1.2;margin-top:3px}.bits{font-size:17px;line-height:1.25;margin-top:3px}.bay .more{font-size:14.5px;padding:0 5px;font-stretch:85%}.swap{margin-top:9px}
+ .telly .w{font-size:16.5px;gap:9px;padding-top:6px;padding-bottom:7px;line-height:1.24}.telly svg{width:34px;height:34px}
+ .price{font-size:39px}.pw .price{margin-right:8px}.was{font-size:16px;line-height:1.2;margin-top:3px}.bits{font-size:17px;line-height:1.25;margin-top:3px}.bay .more{font-size:14.5px;padding:0 5px;font-stretch:85%}.swap{margin-top:9px}
  .say{margin-top:9px;gap:0}.say svg{display:none}.say p{font-size:18px;line-height:1.26;padding:8px 11px 10px}.say p b{font-size:15px}
  .rc{display:contents}.cc{grid-row:1/3}.pw{align-self:end}.deal{grid-template-rows:auto 1fr auto}.say{margin:0!important}.deal .do{grid-column:1/-1}.acts{margin-top:4px;gap:9px}.go{font-size:23px;padding:10px 4px 11px}.go small{font-size:15px}
  .tip{font-size:17px;margin-top:10px;min-height:24px;line-height:1.25}
@@ -218,7 +216,6 @@ const anim=(el,fr,ms,ease='cubic-bezier(.3,.7,.3,1)')=>!el||calm||!el.animate?Pr
 const shown={};function tick(el,v){const a=shown[el.id]??v;shown[el.id]=v;if(calm||a==v){el.textContent=nf(v);return}const t0=performance.now(),run=t=>{if(shown[el.id]!=v)return;const p=Math.min(1,(t-t0)/650);el.textContent=nf(a+(v-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run);setTimeout(()=>{if(shown[el.id]==v)el.textContent=nf(v)},800)}
 
 let G,tip,msg='';
-const tagFor=k=>{const w=D.tagOf(G,k);if(!w)return'';const s=G.story.rum?rum(G.story.rum).tag:W.telly[G.story.id][w>0?1:2];return s?`<span class="tag">${s}</span>`:''};
 const TV='<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="m22 6 10 12L44 5" fill="none"/><rect x="5" y="18" width="54" height="38" rx="5" fill="#0F63DC"/></g><path d="M15 27h24v20H15z" fill="#fff"/><circle cx="50" cy="31" r="3" fill="#ffd21f"/><circle cx="50" cy="42" r="3" fill="#ffd21f"/></svg>';
 const EAR='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h48v33H32L18 57V43H8z" fill="#ffd21f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M19 27h.1M32 27h.1M45 27h.1" stroke="#15171b" stroke-width="7" stroke-linecap="round"/></svg>';
 function telly(){const s=G&&G.story,e=$('#telly');e.hidden=!s;if(!s)return;
@@ -230,9 +227,9 @@ function floor(){telly();
  const cv=D.BAYS.reduce((s,b)=>s+(G.bays[b]?D.val(G,G.bays[b]):0),0),ov=G.owes.reduce((s,o)=>s+G.price[o.car],0);$('#sum').innerHTML=`<b>${nf(G.cash)}</b> cash${cv?` + <b>${nf(cv)}</b> cars`:''}${ov?` − <b>${nf(ov)}</b> owed`:''}`;
  $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="lab">${BN[b]}</span><span class="mt">Empty</span></div>`;
   if(c.heap)return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, somebody left it here"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now">${nf(G.price[c.car])}</span><span class="${c.lock?'warn':'more'}">${c.lock?'Can’t flog it':'Flog it now'}</span></button>`;
-  const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span>${tagFor(c.car)}<span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':G.bits[c.car]>G.price[c.car]?'more':'paid'}">${c.big?'Dead':c.mot?'No MOT':c.stuck?'Stuck':G.bits[c.car]>G.price[c.car]?'More in bits':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
+  const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><span class="lab">${BN[b]}</span><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':G.bits[c.car]>G.price[c.car]?'more':'paid'}">${c.big?'Dead':c.mot?'No MOT':c.stuck?'Stuck':G.bits[c.car]>G.price[c.car]?'In bits':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
  $('#owes').innerHTML=[0,1].map(j=>{const o=G.owes[j];if(!o)return j?'<div class="owe none">Room for another</div>':'<button class="owe none" data-how="1"><span>You owe nobody anything<u>How borrowing works</u></span></button>';const d=D.net(G,o);
-  return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)} ${tagFor(o.car)}</b>You got ${nf(o.got-o.fee)}<br>To give back ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
+  return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>You got ${nf(o.got-o.fee)}<br>To give back ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
 }
 function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>60)scrollTo({top:0,behavior:calm?'auto':'smooth'});stage.focus({preventScroll:true})}}
 
@@ -240,7 +237,7 @@ function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>6
 const bestYet=()=>{try{return+localStorage.getItem('dealerBest')||0}catch(e){return 0}};
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];const best=bestYet();
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You've got £100,000, two cars and ten cards to turn. <b>Make as much money as you can.</b></p><ol>
- <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. Flog it today, buy one back when it's cheaper, and keep the difference. The owner gets 10%.</li><li><b>Flog</b> a car from your garage whenever you like. Something always goes wrong with it.</li><li><b>Scrap</b> it if it's worth more in bits, or if the bill's silly, or if something better needs its engine.</li><li><b>Watch the telly.</b> If a story comes true, every car with a yellow label moves.</li><li><b>The bell rings</b> after ten cards. Ring it early if you're nervous.</li></ol>
+ <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. Flog it today, buy one back when it's cheaper, and keep the difference. The owner gets 10%.</li><li><b>Flog</b> a car from your garage whenever you like. Something always goes wrong with it.</li><li><b>Scrap</b> it if it's worth more in bits, or if the bill's silly, or if something better needs its engine.</li><li><b>Watch the telly.</b> If a story comes true, the cars it's about go up or down.</li><li><b>The bell rings</b> after ten cards. Ring it early if you're nervous.</li></ol>
  <button class="go y" id="start">Open the garage</button>${best?`<p>Your best so far: ${nf(best)}</p>`:''}</div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');G=D.newGame(seed||+q||Math.floor(Math.random()*1e9),GROUPS,RUMOURS);for(const k in shown)delete shown[k];msg='';
@@ -248,7 +245,7 @@ function start(seed){const q=new URLSearchParams(location.search).get('seed');G=
 function pickTip(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
  const key=d.who+d.up,seen=bag[key]=bag[key]||[];let o=l.filter(t=>!seen.includes(t));if(!o.length){seen.length=0;o=l}const t=o[Math.floor(Math.random()*o.length)];seen.push(t);return t}
 function offer(turn){const d=G.deck[G.i],k=d.car;tip=d.tip=d.tip||pickTip(d);document.body.dataset.ph='card';floor();
- show(`<div class="deal"><div class="cc">${card(k)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.at)}</div>${tagFor(k)}${d.was?`<div class="was">Up from ${nf(d.was)} last week</div>`:''}<div class="bits ${G.bits[k]>d.at?'hi':''}">${G.bits[k]>d.at?'Worth more in bits':'In bits'}: ${nf(G.bits[k])}</div></div><div class="say">${ICON[d.who]}<p><b>${W.names[d.who]}</b>“${say(tip[2],k)}”</p></div><div class="do" id="do"></div></div></div>`,turn);
+ show(`<div class="deal"><div class="cc">${card(k)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.at)}</div>${d.was?`<div class="was">Up from ${nf(d.was)} last week</div>`:''}<div class="bits ${G.bits[k]>d.at?'hi':''}">${G.bits[k]>d.at?'Worth more in bits':'In bits'}: ${nf(G.bits[k])}</div></div><div class="say">${ICON[d.who]}<p><b>${W.names[d.who]}</b>“${say(tip[2],k)}”</p></div><div class="do" id="do"></div></div></div>`,turn);
  acts();const cb=$('.deal .cardbox');cb.onclick=()=>cb.classList.toggle('b');
  if(G.arrived&&turn){const k=G.arrived;G.arrived=null;ask(`<img alt="" src="${src(k)}"><h2>You can’t have an empty showroom</h2><p>Somebody’s left ${an(CARS[k].mk)}${CARS[k].mk} ${short(k)} in yours. ${esc(W.heap[k])}</p><p class="n">You can’t flog it until you’ve bought something.</p><button class="go y" data-x>Marvellous</button>`)}
  if(turn)anim(cb,[{transform:'translateY(-40px) rotateY(90deg)',opacity:0},{transform:'none',opacity:1}],420)}
@@ -277,8 +274,10 @@ async function act(a,bay){if(lock||G.phase!='card')return;const c=D.can(G),d=G.d
 const bang=()=>G.i>=D.CARDS-1;
 function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G.news,t=d.tip;let h,s;
  if(o.kind=='flat')[h,s]=draw('flat',W.flat);else{[h,s]=o.right?t[3]:t[4];if(o.kind=='slip')s=draw('slip',W.slip);if(o.kind=='soar')s=draw('soar',W.soar)}
- const now=d.build?o.to:o.end,ch=now-o.from,up=ch>0,a=d.call;let me;
+ const now=d.build?o.to:o.end,ch=now-o.from,up=ch>0,a=d.call,bb=G.bits[k],inBits=bb>now,bg=bb-o.from;let me;
  if(a=='build'){const m=d.build;me=`${m.part=='twin'?`There’s one fewer ${short(m.rec)} in the world, and you’ve still got yours.`:`The ${part(m)} went into your ${short(m.rec)}, and it’s a different car.`} <span class="chip u">${nf(m.from)} to ${nf(m.to)}</span> ${m.part=='twin'?'The bits':'The other bits'} made ${nf(m.left)}.`}
+ else if(inBits&&a=='buy')me=`You bought it. But it’s worth ${nf(bb)} in bits, so you’re <span class="chip ${bg<0?'n':'u'}">${bg?nf(Math.abs(bg))+(bg<0?' down':' up'):'level'}</span>`;
+ else if(inBits&&bg>0&&a=='walk'&&!d.no.buy)me=`You walked. But it was worth ${nf(bb)} in bits. Buying it would have made you ${nf(bb-o.from)}.`;
  else if(!ch&&a!='borrow')me=a=='walk'?'You didn’t miss a thing.':'Nothing gained, nothing lost.';
  else if(a=='buy')me=`You bought it. You’re <span class="chip ${up?'u':'n'}">${nf(Math.abs(ch))} ${up?'up':'down'}</span>`;
  else if(a=='borrow'){const n=-ch-d.fee;me=`You flogged a borrowed one, and now you owe one back. After the ${nf(d.fee)} fee, you’re <span class="chip ${n<0?'n':'u'}">${n?nf(Math.abs(n))+(n<0?' down':' up'):'level'}</span>`}
@@ -335,7 +334,7 @@ function verdicts(){const dk=G.deck.filter(d=>d.call),sum={};for(const w in W.na
 function finish(){const bust=D.broke(G),e=D.ring(G);document.body.dataset.ph='end';floor();$('#floor').hidden=true;$('#telly').hidden=true;const best=bestYet();try{if(e.total>best)localStorage.setItem('dealerBest',e.total)}catch(x){}
  const t=e.total,h=bust?'Bust. The bank rang the bell.':best&&t>best?'That’s your best yet.':t<G.start?'You lost. Magnificently.':t<150000?'You made money. Just.':t<200000?'A good day’s dealing.':t<250000?'You’ve done this before.':t<300000?'They’re talking about you at the auction.':'The taxman would like a word.';
  const row=r=>r.lock?`<tr><td>Nobody wants the ${short(r.car)}</td><td>£0</td></tr>`:r.got!=null?`<tr><td>Give back the ${short(r.car)}</td><td>${nf(r.v)}</td></tr>`:`<tr><td>${r.mot?'Scrap':'Flog'} the ${short(r.car)}</td><td>+ ${nf(r.v)}</td></tr>`;
- const st=G.deck.filter(d=>d.call).map(d=>{const ch=d.call=='build'?d.build.role=='donor'?d.build.to-d.build.from+d.build.left-d.at:d.build.to-d.at+d.build.left:d.call=='buy'?d.out.end-d.at:d.call=='borrow'?d.at-d.out.end-d.fee:0;return `<div><img alt="" loading="lazy" src="${src(d.car)}"><b>${short(d.car)}</b>${{buy:'Bought',borrow:'Borrowed',walk:'Walked',build:d.build&&d.build.part=='twin'?'Scrapped':'Engine swap'}[d.call]}<br>${d.call=='walk'||!ch?'':`<span class="chip ${ch>0?'u':'n'}">${ch>0?'+ ':''}${nf(ch)}</span>`}</div>`}).join('');
+ const st=G.deck.filter(d=>d.call).map(d=>{const ch=d.call=='build'?d.build.role=='donor'?d.build.to-d.build.from+d.build.left-d.at:d.build.to-d.at+d.build.left:d.call=='buy'?Math.max(d.out.end,G.bits[d.car])-d.at:d.call=='borrow'?d.at-d.out.end-d.fee:0;return `<div><img alt="" loading="lazy" src="${src(d.car)}"><b>${short(d.car)}</b>${{buy:'Bought',borrow:'Borrowed',walk:'Walked',build:d.build&&d.build.part=='twin'?'Scrapped':'Engine swap'}[d.call]}<br>${d.call=='walk'||!ch?'':`<span class="chip ${ch>0?'u':'n'}">${ch>0?'+ ':''}${nf(ch)}</span>`}</div>`}).join('');
  show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(t)}</div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>Final total</td><td>${nf(t)}</td></tr></table><p style="margin-top:12px">You started with ${nf(G.start)}, cars and all. You made ${(n=>n==1?'one trade':n?n+' trades':'no trades')(G.deck.filter(x=>x.call&&x.call!='walk').length+G.log.filter(x=>/flog|scrap|back|donor/.test(x.call)).length)}.${best?` Your best ${t>best?'was':'is'} ${nf(best)}.`:''}</p></div><div>${verdicts().map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><div class="strip">${st}</div></div>`);
  $('#again').onclick=()=>start()}
 
