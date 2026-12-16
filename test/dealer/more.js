@@ -83,6 +83,8 @@ W.tips.push(
 ["Somebody's about to find out what the parts cost.",["Somebody finds out what {c} parts cost","He's been given a chair."],["{c} parts cheaper than expected","Somebody's ordered two of everything, to celebrate."]]
 ].map(t=>['eb',0,...t]));
 
+/* Said as the car goes to bits */
+W.broken=["It didn't suffer. The bumper made a small noise.","The engine's gone to Wales. The doors have gone to Belgium. The smell's staying.","It'll live on, in about forty other cars.","Somebody paid extra for the ashtray.","You kept the gear knob. Everybody keeps the gear knob.","There was £3.40 under the back seat. And a sandwich.","You couldn't watch. You watched.","A man bought one wheel nut. He was close to tears.","The horn still works. It's in a bucket.","You told the others it's gone to live on a farm.","The rest of the garage has gone very quiet.","Four people wanted the badge. There was a scuffle.","You've got nine bolts left over. You hadn't put it together.","The last bit left is the bit that always rattled. It's still rattling."];
 const add=(k,...l)=>W[k].push(...l);
 add('slip',"Buyers arrived. So did eleven more for sale.","It was good news. It was old good news.","“We'd heard,” say people who'd heard.","The man who wanted one has been and gone.");
 add('soar',"Two dealers have had to be separated.","The auctioneer dropped his hammer. Somebody bid on it.","Somebody's remortgaged a boat.","A hush fell. Then a cheque book did.","“I only came in for a sandwich,” says buyer.");
@@ -232,7 +234,7 @@ xk150:"It's dressed for dinner. It's ten in the morning.",
 astondb6:"A man in a dinner jacket asked which button was the ejector seat. You said not to press any of them.",
 astondbs:"It's raised an eyebrow. You didn't know it could do that.",
 bmw850:"Its headlights keep popping up to see who's looking.",
-bristolfighter:"A man asked what it was. You told him. He asked again.",
+bristolfighter:["A man asked what it was. You told him. He asked again.","There's no airbag. They thought most owners would be smoking a pipe.","A man came all the way from America to tell you about it. You let him.","There are only nine of them. It depends who you ask. Don't ask."],
 daytona:"It's telling everybody about the time it crossed America. Nobody asked.",
 defender:"It's been through the sheep dip. It's asked to go again.",
 dino246:"People kept stroking it, so you put up a sign. Now they stroke the sign.",

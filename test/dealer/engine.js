@@ -16,7 +16,7 @@ const small=n=>n<2000?Math.max(100,Math.round(n/100)*100):n<20000?Math.round(n/5
 
 const TRUTH={bloke:.3,auct:.6,eb:.82};
 function newGame(seed,groups){
-  const r=rnd(seed),g={seed,r,groups:groups||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],used:{}};
+  const r=rnd(seed),g={seed,r,groups:groups||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],used:{},bits:{}};
   const U=(a,b)=>a+(b-a)*r(),pick=a=>a[Math.floor(r()*a.length)];g.U=U;g.pick=pick;
   for(const k in CAR)g.price[k]=CAR[k].p;
   const keys=Object.keys(CAR),take=f=>{const c=pick(keys.filter(k=>!g.used[k]&&f(CAR[k],k)));g.used[c]=1;return c};
@@ -30,12 +30,15 @@ function newGame(seed,groups){
   for(let j=0;j<2;j++)if([bands[7],bands[8],bands[9]].includes(order[j][0])){const m=order.findIndex((o,n)=>n>2&&![bands[7],bands[8],bands[9]].includes(o[0]));[order[j],order[m]]=[order[m],order[j]]}
   const who=['bloke','bloke','bloke','bloke','auct','auct','auct','eb','eb',pick(['bloke','auct','eb'])].map(w=>[w,r()]).sort((a,b)=>a[1]-b[1]).map(w=>w[0]);
   g.deck=order.map((o,n)=>{const w=who[n],up=w=='auct'||r()<.62;return{car:take(o[0]),who:w,up,run:up&&r()<.35}});
+  g.deck.filter(d=>CAR[d.car].p<=60000&&CAR[d.car].p>=3000).map(d=>[d,r()]).sort((a,b)=>a[1]-b[1]).slice(0,r()<.5?1:2).forEach(([d])=>d.bit=1);
   g.start=worth(g);deal(g);return g}
 function put(g,b,k,paid){g.bays[b]={car:k,paid:paid||g.price[k],turns:0,stuck:0,mot:0,own:!paid}}
-function deal(g){const d=g.deck[g.i];if(d.run){d.was=g.price[d.car];g.price[d.car]=tidy(d.was*g.U(1.15,1.35))}d.at=g.price[d.car];g.phase='card'}
+function deal(g){const d=g.deck[g.i];if(d.run){d.was=g.price[d.car];g.price[d.car]=tidy(d.was*g.U(1.15,1.35))}d.at=g.price[d.car];if(d.bit)g.bits[d.car]=Math.max(tidy(d.at*g.U(1.3,1.7)),d.at+500);g.phase='card'}
 
+/* Once or twice a game a car is worth more in bits than whole. Everything else scraps for £500. */
+const bitsOf=(g,k)=>Math.max(SCRAP,g.bits[k]||0);
 /* What a car in the garage would bring at the bell */
-const val=(g,c)=>c.mot?SCRAP:g.price[c.car];
+const val=(g,c)=>c.mot?bitsOf(g,c.car):Math.max(g.price[c.car],g.bits[c.car]||0);
 const worth=g=>g.cash+BAYS.reduce((s,b)=>s+(g.bays[b]?val(g,g.bays[b]):0),0)-g.owes.reduce((s,o)=>s+g.price[o.car],0);
 
 function can(g){const d=g.deck[g.i],p=d.at,free=FITS(d.car).filter(b=>!g.bays[b]);
@@ -98,7 +101,7 @@ function decide(g,pay){const L=g.ask;if(!L)return null;const c=g.bays[L.bay];
 function payMot(g,b){const c=g.bays[b];if(!c||!c.mot||g.cash<c.mot)return 0;g.cash-=c.mot;c.spent=(c.spent||0)+c.mot;c.mot=0;return 1}
 const busy=(g,b)=>g.ask&&g.ask.bay==b;
 function flog(g,b){const c=g.bays[b];if(!c||c.mot||c.stuck||busy(g,b)||!open(g))return 0;const v=g.price[c.car];g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'flog',at:v,paid:c.paid,own:c.own});return v}
-function scrap(g,b){const c=g.bays[b];if(!c||!open(g))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}g.cash+=SCRAP;g.bays[b]=null;g.log.push({car:c.car,call:'scrap',at:SCRAP,paid:c.paid});return SCRAP}
+function scrap(g,b){const c=g.bays[b];if(!c||!open(g))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}const v=bitsOf(g,c.car);g.cash+=v;g.bays[b]=null;g.log.push({car:c.car,call:'scrap',at:v,paid:c.paid});return v}
 function giveBack(g,j){const o=g.owes[j];if(!o||!open(g)||g.cash<g.price[o.car])return 0;const v=g.price[o.car];g.cash-=v;g.owes.splice(j,1);g.log.push({car:o.car,call:'back',at:v,got:o.got});return v}
 const open=g=>g.phase=='card'||g.phase=='garage'||g.phase=='news';
 function next(g){if(g.phase!='garage'||g.ask)return 0;
@@ -106,11 +109,11 @@ function next(g){if(g.phase!='garage'||g.ask)return 0;
   inplay.forEach(k=>g.price[k]=tidy(g.price[k]*g.U(.96,1.04)));
   g.i++;deal(g);return 1}
 function ring(g){if(g.phase=='end')return g.end;if(g.phase=='card'&&g.i)return 0;const e={cash:g.cash,rows:[],early:g.i<CARDS-1||g.phase=='garage',left:CARDS-1-g.i};
-  BAYS.forEach(b=>{const c=g.bays[b];if(c)e.rows.push({car:c.car,v:val(g,c),paid:c.paid,mot:!!c.mot,own:c.own})});
+  BAYS.forEach(b=>{const c=g.bays[b];if(c)e.rows.push({car:c.car,v:val(g,c),paid:c.paid,mot:!!c.mot,bits:val(g,c)>g.price[c.car],own:c.own})});
   g.owes.forEach(o=>e.rows.push({car:o.car,v:-g.price[o.car],got:o.got}));
   e.total=worth(g);e.profit=e.total-START;g.phase='end';return g.end=e}
 /* How a borrowed car is doing: what you got, less the fee, less what it's worth now */
 const net=(g,o)=>o.got-o.fee-g.price[o.car];
 const broke=g=>worth(g)<=0;
-root.Dealer={CAR,BAYS,START,CARDS,OWE_MAX,SCRAP,FITS,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,next,ring,broke,busy,open,rnd};
+root.Dealer={CAR,BAYS,START,CARDS,OWE_MAX,SCRAP,FITS,newGame,worth,val,can,call,round,decide,payMot,flog,scrap,giveBack,net,bitsOf,next,ring,broke,busy,open,rnd};
 })(typeof module=='object'?module.exports:window);
