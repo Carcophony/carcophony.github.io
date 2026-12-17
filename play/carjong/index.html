@@ -988,7 +988,7 @@ function doShuffle() {
 
 // ── Share
 function buildShareText() {
-  if (state.mode === 'daily') return `⚡ Daily Blues · CarJong\n${DAY_TEXT}\n⏱ ${state.lastTime} · ${state.lastScore} pts\nPlay free: ${location.href.split('#')[0]}`;
+  if (state.mode === 'daily') return `⚡ Daily Blues · CarJong\n${DAY_TEXT}\n⏱ ${state.lastTime} · ${state.lastScore} pts\nPlay free: https://only9built.com/play/carjong/?c=2`;
   const mode = state.mode === 'rush' ? 'Rush Hour' : 'Classic';
   const pb = state.pb[state.mode];
   const pbStr = pb ? ` (PB: ${formatTime(pb)})` : '';
