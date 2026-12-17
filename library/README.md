@@ -214,10 +214,30 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - beetle_blue.png (VW Beetle) + all 12 house colours
 - monzagse_blue.png (Opel Monza GSE) + all 12 house colours
 - abarth500_blue.png (Fiat Abarth 595) + all 12 house colours
+- tr7_blue.png (Triumph TR7) + all 12 house colours
+- r5turbo_blue.png (Renault 5 Turbo) + all 12 house colours
+- p928_blue.png (Porsche 928) + all 12 house colours
+- dbx_blue.png (Aston Martin DBX) + all 12 house colours
+- 2cv_blue.png (Citroen 2CV) + all 12 house colours
+- allegro_blue.png (Austin Allegro) + all 12 house colours
+- marinatc_blue.png (Morris Marina TC) + all 12 house colours
+- avantime_blue.png (Renault Avantime) + all 12 house colours
+- astragte1_blue.png (Vauxhall Astra GTE (Mk1)) + all 12 house colours
+- urquattro_blue.png (Audi Quattro) + all 12 house colours
+- astragte2_blue.png (Vauxhall Astra GTE (Mk2)) + all 12 house colours
+- imprezagc8_blue.png (Subaru Impreza WRX (GC8)) + all 12 house colours
+- puma_blue.png (Ford Puma) + all 12 house colours
+- 190evo2_blue.png (Mercedes-Benz 190E Evo II) + all 12 house colours
+- mgmaestro_blue.png (MG Maestro) + all 12 house colours
+- rapide_blue.png (Aston Martin Rapide) + all 12 house colours
+- p405_blue.png (Peugeot 405) + all 12 house colours
+- gtrnismo_blue.png (Nissan GT-R Nismo) + all 12 house colours
+- alfa164_blue.png (Alfa Romeo 164) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
 ## ON HOLD - do not use in any game yet (13 Dec 2026)
+FIXED and released: xjs (17 Dec 2026, remade from EB's new Electric Blue drawing).
 The 20 Car Grid 1 cars are on hold until EB has checked their colour versions one by one (some lighter colours show grey shadowing).
 Do NOT add them to Reveal, Magic Car, Paint Shop, daily games or any random picker until EB says they are fixed:
-polo, fiesta, peugeot104, fiat127, tr6, peugeot504, alfaspider, 911targa, xjs, ferrari400, mercsl, citroensm, rrcamargue, xj6, quattroporte3, w116, astonv8, 930turbo, 512bb, countachlp400
+polo, fiesta, peugeot104, fiat127, tr6, peugeot504, alfaspider, 911targa, ferrari400, mercsl, citroensm, rrcamargue, xj6, quattroporte3, w116, astonv8, 930turbo, 512bb, countachlp400
