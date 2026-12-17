@@ -237,7 +237,7 @@ function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>0
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p><ol>
  <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. You flog it now and pay the owner a 10% fee. At the end, you pay him whatever it's worth by then. Down by more than his 10%, you win. Up, you lose.</li><li><b>Flog</b> what's in your garage whenever you like, or <b>scrap</b> it if it's worth more in bits.</li><li><b>The bell rings</b> after ten cars. Ring it early if you're nervous.</li></ol>
- <button class="go y" id="start">Open the garage</button><span class="rev">Rev 11</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Rev 12</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
  $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
@@ -249,7 +249,7 @@ function caught(d){const past=G.deck.slice(0,G.deck.indexOf(d)).filter(q=>q.out)
  if(d.who=='bloke'){const a=mine.find(q=>q==last||q==past[past.length-2]);
   if(a&&a.up&&a.call!='buy'&&!a.no.buy&&a.out.to>a.at)add('missed',{x:a.car,p:a.out.to-a.at});
   if(a&&a.up&&a.call=='buy'&&a.out.to<a.at&&m[a.car]&&m[a.car].gain<0)add('wrong',{x:a.car});
-  if(pr>=40000)add('ahead',{p:pr});if(pr<=-25000)add('behind',{p:-pr});
+  if(pr>=40000)add('ahead',{p:D.worth(G)});if(pr<=-25000&&D.worth(G)>=1000)add('behind',{p:D.worth(G)});
   if(past.length>2&&D.BAYS.every(b=>!G.bays[b]))add('empty')}
  if(d.who=='auct'){let n=0;for(let i=past.length-1;i>=0&&past[i].call=='walk';i--)n++;if(n>2)add('walks',{n});
   const c=D.BAYS.map(b=>G.bays[b]).find(c=>c&&!c.own&&(c.mot||c.stuck||c.spent)&&mine.some(q=>q.car==c.car));if(c)add('broke',{x:c.car});
