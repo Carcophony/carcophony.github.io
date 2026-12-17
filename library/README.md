@@ -233,6 +233,12 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - p405_blue.png (Peugeot 405) + all 12 house colours
 - gtrnismo_blue.png (Nissan GT-R Nismo) + all 12 house colours
 - alfa164_blue.png (Alfa Romeo 164) + all 12 house colours
+- abarth595_blue.png (Abarth 595 (modern)) + all 12 house colours
+- stag_blue.png (Triumph Stag) + all 12 house colours
+- multipla_blue.png (Fiat Multipla) + all 12 house colours
+- delorean_blue.png (DeLorean DMC-12) + all 12 house colours
+- escortmk3_blue.png (Ford Escort Mk3) + all 12 house colours
+- panda4x4_blue.png (Fiat Panda 4x4) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
