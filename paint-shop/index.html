@@ -88,6 +88,18 @@ header a{font-size:15px;color:var(--muted);text-decoration:none;border:2px solid
 .testnote{margin-top:6px;font-size:14px;color:var(--gold)}
 footer{margin-top:auto;padding-top:20px;text-align:center;font-size:15px;color:var(--muted)}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EB Games · only9built.com">
+<meta property="og:title" content="EB&#x27;s Paint Shop · EB Games">
+<meta property="og:description" content="Stop four cars in EB’s colours. One go a day.">
+<meta property="og:url" content="https://only9built.com/paint-shop/">
+<meta property="og:image" content="https://only9built.com/og/paint-shop.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@only9built">
+<meta name="twitter:title" content="EB&#x27;s Paint Shop · EB Games">
+<meta name="twitter:description" content="Stop four cars in EB’s colours. One go a day.">
+<meta name="twitter:image" content="https://only9built.com/og/paint-shop.jpg">
 </head>
 <body>
 <div class="wrap">
@@ -291,7 +303,7 @@ function showFinal(redraw){
   const verdict = ["Not even close.","One out of four. Hmm.","Half right. EB is unimpressed.","So close!","Perfect. You think like EB!"][b.score];
   $('total').innerHTML = `BEST: <span>${b.score}</span> OUT OF 4`;
   $('time').textContent = `${verdict} Best go: go ${b.n}, ${b.time.toFixed(1)}s`;
-  $('share').textContent = `EB's Paint Shop · ${dateText}\n${marksFor(b.cols).join(' ')}\nBest of ${GOES}: ${b.score}/4 in ${b.time.toFixed(1)}s`;
+  $('share').textContent = `EB's Paint Shop · ${dateText}\n${marksFor(b.cols).join(' ')}\nBest of ${GOES}: ${b.score}/4 in ${b.time.toFixed(1)}s\nhttps://only9built.com/paint-shop/`;
   goesRow(); showButtons();
   $('end').classList.remove('hide'); $('end').scrollIntoView({behavior:'smooth', block:'start'});
 }

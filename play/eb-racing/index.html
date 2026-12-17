@@ -34,6 +34,18 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--acc);outline-offset
 .ghostb{min-height:56px;padding:0 18px;border:3px solid rgba(255,255,255,.35);border-radius:18px;background:transparent;font:800 17px Inter,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EB Games · only9built.com">
+<meta property="og:title" content="EB Racing · EB Games">
+<meta property="og:description" content="One button. A new circuit every day. Beat EB’s lap.">
+<meta property="og:url" content="https://only9built.com/play/eb-racing/">
+<meta property="og:image" content="https://only9built.com/og/eb-racing.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@only9built">
+<meta name="twitter:title" content="EB Racing · EB Games">
+<meta name="twitter:description" content="One button. A new circuit every day. Beat EB’s lap.">
+<meta name="twitter:image" content="https://only9built.com/og/eb-racing.jpg">
 </head>
 <body>
 
@@ -679,7 +691,7 @@ async function openResult(){const q=myQuali();if(!q||!q.best){openMenu();return}
   if(me&&ebRow&&!isEB(handle))place+=me.pos<ebRow.pos?' · you beat EB! 🧢':' · EB’s ahead of you';
   $('endPlace').textContent=place;
   const txt='EB Racing · '+circuitName(TODAY)+' · '+dayLabel(TODAY)+'\n⏱ '+fmt(q.best)+(me?' · P'+me.pos+' of '+rows.length:'')+(q.squares?'\n'+q.squares:'');
-  $('shareTxt').textContent=txt;$('xBtn').href='https://x.com/intent/tweet?text='+encodeURIComponent(txt+'\n@'+EB_HANDLE)}
+  $('shareTxt').textContent=txt;$('xBtn').href='https://x.com/intent/tweet?text='+encodeURIComponent(txt+'\n@'+EB_HANDLE+'\n'+SITE)}
 $('shareBtn').addEventListener('click',async e=>{const b=e.currentTarget,text=$('shareTxt').textContent+'\nCan you beat me? Play EB Racing:';COUNT('share');
   try{if(navigator.share){await navigator.share({title:'EB Racing',text,url:SITE});return}}catch(err){if(err&&err.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text+' '+SITE);b.textContent='Copied ✓ Paste it anywhere'}catch(_){b.textContent='Press and hold the box to copy'}
