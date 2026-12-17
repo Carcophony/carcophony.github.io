@@ -103,6 +103,7 @@ button.bay{cursor:pointer}button.bay:hover{background:#ffffff40}.bay:focus-visib
 dt{font-size:5.2cqw;font-weight:700}dd{font-size:8.6cqw;font-weight:900;line-height:1.1;font-stretch:88%;white-space:nowrap}dd.l{font-size:7.9cqw;font-stretch:78%}
 
 /* start and finish */
+.rev{display:block;font-size:16px;font-weight:600;margin-top:14px;color:#dbe7ff}
 .intro{display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:center}
 .intro h1{font-size:60px}.intro ol{padding:0;list-style:none;margin-top:16px}
 .intro li{padding:9px 0;border-top:2px solid #ffffff55;font-size:21px;line-height:1.35}.intro li b{font-weight:900;color:#ffe784}
@@ -227,13 +228,16 @@ function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>0
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p><ol>
  <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. You flog it now and pay the owner a 10% fee. At the end, you pay him whatever it's worth by then. Down, you win. Up, you lose.</li><li><b>Flog</b> what's in your garage whenever you like, or <b>scrap</b> it if it's worth more in bits.</li><li><b>The bell rings</b> after ten cars. Ring it early if you're nervous.</li></ol>
- <button class="go y" id="start">Open the garage</button></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Rev 2</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
-function start(seed){const q=new URLSearchParams(location.search).get('seed');G=D.newGame(seed||+q||Math.floor(Math.random()*1e9),GROUPS);for(const k in shown)delete shown[k];msg='';
+function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));for(const k in shown)delete shown[k];msg='';
  $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
 function pickTip(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
  return draw('tip'+d.who+d.up,l)}
-function offer(turn){const d=G.deck[G.i],k=d.car;tip=d.tip=d.tip||pickTip(d);document.body.dataset.ph='card';floor();
+/* The pack: which cars have been out, oldest first. A car only counts once you've actually seen it. */
+let pack=[];try{pack=JSON.parse(localStorage.getItem('bbfsPack'))||[]}catch(e){}if(!Array.isArray(pack))pack=[];
+function dealt(k){pack=[...pack.filter(x=>x!=k),k];try{localStorage.setItem('bbfsPack',JSON.stringify(pack))}catch(e){}}
+function offer(turn){const d=G.deck[G.i],k=d.car;if(turn)dealt(k);tip=d.tip=d.tip||pickTip(d);document.body.dataset.ph='card';floor();
  show(`<div class="deal"><div class="cc">${card(k)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.at)}</div>${d.was?`<div class="was">Up from ${nf(d.was)} last week</div>`:''}${G.bits[k]>d.at?`<div class="inbits">Worth ${nf(G.bits[k])} in bits</div>`:''}</div><div class="say">${ICON[d.who]}<p><b>${W.names[d.who]}</b>“${say(tip[2],k)}”</p></div><div class="do" id="do"></div></div></div>`,turn);
  acts();const cb=$('.deal .cardbox');cb.onclick=()=>cb.classList.toggle('b');
  if(turn)anim(cb,[{transform:'translateY(-40px) rotateY(90deg)',opacity:0},{transform:'none',opacity:1}],420)}

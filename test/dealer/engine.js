@@ -16,11 +16,12 @@ const tidy=n=>n<20000?Math.max(500,Math.round(n/500)*500):n<100000?Math.round(n/
 const small=n=>n<2000?Math.max(100,Math.round(n/100)*100):n<20000?Math.round(n/500)*500:Math.round(n/1000)*1000;
 
 const TRUTH={bloke:.3,auct:.6,eb:.82};
-function newGame(seed,groups){
+/* out: the cars already seen in earlier games, oldest first. Dealt like a real pack: nothing comes back until the rest of its group has had a turn. Leave it empty and the same seed always gives the same game. */
+function newGame(seed,groups,out){
   const r=rnd(seed),g={seed,r,groups:groups||[],price:{},bays:{P:null,C:null,R:null},owes:[],cash:100000,i:0,phase:'card',log:[],used:{},bits:{}};
   const U=(a,b)=>a+(b-a)*r(),pick=a=>a[Math.floor(r()*a.length)];g.U=U;g.pick=pick;
   for(const k in CAR)g.price[k]=CAR[k].p;
-  const keys=Object.keys(CAR),take=f=>{const c=pick(keys.filter(k=>!g.used[k]&&f(CAR[k],k)));g.used[c]=1;return c};
+  const keys=Object.keys(CAR),seen=out||[],take=f=>{let l=keys.filter(k=>!g.used[k]&&f(CAR[k],k));const n=l.filter(k=>!seen.includes(k));l=n.length?n:l.sort((a,b)=>seen.indexOf(a)-seen.indexOf(b)).slice(0,Math.ceil(l.length/3));const c=pick(l);g.used[c]=1;return c};
   put(g,'P',take(c=>c.bay=='R'&&c.p<=12000&&c.p>=4000),0);
   put(g,'C',take(c=>c.bay=='C'&&c.p>=10000&&c.p<=28000),0);
   /* The two cars are part of your £100,000, so everybody starts level */
