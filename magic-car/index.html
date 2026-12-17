@@ -34,6 +34,18 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
 .foot{margin-top:18px;text-align:center;font:800 16px Inter,sans-serif;color:rgba(255,255,255,.55)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EB Games · only9built.com">
+<meta property="og:title" content="EB&#x27;s Magic Car · EB Games">
+<meta property="og:description" content="Six colours. Six car questions. Can you match EB?">
+<meta property="og:url" content="https://only9built.com/magic-car/">
+<meta property="og:image" content="https://only9built.com/og/magic-car.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@only9built">
+<meta name="twitter:title" content="EB&#x27;s Magic Car · EB Games">
+<meta name="twitter:description" content="Six colours. Six car questions. Can you match EB?">
+<meta name="twitter:image" content="https://only9built.com/og/magic-car.jpg">
 </head>
 <body>
 <div class="wrap">
@@ -355,7 +367,7 @@ const NEXT = (() => {
 const fillNext = id => { const a = $(id); if (a && NEXT && !_prev) { a.href = NEXT.href; a.textContent = NEXT.text; a.classList.remove('hide'); } };
 const xHref = txt => {
   const id = ((ROUND.x || '').match(/(\d{8,})/) || [])[1];
-  return 'https://x.com/intent/tweet?text=' + encodeURIComponent(id ? txt : txt + '\n@only9built') + (id ? '&in_reply_to=' + id : '');
+  return 'https://x.com/intent/tweet?text=' + encodeURIComponent((id ? txt : txt + '\n@only9built') + '\nhttps://only9built.com/magic-car/') + (id ? '&in_reply_to=' + id : '');
 };
 const ANG = [315, 45, 225, 135];
 const LET = 'ABCD';
