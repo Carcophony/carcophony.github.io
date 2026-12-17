@@ -237,7 +237,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - stag_blue.png (Triumph Stag) + all 12 house colours
 - multipla_blue.png (Fiat Multipla) + all 12 house colours
 - delorean_blue.png (DeLorean DMC-12) + all 12 house colours
-- escortmk3_blue.png (Ford Escort Mk3) + all 12 house colours
+- cortina5_blue.png (Ford Cortina Mk5 2.3 Ghia X Pack) + all 12 house colours; cortina5_crystalgreen.png = Ford Crystal Green metallic, its true colour (EB, 17 Dec 2026)
 - panda4x4_blue.png (Fiat Panda 4x4) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
