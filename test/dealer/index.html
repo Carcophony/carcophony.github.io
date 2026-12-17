@@ -155,7 +155,7 @@ dialog::backdrop{background:#0009}
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
 <section class="floor" id="floor" hidden><div class="w"><div><h3>Your garage: tap a car to flog it</h3><div class="bays" id="bays"></div></div><div><h3>Borrowed: pay up by the bell</h3><div class="owes" id="owes"></div></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
-<script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="engine.js"></script>
+<script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="lore.js"></script><script src="engine.js"></script>
 <script>
 const D=Dealer,W=WORDS,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
@@ -228,11 +228,39 @@ function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>0
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p><ol>
  <li><b>Buy</b> a car if you think it's going up.</li><li><b>Borrow</b> it if you think it's going down. You flog it now and pay the owner a 10% fee. At the end, you pay him whatever it's worth by then. Down, you win. Up, you lose.</li><li><b>Flog</b> what's in your garage whenever you like, or <b>scrap</b> it if it's worth more in bits.</li><li><b>The bell rings</b> after ten cars. Ring it early if you're nervous.</li></ol>
- <button class="go y" id="start">Open the garage</button><span class="rev">Rev 2</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Rev 3</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
-function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));for(const k in shown)delete shown[k];msg='';
+function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
  $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
-function pickTip(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
+/* Who says what: something true you've just done, or what everybody always says about this car, or a general rumour. The tag on the end says which way they think it's going. */
+const NUM=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],num=n=>NUM[n]||n;
+const red=k=>{const h=CARS[k].p,[r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16));return r>90&&r>g*1.8&&r>b*1.8};
+function caught(d){const past=G.deck.slice(0,G.deck.indexOf(d)).filter(q=>q.out),last=past[past.length-1],mine=past.filter(q=>q.who==d.who),m=D.tally(G),o=[],add=(id,v)=>{if(!(G.cbs||[]).includes(id))o.push([id,v||{}])},pr=D.worth(G)-G.start;
+ if(!last)return null;
+ if(d.who=='bloke'){const a=mine.find(q=>q==last||q==past[past.length-2]);
+  if(a&&a.up&&a.call!='buy'&&!a.no.buy&&a.out.to>a.at)add('missed',{x:a.car,p:a.out.to-a.at});
+  if(a&&a.up&&a.call=='buy'&&a.out.to<a.at&&m[a.car]&&m[a.car].gain<0)add('wrong',{x:a.car});
+  if(pr>=40000)add('ahead',{p:pr});if(pr<=-25000)add('behind',{p:-pr});
+  if(past.length>2&&D.BAYS.every(b=>!G.bays[b]))add('empty')}
+ if(d.who=='auct'){let n=0;for(let i=past.length-1;i>=0&&past[i].call=='walk';i--)n++;if(n>2)add('walks',{n});
+  const c=D.BAYS.map(b=>G.bays[b]).find(c=>c&&!c.own&&(c.mot||c.stuck||c.spent)&&mine.some(q=>q.car==c.car));if(c)add('broke',{x:c.car});
+  if(last.call=='borrow'&&last.who=='auct')add('borrowed',{x:last.car});if(G.cash>=100&&G.cash<6000)add('skint',{p:G.cash});
+  const b=mine.filter(q=>q.call=='buy').length;if(b>1)add('regular',{n:b})}
+ if(d.who=='eb'){const b=past.filter(q=>q.call=='buy'),r=b.filter(q=>red(q.car)).length;if(r>1)add('red',{n:r});
+  if(last.call=='buy'&&G.log.some(l=>l.car==last.car&&l.call=='flog'))add('night',{x:last.car});
+  const w=mine.find(q=>(q.up?q.call=='borrow':q.call=='buy')&&m[q.car]&&m[q.car].gain>=1000);if(w)add('won',{x:w.car,p:m[w.car].gain});
+  const c=[...G.log].reverse().find(l=>l.call=='flog'&&!l.own&&l.at<l.paid);if(c)add('cut',{x:c.car});
+  if(games>3&&past.length>1)add('games',{n:games});if(past.length>1&&D.BAYS.every(b=>G.bays[b]))add('full')}
+ return o.length?o[Math.floor(Math.random()*o.length)]:null}
+function pickTip(d){const w=d.who,u=+d.up,c=(G.cbs||[]).length<4&&Math.random()<.55&&caught(d);
+ if(c){(G.cbs=G.cbs||[]).push(c[0]);const v=c[1],s=draw('caught',W.caught[w][c[0]]).replace(/\{x\}/g,v.x?short(v.x):'').replace(/\{p\}/g,v.p?nf(v.p):'').replace(/\{n\}/g,v.n?num(v.n):'');return[w,u,s+' '+draw('anyway',W.anyway[w][u])]}
+ const own=(W.know[d.car]||{})[w[0]],said=heard.know||[];
+ if(own&&!said.slice(-250).includes(hash(own))&&Math.random()<.85)return[w,u,draw('know',[own])+' '+draw('tag',W.tag[w][u])];
+ return rumour(d)}
+/* The headline when the line was about the car or about you */
+const headline=(d,o)=>draw('paper',[...W.paper[o.to>o.from?'up':'down'],...W.paper[o.right?'right':'wrong'][d.who]]);
+let games=0;
+function rumour(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
  return draw('tip'+d.who+d.up,l)}
 /* The pack: which cars have been out, oldest first. A car only counts once you've actually seen it. */
 let pack=[];try{pack=JSON.parse(localStorage.getItem('bbfsPack'))||[]}catch(e){}if(!Array.isArray(pack))pack=[];
@@ -255,7 +283,7 @@ async function act(a,bay){if(lock||G.phase!='card')return;const c=D.can(G),d=G.d
  if(a=='borrow')anim(document.querySelector(`.owe[data-o="${had}"]`),[{transform:'translateY(-30px) rotate(-4deg)',opacity:0},{transform:'none',opacity:1}],420)}
 const bang=()=>G.i>=D.CARDS-1;
 function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=G.news,t=d.tip;let h,s;
- if(o.kind=='flat')[h,s]=draw('flat',W.flat);else{[h,s]=o.right?t[3]:t[4];if(o.kind=='slip')s=draw('slip',W.slip);if(o.kind=='soar')s=draw('soar',W.soar)}
+ if(o.kind=='flat')[h,s]=draw('flat',W.flat);else{[h,s]=t[3]?o.right?t[3]:t[4]:d.hl=d.hl||headline(d,o);if(o.kind=='slip')s=draw('slip',W.slip);if(o.kind=='soar')s=draw('soar',W.soar)}
  const ch=o.to-o.from,up=ch>0,a=d.call,bb=G.bits[k]||0,inBits=bb>o.to,bg=bb-o.from,af=c=>d.af=d.af||draw('af'+c,W.after[c]),q=c=>` <span class="af">${af(c)}</span>`;let me;
  if(inBits&&a=='buy')me=`You bought it. But it’s worth ${nf(bb)} in bits, so you’re <span class="chip ${bg<0?'n':'u'}">${bg?nf(Math.abs(bg))+(bg<0?' down':' up'):'level'}</span>${q(bg<0?'buyDown':bg?'buyUp':'flat')}`;
  else if(inBits&&bg>0&&a=='walk'&&!d.no.buy)me=`You walked. It was worth ${nf(bb)} in bits. Buying it would have made you ${nf(bg)}.${q('walkMissed')}`;
