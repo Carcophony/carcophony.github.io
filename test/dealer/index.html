@@ -76,6 +76,7 @@ button.bay{cursor:pointer}button.bay:hover{background:#ffffff40}.bay:focus-visib
 .bay .nm2{font-weight:900;font-size:19px;line-height:1.1;margin-top:7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bay .now{font-weight:900;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
 .bay .paid{font-size:16px;font-weight:600;line-height:1.2;color:#3d424c}
+.bay .paid{white-space:nowrap}
 .bay .warn{background:var(--bad);color:#fff;font-weight:800;font-size:16px;border-radius:6px;padding:1px 8px;margin-top:2px}
 .bay .mt{color:#5d636e;font-weight:700;font-size:18px;margin:auto 0}
 .bay.hot{animation:hot .5s 3 alternate}@keyframes hot{to{background:#ffd21f99}}
@@ -139,7 +140,7 @@ dialog::backdrop{background:#0009}
  .walk h2{font-size:30px}.walk ul{margin-top:8px}.walk li{font-size:18px;padding:7px 0}.ask{padding:12px 14px 16px;margin-top:10px}.ask p{font-size:19px}
  .floor{padding-top:10px}.floor .w{grid-template-columns:1fr;gap:14px}.floor h3{font-size:18px;margin-bottom:4px}
  .bays{border-width:5px}.bay{border-left-width:5px;min-height:142px;padding:4px 4px 3px}.bay img{max-height:72px}
- .bay .nm2{font-size:16px;margin-top:4px;font-stretch:82%}.bay .now{font-size:19px}.bay .paid{font-size:14.5px;font-stretch:88%}.bay .warn{font-size:14.5px;padding:0 5px}.bay .mt{font-size:16px}
+ .bay .nm2{font-size:16px;margin-top:4px;font-stretch:82%}.bay .now{font-size:19px}.bay .paid{font-size:14.5px;font-stretch:80%}.bay .warn{font-size:14.5px;padding:0 5px}.bay .mt{font-size:16px}
  .owes{grid-template-columns:1fr 1fr;gap:9px}.owe{grid-template-columns:1fr;gap:3px;text-align:center;padding:7px 8px;font-size:15.5px;min-height:74px}.owe img{max-height:46px}.owe b,.owe .now{font-size:17px}.owe.none{padding-top:22px}
  .intro{grid-template-columns:1fr}.intro h1{font-size:42px}.intro li{font-size:18px;padding:7px 0}.intro p{font-size:19px}.fan{display:none}.intro .go{width:100%}
  .end h2{font-size:38px}.end .tot{font-size:62px}.end .g{grid-template-columns:1fr;gap:18px}.end table{font-size:18px}.end tr.x td{font-size:21px}
@@ -216,7 +217,7 @@ function floor(){
  tick($('#worth'),D.worth(G));tick($('#cash'),G.cash);$('#no').textContent=Math.min(G.i+1,D.CARDS)+' of '+D.CARDS;
  const cv=D.BAYS.reduce((s,b)=>s+(G.bays[b]?D.val(G,G.bays[b]):0),0),ov=G.owes.reduce((s,o)=>s+G.price[o.car],0);$('#sum').innerHTML=`<b>${nf(G.cash)}</b> cash${cv?` + <b>${nf(cv)}</b> cars`:''}${ov?` − <b>${nf(ov)}</b> owed`:''}`;
  $('#bays').innerHTML=D.BAYS.map(b=>{const c=G.bays[b];if(!c)return `<div class="bay" data-b="${b}"><span class="mt">Empty</span></div>`;
-  const v=D.val(G,c);return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==c.paid?'':v>c.paid?'u':'n'}">${nf(v)}</span><span class="${c.mot||c.stuck?'warn':'paid'}">${c.mot?'No MOT':c.stuck?'Stuck':v>G.price[c.car]?'In bits':c.own?'Yours already':'Paid '+nf(c.paid)}</span></button>`}).join('');
+  const v=D.val(G,c),sp=c.spent||0,in_=c.paid+sp;return `<button class="bay" data-b="${b}" aria-label="${full(c.car)}, worth ${nf(v)}. Flog or scrap"><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="now ${c.own||v==in_?'':v>in_?'u':'n'}">${nf(v)}</span>${c.mot||c.stuck?`<span class="warn">${c.mot?'No MOT':'Stuck'}</span>`:v>G.price[c.car]?'<span class="paid">In bits</span>':''}<span class="paid">${c.own?'Yours already':'Paid '+nf(c.paid)}</span>${sp?`<span class="paid">+ ${nf(sp)} repairs</span>`:''}</button>`}).join('');
  $('#owes').innerHTML=[0,1].map(j=>{const o=G.owes[j];if(!o)return `<div class="owe none">${j?'Room for another':'You owe nobody anything'}</div>`;const d=D.net(G,o);
   return `<button class="owe" data-o="${j}" aria-label="You owe ${an(short(o.car))+short(o.car)}"><img alt="" src="${src(o.car)}"><span><b>${short(o.car)}</b>You got ${nf(o.got-o.fee)}<br>You owe ${nf(G.price[o.car])}<span class="now ${d<0?'n':'u'}" style="display:block">${d==0?'Level':nf(Math.abs(d))+(d>0?' up':' down')}</span></span></button>`}).join('');
 }
