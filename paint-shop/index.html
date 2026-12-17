@@ -303,7 +303,7 @@ function showFinal(redraw){
   const verdict = ["Not even close.","One out of four. Hmm.","Half right. EB is unimpressed.","So close!","Perfect. You think like EB!"][b.score];
   $('total').innerHTML = `BEST: <span>${b.score}</span> OUT OF 4`;
   $('time').textContent = `${verdict} Best go: go ${b.n}, ${b.time.toFixed(1)}s`;
-  $('share').textContent = `EB's Paint Shop · ${dateText}\n${marksFor(b.cols).join(' ')}\nBest of ${GOES}: ${b.score}/4 in ${b.time.toFixed(1)}s\nhttps://only9built.com/paint-shop/`;
+  $('share').textContent = `EB's Paint Shop · ${dateText}\n${marksFor(b.cols).join(' ')}\nBest of ${GOES}: ${b.score}/4 in ${b.time.toFixed(1)}s\nhttps://only9built.com/paint-shop/?c=2`;
   goesRow(); showButtons();
   $('end').classList.remove('hide'); $('end').scrollIntoView({behavior:'smooth', block:'start'});
 }

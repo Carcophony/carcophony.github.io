@@ -992,7 +992,7 @@ function buildShareText() {
   const mode = state.mode === 'rush' ? 'Rush Hour' : 'Classic';
   const pb = state.pb[state.mode];
   const pbStr = pb ? ` (PB: ${formatTime(pb)})` : '';
-  return `🏎️ CarJong ${mode} – Score: ${state.lastScore} | Time: ${state.lastTime}${pbStr}\nCan you beat me? Play free at ${location.href}`;
+  return `🏎️ CarJong ${mode} – Score: ${state.lastScore} | Time: ${state.lastTime}${pbStr}\nCan you beat me? Play free at https://only9built.com/play/carjong/?c=2`;
 }
 function shareResult() {
   const text = buildShareText();

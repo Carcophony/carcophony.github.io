@@ -247,7 +247,7 @@ function finish(already){
 }
 function shareText(){
   const row=mist===0?'🟦🟦🟦🟦🟦🟦':'🟦'.repeat(Math.max(0,6-mist))+'🟥'.repeat(Math.min(6,mist));
-  return `⚡ Daily Blues · Car Sudoku\n${practice?'Practice':dateText}\n⏱ ${fmt(secs)}  ${row}\nPlay free: ${location.href.split('#')[0]}`;
+  return `⚡ Daily Blues · Car Sudoku\n${practice?'Practice':dateText}\n⏱ ${fmt(secs)}  ${row}\nPlay free: https://only9built.com/play/car-sudoku/?c=2`;
 }
 $('shareBtn').onclick=()=>{const t=shareText();$('shareTxt').textContent=t;$('shareTxt').classList.add('show');
   try{navigator.clipboard.writeText(t).then(()=>{$('shareBtn').textContent='Copied ✓'},()=>{})}catch(e){}};
