@@ -207,7 +207,7 @@ function finish(already){
 function shareText(){
   const blocks=Math.ceil(Math.min(st.shown,PIECES)/4);
   const bar=st.won?'🟦'.repeat(Math.max(1,blocks))+'⬛'.repeat(Math.max(0,10-Math.max(1,blocks))):'🟥'.repeat(10);
-  return `⚡ Daily Blues · Reveal\n${dateText}\n${st.won?`Got it with ${st.shown} of ${PIECES} pieces`:'Missed it today'}\n${bar}\nPlay free: ${location.href.split('#')[0]}`;
+  return `⚡ Daily Blues · Reveal\n${dateText}\n${st.won?`Got it with ${st.shown} of ${PIECES} pieces`:'Missed it today'}\n${bar}\nPlay free: https://only9built.com/play/reveal/?c=2`;
 }
 $('shareBtn').onclick=()=>{const t=shareText();$('shareTxt').textContent=t;$('shareTxt').classList.add('show');
   try{navigator.clipboard.writeText(t).then(()=>{$('shareBtn').textContent='Copied ✓'},()=>{})}catch(e){}};

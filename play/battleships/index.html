@@ -251,7 +251,7 @@ function fireDaily(i){
 }
 function shareText(){
   const n=D.fired.length;
-  return `Supercar Battleships ${label()}\n🏁 Fleet sunk in ${n} shots (${Math.round(1700/n)}% accuracy)\nSunk order: ${D.order.map(s=>SHIPS[s].e).join('')}\nCheck code: ${code(dayNo(dDate),n)}\n@only9built\nhttps://only9built.com/play/battleships/`;
+  return `Supercar Battleships ${label()}\n🏁 Fleet sunk in ${n} shots (${Math.round(1700/n)}% accuracy)\nSunk order: ${D.order.map(s=>SHIPS[s].e).join('')}\nCheck code: ${code(dayNo(dDate),n)}\n@only9built\nhttps://only9built.com/play/battleships/?c=2`;
 }
 function paintDaily(fresh){
   paintBoard($('dBoard'),D,false,dDone,fresh);
