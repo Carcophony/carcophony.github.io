@@ -177,7 +177,7 @@ eb:[["EB wrong. EB surprised.","The cap's been sent for tests."],["EB “would s
 abarth500:{b:"The engine lid's propped open. That's not broken. That's how you know it's a fast one.",a:"It has twenty-seven horsepower, sir. They're all shouting.",e:"It's like being chased by a hamster. A hamster that means it."},
 abarth595:{b:"There's a scorpion on the badge. That's to warn you about the suspension.",a:"The ride is firm, sir. One can drive over a coin and tell the year.",e:"It sounds as if its big brother's standing behind it."},
 alfa164:{b:"Count the buttons. He's had it four years and he's still finding new ones.",a:"It shares its underpinnings with a Saab, a Fiat and a Lancia, sir. It's a very awkward Christmas.",e:"Best looking saloon of the eighties. I'll fight anybody. Not physically."},
-allegro:{b:"It went better backwards. They tested it. It's the only car that did.",a:"It had a square steering wheel, sir. They called it “quartic”. I believe that's Latin for “why?”",e:"Jack it up in the wrong place and the back window fell out. Free ventilation. You'd pay extra for that now."},
+allegro:{b:"It went better backwards. They tested it. It's the only car that did.",a:"It had a square steering wheel, sir. They called it “quartic”. I believe that's Latin for “why?”",e:["I had the one before it, a Morris. It was called the Magic Mushroom. Partly the colour. Mainly, it always gave you a bad trip.","Jack it up in the wrong place and the back window fell out. Free ventilation. You'd pay extra for that now."]},
 astragte1:{b:"Everybody wanted the Golf. Everybody got the Vauxhall.",a:"It was quicker than it looked, sir. It had to be.",e:"The one in the brochure was white all over, wheels and everything. Then it rained."},
 astragte2:{b:"Digital dashboard, that. It said a hundred and thirty. So did the policeman.",a:"The dashboard is digital, sir. It's currently eight minutes past ninety.",e:"They said it was the most slippery one you could get. So's a kipper."},
 avantime:{b:"The doors are that big, you can't open them in a car park. You can't open them in most of Kent.",a:"Renault built it for people who wanted a coupé and a people carrier, sir. We've found him. He's selling.",e:"I had one of those. In that green. It was worth twice as much in bits."},
@@ -236,3 +236,8 @@ stag:"It's running beautifully. You're watching the needle. The needle's watchin
 tr7:"One headlight's come up. The other one's having a lie in.",
 urquattro:"You tried to push it. It's holding on to the floor."
 })})(window.WORDS);
+/* EB's Christmas Morris 1300, about 1979. All true. They can turn up with any car, so each one says up or down itself */
+window.WORDS.tips.push(
+['eb',0,"I bought a car on Christmas Eve once, from the only man who answered his phone. It had no reverse. I'd leave this one.",["{c} sold by only man who answered","“I thought it was my sister,” he says."],["The {c} has a reverse gear","EB “very pleased for it”."]],
+['eb',0,"I left a Morris nose first in a snowdrift in about 1979. It might still be there. I'd leave this one as well.",["EB says leave it. Nation leaves it.","It worked with the Morris."],["Man digs {c} out of snowdrift","It's worth a fortune. It isn't EB's. He's checked."]],
+['eb',1,"One Christmas none of my cars would start. So I bought another one. It's the only cure. Buy it.",["{c} starts first time","A crowd gathers. Somebody claps."],["{c} won't start either","“You'll be needing another one,” says EB."]]);
