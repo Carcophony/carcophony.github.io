@@ -6,8 +6,8 @@ src=open('reference/cards/tools/paint.py').read().split("paint('xjs'")[0]; exec(
 new='reference/cards/seventeen/img/'
 P={'190evo2':('#1c2431',dict(gl=.55)),'2cv':('#e9c62f',{}),'abarth500':('#b8161d',dict(gl=.65)),'abarth595':('#878d91',dict(gl=.75)),
 'alfa164':('#a8121b',dict(gl=.6)),'allegro':('#c98a2a',{}),'astragte1':('#c0161c',dict(gl=.65)),'astragte2':('#eceeee',dict(con=.85)),
-'avantime':('#b4b8bb',dict(con=1.3)),'beetle':('#ece5cf',dict(con=.85)),'dbx':('#1f4a3a',dict(gl=.6)),'delorean':('#b3b6b7',dict(con=1.35)),
-'gtrnismo':('#eef0f0',dict(con=.85)),'imprezagc8':('#1f3f96',dict(gl=.7)),'marinatc':('#d9641f',{}),'mgmaestro':('#b1b6bb',dict(con=1.35)),
+'avantime':('#143f3c',dict(gl=.62)),'beetle':('#ece5cf',dict(con=.85)),'dbx':('#1f4a3a',dict(gl=.6)),'delorean':('#b3b6b7',dict(con=1.35)),
+'gtrnismo':('#eef0f0',dict(con=.85)),'imprezagc8':('#1f3f96',dict(gl=.7)),'marinatc':('#5c2f78',dict(gl=.7)),'mgmaestro':('#b1b6bb',dict(con=1.35)),
 'monzagse':('#3a4048',dict(gl=.6)),'multipla':('#3f9088',dict(gl=.8)),'mx5':('#c5141c',dict(gl=.65)),'p405':('#eceeee',dict(con=.85)),
 'p928':('#a88d5e',dict(gl=.8)),'panda4x4':('#2f5c3f',dict(gl=.65)),'puma':('#b0b6bc',dict(con=1.35)),'r5turbo':('#c5141c',dict(gl=.65)),
 'rapide':('#50565d',dict(gl=.65)),'sec':('#1b1c20',dict(gl=.5)),'stag':('#dd9b27',{}),'tr7':('#1f8a58',dict(gl=.7)),'urquattro':('#b8141b',dict(gl=.6)),
