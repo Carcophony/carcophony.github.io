@@ -1087,7 +1087,7 @@ function togglePause() {
 document.getElementById('btnShare').onclick=()=>{
   const txt=`🏎️ CAR INVADERS — I blasted ${pb} pts on Wave ${wave}! Can you beat me? Free from @only9built 🏁 #CarInvaders`;
   if(navigator.share){
-    navigator.share({title:'CAR INVADERS',text:txt,url:location.href}).catch(()=>{});
+    navigator.share({title:'CAR INVADERS',text:txt,url:'https://only9built.com/play/car-invaders/?c=2'}).catch(()=>{});
   } else {
     window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt),'_blank');
   }
