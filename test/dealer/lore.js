@@ -241,3 +241,8 @@ window.WORDS.tips.push(
 ['eb',0,"I bought a car on Christmas Eve once, from the only man who answered his phone. It had no reverse. I'd leave this one.",["{c} sold by only man who answered","“I thought it was my sister,” he says."],["The {c} has a reverse gear","EB “very pleased for it”."]],
 ['eb',0,"I left a Morris nose first in a snowdrift in about 1979. It might still be there. I'd leave this one as well.",["EB says leave it. Nation leaves it.","It worked with the Morris."],["Man digs {c} out of snowdrift","It's worth a fortune. It isn't EB's. He's checked."]],
 ['eb',1,"One Christmas none of my cars would start. So I bought another one. It's the only cure. Buy it.",["{c} starts first time","A crowd gathers. Somebody claps."],["{c} won't start either","“You'll be needing another one,” says EB."]]);
+/* EB's way of buying a car: six months' MOT 60%, tax 30%, petrol 10%. After that he'd look what it was */
+window.WORDS.tips.push(
+['eb',1,"Six months' MOT is sixty percent of a car. Tax is thirty. Petrol's ten. Then I'd look what it was. Buy it.",["{c} found to have petrol in it","Buyers “didn't ask anything else”."],["{c} had no petrol in it","EB has marked it down ten percent."]],
+['eb',0,"I only ever asked three things. MOT, tax, petrol. This one's got a lovely badge. I'd leave it.",["Lovely badge “not an MOT”","The {c} drops. The badge is fine."],["Lovely badge worth a fortune","The {c} came free with it."]],
+['eb',1,"I spent my money on motorbikes. The cars were disposable. I'd buy this one and not get attached.",["{c} goes up. EB not attached.","He'd have sold it by now."],["EB “wasn't attached to it anyway”","He's gone out on the motorbike."]]);
