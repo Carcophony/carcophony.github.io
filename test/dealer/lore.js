@@ -1,5 +1,6 @@
 /* What everybody always says about a car. b: the bloke (often wrong, always sure). a: the auctioneer. e: EB.
-   No line says up or down: a tag from W.tag goes on the end to do that, so every line works either way. */
+   No line says up or down: a tag from W.tag goes on the end to do that, so every line works either way.
+   A line can be a list: the first one not heard lately gets said. */
 (W=>{W.know={
 "812":{b:"Eight hundred horsepower. You only need nine to go to the shops. I worked it out.",a:"It's called the Superfast, sir. I'm told the meeting was very short.",e:"Eight hundred horsepower, and he'll still get stuck behind a tractor. I've been the tractor."},
 "959":{b:"It thinks for itself, that. It's cleverer than him behind the bar.",a:"It adjusts itself to the road, sir. We've asked it to adjust itself to the reserve.",e:"It was from the future in 1986. It's still waiting for the rest of us."},
@@ -104,7 +105,7 @@ spyker:{b:"There's a propeller on the badge. It's Dutch. That's everything I kno
 "288gto":{b:"They built it for racing, then they cancelled the racing. So he goes to the garden centre in it.",a:"It was built for a race series that never took place, sir. So, strictly speaking, it's unbeaten.",e:"Everybody goes on about the F40. This one just sits at the back and smiles."},
 mc20:{b:"The doors go up like a butterfly. My uncle kept butterflies. Never had one serviced.",a:"The “20” is for 2020, sir. It wasn't everybody's favourite year.",e:"It's the first Maserati for ages that doesn't need an excuse."},
 corvette_c1:{b:"It's fibreglass. It's the only thing from the fifties that's not gone rusty. You should see my dad.",a:"The body's fibreglass, sir. Any rust is a personal achievement.",e:"It's all chrome and teeth. It looks like it's going to sell you some."},
-saab900:{b:"Architects. All of them. You never saw a Saab parked outside a building site. Well, you did. He was the architect.",a:"It belonged to an architect, sir. The key goes in between the seats. He'll have had a reason.",e:"The key's down by the handbrake. People who know, know. The rest are still looking."},
+saab900:{b:"Architects. All of them. You never saw a Saab parked outside a building site. Well, you did. He was the architect.",a:"It belonged to an architect, sir. The key goes in between the seats. He'll have had a reason.",e:["My first one was a 99 Turbo. I spent more on the black cashmere turtlenecks and two pairs of aviators.","The key's down by the handbrake. People who know, know. The rest are still looking."]},
 m5touring:{b:"There's a dog been sick in that at a hundred and fifty.",a:"It's ideal for moving antiques, sir, if one needs them to arrive yesterday.",e:"It's an M5 with room for a wardrobe. They hardly told anybody."},
 esprits3:{b:"That's the one that goes underwater. They all do, a bit.",a:"One of these was a submarine, sir. The carpets still talk about it.",e:"Made just down the road from me. You can tell. It's damp."},
 countach:{b:"You have to reverse it sitting on the sill with the door up. My cousin did that. Backed over his own briefcase.",a:"The rear visibility is excellent, sir. From outside.",e:"It was on every bedroom wall. Nobody had a poster of the clutch bill."},
