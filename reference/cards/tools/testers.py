@@ -1,10 +1,10 @@
 """Makes the outside testers' copy of the dealer game in /by-appointment/, complete with its own pictures and font,
-so nothing done in /test/dealer/ can change it, and it can be shut without touching anything else.
-  python3 testers.py 2            copy test/dealer across as "Test 2"
+so nothing done in /test/dealer-ref2/ (Reference Game 2) can change it, and it can be shut without touching anything else.
+  python3 testers.py 2            copy test/dealer-ref2 across as "Test 2"
   python3 testers.py close        shut it (the page says it's closed)
 Only run it when EB says the testers should get a new version."""
 import sys,os,re,shutil
-R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'));S=R+'/test/dealer/';O=R+'/by-appointment/';what=sys.argv[1]
+R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'));S=R+'/test/dealer-ref2/';O=R+'/by-appointment/';what=sys.argv[1]
 HEAD='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">'
 shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
 if what=='close':
@@ -12,7 +12,7 @@ if what=='close':
 def one(t,a,b):
     assert t.count(a)>=1,a;return t.replace(a,b)
 os.makedirs(O+'cars')
-for f in('engine','words','more','lore'):shutil.copy(S+f+'.js',O)
+for f in('engine','words','more','lore','faults','stories'):shutil.copy(S+f+'.js',O)
 c=open(S+'cars.js').read();n=0
 for k,d in re.findall(r'(?:^|CARS=\{)"?(\w+)"?:\{.*?"d":"([^"]+)"',c,re.M):shutil.copy(R+d+k+'.webp',O+'cars/');n+=1
 assert n==c.count('"d":'),(n,c.count('"d":'))
@@ -21,8 +21,9 @@ t=open(S+'index.html').read()
 t=one(t,'/reference/cards/fonts/archivo.woff2','archivo.woff2');shutil.copy(R+'/reference/cards/fonts/archivo.woff2',O)
 t=one(t,' (test)</title>','</title>')
 t,m=re.subn(r'(<span class="rev">)[^<]*',r'\g<1>Test '+what,t);assert m==1
-for k in('Heard','Pack','Said'):t=one(t,"'bbfs"+k+"'","'appt"+k+"'")
-for f in('cars','words','more','lore','engine'):t=one(t,f'"{f}.js"',f'"{f}.js?t={what}"')
+for k in('Heard','Pack','Said'):
+    t,m=re.subn("'(?:ref2|next|bbfs)"+k+"'","'appt"+k+"'",t);assert m,k
+for f in('cars','words','more','lore','faults','stories','engine'):t=one(t,f'"{f}.js"',f'"{f}.js?t={what}"')
 open(O+'index.html','w').write(t)
 bad=[x for f in os.listdir(O) if f.endswith(('.js','.html')) for x in re.findall(r'/(?:reference|test|notes)/[\w/-]*',open(O+f).read())];assert not bad,bad
 print('Test',what,n,'cars')
