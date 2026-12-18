@@ -158,6 +158,12 @@ dialog::backdrop{background:#0009}
 @media(max-width:375px){.owe:not(.none){grid-template-columns:1fr;text-align:center}.owe img{display:none}}
 @media(max-width:420px){.end .tot small{display:block;margin:2px 0 0}}
 @media(max-width:375px){.bill h2{font-size:31px}.deal{grid-template-columns:118px 1fr}.price{font-size:33px}.bar .r{gap:11px}.bar b{font-size:28px}}
+/* the Rules button */
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.hrow h3{margin:0!important}
+.rbtn{all:unset;box-sizing:border-box;cursor:pointer;font-weight:800;font-size:17px;line-height:1;padding:7px 14px 8px;border-radius:9px;background:var(--ink);color:#fff;position:relative}.rbtn:after{content:"";position:absolute;inset:-9px -8px}
+.lnk2{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;font-weight:800;font-size:20px;text-decoration:underline;text-underline-offset:4px;padding:15px 0 5px}.rbtn:focus-visible,.lnk2:focus-visible{outline:4px solid var(--line);outline-offset:2px}
+.rules{text-align:left}.rules h2{text-align:center}.rules ol{list-style:none;padding:0;margin:8px 0 0}.rules li{padding:9px 0;border-top:2px solid #d5dae3;font-size:18px;line-height:1.32;font-weight:500}.rules li b{font-weight:900;color:var(--deep)}
+@media(max-width:820px){.rbtn{font-size:15px;padding:4px 11px 5px}.hrow{margin-bottom:3px}}
 /* five spaces and the bell */
 .floor .w{grid-template-columns:1fr}.bays{grid-template-columns:repeat(6,1fr)}.bay{min-height:168px}.bay img{max-height:84px}.bay .mt{line-height:1.2;text-wrap:balance}
 .bay.bell svg{width:54px;height:54px;margin:auto 0 0}.bay.bell.off{opacity:.4;cursor:default;background:none}
@@ -169,7 +175,7 @@ dialog::backdrop{background:#0009}
 </style></head><body>
 <header class="bar" id="bar" hidden><div class="w"><div><small>If the bell rang now</small><b id="worth">£0</b></div><div class="r"><div><small>Cash</small><b id="cash">£0</b></div><div><small>Card</small><b id="no">1 of 10</b></div></div></div><div class="w sum" id="sum"></div></header>
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
-<section class="floor" id="floor" hidden><div class="w"><div><h3 id="fh">Your garage: tap a car to flog it</h3><div class="bays" id="bays"></div></div></div></section>
+<section class="floor" id="floor" hidden><div class="w"><div><div class="hrow"><h3 id="fh">Your garage: tap a car to flog it</h3><button class="rbtn" data-rules>Rules</button></div><div class="bays" id="bays"></div></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
 <script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="lore.js"></script><script src="faults.js"></script><script src="stories.js"></script><script src="engine.js"></script>
 <script>
@@ -243,10 +249,13 @@ function floor(){
 }
 function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>0)scrollTo({top:0,behavior:calm?'auto':'smooth'});stage.focus({preventScroll:true})}}
 
+/* The rules: on the front page, and behind the Rules button, so there's only ever one version of them */
+const RULES=`<ol>
+ <li><b>Buy it to flog.</b> Pay for it now. Whatever you flog it for is yours.</li><li><b>Borrow it to flog.</b> Pay the owner 10% now. When you flog it, he gets today's price. If it makes more, you keep the rest. If it makes less, you pay the difference. Repairs are on you.</li><li><b>Scrap it</b> if it's worth more in bits.</li><li><b>The bell rings</b> after ten cars. Ring it early if you're nervous.</li></ol>`;
+const rules=()=>ask(`<div class="rules"><h2>The rules</h2>${RULES}<button class="go y" data-x>Back to it</button></div>`);
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
- show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p><ol>
- <li><b>Buy it to flog.</b> Pay for it now. Whatever you flog it for is yours.</li><li><b>Borrow it to flog.</b> Pay the owner 10% now. When you flog it, he gets today's price. If it makes more, you keep the rest. If it makes less, you pay the difference. Repairs are on you.</li><li><b>Scrap it</b> if it's worth more in bits.</li><li><b>The bell rings</b> after ten cars. Ring it early if you're nervous.</li></ol>
+ show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p>${RULES}
  <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>(heard.story||[]).includes(hash(STORIES[k]))?null:STORIES[k]);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
@@ -332,10 +341,10 @@ function finish(){const bust=D.broke(G),e=D.ring(G),made=D.tally(G);document.bod
  const t=e.total,p=e.profit,rk=bust?'bust':p<0?'loss':p<25000?'bit':p<75000?'good':p<150000?'great':'mad',h=p==0&&!bust?'Dead level. All that for nothing.':draw('res'+rk,W.result[rk]);
  const row=r=>`<tr><td>${r.mot||r.bits?'Scrap':'Flog'} the ${short(r.car)}</td><td>+ ${nf(r.v)}</td></tr>${r.lent?`<tr><td>Its owner gets his</td><td>− ${nf(r.owner)}</td></tr>`:''}`;
  const st=[...Object.keys(made).filter(k=>made[k].own).map(k=>[k,'Yours already']),...G.deck.filter(d=>d.call).map(d=>[d.car,{buy:'Bought',borrow:'Borrowed',walk:'Left it'}[d.call]])].map(([k,w])=>{const m=made[k],ch=m?m.gain:0;return `<div><img alt="" src="${src(k)}"><b>${short(k)}</b>${w}${m?`<br><span class="chip ${ch>0?'u':ch<0?'n':''}">${ch>0?'+ ':''}${ch?nf(ch):'Level'}</span>${m.spent?`<small>after ${nf(m.spent)} of repairs</small>`:''}`:''}</div>`}).join('');
- show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(Math.abs(p))}<small>${p<0?"loss":"profit"}</small></div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>What you’re left with</td><td>${nf(t)}</td></tr><tr><td>Less what you started with</td><td>− ${nf(D.START)}</td></tr><tr class="x"><td>${p<0?"Your loss":"Your profit"}</td><td>${nf(Math.abs(p))}</td></tr></table></div><div>${verdicts(made).map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><h3 class="sth">What each car made you</h3><div class="strip">${st}</div></div>`);
+ show(`<div class="end"><h2>${h}</h2><div class="tot">${nf(Math.abs(p))}<small>${p<0?"loss":"profit"}</small></div><div class="g"><div><table><tr><td>Cash in hand</td><td>${nf(e.cash)}</td></tr>${e.rows.map(row).join('')}<tr class="x"><td>What you’re left with</td><td>${nf(t)}</td></tr><tr><td>Less what you started with</td><td>− ${nf(D.START)}</td></tr><tr class="x"><td>${p<0?"Your loss":"Your profit"}</td><td>${nf(Math.abs(p))}</td></tr></table></div><div>${verdicts(made).map(([w,q])=>`<div class="quip"><b>${W.names[w]}</b>${q}</div>`).join('')}</div></div><button class="go y" id="again" style="width:100%;margin-top:10px">Play again</button><button class="lnk2" data-rules>Rules</button><h3 class="sth">What each car made you</h3><div class="strip">${st}</div></div>`);
  $('#again').onclick=()=>start()}
 
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G)return;if(t.dataset.a)act(t.dataset.a);else if(t.dataset.d)choose(t.dataset.d);else if(t.dataset.b)tapCar(t.dataset.b);});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G)return;if(t.dataset.rules!=null){if(!lock)rules()}else if(t.dataset.a)act(t.dataset.a);else if(t.dataset.d)choose(t.dataset.d);else if(t.dataset.b)tapCar(t.dataset.b);});
 $('#dlg').onclick=e=>{if(e.target==$('#dlg'))$('#dlg').close()};
 document.fonts.load('900 50px Archivo').then(fit,fit);intro();
 </script></body></html>
