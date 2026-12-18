@@ -1,8 +1,9 @@
-/* The Forecourt: the rules. No drawing and no jokes in here, so it can be tested on its own.
-   Ten days. Morning: a car turns up, buy it or don't. Afternoon: a buyer walks in wanting something.
-   They make an offer, better if it's what they asked for, and then you haggle. What's left on day ten goes to auction for half price. */
+/* The Forecourt, with the pad by the phone: the rules. No drawing and no jokes in here.
+   A week. People ring up wanting something and go on the pad with what they've got to spend. Cars turn up two at a time.
+   Buy what somebody's after, ring them, pick a price, and haggle. Sunday night the trade man takes what's left. */
 (function(root){
-const START=100000,DAYS=10,SPACES=6,AUCTION=.5,FLOG=.85,LOOKS=2,TOP=95000;
+const START=100000,DAYS=7,SPACES=6,TRADE=.8,PAD=5,TOP=95000,CUT=500,RENT=1500;
+const PRICE={fair:1.08,cheeky:1.28,mick:1.55};
 const s=x=>new Set(x.split(' '));
 /* What every car is. Only things you can see, or that anybody who knows the car would agree with. */
 const IS={
@@ -30,57 +31,62 @@ mud:s('freelander panda4x4 jimny evoque discovery4 rrclassic defender imprezagc8
 const WANTS=Object.keys(IS),fits=(k,w)=>IS[w].has(k);
 function rnd(a){a=(a*2654435761)>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const tidy=n=>{const q=n<2000?50:n<20000?100:n<100000?500:1000;return Math.round(n/q)*q};
-/* How often each of them is telling the truth about who's coming */
-const TRUTH={bloke:.3,auct:.6,eb:.85};
 
 function newGame(seed,price,out,temper){
  const r=rnd(seed),pick=a=>a[Math.floor(r()*a.length)],U=(a,b)=>a+(b-a)*r(),used={},seen=out||[];
+ const g={seed,r,U,pick,price,temper:temper||{},cash:START,lot:Array(SPACES).fill(null),day:0,pad:[],sold:[],lost:[],n:0,night:null};
  const keys=Object.keys(price).filter(k=>price[k]<=TOP&&WANTS.some(w=>fits(k,w)));
  const take=f=>{let l=keys.filter(k=>!used[k]&&f(price[k]));const n=l.filter(k=>!seen.includes(k));l=n.length?n:l.sort((a,b)=>seen.indexOf(a)-seen.indexOf(b)).slice(0,Math.ceil(l.length/3));const c=pick(l);used[c]=1;return c};
- const g={seed,r,temper:temper||{},cash:START,lot:Array(SPACES).fill(null),day:0,ph:'am',sold:[],looks:LOOKS,shown:[],offer:null};
- [p=>p<=9000,p=>p>9000&&p<=20000,p=>p>12000&&p<=32000].forEach((f,i)=>{const k=take(f);g.lot[i]={car:k,paid:price[k],worth:price[k],own:1};g.cash-=price[k]});
- const bands=[p=>p<=10000,p=>p<=10000,p=>p<=12000,p=>p>9000&&p<=20000,p=>p>9000&&p<=20000,p=>p>12000&&p<=24000,p=>p>20000&&p<=50000,p=>p>20000&&p<=50000,p=>p>20000&&p<=50000,p=>p>45000];
- const order=bands.map(b=>[b,r()]).sort((a,b)=>a[1]-b[1]).map(b=>b[0]);
- const cars=order.map(take),pool=g.lot.filter(Boolean).map(c=>c.car),had=[];
- const wants=cars.map(c=>{pool.push(c);let l=WANTS;
-  if(r()<.72){const k=pick(r()<.5?pool.slice(-4):pool);l=WANTS.filter(w=>fits(k,w))}
-  const f=l.filter(w=>!had.includes(w));const w=pick(f.length?f:WANTS.filter(w=>!had.includes(w)));had.push(w);return w});
- const who=['bloke','bloke','bloke','bloke','auct','auct','auct','eb','eb','eb'].map(w=>[w,r()]).sort((a,b)=>a[1]-b[1]).map(w=>w[0]);
- g.days=cars.map((car,i)=>{const soon=wants.slice(i,i+3),w=who[i],right=r()<TRUTH[w];let t;
-  if(right){const m=soon.filter(x=>fits(car,x));t=m.length&&r()<.75?pick(m):pick(soon)}
-  else{const no=WANTS.filter(x=>!soon.includes(x)),m=no.filter(x=>fits(car,x));t=pick(m.length?m:no)}
-  return{car,price:price[car],who:w,tip:t,right,want:wants[i],hi:U(.97,1.22),lo:U(.68,.9),b:r()}});
- return g}
-const today=g=>g.days[g.day],free=g=>g.lot.findIndex(x=>!x);
-const can=g=>{const d=today(g);return{full:free(g)<0,short:Math.max(0,d.price-g.cash),buy:free(g)>=0&&d.price<=g.cash}};
-/* Morning */
-function buy(g){const d=today(g);if(g.ph!='am'||!can(g).buy)return null;const i=free(g);g.cash-=d.price;g.lot[i]={car:d.car,paid:d.price,worth:d.price};d.did='buy';g.ph='pm';return i}
-function pass(g){if(g.ph!='am')return;today(g).did='pass';g.ph='pm'}
-/* Afternoon: show them a car and they make an offer. Then shake on it, or hold out.
-   Hold out and they go up, find something wrong and go down, or walk. What they're doing with their hands is usually a clue. */
-function ahead(g,o){const h=o.hit?[.56,.26]:[.26,.4],k=o.held,up=h[0]-.1*k,dn=h[1],x=g.r();o.next=x<up?'up':x<up+dn?'down':'walk';const y=g.r();o.tell=y<.78?o.next:['up','down','walk'][Math.floor(g.r()*3)]}
-function show(g,i){const c=g.lot[i],d=today(g);if(g.ph!='pm'||!c||g.offer||g.looks<1||g.shown.includes(c.car))return null;
- const hit=fits(c.car,d.want);g.looks--;g.shown.push(c.car);const o=g.offer={i,car:c.car,hit,worth:c.worth,paid:c.paid,held:0,gives:tidy(c.worth*(hit?d.hi:d.lo))};o.gain=o.gives-o.paid;ahead(g,o);return o}
-function hold(g){const o=g.offer;if(!o)return null;const was=o.gives,how=o.next,U=(a,b)=>a+(b-a)*g.r(),step=n=>Math.max(100,tidy(n));o.held++;
- if(how=='walk'){g.offer=null;g.ph='done';return{how,was}}
- o.gives=how=='up'?was+step(o.worth*(o.hit?U(.1,.32):U(.07,.2))):Math.max(100,was-step(o.worth*U(.07,.2)));o.gives=tidy(o.gives);if(o.gives==was)o.gives+=how=='up'?100:-100;o.gain=o.gives-o.paid;ahead(g,o);return{how,was}}
-function sell(g){const o=g.offer;if(!o)return null;g.cash+=o.gives;g.lot[o.i]=null;g.sold.push({...o,day:g.day,want:today(g).want});g.offer=null;today(g).sold=o.car;g.ph='done';return o}
-function refuse(g){if(!g.offer)return;g.offer=null;if(g.looks<1||!g.lot.some(c=>c&&!g.shown.includes(c.car)))g.ph='done'}
-/* Any morning: flog one to the trade for a bit less than it's worth */
-const flogFor=c=>tidy(c.worth*FLOG);
-function flog(g,i){const c=g.lot[i];if(g.ph!='am'||!c)return null;const v=flogFor(c);g.cash+=v;g.lot[i]=null;g.sold.push({car:c.car,paid:c.paid,gives:v,gain:v-c.paid,flog:1,day:g.day});return v}
-function sendOff(g){if(g.ph=='pm'&&!g.offer)g.ph='done'}
-/* Overnight: cars that sit there go wrong. The touchy ones more often. One thing a night, at most. */
-function overnight(g){g.night=null;const r=g.r,U=(a,b)=>a+(b-a)*r(),l=g.lot.map((c,i)=>c&&[i,[.05,.11,.2][g.temper[c.car]??1]]).filter(Boolean),sum=l.reduce((s,x)=>s+x[1],0);
- if(!l.length||r()>Math.min(.55,sum))return;let x=r()*sum,i=l[0][0];for(const[j,p]of l){if(x<p){i=j;break}x-=p}
- const c=g.lot[i],y=r();if(y<.62)g.night={i,car:c.car,kind:'bill',cost:Math.max(100,tidy(c.worth*U(.06,.2)))};
- else if(y<.82){const n=tidy(c.worth*U(.85,.94));g.night={i,car:c.car,kind:'rot',lost:c.worth-n};c.worth=n}
- else{const n=tidy(c.worth*U(1.08,1.22));g.night={i,car:c.car,kind:'nice',won:n-c.worth};c.worth=n}}
-/* Mend it and it owes you more. Leave it and buyers will notice. */
-function mend(g,yes){const n=g.night;if(!n||n.kind!='bill'||n.done)return false;const c=g.lot[n.i];if(yes){if(g.cash<n.cost)return false;g.cash-=n.cost;c.paid+=n.cost;c.spent=(c.spent||0)+n.cost}else{c.worth=Math.max(200,tidy(c.worth-n.cost*1.7));c.poorly=1}n.done=1;return true}
-function next(g){if(g.ph!='done')return false;if(g.day>=DAYS-1){g.ph='end';return false}g.day++;g.ph='am';g.looks=LOOKS;g.shown=[];g.offer=null;overnight(g);return true}
-/* The end: what's left goes to auction */
-function finish(g){const left=g.lot.filter(Boolean).map(c=>({...c,gives:tidy(c.worth*AUCTION)})),total=g.cash+left.reduce((s,c)=>s+c.gives,0);return{cash:g.cash,left,total,profit:total-START}}
-root.Forecourt={mend,FLOG,flogFor,flog,hold,START,DAYS,SPACES,AUCTION,LOOKS,IS,WANTS,TRUTH,fits,tidy,newGame,today,can,buy,pass,show,sell,refuse,sendOff,next,finish};
+ [p=>p<=10000,p=>p>10000&&p<=24000].forEach((f,i)=>{const k=take(f);g.lot[i]={car:k,paid:price[k],worth:price[k],own:1};g.cash-=price[k]});
+ const A=p=>p<=10000,B=p=>p>9000&&p<=20000,C=p=>p>18000&&p<=40000,E=p=>p>38000,mix=[A,A,A,A,B,B,B,B,C,C,C,C,E,E].map(b=>[b,r()]).sort((a,b)=>a[1]-b[1]).map(b=>b[0]);
+ const cars=mix.map(take);
+ /* Three in ten need work: cheaper, and you know it */
+ g.days=Array.from({length:DAYS},(_,d)=>({cars:cars.slice(d*2,d*2+2).map(k=>{const w=price[k];if(r()<.3){const cost=tidy(w*U(.08,.18));return{car:k,worth:w,price:tidy(w*U(.62,.76)),fault:cost}}return{car:k,worth:w,price:tidy(w*U(.88,1.04))}})}));
+ order(g);order(g);return g}
+/* Somebody rings. Mostly they want something that's on your forecourt or about to turn up, so there's always a deal about */
+function order(g){if(g.pad.length>=PAD)return null;const{r,U,pick}=g,have=g.lot.filter(Boolean).map(c=>c.car),soon=g.days.slice(g.day,g.day+3).flatMap(d=>d.cars.filter(c=>!c.done).map(c=>c.car)),x=r();
+ const k=x<.62&&soon.length?pick(soon):x<.82&&have.length?pick(have):pick(Object.keys(g.price).filter(k=>g.price[k]<=TOP&&WANTS.some(w=>fits(k,w))));
+ const had=g.pad.map(o=>o.want).concat(g.recent||[]);let l=WANTS.filter(w=>fits(k,w)&&!had.includes(w));if(!l.length)l=WANTS.filter(w=>!had.includes(w));const want=pick(l);g.recent=[...(g.recent||[]),want].slice(-8);
+ const b=g.price[k]*U(.95,1.35),q=b<10000?500:b<30000?1000:5000;const o={id:g.n++,want,budget:Math.max(2000,Math.round(b/q)*q),since:g.day,until:g.day+1+Math.floor(r()*3),stretch:U(.88,1.15),keen:U(1.02,1.5),rung:-1};g.pad.push(o);return o}
+const eff=c=>c.fault?c.worth*.72:c.worth,tradeFor=c=>tidy(eff(c)*TRADE),free=g=>g.lot.findIndex(x=>!x);
+const can=(g,c)=>({full:free(g)<0,short:Math.max(0,c.price-g.cash),buy:!c.done&&free(g)>=0&&c.price<=g.cash});
+function buy(g,n){const c=g.days[g.day].cars[n];if(!can(g,c).buy)return null;const i=free(g);g.cash-=c.price;c.done=1;g.lot[i]={car:c.car,paid:c.price,worth:c.worth,fault:c.fault||0};return i}
+function mend(g,i){const c=g.lot[i];if(!c||!c.fault||c.hold||g.cash<c.fault)return false;g.cash-=c.fault;c.paid+=c.fault;c.spent=(c.spent||0)+c.fault;c.fault=0;return true}
+function trade(g,i){const c=g.lot[i];if(!c||c.hold)return null;const v=tradeFor(c);g.cash+=v;g.lot[i]=null;g.sold.push({car:c.car,paid:c.paid,gives:v,gain:v-c.paid,how:'trade',day:g.day});return v}
+/* Ringing somebody on the pad about a car: three prices */
+const prices=c=>Object.fromEntries(Object.keys(PRICE).map(k=>[k,tidy(c.worth*PRICE[k])]));
+const canRing=(g,o)=>o.rung!==g.day&&g.lot.some(c=>c&&!c.hold);
+function ahead(g,o){const k=o.held,x=g.r(),up=(o.hit?.5:.25)-.1*k,dn=o.hit?.26:.4;o.next=x<up?'up':x<up+dn?'down':'walk';o.tell=g.r()<.78?o.next:['up','down','walk'][Math.floor(g.r()*3)]}
+function deal(g,i,who,gives,was,why,hit){const c=g.lot[i],o={i,car:c.car,worth:eff(c),paid:c.paid,who,gives:tidy(gives),was:was||0,why,hit,held:0};if(was&&o.gives>=was)o.gives=Math.max(100,was-100);o.gain=o.gives-o.paid;ahead(g,o);return g.offer=o}
+function ring(g,id,i,kind){const o=g.pad.find(x=>x.id==id),c=g.lot[i];if(!o||!c||c.hold||o.rung===g.day)return null;const{r,U}=g;o.rung=g.day;const ask=prices(c)[kind],hit=fits(c.car,o.want),lim=hit?Math.min(o.budget*o.stretch,c.worth*o.keen):c.worth*U(.7,.95);
+ if(!hit){o.wrong=(o.wrong||0)+1;if(o.wrong>1||r()<.2){drop(g,o,'cross');return{how:'cross',ask}}if(r()<.5)return{how:'wrong',ask};return{how:'maybe',ask,offer:deal(g,i,o,lim*U(.85,1),0,'maybe',false)}}
+ if(ask<=lim){if(c.fault?r()<.8:r()<.16)return{how:'look',ask,offer:deal(g,i,o,ask-c.worth*(c.fault?U(.14,.3):U(.04,.12)),ask,'look',true)};return{how:'yes',ask,sale:sell(g,i,ask,o,'pad')}}
+ if(ask<=lim*1.35)return{how:'counter',ask,offer:deal(g,i,o,lim*U(.8,.96),0,'counter',true)};
+ if(r()<.7){drop(g,o,'hung');return{how:'hung',ask}}
+ return{how:'low',ask,offer:deal(g,i,o,lim*U(.62,.8),0,'low',true)}}
+function drop(g,o,why){g.pad=g.pad.filter(x=>x!=o);g.lost.push({...o,why,day:g.day})}
+function sell(g,i,v,o,how){const c=g.lot[i];g.cash+=v;g.lot[i]=null;const s={car:c.car,paid:c.paid,gives:v,gain:v-c.paid,how,day:g.day};g.sold.push(s);if(o&&o.id!=null)g.pad=g.pad.filter(x=>x!=o);return s}
+function shake(g){const o=g.offer;if(!o)return null;g.offer=null;return sell(g,o.i,o.gives,o.who,o.who&&o.who.id!=null?'pad':'call')}
+function hold(g){const o=g.offer;if(!o)return null;const was=o.gives,how=o.next,{U}=g,step=n=>Math.max(100,tidy(n));o.held++;
+ if(how=='walk'){g.offer=null;if(o.who&&o.who.id!=null)drop(g,o.who,'walked');return{how,was}}
+ o.gives=how=='up'?was+step(o.worth*(o.hit?U(.08,.26):U(.05,.15))):Math.max(100,was-step(o.worth*U(.06,.16)));if(o.gives==was)o.gives+=how=='up'?100:-100;o.gives=Math.max(100,o.gives);o.was=was;o.gain=o.gives-o.paid;ahead(g,o);return{how,was}}
+const leave=g=>{g.offer=null};
+/* Somebody gets in touch about a car you've got. More cars, more calls. A man with cash, or a woman who wants it on the monthly */
+function enquiry(g){const l=g.lot.map((c,i)=>[c,i]).filter(x=>x[0]&&!x[0].hold);if(!l.length||g.r()>Math.min(.9,.16+.17*l.length))return g.enq=null;const[c,i]=g.pick(l),{U,r}=g;
+ if(r()<.4&&!c.fault){const p=tidy(c.worth*U(1.06,1.2));return g.enq={kind:'finance',i,car:c.car,gives:p,cut:CUT,month:Math.max(40,Math.round(p*1.22/48/5)*5),ok:r()<.75}}
+ return g.enq={kind:'cash',i,car:c.car,open:eff(c)*U(.86,1.16)}}
+function takeCall(g){const e=g.enq;if(!e||e.kind!='cash')return null;g.enq=null;return deal(g,e.i,{},e.open,0,'call',true)}
+function putThrough(g){const e=g.enq;if(!e||e.kind!='finance')return;g.lot[e.i].hold={...e};g.enq=null}
+/* Overnight: finance comes back, people give up waiting, cars go wrong */
+function shut(g){if(g.day>=DAYS-1){g.cash-=RENT;g.rent=(g.rent||0)+RENT;const news=settle(g);g.over=1;return{over:1,news}}
+ g.cash-=RENT;g.rent=(g.rent||0)+RENT;const news=settle(g);g.day++;for(const o of g.pad.filter(o=>o.until<g.day)){drop(g,o,'bored');news.push({how:'bored',o})}
+ g.enq=g.offer=g.night=null;const l=g.lot.map((c,i)=>c&&!c.hold&&!c.fault&&[i,[.03,.07,.13][g.temper[c.car]??1]]).filter(Boolean),sum=l.reduce((s,x)=>s+x[1],0);
+ if(l.length&&g.r()<Math.min(.4,sum)){let x=g.r()*sum,i=l[0][0];for(const[j,p]of l){if(x<p){i=j;break}x-=p}const c=g.lot[i];c.fault=tidy(c.worth*g.U(.06,.18));g.night={i,car:c.car,cost:c.fault}}
+ return{news}}
+function settle(g){const news=[];g.lot.forEach((c,i)=>{if(c&&c.hold){const e=c.hold;c.hold=null;if(e.ok){const s=sell(g,i,e.gives+e.cut,null,'finance');news.push({how:'paid',car:e.car,s,e})}else news.push({how:'refused',car:e.car})}});return news}
+/* Who rings today: one, sometimes two */
+const rings=g=>g.day?(g.r()<.6?2:1):1;
+function finish(g){const left=g.lot.filter(Boolean).map(c=>({...c,gives:tradeFor(c)})),total=g.cash+left.reduce((s,c)=>s+c.gives,0);return{cash:g.cash,left,total,profit:total-START}}
+root.Forecourt={RENT,START,DAYS,SPACES,TRADE,PAD,PRICE,CUT,IS,WANTS,fits,tidy,newGame,order,can,buy,mend,trade,tradeFor,prices,canRing,ring,shake,hold,leave,enquiry,takeCall,putThrough,shut,rings,finish};
 if(typeof module!='undefined')module.exports=root.Forecourt;
 })(typeof window!='undefined'?window:globalThis);
