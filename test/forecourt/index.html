@@ -174,15 +174,21 @@ body:not([data-ph=intro]):not([data-ph=end]){background:#6d7580}
 .who .go.plain{margin-top:18px;padding-left:28px;padding-right:28px}
 .lead{font-weight:700;font-size:20px;line-height:1.3;margin-bottom:14px;color:#ffe784}
 .bar .r{gap:34px}
-@media(min-width:821px){#stage{min-height:360px;padding-top:16px;padding-bottom:18px}body:not([data-ph=end]):not([data-ph=intro]) .bar .w{padding-top:6px;padding-bottom:6px}
+.lead b{font-weight:900;color:#fff}.lead.last{background:var(--ink);color:var(--line);border-radius:8px;padding:5px 12px}
+.off .nn{font-weight:900;font-size:44px;line-height:1.05}.acts.one{grid-template-columns:1fr}.off .ask2{margin:0 0 12px}
+.tells{font-weight:800;font-size:22px;line-height:1.25;color:#ffe784;margin-top:11px}.hush{font-weight:800;font-size:27px;line-height:1.25;padding:20px 4px}
+.lnk{display:block;width:100%;background:none;border:0;color:#fff;font-weight:800;font-size:19px;text-decoration:underline;text-underline-offset:4px;padding:13px 8px 3px;cursor:pointer}.lnk:disabled,.go:disabled{opacity:.35}
+.upp,.dnn{display:inline-block;border-radius:6px;background:#fff;padding:0 8px;font-weight:900}.upp{color:var(--good)}.dnn{color:var(--bad)}
+@media(min-width:821px){.off>img{max-height:140px}.off .price{font-size:46px;margin-top:4px}.off .ballo{padding:9px 16px 11px}.off{gap:12px 26px}.off .tx{grid-column:1/-1}.off .do{grid-column:1/-1}.tells{margin-top:8px}.hush{padding:10px 4px}#stage .off .acts{margin-top:0}.lnk{padding-top:10px}#stage{min-height:360px;padding-top:16px;padding-bottom:18px}body:not([data-ph=end]):not([data-ph=intro]) .bar .w{padding-top:6px;padding-bottom:6px}
  #stage .deal{grid-template-columns:200px 1fr;gap:0 32px;max-width:900px;margin:0 auto}.deal .do{grid-column:1/-1}.deal .price{font-size:56px}.deal .acts{margin-top:14px}.floor{padding:8px 0 10px}.floor h3{margin-bottom:5px}.lot .bay{min-height:126px}.lot .bay img{max-height:70px}.lead{margin-bottom:10px;text-align:center}}
 @media(max-width:820px){
- .lot{grid-template-columns:repeat(3,1fr);border-width:5px}.lot .bay{min-height:104px;border-left-width:5px;padding-top:4px}.lot .bay img{max-height:50px}.lot .bay:nth-child(n+4){border-top:5px solid #fff}
- body:not([data-ph=intro]):not([data-ph=end]) #stage{min-height:322px;padding-top:11px;padding-bottom:11px}
+ .lot{grid-template-columns:repeat(3,1fr);border-width:5px}.lot .bay{min-height:99px;border-left-width:5px;padding-top:4px}.lot .bay img{max-height:50px}.lot .bay:nth-child(n+4){border-top:5px solid #fff}
+ body:not([data-ph=intro]):not([data-ph=end]) #stage{min-height:356px;padding-top:11px;padding-bottom:11px}
  .who h2{font-size:22px}.ballo{font-size:24px;padding:13px 16px 15px;margin-top:6px}.ask2{font-size:20px;margin-top:13px}.who .go.plain{width:100%;margin-top:13px}
  .off{grid-template-columns:112px 1fr;gap:6px 13px}.off>img{max-height:92px}.off .tx{grid-column:1/-1}.off .ballo{font-size:20px;padding:9px 13px 11px}.off .price{font-size:37px;margin:0}.off h2{font-size:17px}.off .g2{font-size:18px;margin-top:2px}.off .do{grid-column:1/-1}.off .acts{margin-top:2px}
- .lead{font-size:16.5px;margin-bottom:8px;line-height:1.25}
+ .lead{font-size:16.5px;margin-bottom:7px;line-height:1.22}body[data-ph=am] .deal{gap:8px 14px}body[data-ph=am] #stage{min-height:0!important;padding-top:8px!important;padding-bottom:9px!important}
  .bar .r{gap:18px}
+ .off .nn{font-size:31px}.tells{font-size:17.5px;margin-top:7px}.hush{font-size:21px;padding:12px 2px}.lnk{font-size:16.5px;padding:10px 6px 0}.off .ask2{margin:0 0 9px}
 }
 @media(max-width:375px){.lot .bay .paid{font-stretch:68%}.ballo{font-size:21px}.off .ballo{font-size:18px}}
 </style></head><body>
@@ -190,9 +196,9 @@ body:not([data-ph=intro]):not([data-ph=end]){background:#6d7580}
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
 <section class="floor" id="floor" hidden><div class="w"><h3 id="fh">Your forecourt</h3><div class="lot" id="lot"></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
-<script src="cars.js"></script><script src="prices.js"></script><script src="words.js"></script><script src="engine.js"></script>
+<script src="cars.js"></script><script src="prices.js"></script><script src="words.js"></script><script src="cargags.js"></script><script src="engine.js"></script>
 <script>
-const F=Forecourt,S=SAY,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const F=Forecourt,S=SAY,K=CARGAGS,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
 const full=k=>CARS[k].full||CARS[k].nm,short=k=>CARS[k].nm,src=k=>CARS[k].d+CARS[k].img+'.webp?v='+CARS[k].v;
 for(const k in CARS)CARS[k].img=k;
@@ -225,20 +231,29 @@ let lock=false;
 const anim=(el,fr,ms,ease='cubic-bezier(.3,.7,.3,1)')=>!el||calm||!el.animate?Promise.resolve():Promise.race([el.animate(fr,{duration:ms,easing:ease,fill:'both'}).finished.catch(()=>{}),new Promise(r=>setTimeout(r,ms+250))]);
 const shown={};function tick(el,v){const a=shown[el.id]??v;shown[el.id]=v;if(calm||a==v){el.textContent=nf(v);return}const t0=performance.now(),run=t=>{if(shown[el.id]!=v)return;const p=Math.min(1,(t-t0)/650);el.textContent=nf(a+(v-a)*(1-(1-p)**3));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run);setTimeout(()=>{if(shown[el.id]==v)el.textContent=nf(v)},800)}
 
-let G,msg='';
+const WAIT=calm?350:1150;let G,msg='';
 function floor(){const pm=G.ph=='pm';tick($('#cash'),G.cash);tick($('#cars'),G.lot.reduce((s,c)=>s+(c?c.worth:0),0));$('#no').textContent=G.day+1+' of '+F.DAYS;
- $('#fh').textContent=pm&&!G.offer?'Tap a car to show them':'Your forecourt';
+ $('#fh').textContent=pm&&!G.offer?'Tap a car to show them':G.ph=='am'&&!G.night?'Your forecourt: tap a car to flog it':'Your forecourt';
  $('#lot').innerHTML=G.lot.map((c,i)=>c?`<button class="bay${pm&&(G.shown.includes(c.car))?' gone':''}" data-i="${i}" aria-label="${full(c.car)}, owes you ${nf(c.paid)}"><img alt="" src="${src(c.car)}"><span class="nm2">${short(c.car)}</span><span class="paid">Owes you ${nf(c.paid)}</span></button>`:`<div class="bay" data-i="${i}"><span class="mt">Empty</span></div>`).join('')}
 function show(html,enter=true){stage.innerHTML=html;fit();if(enter){if(scrollY>0)scrollTo({top:0,behavior:calm?'auto':'smooth'});stage.focus({preventScroll:true})}}
 
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;
  show(`<div class="intro"><div><h1>The Forecourt</h1><p>You're a car dealer with £100,000: three cars and the rest in cash. You've got ten days. <b>Make as much profit as you can.</b></p><ol>
- <li><b>Every morning</b> a car turns up. Buy it, or don't.</li><li><b>Every afternoon</b> somebody walks in wanting something. Show them what you've got.</li><li><b>Got what they want?</b> They'll pay over the odds. <b>Haven't?</b> They'll try to rob you.</li><li><b>After ten days</b>, anything you haven't sold goes to auction. Half price.</li></ol>
- <button class="go y" id="start">Open up</button><span class="rev">Third go</span></div><div class="fan">${['hustler','alfaspider','golfgti2'].map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);$('#start').onclick=()=>start()}
-function start(seed){const q=+new URLSearchParams(location.search).get('seed'),fx=seed||q;G=F.newGame(fx||Math.floor(Math.random()*1e9),PRICES,fx?[]:pack);msg='';G.lot.forEach(c=>c&&dealt(c.car));for(const k in shown)delete shown[k];$('#bar').hidden=$('#floor').hidden=false;G.days.forEach(d=>{new Image().src=src(d.car)});morning()}
+ <li><b>Every morning</b> a car turns up. Buy it, or don't.</li><li><b>Every afternoon</b> somebody walks in wanting something. Show them what you've got.</li><li><b>They'll make an offer.</b> It's better if you've got what they asked for. Take it, or hold out for more. Watch what they're doing: they might walk.</li><li><b>Flog a car</b> to the trade any morning, for a bit less than it owes you. After ten days, whatever's left goes to auction. Half price.</li></ol>
+ <button class="go y" id="start">Open up</button><span class="rev">Fourth go: haggling</span></div><div class="fan">${['hustler','alfaspider','golfgti2'].map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);$('#start').onclick=()=>start()}
+function start(seed){const q=+new URLSearchParams(location.search).get('seed'),fx=seed||q;G=F.newGame(fx||Math.floor(Math.random()*1e9),PRICES,fx?[]:pack,TEMPER);msg='';G.lot.forEach(c=>c&&dealt(c.car));for(const k in shown)delete shown[k];$('#bar').hidden=$('#floor').hidden=false;G.days.forEach(d=>{new Image().src=src(d.car)});morning()}
 
-function morning(){document.body.dataset.ph='am';const d=F.today(G),c=F.can(G);dealt(d.car);const t=d.say=d.say||fill(draw('tip'+d.who,S.TIPS[d.who]),{w:d.tip});
- floor();show(`${msg?`<p class="lead">${msg}</p>`:''}<div class="deal"><div class="cc">${card(d.car)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.price)}</div></div><div class="say"><p><b>${S.WHO[d.who]}</b>“${t}”</p></div></div>
+/* What the three of them say: a gag about the car if you haven't heard it lately, then who's coming in */
+function tipFor(d){const w=d.who,l=(K.know[d.car]||{})[w[0]],h=heard.know||[],g=[].concat(l||[]).find(x=>!h.includes(hash(x)));
+ if(g&&Math.random()<.75){heard.know=[...h,hash(g)].slice(-160);return fill(g)+' '+fill(draw('tail'+w,S.TAILS[w]),{w:d.tip})}return fill(draw('tip'+w,S.TIPS[w]),{w:d.tip})}
+/* A car's had a night. Either something happened, or it's just been itself */
+function night(){const n=G.night;if(!n)return morning();document.body.dataset.ph='night';floor();const b=n.kind=='bill',g=G.cash>=n.cost,t=n.say=n.say||fill(draw(n.kind,K[n.kind]));
+ show(`${msg?`<p class="lead">${msg}</p>`:''}<div class="off"><img alt="" src="${src(n.car)}"><div><h2>${b?'The mechanic’s been':'You opened up this morning'}</h2><div class="nn">${short(n.car)}</div></div><div class="tx"><p class="ballo">${t}</p></div><div class="do">${b?`<div class="acts two"><button class="go ${g?'y':'d'}" id="mend">Mend it<small>${nf(n.cost)}. It’ll owe you more</small></button><button class="go" id="leave">Leave it<small>Buyers will notice</small></button></div>`:`<p class="ask2">${n.kind=='nice'?'That’s put':'That’s knocked'} <b>${nf(n.won||n.lost)}</b> ${n.kind=='nice'?'on':'off'} what it’s worth.</p><div class="acts one"><button class="go y" id="ok">Right</button></div>`}</div></div>`);
+ const go=m=>{if(lock)return;msg=m;G.night=null;morning()};if(b){$('#mend').onclick=()=>{if(F.mend(G,true))go(fill(draw('mended',S.MENDED),{c:n.car}));else anim($('#mend'),[{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],160)};$('#leave').onclick=()=>{F.mend(G,false);go(fill(draw('left',S.LEFT),{c:n.car}))}}else $('#ok').onclick=()=>go('')}
+function idle(){const l=G.lot.filter(Boolean);if(!l.length||G.day<1)return'';const c=l[Math.floor(Math.random()*l.length)],o=[].concat(K.car[c.car]||[]),h=heard.own||[],x=o.find(q=>!h.includes(hash(q)));if(x){heard.own=[...h,hash(x)].slice(-90);return`<b>${short(c.car)}:</b> ${fill(x)}`}return`<b>${short(c.car)}:</b> ${fill(draw('fine',K.fine))}`}
+function morning(){document.body.dataset.ph='am';const d=F.today(G),c=F.can(G),end=F.DAYS-1-G.day;dealt(d.car);const t=d.say=d.say||tipFor(d);
+ d.lead=d.lead??(msg||idle());if(msg)d.lead=msg;const last=end<2&&G.lot.some(Boolean)?`<p class="lead last">${end?'Two days left.':'Last day.'} Whatever’s left ${end?'tomorrow night':'tonight'} goes for half price.</p>`:'';
+ floor();show(`${last||(d.lead?`<p class="lead">${d.lead}</p>`:'')}<div class="deal"><div class="cc">${card(d.car)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.price)}</div></div><div class="say"><p><b>${S.WHO[d.who]}</b>“${t}”</p></div></div>
  <div class="do"><div class="acts two"><button class="go ${c.buy?'y':'d'}" data-a="buy">Buy it<small>${c.full?'No room':c.short?nf(c.short)+' short':'Put it out front'}</small></button><button class="go" data-a="pass">Not today<small>Wait for the buyer</small></button></div></div></div>`);
  $('.cardbox').onclick=e=>e.currentTarget.classList.toggle('b')}
 async function choose(a){if(lock||G.ph!='am')return;if(a=='buy'){if(!F.can(G).buy){anim($('[data-a=buy]'),[{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],160);return}
@@ -248,18 +263,24 @@ function afternoon(){document.body.dataset.ph='pm';const d=F.today(G);d.buyer=d.
  const any=G.lot.some(c=>c&&!G.shown.includes(c.car)),two=G.shown.length;
  show(`<div class="who"><h2>${esc(d.buyer[0])}</h2><p class="ballo">“${esc(d.buyer[1])}”</p><p class="ask2">${any?`${two?'One more go.':''} Tap a car to show them. ${two?'':'They’ll look at two.'}`:'You’ve got nothing to show them.'}</p><button class="go plain" id="off">${two?'Let them go':'Say you’ve got nothing'}</button></div>`,!two);
  $('#off').onclick=()=>{if(lock)return;F.sendOff(G);msg=fill(draw('gone',S.GONE));tomorrow()}}
-function showCar(i){if(lock)return;const o=F.show(G,i);if(!o)return;const d=F.today(G);document.body.dataset.ph='offer';floor();const t=fill(draw(o.hit?'yes':'no',o.hit?S.YES:S.NO),{c:o.car,w:d.want});
- show(`<div class="off"><img alt="" src="${src(o.car)}"><div><h2>${esc(d.buyer[0])} offers</h2><div class="price">${nf(o.gives)}</div><div class="g2">It owes you ${nf(o.paid)}</div></div><div class="tx"><p class="ballo">“${t}”</p></div><div class="do"><div class="acts two"><button class="go y" id="take">Shake on it<small>${o.gain>0?nf(o.gain)+' up':o.gain<0?nf(-o.gain)+' down':'Level'}</small></button><button class="go" id="another">No thanks<small>${G.looks&&G.lot.some(c=>c&&!G.shown.includes(c.car))?'Show them another':'Let them go'}</small></button></div></div></div>`);
- $('#take').onclick=async()=>{if(lock)return;lock=true;await anim(document.querySelector(`.lot [data-i="${i}"] img`),[{},{transform:'translateY(40px) scale(1.4)',opacity:0}],380);lock=false;F.sell(G);msg=fill(draw('sold',S.SOLD),{c:o.car,p:nf(o.gives)});tomorrow()};
+function showCar(i){if(lock)return;const o=F.show(G,i);if(!o)return;o.say=fill(draw(o.hit?'yes':'no',o.hit?S.YES:S.NO),{c:o.car,w:F.today(G).want});o.was=0;offer(true)}
+function offer(enter){const o=G.offer,d=F.today(G),more=G.looks&&G.lot.some(c=>c&&!G.shown.includes(c.car));document.body.dataset.ph='offer';floor();o.tells=o.tells||draw('tell'+o.tell,S.TELL[o.tell]);
+ show(`<div class="off"><img alt="" src="${src(o.car)}"><div><h2>${esc(d.buyer[0])} ${o.was?'says':'offers'}</h2><div class="price">${nf(o.gives)}</div><div class="g2">${o.was?`<span class="${o.gives>o.was?'upp':'dnn'}">${o.gives>o.was?'Up':'Down'} ${nf(Math.abs(o.gives-o.was))}.</span> `:''}It owes you ${nf(o.paid)}</div></div><div class="tx"><p class="ballo">“${o.say}”</p><p class="tells">${esc(o.tells)}</p></div><div class="do"><div class="acts two"><button class="go y" id="take">Shake on it<small>${o.gain>0?nf(o.gain)+' up':o.gain<0?nf(-o.gain)+' down':'Level'}</small></button><button class="go" id="hold">Hold out<small>They might walk</small></button></div><button class="lnk" id="another">${more?'Show them a different car':'No. Let them go'}</button></div></div>`,enter);
+ if(o.was)anim($('.off .price'),[{transform:'scale(1.35)'},{transform:'none'}],260);
+ $('#take').onclick=async()=>{if(lock)return;lock=true;await anim(document.querySelector(`.lot [data-i="${o.i}"] img`),[{},{transform:'translateY(40px) scale(1.4)',opacity:0}],380);lock=false;F.sell(G);msg=fill(draw('sold',S.SOLD),{c:o.car,p:nf(o.gives)});tomorrow()};
+ $('#hold').onclick=async()=>{if(lock)return;lock=true;const x=$('.off .tx'),h=x.offsetHeight;x.style.minHeight=h+'px';x.innerHTML=`<p class="hush">${esc(draw('hold',S.HOLD))}</p>`;document.querySelectorAll('.off .do button').forEach(b=>b.disabled=true);await new Promise(r=>setTimeout(r,WAIT));lock=false;
+  const r=F.hold(G);if(r.how=='walk')return walked(o,d);o.was=r.was;o.tells=null;o.say=fill(draw(r.how,r.how=='up'?S.UP:S.DOWN));offer(false)};
  $('#another').onclick=()=>{if(lock)return;F.refuse(G);if(G.ph=='done'){msg=fill(draw('gone',S.GONE));tomorrow()}else afternoon()}}
-function tomorrow(){F.next(G)?morning():finish()}
+function walked(o,d){document.body.dataset.ph='walked';floor();show(`<div class="off"><img alt="" src="${src(o.car)}"><div><h2>${esc(d.buyer[0])}</h2><div class="price">Gone.</div><div class="g2">You could have had ${nf(o.gives)}</div></div><div class="tx"><p class="ballo">${fill(draw('walked',S.WALKED))}</p></div><div class="do"><div class="acts one"><button class="go y" id="ok">Shut up shop</button></div></div></div>`,false);$('#ok').onclick=()=>{msg='';tomorrow()}}
+function tomorrow(){F.next(G)?night():finish()}
 function finish(){const e=F.finish(G),p=e.profit;document.body.dataset.ph='end';floor();$('#floor').hidden=true;$('#no').textContent='Done';
  const k=e.total<=0?'bust':p<0?'loss':p<10000?'bit':p<40000?'good':'mad';
- const sold=G.sold.map(o=>`<div><img alt="" src="${src(o.car)}"><b>${short(o.car)}</b>Sold for ${nf(o.gives)}<br><span class="chip ${o.gain>0?'u':o.gain<0?'n':''}">${o.gain>0?'+ ':''}${o.gain?nf(o.gain):'Level'}</span></div>`).join(''),left=e.left.map(c=>`<div><img alt="" src="${src(c.car)}"><b>${short(c.car)}</b>Auction, ${nf(c.gives)}<br><span class="chip n">${nf(c.gives-c.paid)}</span></div>`).join('');
+ const sold=G.sold.map(o=>`<div><img alt="" src="${src(o.car)}"><b>${short(o.car)}</b>${o.flog?'Trade':'Sold for'} ${nf(o.gives)}<br><span class="chip ${o.gain>0?'u':o.gain<0?'n':''}">${o.gain>0?'+ ':''}${o.gain?nf(o.gain):'Level'}</span></div>`).join(''),left=e.left.map(c=>`<div><img alt="" src="${src(c.car)}"><b>${short(c.car)}</b>Auction, ${nf(c.gives)}<br><span class="chip n">${nf(c.gives-c.paid)}</span></div>`).join('');
  show(`<div class="end">${msg?`<p class="lead">${msg}</p>`:''}<h2>${draw('end'+k,S.END[k])}</h2><div class="tot">${nf(Math.abs(p))}<small>${p<0?'loss':'profit'}</small></div><table style="max-width:620px;margin-top:16px"><tr><td>Cash in the till</td><td>${nf(e.cash)}</td></tr>${e.left.map(c=>`<tr><td>${short(c.car)} at auction</td><td>+ ${nf(c.gives)}</td></tr>`).join('')}<tr class="x"><td>What you’re left with</td><td>${nf(e.total)}</td></tr><tr><td>Less what you started with</td><td>− ${nf(F.START)}</td></tr><tr class="x"><td>${p<0?'Your loss':'Your profit'}</td><td>${nf(Math.abs(p))}</td></tr></table><button class="go y" id="again" style="width:100%;margin-top:18px">Play again</button>${sold+left?`<h3 class="sth">What each car made you</h3><div class="strip">${sold+left}</div>`:''}</div>`);$('#again').onclick=()=>start()}
-/* In the morning, tapping a car on the forecourt shows its card, so you can see what you've got */
-function look(i){const k=G.lot[i].car;$('#dl').innerHTML=`<div style="width:min(250px,64vw);margin:0 auto">${card(k)}</div><p>Tap the card to turn it over.</p><button class="go y" data-x>Back</button>`;const d=$('#dlg');d.showModal();fit();d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('.cardbox').onclick=e=>e.currentTarget.classList.toggle('b')}
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G||lock)return;if(t.dataset.a)choose(t.dataset.a);else if(t.dataset.i!=null){const i=+t.dataset.i;if(G.ph=='pm'&&!G.offer)showCar(i);else if(G.ph=='am')look(i)}});
+/* In the morning, tapping a car shows its card, and you can flog it to the trade */
+function look(i){const c=G.lot[i],k=c.car,v=F.flogFor(c),n=v-c.paid;$('#dl').innerHTML=`<div style="width:min(210px,54vw);margin:0 auto">${card(k)}</div><p>It owes you ${nf(c.paid)}.</p><button class="go y" id="flog">Flog it to the trade for ${nf(v)}<small>${n>0?nf(n)+' up':n<0?nf(-n)+' down':'Level'}</small></button><button class="go" data-x>Keep it</button>`;const d=$('#dlg');d.showModal();fit();d.querySelector('[data-x]').onclick=()=>d.close();d.querySelector('.cardbox').onclick=e=>e.currentTarget.classList.toggle('b');
+ $('#flog').onclick=async()=>{d.close();lock=true;await anim(document.querySelector(`.lot [data-i="${i}"] img`),[{},{transform:'translateY(40px) scale(1.4)',opacity:0}],380);lock=false;F.flog(G,i);msg=fill(draw('flogged',S.FLOGGED),{c:k,p:nf(v)});morning();msg=''}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!G||lock)return;if(t.dataset.a)choose(t.dataset.a);else if(t.dataset.i!=null){const i=+t.dataset.i;if(G.ph=='pm'&&!G.offer)showCar(i);else if(G.ph=='am'&&document.body.dataset.ph=='am')look(i)}});
 $('#dlg').onclick=e=>{if(e.target==$('#dlg'))$('#dlg').close()};
 document.fonts.load('900 50px Archivo').then(fit,fit);intro();
 </script></body></html>
