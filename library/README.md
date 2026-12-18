@@ -220,7 +220,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - p928_blue.png (Porsche 928) + all 12 house colours
 - dbx_blue.png (Aston Martin DBX) + all 12 house colours
 - 2cv_blue.png (Citroen 2CV) + all 12 house colours
-- allegro_blue.png (Austin Allegro) + all 12 house colours
+- allegro_blue.png (Austin Allegro Estate) + all 12 house colours
 - marinatc_blue.png (Morris Marina TC) + all 12 house colours
 - avantime_blue.png (Renault Avantime) + all 12 house colours
 - astragte1_blue.png (Vauxhall Astra GTE (Mk1)) + all 12 house colours
