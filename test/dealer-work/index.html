@@ -177,7 +177,7 @@ dialog::backdrop{background:#0009}
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
 <section class="floor" id="floor" hidden><div class="w"><div><div class="hrow"><h3 id="fh">Your garage: tap a car to flog it</h3><button class="rbtn" data-rules>Rules</button></div><div class="bays" id="bays"></div></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
-<script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="lore.js"></script><script src="faults.js"></script><script src="stories.js"></script><script src="fresh.js"></script><script src="engine.js"></script>
+<script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="lore.js"></script><script src="faults.js"></script><script src="stories.js"></script><script src="fresh.js"></script><script src="new27.js"></script><script src="engine.js"></script>
 <script>
 const D=Dealer,W=WORDS,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
@@ -190,11 +190,11 @@ const pl=w=>w==D.START?'dead level':nf(Math.abs(w-D.START))+(w>D.START?' up':' d
 
 /* Who gets hit when a whole group moves */
 const is=f=>({test:k=>CARS[k]&&f(CARS[k],k)}),no=is(()=>false),mk=(...m)=>is(c=>m.includes(c.mk)),some=s=>{const l=s.split(' ');return is((c,k)=>l.includes(k))};
-const big=is(c=>/V8|V10|V12/.test(c.f[0])),tiny=is((c,k)=>D.CAR[k].bay=='R'&&!/V6|V8|V12|six/.test(c.f[0])),brown='p928 allegro hustler camargue arnage fiat127 mercsl peugeot504 esprits3';
+const big=is(c=>/V8|V10|V12/.test(c.f[0])),tiny=is((c,k)=>D.CAR[k].bay=='R'&&!/V6|V8|V12|six/.test(c.f[0])),brown='p928 allegro hustler camargue arnage fiat127 mercsl peugeot504 esprits3 roverp6 daimlersov';
 const GROUPS=[{id:'petrol',up:tiny,down:big},{id:'cheap',up:big,down:tiny,after:'petrol'},{id:'brown',up:some(brown),down:no},{id:'brownover',up:no,down:some(brown),after:'brown'},
 {id:'lambo',up:no,down:mk('Lamborghini')},{id:'ferrari',up:mk('Ferrari'),down:no},{id:'porsche',up:no,down:mk('Porsche')},{id:'jag',up:mk('Jaguar'),down:no},
-{id:'french',up:mk('Citroën','Peugeot','Renault','Alpine'),down:no},{id:'italy',up:no,down:mk('Alfa Romeo','Fiat','Abarth','Lancia','Maserati')},{id:'japan',up:mk('Honda','Toyota','Lexus','Mitsubishi','Suzuki','Subaru','Autozam','Mazda','Nissan'),down:no},
-{id:'hot',up:some('alfaspider boxsterspyder corvette_c1 dawn dinospider etyperoadster hondas800 mercsl mgb peugeot504 silvercloud tr6 hondabeat f50 mx5 stag 2cv'),down:no},{id:'hatch',up:some('205gti fiestaxr2 fiestaxr2mk2 golfgti2 r5gtturbo visagti minicoopers frazertickford escortcosworth sierra astragte1 astragte2 r5turbo mgmontego abarth595'),down:no}];
+{id:'french',up:mk('Citroën','Peugeot','Renault','Alpine','Facel Vega'),down:no},{id:'italy',up:no,down:mk('Alfa Romeo','Fiat','Abarth','Lancia','Maserati')},{id:'japan',up:mk('Honda','Toyota','Lexus','Mitsubishi','Suzuki','Subaru','Autozam','Mazda','Nissan','Datsun'),down:no},
+{id:'hot',up:some('alfaspider boxsterspyder corvette_c1 dawn dinospider etyperoadster hondas800 mercsl mgb peugeot504 silvercloud tr6 hondabeat f50 mx5 stag 2cv aero8 griffith marcos z1 beaufighter'),down:no},{id:'hatch',up:some('205gti fiestaxr2 fiestaxr2mk2 golfgti2 r5gtturbo visagti minicoopers frazertickford escortcosworth sierra astragte1 astragte2 r5turbo abarth595 civicfk2 astravxr cliov6'),down:no}];
 
 /* Nobody says the same thing twice until they've said everything */
 let bag={};try{bag=JSON.parse(localStorage.getItem('bbfsSaid'))||{}}catch(e){}
@@ -259,7 +259,7 @@ const rules=()=>ask(`<div class="rules"><h2>The rules</h2>${RULES}<button class=
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p>${RULES}
- <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2, Rev 1</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2, Rev 2</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>(heard.story||[]).slice(-110).includes(hash(STORIES[k]))?null:STORIES[k]);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
  $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
