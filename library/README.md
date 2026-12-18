@@ -228,7 +228,7 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - imprezagc8_blue.png (Subaru Impreza WRX (GC8)) + all 12 house colours
 - puma_blue.png (Ford Puma) + all 12 house colours
 - 190evo2_blue.png (Mercedes-Benz 190E Evo II) + all 12 house colours
-- mgmaestro_blue.png (MG Maestro) + all 12 house colours
+- mgmontego_blue.png (MG Montego) + all 12 house colours
 - rapide_blue.png (Aston Martin Rapide) + all 12 house colours
 - p405_blue.png (Peugeot 405) + all 12 house colours
 - gtrnismo_blue.png (Nissan GT-R Nismo) + all 12 house colours
