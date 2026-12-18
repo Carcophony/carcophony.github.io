@@ -263,6 +263,10 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - bristol411_blue.png (Bristol 411 Series 3) + all 12 house colours
 - beaufighter_blue.png (Bristol Beaufighter) + all 12 house colours
 - thesis_blue.png (Lancia Thesis) + all 12 house colours
+- roverp6_blue.png (Rover P6 3500 V8) + all 12 house colours
+- marcos_blue.png (Marcos Martina) + all 12 house colours
+- astravxr_blue.png (Vauxhall Astra VXR) + all 12 house colours
+- z1_blue.png (BMW Z1) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
