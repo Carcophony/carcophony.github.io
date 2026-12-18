@@ -1,4 +1,4 @@
-/* Buy, Borrow, Flog or Scrap, the Reference Game with the new Borrow: the rules. No pictures in here, so it can be tested on its own.
+/* Buy, Borrow, Flog or Scrap, REFERENCE GAME 2: the rules. LOCKED 18 December 2026: don't change it, copy it. No pictures in here, so it can be tested on its own.
    Every car you have, bought or borrowed, sits in a space and you want it to go up.
    A borrowed car costs 10% now, and the owner gets the price of the day you took it when you flog it.
    You hear something, you decide, and the paper tells you there and then. Same turn as the Reference Game. */
@@ -6,7 +6,7 @@
 /* key: [price in £1,000s (made up for the game), type, temperament: 0 hardly ever goes wrong, 1 average, 2 a bit more] */
 const T=`2000gt 250 X 1|205gti 14 R 1|288gto 300 P 1|300sl 280 X 1|512bb 170 X 2|812 190 P 1|911targa 65 C 0|930turbo 110 X 1|959 290 P 1|alfa164sw 8 R 2|alfa75 9 C 2|alfa8c 180 P 1|alfaspider 26 C 2|alpine 85 C 1|arnage 30 P 2|astonv8 140 X 2|az1 16 R 1|boxsterspyder 75 P 0|camargue 55 X 1|capri 20 C 1|citroends 35 C 2|citroensm 48 C 2|corvette_c1 75 C 1|countach 180 P 2|countachlp400 240 X 2|cullinan 210 P 0|dawn 170 P 1|db7 32 P 2|dinocoupe 38 C 2|dinospider 95 X 2|dolomite 12 C 2|enzo 320 P 1|escortcosworth 70 C 1|esprits3 38 C 2|espritv8 40 P 2|etyperoadster 130 X 1|etypev12 75 C 2|evo6 42 C 1|f1 340 P 1|f40 260 P 1|f430 95 P 1|f50 310 P 1|ferrari400 45 X 2|fiat127 5 R 2|fiesta 6 R 1|fiestaxr2 12 R 1|fiestaxr2mk2 9 R 1|firenza 28 C 1|flyingspur 110 P 1|fordgt 230 P 0|frazertickford 7 R 2|gallardo 85 P 1|golfgti2 13 R 0|gt2rs 200 P 0|hondabeat 8 R 0|hondas800 30 C 1|hustler 8 R 2|interceptor 60 X 2|jimny 11 R 1|laferrari 330 P 1|lagonda 45 X 2|lfa 280 P 0|lm002 190 P 2|lotusomega 65 C 1|m3e30 72 C 0|m5touring 48 C 1|mc20 130 P 1|mercsl 28 C 0|mgb 11 C 1|mini 15 R 1|minicoopers 5 R 1|miura 270 X 2|mr2 9 R 0|nsx 120 P 0|peugeot104 4 R 1|peugeot504 45 C 1|polo 6 R 0|purosangue 240 P 1|quattroporte3 22 C 2|r5gtturbo 14 R 2|rclass 22 P 2|rcz 7 R 1|roverp5b 15 C 1|rs200 160 X 1|saab900 12 R 1|sagaris 60 P 2|sambar 5 R 0|scimitar 10 C 1|sierra 80 C 1|silvercloud 70 X 1|slr 190 P 1|sls 160 P 1|spyker 180 P 2|stiletto 7 R 2|stratos 210 X 2|streetwise 2 R 2|styper 9 C 2|thema832 18 C 2|tr6 22 C 2|transit 18 R 1|twingo 4 R 1|tz3 250 P 1|viper 70 P 1|visagti 8 R 2|volvo850 9 R 0|w116 24 C 0|w124estate 14 R 0|xj6 14 C 2|xjs 12 C 2|xk150 85 C 1|astondb6 250 X 1|astondbs 110 X 2|bmw850 28 C 2|bristolfighter 240 P 1|daytona 330 X 1|defender 38 C 1|dino246 280 X 1|discovery4 14 R 2|evoque 13 R 2|freelander 3 R 2|m1 320 X 1|nsx1 75 C 0|r390 340 P 1|rrclassic 32 C 2|sd1 13 C 2|xj220 320 P 2|190evo2 190 X 1|2cv 9 R 1|abarth500 28 C 1|abarth595 12 R 1|alfa164 7 R 2|allegro 3 R 2|astragte1 14 R 1|astragte2 18 R 1|avantime 5 R 2|beetle 11 R 0|cortina5 10 R 1|dbx 130 P 1|delorean 48 C 2|gtrnismo 125 P 0|imprezagc8 17 R 1|marinatc 6 R 2|mgmaestro 5 R 2|monzagse 15 C 1|multipla 2 R 1|mx5 6 R 0|p405 8 R 1|p928 26 C 2|panda4x4 9 R 1|puma 4 R 1|r5turbo 90 C 1|rapide 50 P 2|sec 27 C 1|stag 18 C 2|tr7 8 R 2|urquattro 58 C 1`;
 const CAR={};T.split('|').forEach(r=>{const[k,p,b,t]=r.split(' ');CAR[k]={p:p*1000,bay:b,t:+t}});
-const BUY=['A','B','C'],LEND=['X','Y'],BAYS=[...BUY,...LEND],START=100000,CARDS=10,SCRAP=500,FEE=.1,KEEP=1;
+const BUY=['A','B','C'],LEND=['X','Y'],BAYS=[...BUY,...LEND],START=100000,CARDS=10,SCRAP=500,FEE=.1;
 /* How often a car goes wrong, by temperament. Only one thing goes wrong in a turn, and a car that's been wrong has had its go. */
 const WRONG=[.05,.17,.25],SOFT=.7;
 const feeOn=p=>Math.max(100,Math.round(p*FEE/100)*100);
@@ -93,7 +93,7 @@ function next(g){if(g.phase!='garage'||g.ask||last(g))return 0;g.i++;deal(g);ret
 
 /* Why you can't sell this one just now, or nothing if you can */
 const busy=(g,b)=>!!g.ask&&g.ask.bay==b;
-function stop(g,b,bits){const c=g.bays[b];if(!c||g.phase=='end')return'none';if(busy(g,b)&&!bits)return'busy';if(cars(g).length<=KEEP)return'last';if(!bits&&c.mot)return'mot';if(!bits&&c.stuck)return'stuck';
+function stop(g,b,bits){const c=g.bays[b];if(!c||g.phase=='end')return'none';if(busy(g,b)&&!bits)return'busy';if(!bits&&c.mot)return'mot';if(!bits&&c.stuck)return'stuck';
   const v=bits?bitsOf(g,c.car):g.price[c.car];return c.lent&&g.cash+v<c.paid?'poor':''}
 function sell(g,b,how){const c=g.bays[b];if(stop(g,b,how=='scrap'))return 0;if(busy(g,b)){g.ask.done='scrap';g.ask=null}
   const v=how=='scrap'?bitsOf(g,c.car):g.price[c.car];g.cash+=v-(c.lent?c.paid:0);g.bays[b]=null;const l={car:c.car,call:how,at:v,paid:c.paid,own:c.own,lent:c.lent,fee:c.fee,spent:c.spent,gain:v-inIt(c)};g.log.push(l);return l}
