@@ -240,6 +240,26 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - delorean_blue.png (DeLorean DMC-12) + all 12 house colours
 - cortina5_blue.png (Ford Cortina Mk5 2.3 Ghia X Pack) + all 12 house colours; cortina5_crystalgreen.png = Ford Crystal Green metallic, its true colour (EB, 17 Dec 2026)
 - panda4x4_blue.png (Fiat Panda 4x4) + all 12 house colours
+- aero8_blue.png (Morgan Aero 8) + all 12 house colours
+- mgzt_blue.png (MG ZT) + all 12 house colours
+- wiesmann_blue.png (Wiesmann GT) + all 12 house colours
+- civicfk2_blue.png (Honda Civic Type R (FK2)) + all 12 house colours
+- evora_blue.png (Lotus Evora) + all 12 house colours
+- manta400_blue.png (Opel Manta 400) + all 12 house colours
+- z3mcoupe_blue.png (BMW Z3 M Coupe) + all 12 house colours
+- rs2_blue.png (Audi RS2 Avant) + all 12 house colours
+- m3e46_blue.png (BMW M3 (E46)) + all 12 house colours
+- diablo_blue.png (Lamborghini Diablo) + all 12 house colours
+- corrado_blue.png (VW Corrado VR6) + all 12 house colours
+- 240z_blue.png (Datsun 240Z) + all 12 house colours
+- m2cs_blue.png (BMW M2 CS (F87)) + all 12 house colours
+- griffith_blue.png (TVR Griffith 500 SE) + all 12 house colours; griffith_purple.png = Purple, its true colour (EB, 18 Dec 2026)
+- cliov6_blue.png (Renaultsport Clio V6 (230) Phase 1) + all 12 house colours
+- clkdtm_blue.png (Mercedes-Benz CLK DTM AMG) + all 12 house colours
+- vanquish_blue.png (Aston Martin Vanquish) + all 12 house colours
+- facel_blue.png (Facel Vega HK500) + all 12 house colours
+- 2002turbo_blue.png (BMW 2002 Turbo) + all 12 house colours
+- daimlersov_blue.png (Daimler Sovereign (Series 1)) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
