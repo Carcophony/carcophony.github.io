@@ -241,8 +241,8 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - cortina5_blue.png (Ford Cortina Mk5 2.3 Ghia X Pack) + all 12 house colours; cortina5_crystalgreen.png = Ford Crystal Green metallic, its true colour (EB, 17 Dec 2026)
 - panda4x4_blue.png (Fiat Panda 4x4) + all 12 house colours
 - aero8_blue.png (Morgan Aero 8) + all 12 house colours
-- mgzt_blue.png (MG ZT) + all 12 house colours
-- wiesmann_blue.png (Wiesmann GT) + all 12 house colours
+- mgxpowersv_blue.png (MG X-Power SV) + all 12 house colours
+- wiesmann_blue.png (Wiesmann GT MF5 V10) + all 12 house colours
 - civicfk2_blue.png (Honda Civic Type R (FK2)) + all 12 house colours
 - evora_blue.png (Lotus Evora) + all 12 house colours
 - manta400_blue.png (Opel Manta 400) + all 12 house colours
@@ -260,6 +260,8 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 - facel_blue.png (Facel Vega HK500) + all 12 house colours
 - 2002turbo_blue.png (BMW 2002 Turbo) + all 12 house colours
 - daimlersov_blue.png (Daimler Sovereign (Series 1)) + all 12 house colours
+- bristol411_blue.png (Bristol 411 Series 3) + all 12 house colours
+- beaufighter_blue.png (Bristol Beaufighter) + all 12 house colours
 
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
