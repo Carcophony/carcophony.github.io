@@ -105,6 +105,7 @@ Every car now has all 12 house colours as *_house<colour>.png: red, blue, green,
 - corvette_c1_blue.png
 - 930_blue.png
 - lotusomega_blue.png
+- lotusomega_imperialgreen.png (Imperial Green, the only colour the Lotus Omega/Carlton was sold in; EB, 18 Dec 2026)
 - alpine_blue.png
 - 300sl_blue.png
 - lotusomega_houseblack.png
