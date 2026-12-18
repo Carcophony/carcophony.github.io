@@ -181,7 +181,7 @@ const big=is(c=>/V8|V10|V12/.test(c.f[0])),tiny=is((c,k)=>D.CAR[k].bay=='R'&&!/V
 const GROUPS=[{id:'petrol',up:tiny,down:big},{id:'cheap',up:big,down:tiny,after:'petrol'},{id:'brown',up:some(brown),down:no},{id:'brownover',up:no,down:some(brown),after:'brown'},
 {id:'lambo',up:no,down:mk('Lamborghini')},{id:'ferrari',up:mk('Ferrari'),down:no},{id:'porsche',up:no,down:mk('Porsche')},{id:'jag',up:mk('Jaguar'),down:no},
 {id:'french',up:mk('Citroën','Peugeot','Renault','Alpine'),down:no},{id:'italy',up:no,down:mk('Alfa Romeo','Fiat','Abarth','Lancia','Maserati')},{id:'japan',up:mk('Honda','Toyota','Lexus','Mitsubishi','Suzuki','Subaru','Autozam','Mazda','Nissan'),down:no},
-{id:'hot',up:some('alfaspider boxsterspyder corvette_c1 dawn dinospider etyperoadster hondas800 mercsl mgb peugeot504 silvercloud tr6 hondabeat f50 mx5 stag 2cv'),down:no},{id:'hatch',up:some('205gti fiestaxr2 fiestaxr2mk2 golfgti2 r5gtturbo visagti minicoopers frazertickford escortcosworth sierra astragte1 astragte2 r5turbo mgmaestro abarth595'),down:no}];
+{id:'hot',up:some('alfaspider boxsterspyder corvette_c1 dawn dinospider etyperoadster hondas800 mercsl mgb peugeot504 silvercloud tr6 hondabeat f50 mx5 stag 2cv'),down:no},{id:'hatch',up:some('205gti fiestaxr2 fiestaxr2mk2 golfgti2 r5gtturbo visagti minicoopers frazertickford escortcosworth sierra astragte1 astragte2 r5turbo mgmontego abarth595'),down:no}];
 
 /* Nobody says the same thing twice until they've said everything */
 let bag={};try{bag=JSON.parse(localStorage.getItem('apptSaid'))||{}}catch(e){}
