@@ -177,12 +177,19 @@ dialog::backdrop{background:#0009}
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
 <section class="floor" id="floor" hidden><div class="w"><div><div class="hrow"><h3 id="fh">Your garage: tap a car to flog it</h3><button class="rbtn" data-rules>Rules</button></div><div class="bays" id="bays"></div></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
-<script src="cars.js?t=2"></script><script src="words.js?t=2"></script><script src="more.js?t=2"></script><script src="lore.js?t=2"></script><script src="faults.js?t=2"></script><script src="stories.js?t=2"></script><script src="engine.js?t=2"></script>
+<script src="cars.js?t=3"></script><script src="words.js?t=3"></script><script src="more.js?t=3"></script><script src="lore.js?t=3"></script><script src="faults.js?t=3"></script><script src="stories.js?t=3"></script><script src="fresh.js?t=3"></script><script src="new27.js?t=3"></script><script src="stories2.js?t=3"></script><script src="engine.js?t=3"></script>
 <script>
 const D=Dealer,W=WORDS,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
-const full=k=>CARS[k].full||CARS[k].nm,short=k=>CARS[k].nm,src=k=>CARS[k].d+CARS[k].img+'.webp?v='+CARS[k].v;
+const full=k=>CARS[k].full||CARS[k].nm,short=k=>CARS[k].nm,src=k=>CARS[k].ok||CARS[k].d+CARS[k].img+'.webp?v='+CARS[k].v;
 for(const k in CARS)CARS[k].img=k;
+/* Pictures: each car's picture is fetched once and kept in hand, so redrawing the garage never needs the signal. If one doesn't arrive, keep asking. */
+const WAIT=[200,500,1000,2000,4000,8000,15000],again=(i,live)=>{const n=+i.dataset.r||0;if(n>=WAIT.length)return;i.dataset.r=n+1;setTimeout(()=>{if(live())i.src=i.src.replace(/&r=\d+$/,'')+'&r='+(n+1)},WAIT[n])};
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName=='IMG'&&!/^blob:/.test(i.src))again(i,()=>i.isConnected)},true);
+const HELD={};function hold(k,n=0){const c=CARS[k];if(c.ok||(HELD[k]&&!n))return;HELD[k]=1;const url=src(k),stop=new AbortController,late=setTimeout(()=>stop.abort(),15000);
+ fetch(url,{signal:stop.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{clearTimeout(late);c.ok=URL.createObjectURL(b);
+  document.querySelectorAll('img').forEach(i=>{if(!i.naturalWidth&&(i.getAttribute('src')||'').startsWith(url))i.src=c.ok})})
+ .catch(()=>{clearTimeout(late);if(n<40)setTimeout(()=>hold(k,n+1),WAIT[Math.min(n,4)]);else HELD[k]=0})}
 const an=n=>(/^(8|11\b|18\b)/.test(n)||/^[AEIO][a-z]/.test(n)||/^[AEFHILMNORSX](?![a-z])/.test(n))?'an ':'a ';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const say=(s,k)=>esc(s).replace(/\{c\}/g,short(k)).replace(/\{a\}/g,an(short(k))+short(k)).replace(/\{m\}/g,CARS[k].mk).replace(/^./,c=>c.toUpperCase()).replace(/(“)([a-z])/g,(m,q,c,i)=>i==0?q+c.toUpperCase():m);
@@ -190,17 +197,19 @@ const pl=w=>w==D.START?'dead level':nf(Math.abs(w-D.START))+(w>D.START?' up':' d
 
 /* Who gets hit when a whole group moves */
 const is=f=>({test:k=>CARS[k]&&f(CARS[k],k)}),no=is(()=>false),mk=(...m)=>is(c=>m.includes(c.mk)),some=s=>{const l=s.split(' ');return is((c,k)=>l.includes(k))};
-const big=is(c=>/V8|V10|V12/.test(c.f[0])),tiny=is((c,k)=>D.CAR[k].bay=='R'&&!/V6|V8|V12|six/.test(c.f[0])),brown='p928 allegro hustler camargue arnage fiat127 mercsl peugeot504 esprits3';
+const big=is(c=>/V8|V10|V12/.test(c.f[0])),tiny=is((c,k)=>D.CAR[k].bay=='R'&&!/V6|V8|V12|six/.test(c.f[0])),brown='p928 allegro hustler camargue arnage fiat127 mercsl peugeot504 esprits3 roverp6 daimlersov';
 const GROUPS=[{id:'petrol',up:tiny,down:big},{id:'cheap',up:big,down:tiny,after:'petrol'},{id:'brown',up:some(brown),down:no},{id:'brownover',up:no,down:some(brown),after:'brown'},
 {id:'lambo',up:no,down:mk('Lamborghini')},{id:'ferrari',up:mk('Ferrari'),down:no},{id:'porsche',up:no,down:mk('Porsche')},{id:'jag',up:mk('Jaguar'),down:no},
-{id:'french',up:mk('Citroën','Peugeot','Renault','Alpine'),down:no},{id:'italy',up:no,down:mk('Alfa Romeo','Fiat','Abarth','Lancia','Maserati')},{id:'japan',up:mk('Honda','Toyota','Lexus','Mitsubishi','Suzuki','Subaru','Autozam','Mazda','Nissan'),down:no},
-{id:'hot',up:some('alfaspider boxsterspyder corvette_c1 dawn dinospider etyperoadster hondas800 mercsl mgb peugeot504 silvercloud tr6 hondabeat f50 mx5 stag 2cv'),down:no},{id:'hatch',up:some('205gti fiestaxr2 fiestaxr2mk2 golfgti2 r5gtturbo visagti minicoopers frazertickford escortcosworth sierra astragte1 astragte2 r5turbo mgmontego abarth595'),down:no}];
+{id:'french',up:mk('Citroën','Peugeot','Renault','Alpine','Facel Vega'),down:no},{id:'italy',up:no,down:mk('Alfa Romeo','Fiat','Abarth','Lancia','Maserati')},{id:'japan',up:mk('Honda','Toyota','Lexus','Mitsubishi','Suzuki','Subaru','Autozam','Mazda','Nissan','Datsun'),down:no},
+{id:'hot',up:some('alfaspider boxsterspyder corvette_c1 dawn dinospider etyperoadster hondas800 mercsl mgb peugeot504 silvercloud tr6 hondabeat f50 mx5 stag 2cv aero8 griffith marcos z1 beaufighter'),down:no},{id:'hatch',up:some('205gti fiestaxr2 fiestaxr2mk2 golfgti2 r5gtturbo visagti minicoopers frazertickford escortcosworth sierra astragte1 astragte2 r5turbo abarth595 civicfk2 astravxr cliov6'),down:no}];
 
 /* Nobody says the same thing twice until they've said everything */
 let bag={};try{bag=JSON.parse(localStorage.getItem('apptSaid'))||{}}catch(e){}
 function mix(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* Remembers what you've heard by its words, so adding new lines never makes it start again. Nothing comes back until its list is used up, and then the oldest come back first. */
-let heard={};try{heard=JSON.parse(localStorage.getItem('apptHeard')||localStorage.getItem('apptHeard')||localStorage.getItem('apptHeard'))||{}}catch(e){}
+let heard={};
+/* One memory for every version on this browser: what you heard in one, you won't hear straight away in another */
+for(const key of ['apptHeard'])try{const o=JSON.parse(localStorage.getItem(key))||{};for(const k in o)if(Array.isArray(o[k]))heard[k]=[...(heard[k]||[]).filter(x=>!o[k].includes(x)),...o[k]]}catch(e){}
 const hash=x=>{const s=typeof x=='string'?x:JSON.stringify(x);let h=5381;for(let i=0;i<s.length;i++)h=h*33^s.charCodeAt(i);return(h>>>0).toString(36)};
 /* Carries over what was heard before this way of remembering came in */
 const before=(id,a)=>{const b=bag[id];return b&&b.l&&b.n<=a.length?a.slice(0,b.n).filter((_,i)=>!b.l.includes(i)).map(hash):[]};
@@ -209,8 +218,9 @@ function draw(id,a){const h=list(id,a),k=a.map(hash);let o=a.filter((_,i)=>!h.in
  if(!o.length){const old=h.filter(x=>k.includes(x)).slice(0,Math.ceil(a.length/3));o=a.filter((_,i)=>old.includes(k[i]))}
  const x=o[Math.floor(Math.random()*o.length)],c=hash(x);heard[id]=[...h.filter(y=>y!=c),c].slice(-400);hear();return x}
 const hear=()=>{try{localStorage.setItem('apptHeard',JSON.stringify(heard))}catch(e){}}
-/* A car's own gag comes once, then not again until forty others have had a turn */
-function ownGag(k){const g=W.car[k];if(!g||(heard.own||[]).includes(k))return'';heard.own=[...(heard.own||[]),k].slice(-40);return Array.isArray(g)?draw('car'+k,g):g}
+/* A car's own lines for the walk round the garage. Each one comes once, then not again for a couple of hundred others. */
+const WSEEN=()=>(heard.walk||[]).slice(-220);
+const ownLines=k=>{const h=WSEEN(),o=[].concat(W.car[k]||[]),old=(heard.own||[]).includes(k);return[...(old?[]:o),...[].concat(WALK[k]||[])].filter(x=>!h.includes(hash(x)))};
 
 const ICON={bloke:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 10h30l-3 46H17z" fill="#d98a14" stroke="#15171b" stroke-width="4" stroke-linejoin="round"/><path d="M13 8h32l-1 13H14z" fill="#fffdf6" stroke="#15171b" stroke-width="4" stroke-linejoin="round"/><path d="M43 24h6a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-7" fill="none" stroke="#15171b" stroke-width="5"/></svg>',
 auct:'<svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#15171b" stroke-width="4" stroke-linejoin="round"><path d="m30 28 24 24-6 6-24-24z" fill="#b87534"/><path d="M8 26 26 8l14 14-18 18z" fill="#8c4f1d"/><path d="M6 56h24" stroke-width="7" stroke-linecap="round"/></g></svg>',
@@ -256,17 +266,20 @@ const rules=()=>ask(`<div class="rules"><h2>The rules</h2>${RULES}<button class=
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p>${RULES}
- <button class="go y" id="start">Open the garage</button><span class="rev">Test 2</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Test 3</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
-function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>(heard.story||[]).includes(hash(STORIES[k]))?null:STORIES[k]);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
- $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
+function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>fresh(k)[0]||null);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
+ $('#bar').hidden=$('#floor').hidden=false;[...D.cars(G).map(b=>G.bays[b].car),...G.deck.map(d=>d.car)].forEach(k=>hold(k));offer(true)}
 /* Every car's got its own story, told by one of the three, and the paper has both endings ready. Otherwise it's one of the general ones from the Reference Game. */
-const pickTip=d=>d.story?draw('story',[STORIES[d.car]]):rumour(d);
+/* Nobody's story comes back until nearly all the others have been told. Cars that come round often have two. */
+const TOLD=Object.keys(STORIES).length+Object.keys(STORIES2).length-30;
+const fresh=k=>{const h=(heard.story||[]).slice(-TOLD);return[STORIES[k],STORIES2[k]].filter(s=>s&&!h.includes(hash(s)))};
+const pickTip=d=>{if(!d.story)return rumour(d);const s=fresh(d.car).find(s=>s[0]==d.who&&!!s[1]==d.up);return s?draw('story',[s]):rumour(d)};
 let games=0;
 function rumour(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
  return draw('tip'+d.who+d.up,l)}
 /* The pack: which cars have been out, oldest first. A car only counts once you've actually seen it. */
-let pack=[];try{pack=JSON.parse(localStorage.getItem('apptPack')||localStorage.getItem('apptPack')||localStorage.getItem('apptPack'))||[]}catch(e){}if(!Array.isArray(pack))pack=[];
+let pack=[];try{pack=JSON.parse(localStorage.getItem('apptPack')||localStorage.getItem('apptPack')||localStorage.getItem('apptPack')||localStorage.getItem('apptPack'))||[]}catch(e){}if(!Array.isArray(pack))pack=[];
 function dealt(k){pack=[...pack.filter(x=>x!=k),k];try{localStorage.setItem('apptPack',JSON.stringify(pack))}catch(e){}}
 function offer(turn){const d=G.deck[G.i],k=d.car;if(turn)dealt(k);tip=d.tip=d.tip||pickTip(d);document.body.dataset.ph='card';floor();
  show(`<div class="deal"><div class="cc">${card(k)}</div><div class="rc"><div class="pw"><div class="price">${nf(d.at)}</div>${d.was?`<div class="was">Up from ${nf(d.was)} last week</div>`:''}${G.bits[k]>d.at?`<div class="inbits">Worth ${nf(G.bits[k])} in bits</div>`:''}</div><div class="say">${ICON[d.who]}<p><b>${W.names[d.who]}</b>“${say(tip[2],k)}”</p></div><div class="do" id="do"></div></div></div>`,turn);
@@ -288,7 +301,7 @@ const bang=()=>G.i>=D.CARDS-1;
 function story(o,t){return o.to==o.from?draw('flat',W.flat):(o.to>o.from)==!!t[1]?t[3]:t[4]}
 const chip=n=>`<span class="chip ${n<0?'n':'u'}">${n?nf(Math.abs(n))+(n<0?' down':' up'):'level'}</span>`;
 function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=d.out,a=d.call,ch=o.to-o.from,bb=G.bits[k]||0,worth=Math.max(o.to,bb);
- const[h,s]=d.st=d.st||story(o,d.tip),af=c=>d.af=d.af||draw('af'+c,W.after[c]),q=c=>` <span class="af">${af(c)}</span>`;let me;
+ const[h,s]=d.st=d.st||story(o,d.tip),af=c=>d.af=d.af||draw('af'+c,W.after[c]),q=c=>(d.aft=d.aft??Math.random()<.65)?` <span class="af">${af(c)}</span>`:'';let me;
  if(a!='walk'){const n=worth-o.from-(d.fee||0),wd=a=='buy'?'bought':'borrowed',c=D.BAYS.map(b=>G.bays[b]).find(c=>c&&c.car==k);me=!c?'You’d already got rid of it.':`You ${wd} it${bb>o.to?`. It’s worth ${nf(bb)} in bits`:''}. ${d.fee?`After the ${nf(d.fee)} fee, you’re `:'You’re '}${chip(n)}${q(n>0?'buyUp':n<0?'buyDown':'flat')}`}
  else{const gb=worth-o.from,gl=gb-d.no.fee,could=d.no.buy?gb:d.no.borrow?gl:0;me=could>0?`You left it. ${bb>o.to?`It was worth ${nf(bb)} in bits. `:''}${d.no.buy?'Buying':'Borrowing'} it would have made you ${nf(could)}.${q('walkMissed')}`:ch>0?(d.no.borrow?`You left it. The fee would have eaten it.`:af(d.no.fullBuy&&d.no.fullLend?'noRoom':'noMoney')):`You left it. ${af(ch<0?'walkGood':'flat')}`}
  const big=o.also&&(o.also.w=o.also.w||draw('big'+o.also.id,[W.groups[o.also.id],...(W.groupsMore[o.also.id]||[])])),al=o.also?`<div class="also"><b>${esc(big[0])}</b>${esc(big[1])}${o.also.moves.map(([c,x,y])=>`<br>Your ${short(c)}: <b class="mv ${y<x?'n':'u'}">${nf(x)} to ${nf(y)}</b>`).join('')}</div>`:'';
@@ -300,12 +313,12 @@ function paper(){document.body.dataset.ph='news';const d=G.deck[G.i],k=d.car,o=d
 function fault(k){const own=[].concat(FAULTS.car[k]||[]),x=own.find(x=>!(heard.fault||[]).includes(hash(x)));if(x&&Math.random()<.6)return draw('fault',[x]);
  return D.CAR[k].t==0&&Math.random()<.7?draw('rare',FAULTS.rare):draw('bill',[...W.bill,...FAULTS.any])}
 function line(L){const k=L.car,t=D.CAR[k].t;
- if(L.txt)return L.txt;G.told=G.told||{};const s=L.kind=='fine'?(!G.told[k]&&(G.told[k]=1)&&ownGag(k))||draw('fine',[...W.fine[t],...W.fineAny]):L.kind=='bill'?fault(k):draw(L.kind,W[L.kind]);return L.txt=esc(s)}
+ if(L.txt)return L.txt;G.told=G.told||{};const s=L.kind=='fine'?(l=>l.length?draw('walk',[l[Math.floor(Math.random()*l.length)]]):draw('any',W.any))(G.told[k]?[]:(G.told[k]=1,ownLines(k))):L.kind=='bill'?fault(k):draw(L.kind,W[L.kind]);return L.txt=esc(s)}
 const R0=()=>{if(G.mtAt!=G.i){G.mtAt=G.i;G.mt=esc(draw('empty',W.empty))}return G.mt};
-/* Something wrong comes first. Then a line on the others, three at the most, so it never drowns the dealing. */
+/* One thing a walk: whatever's gone wrong, or else one line about one car, so it never drowns the dealing. */
 function garage(enter){document.body.dataset.ph='garage';const E=G.event,q=G.ask;floor();let top='';
  if(q){const k=q.car,poor=G.cash<q.cost,m=q.kind=='mot',sc=!D.stop(G,q.bay,1)&&(m||(G.bits[k]||0)>=q.to),best=(G.bits[k]||0)>G.price[k]&&sc;top=`<div class="ask"><p><b>${short(k)}:</b> ${line(q)}</p><div class="acts ${sc?'':'two'}${best?' bits':''}"><button class="go ${poor?'d':best?'':'y'}" data-d="pay">Pay ${nf(q.cost)}<small>${poor?'You haven’t got it':`Stays worth ${nf(G.price[k])}`}</small></button>${sc?`<button class="go ${best?'y':''}" data-d="scrap">Scrap it<small>Get ${nf(D.bitsOf(G,k))}</small></button>`:''}${m?`<button class="go" data-d="wait">Leave it<small>You can’t flog it</small></button>`:`<button class="go" data-d="hit">Take the hit<small>Worth ${nf(q.to)}, not ${nf(G.price[k])}</small></button>`}</div></div>`}
- if(G.walked!=G.i){G.walked=G.i;const l=D.cars(G).map(b=>G.bays[b]).filter(c=>!(E&&E.car==c.car)).map(c=>({car:c.car,kind:c.mot?'motwait':'fine'})).sort(()=>Math.random()-.5);G.lines=l.slice(0,E?2:3)}
+ if(G.walked!=G.i){G.walked=G.i;const said=G.told||{},l=E?[]:D.cars(G).map(b=>G.bays[b]).map(c=>({car:c.car,kind:c.mot?'motwait':'fine',n:c.mot?1:said[c.car]?0:ownLines(c.car).length?2:1,r:Math.random()})).sort((a,b)=>b.n-a.n||a.r-b.r);G.lines=l.slice(0,1)}
  const ev=L=>`${L.done=='paid'?` <i>You paid ${nf(L.cost)}.</i>`:L.done=='hit'?` <i>Now worth ${nf(G.price[L.car])}.</i>`:L.done=='wait'?' <i>No MOT: you can’t flog it.</i>':L.done=='scrap'?' <i>Scrapped.</i>':''}${L.lost?` <i>${nf(L.lost)} off its value.</i>`:''}${L.won?` <i>${nf(L.won)} on its value.</i>`:''}`;
  const li=[...(E&&!q?[E]:[]),...(q?[]:G.lines)].map(L=>`<li><b>${short(L.car)}:</b> ${line(L)}${ev(L)}</li>`).join('');
  show(`<div class="walk"><h2>A walk round the garage</h2>${top}${li?`<ul>${li}</ul>`:q?'':`<ul><li>${R0()}</li></ul>`}${q?'':D.broke(G)?'<button class="go y" id="dead">Oh dear</button>':`${msg?`<p class="tip" role="status">${msg}</p>`:''}<button class="go y" id="turn">Turn card ${G.i+2}<small>${D.CARDS-1-G.i} to go</small></button>`}</div>`,enter);msg='';
