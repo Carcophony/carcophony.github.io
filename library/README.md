@@ -447,3 +447,5 @@ Each car below also has the colour it wears in Buy, Borrow, Flog, Scrap, copied 
 - astonv8_brightblue.png (Bright blue, #2866a7) (on hold)
 - astravxr_brightblue.png (Bright blue, #195aae)
 - m5touring_brightblue.png (Bright blue, #1a54a0)
+
+RULE (EB, 19 Dec 2026): every new car gets its BBFS game colour as well, saved as {key}_{colourname}.png next to the 12 house colours, and shown in the gallery as "(game)".
