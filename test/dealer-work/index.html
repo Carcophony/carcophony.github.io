@@ -177,7 +177,7 @@ dialog::backdrop{background:#0009}
 <div class="wall"><main class="w" id="stage" tabindex="-1"></main></div>
 <section class="floor" id="floor" hidden><div class="w"><div><div class="hrow"><h3 id="fh">Your garage: tap a car to flog it</h3><button class="rbtn" data-rules>Rules</button></div><div class="bays" id="bays"></div></div></div></section>
 <dialog id="dlg"><div class="dl" id="dl"></div></dialog>
-<script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="lore.js"></script><script src="faults.js"></script><script src="stories.js"></script><script src="fresh.js"></script><script src="new27.js"></script><script src="engine.js"></script>
+<script src="cars.js"></script><script src="words.js"></script><script src="more.js"></script><script src="lore.js"></script><script src="faults.js"></script><script src="stories.js"></script><script src="fresh.js"></script><script src="new27.js"></script><script src="stories2.js"></script><script src="engine.js"></script>
 <script>
 const D=Dealer,W=WORDS,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
@@ -266,12 +266,15 @@ const rules=()=>ask(`<div class="rules"><h2>The rules</h2>${RULES}<button class=
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p>${RULES}
- <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2, Rev 3</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2, Rev 4</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
-function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>(heard.story||[]).slice(-110).includes(hash(STORIES[k]))?null:STORIES[k]);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
+function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>fresh(k)[0]||null);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
  $('#bar').hidden=$('#floor').hidden=false;[...D.cars(G).map(b=>G.bays[b].car),...G.deck.map(d=>d.car)].forEach(k=>hold(k));offer(true)}
 /* Every car's got its own story, told by one of the three, and the paper has both endings ready. Otherwise it's one of the general ones from the Reference Game. */
-const pickTip=d=>d.story?draw('story',[STORIES[d.car]]):rumour(d);
+/* Nobody's story comes back until nearly all the others have been told. Cars that come round often have two. */
+const TOLD=Object.keys(STORIES).length+Object.keys(STORIES2).length-30;
+const fresh=k=>{const h=(heard.story||[]).slice(-TOLD);return[STORIES[k],STORIES2[k]].filter(s=>s&&!h.includes(hash(s)))};
+const pickTip=d=>{if(!d.story)return rumour(d);const s=fresh(d.car).find(s=>s[0]==d.who&&!!s[1]==d.up);return s?draw('story',[s]):rumour(d)};
 let games=0;
 function rumour(d){const k=d.car,l=W.tips.filter(t=>t[0]==d.who&&t[1]==+d.up&&!(/bringing the/.test(t[2])&&D.CAR[k].bay=='P'));
  return draw('tip'+d.who+d.up,l)}
