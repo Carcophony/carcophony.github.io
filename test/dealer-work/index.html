@@ -181,8 +181,15 @@ dialog::backdrop{background:#0009}
 <script>
 const D=Dealer,W=WORDS,$=s=>document.querySelector(s),stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
-const full=k=>CARS[k].full||CARS[k].nm,short=k=>CARS[k].nm,src=k=>CARS[k].d+CARS[k].img+'.webp?v='+CARS[k].v;
+const full=k=>CARS[k].full||CARS[k].nm,short=k=>CARS[k].nm,src=k=>CARS[k].ok||CARS[k].d+CARS[k].img+'.webp?v='+CARS[k].v;
 for(const k in CARS)CARS[k].img=k;
+/* Pictures: each car's picture is fetched once and kept in hand, so redrawing the garage never needs the signal. If one doesn't arrive, keep asking. */
+const WAIT=[200,500,1000,2000,4000,8000,15000],again=(i,live)=>{const n=+i.dataset.r||0;if(n>=WAIT.length)return;i.dataset.r=n+1;setTimeout(()=>{if(live())i.src=i.src.replace(/&r=\d+$/,'')+'&r='+(n+1)},WAIT[n])};
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName=='IMG'&&!/^blob:/.test(i.src))again(i,()=>i.isConnected)},true);
+const HELD={};function hold(k,n=0){const c=CARS[k];if(c.ok||(HELD[k]&&!n))return;HELD[k]=1;const url=src(k),stop=new AbortController,late=setTimeout(()=>stop.abort(),15000);
+ fetch(url,{signal:stop.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{clearTimeout(late);c.ok=URL.createObjectURL(b);
+  document.querySelectorAll('img').forEach(i=>{if(!i.naturalWidth&&(i.getAttribute('src')||'').startsWith(url))i.src=c.ok})})
+ .catch(()=>{clearTimeout(late);if(n<40)setTimeout(()=>hold(k,n+1),WAIT[Math.min(n,4)]);else HELD[k]=0})}
 const an=n=>(/^(8|11\b|18\b)/.test(n)||/^[AEIO][a-z]/.test(n)||/^[AEFHILMNORSX](?![a-z])/.test(n))?'an ':'a ';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const say=(s,k)=>esc(s).replace(/\{c\}/g,short(k)).replace(/\{a\}/g,an(short(k))+short(k)).replace(/\{m\}/g,CARS[k].mk).replace(/^./,c=>c.toUpperCase()).replace(/(“)([a-z])/g,(m,q,c,i)=>i==0?q+c.toUpperCase():m);
@@ -259,10 +266,10 @@ const rules=()=>ask(`<div class="rules"><h2>The rules</h2>${RULES}<button class=
 /* ---- turn by turn ---- */
 function intro(){document.body.dataset.ph='intro';$('#bar').hidden=$('#floor').hidden=true;const f=['camargue','miura','frazertickford'];
  show(`<div class="intro"><div><h1>Buy, Borrow, Flog or Scrap</h1><p>You're a car dealer with £100,000: two cars and the rest in cash. Ten more turn up, one at a time. <b>Make as much profit as you can.</b></p>${RULES}
- <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2, Rev 2</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
+ <button class="go y" id="start">Open the garage</button><span class="rev">Reference Game 2, Rev 3</span></div><div class="fan">${f.map((k,i)=>`<div style="transform:rotate(${(i-1)*13}deg)">${card(k,'span')}</div>`).join('')}</div></div>`,false);
  $('#start').onclick=()=>start()}
 function start(seed){const q=new URLSearchParams(location.search).get('seed');const fixed=seed||+q;G=D.newGame(fixed||Math.floor(Math.random()*1e9),GROUPS,fixed?[]:pack,k=>(heard.story||[]).slice(-110).includes(hash(STORIES[k]))?null:STORIES[k]);D.BAYS.forEach(b=>G.bays[b]&&dealt(G.bays[b].car));games++;for(const k in shown)delete shown[k];msg='';
- $('#bar').hidden=$('#floor').hidden=false;[...G.deck].forEach(d=>{new Image().src=src(d.car)});offer(true)}
+ $('#bar').hidden=$('#floor').hidden=false;[...D.cars(G).map(b=>G.bays[b].car),...G.deck.map(d=>d.car)].forEach(k=>hold(k));offer(true)}
 /* Every car's got its own story, told by one of the three, and the paper has both endings ready. Otherwise it's one of the general ones from the Reference Game. */
 const pickTip=d=>d.story?draw('story',[STORIES[d.car]]):rumour(d);
 let games=0;
