@@ -23,16 +23,16 @@ h1{font:900 88px/0.95 Inter;color:var(--a);margin:26px 0 12px;letter-spacing:-2p
 .foot b{color:var(--a)}
 </style></head><body><div id="card"></div><script>
 const R=[
- {c:'#0f63dc',bg:'#0e1a3a',a:'#ffd228',title:'What on Earth is it?',q:'Name the car',pic:'r8_multipla_hidden_t',o:['Renault Avantime','Citroën Picasso','Fiat Multipla','Honda FR‑V']},
- {c:'#bc2127',bg:'#5c0e12',a:'#ffd63c',title:'The Fib',q:'DeLorean: spot the lie',pic:'r8_delorean_white_t',o:['Its skin is stainless steel','It was built in Detroit','Lotus helped engineer it','The engine is at the back'],sm:1},
- {c:'#e6bd1f',bg:'#2a2414',a:'#ffcd00',title:'By the Numbers',q:'The first Citroën 2CV: top speed?',pic:'r8_2cv_pink_t',o:['40 mph','60 mph','80 mph','100 mph']},
- {c:'#21873d',bg:'#103c22',a:'#bef05a',title:'Which is best?',q:'Pick EB’s coolest estate car',p:['r8_164_purple','r8_m5_black','r8_w124_brown','r8_850_yellow'],n:['Alfa 164 Sportwagon','BMW M5 Touring','Mercedes W124','Volvo 850']},
- {c:'#7538a4',bg:'#2c1242',a:'#dcb4ff',title:'Odd One Out',q:'Which one doesn’t belong?',p:['r8_r5turbo_orange','r8_quattro_teal','r8_impreza_blue','r8_evo_red'],n:['Renault 5 Turbo','Audi Quattro','Subaru Impreza','Mitsubishi Evo VI']},
- {c:'#e1721b',bg:'#4e2206',a:'#ffb43c',title:'Buy, Borrow, Flog or Scrap?',q:'Triumph Stag',pic:'r8_stag_green_t',o:['Buy','Borrow','Flog','Scrap']}
+ {c:'#0f63dc',bg:'#0e1a3a',a:'#ffd228',title:'What on Earth is it?',q:'Name the car',pic:'r9_aero8_hidden_t',o:['Panther Kallista','Wiesmann GT','Caterham Seven','Morgan Aero 8']},
+ {c:'#bc2127',bg:'#5c0e12',a:'#ffd63c',title:'The Fib',q:'Jaguar XJ220: spot the lie',pic:'r9_xj220_teal_t',o:['It was sold with a V12 engine','Volunteers began it in their spare time','Its tail lights are from a Rover 200','It could top 200 mph'],sm:1},
+ {c:'#e6bd1f',bg:'#2a2414',a:'#ffcd00',title:'By the Numbers',q:'Original VW Beetles built?',pic:'r9_beetle_lime_t',o:['5.5 million','11.5 million','21.5 million','41.5 million']},
+ {c:'#21873d',bg:'#103c22',a:'#bef05a',title:'Which is best?',q:'Pick EB’s best BMW M car',p:['r9_m1_orange','r9_m3e30_red','r9_z3m_blue','r9_m3e46_yellow'],n:['BMW M1','M3 (E30)','Z3 M Coupé','M3 (E46)']},
+ {c:'#7538a4',bg:'#2c1242',a:'#dcb4ff',title:'Odd One Out',q:'Which one doesn’t belong?',p:['r9_tr7_brown','r9_240z_white','r9_850_black','r9_928_pink'],n:['Triumph TR7','Datsun 240Z','BMW 8 Series','Porsche 928']},
+ {c:'#e1721b',bg:'#4e2206',a:'#ffb43c',title:'Buy, Borrow, Flog or Scrap?',q:'Renault Avantime',pic:'r9_avantime_purple_t',o:['Buy','Borrow','Flog','Scrap']}
 ];
 const i=+location.hash.slice(1)||0, r=R[i], L='ABCD';
 document.getElementById('card').innerHTML=`<div class="card" style="--c:${r.c};--bg:${r.bg};--a:${r.a}">
- <div class="top"><span>EB'S MAGIC CAR · ROUND 8</span><span class="n">${i+1} OF 6</span></div>
+ <div class="top"><span>EB'S MAGIC CAR · ROUND 9</span><span class="n">${i+1} OF 6</span></div>
  <h1>${r.title}</h1><div class="q">${r.q}</div>
  ${r.pic?`<div class="hero"><img src="${r.pic}.webp"></div><div class="opts">${r.o.map((o,k)=>`<div class="opt ${r.sm?'sm':''}"><i class="let">${L[k]}</i>${o}</div>`).join('')}</div>`
         :`<div class="pics">${r.p.map((p,k)=>`<div class="opt${r.n?' named':''}"><i class="let">${L[k]}</i><img src="${p}.webp">${r.n?`<span class="nm">${r.n[k]}</span>`:''}</div>`).join('')}</div>`}
