@@ -453,3 +453,18 @@ RULE (EB, 19 Dec 2026): every new car gets its BBFS game colour as well, saved a
 RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's colour. The library chat picks it (EB's choice, or the colour the car is best known for) and saves it as library/heads/{key}_{colourname}.png. The BBFS card for that car must use exactly that colour: take it from the library file, never pick a new one. If a card colour ever needs changing, change the library file too.
 - velsatis_blue.png (Renault Vel Satis) + all 12 house colours; velsatis_bluegrey.png = its game colour, Blue-grey (#728cab), picked by EB (20 Dec 2026); velsatis_silver.png = spare
 - blackcab_black.png (London black cab, from EB's own drawing, stray windscreen marks removed, 20 Dec 2026). BLACK ONLY for now (EB): no blue and no house colours, so leave it out of anything that picks a random house colour. No master card yet.
+- reliantrobin_blue.png (Reliant Robin) + all 12 house colours; reliantrobin_yellow.png = game colour, Yellow (#d9a520), picked by the library chat (20 Dec 2026)
+- fiat131abarth_blue.png (Fiat 131 Abarth) + all 12 house colours; fiat131abarth_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
+- fiat132_blue.png (Fiat 132) + all 12 house colours; fiat132_silver.png = game colour, Silver (#a7a9ab), picked by the library chat (20 Dec 2026)
+- x19_blue.png (Fiat X1/9) + all 12 house colours; x19_red.png = game colour, Red (#b8141b), picked by the library chat (20 Dec 2026)
+- alfasz_blue.png (Alfa Romeo SZ) + all 12 house colours; alfasz_alfared.png = game colour, Alfa Red (#a8101a), picked by the library chat (20 Dec 2026)
+- montreal_blue.png (Alfa Romeo Montreal) + all 12 house colours; montreal_orange.png = game colour, Orange (#d9661a), picked by the library chat (20 Dec 2026)
+- ghibli2_blue.png (Maserati Ghibli II) + all 12 house colours; ghibli2_navy.png = game colour, Navy (#1d2a4e), picked by the library chat (20 Dec 2026)
+- gwagen_blue.png (Mercedes-Benz G-Wagen (W460)) + all 12 house colours; gwagen_darkgreen.png = game colour, Dark green (#2f4a34), picked by the library chat (20 Dec 2026)
+- landcruiser80_blue.png (Toyota Land Cruiser 80) + all 12 house colours; landcruiser80_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
+- p1800_blue.png (Volvo P1800) + all 12 house colours; p1800_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
+- cortina3_blue.png (Ford Cortina Mk3) + all 12 house colours; cortina3_bronze.png = game colour, Bronze (#8a5a2b), picked by the library chat (20 Dec 2026)
+- cortina2_blue.png (Ford Cortina Mk2) + all 12 house colours; cortina2_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
+- cavaliersri_blue.png (Vauxhall Cavalier SRi Mk2) + all 12 house colours; cavaliersri_red.png = game colour, Red (#b8141b), picked by the library chat (20 Dec 2026)
+- r11turbo_blue.png (Renault 11 Turbo) + all 12 house colours; r11turbo_red.png = game colour, Red (#b8141b), picked by the library chat (20 Dec 2026)
+- bxgti_blue.png (Citroen BX GTi) + all 12 house colours; bxgti_red.png = game colour, Red (#b8141b), picked by the library chat (20 Dec 2026)
