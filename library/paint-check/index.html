@@ -1,18 +1,17 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Paint check</title>
 <style>body{font:14px system-ui;background:#16203a;color:#fff;margin:10px}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px;background:#eef3fa;border-radius:8px;padding:6px;color:#111}
 .row canvas,.row img{width:100%;height:auto}.lab{grid-column:1/-1;font-weight:700}#sum{font-size:18px;margin:8px 0}</style></head>
-<body><h2>Paint check — painter (left of each pair) v stored file (right)</h2><div id="sum">Working…</div><div id="out"></div>
+<body><h2>Paint check — every car painted on the spot: master colour + three house colours</h2><div id="sum">Working…</div><div id="out"></div>
 <script src="/library/painter.js"></script>
 <script>
 (async()=>{
   const d=await EBPaint.load(), keys=Object.keys(d.cars), cols=Object.keys(d.house), out=document.getElementById('out'), res=[];
   const only=new URLSearchParams(location.search).get('cars'); const list=only?only.split(','):keys;
   for(const [n,k] of list.entries()){
-    const pick=[cols[n%12],cols[(n+5)%12]]; const row=document.createElement('div'); row.className='row';
+    const pick=['master',cols[n%12],cols[(n+4)%12],cols[(n+8)%12]]; const row=document.createElement('div'); row.className='row';
     row.innerHTML=`<div class="lab">${d.cars[k].name} (${k}) · ${pick.join(' & ')}</div>`; out.appendChild(row);
     for(const c of pick){
       const cv=await EBPaint.car(k,c); row.appendChild(cv);
-      const im=new Image(); im.src='/library/heads/'+k+'_house'+c+'.png'; await im.decode().catch(()=>{}); row.appendChild(im);
       res.push([k,c]);
     }
   }
