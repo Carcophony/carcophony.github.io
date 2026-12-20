@@ -470,3 +470,4 @@ RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's col
 - bxgti_blue.png (Citroen BX GTi) + all 12 house colours; bxgti_red.png = game colour, Red (#b8141b), picked by the library chat (20 Dec 2026)
 - ami6club_blue.png (Citroen Ami 6 Club Break) + all 12 house colours; ami6club_darkgreen.png = game colour, Dark green (#2c4f45) (20 Dec 2026)
 - blenheim_blue.png (Bristol Blenheim) + all 12 house colours; blenheim_burgundy.png = game colour, Burgundy (#5c1a24) (20 Dec 2026)
+- bentayga_blue.png (Bentley Bentayga) + all 12 house colours; bentayga_darkgreen.png = game colour, Dark green (#1f3a2c) (20 Dec 2026)
