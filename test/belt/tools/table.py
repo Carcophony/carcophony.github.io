@@ -193,7 +193,7 @@ Murder to park.
 MOT? Good luck.
 Don't slam the door!
 That's not straight.
-Sold as seen.
+Cash only. No returns.
 Drinks petrol, that.
 Dodgy electrics.
 Can't give them away.
@@ -567,5 +567,5 @@ SAY={'open':'Do pay attention, sir.','shut':'Let us see what you remember, sir.'
  'v0':'Were you facing the right way, sir?','v1':'Oh dear, sir.','v2':'One has seen worse. Once.','v3':'Respectable, sir.','v4':'Really rather good, sir.','v5':'Magnificent, sir. Every single one.'}
 
 # Lines that only suit some cars (by the made-up BBFS price, in thousands)
-NOT_DEAR=["Nan had one.","Can't give them away.","Smells of dog.","Lovely runner. Was.","That's all filler.","That'll need welding.","Cracking radio.","My brother-in-law had one.","Good heater, mind.","Rust.","Bit of T-Cut, good as new.","Two owners. Both crying.","Cut me up this morning.","Sold as seen.","Seen better days."]
+NOT_DEAR=["Nan had one.","Can't give them away.","Smells of dog.","Lovely runner. Was.","That's all filler.","That'll need welding.","Cracking radio.","My brother-in-law had one.","Good heater, mind.","Rust.","Bit of T-Cut, good as new.","Two owners. Both crying.","Cut me up this morning.","Cash only. No returns.","Seen better days."]
 NOT_CHEAP=["Worth a fortune now.","Drinks petrol, that.","Sounds expensive.","How much?","Wouldn't pay that.","Murder to park."]

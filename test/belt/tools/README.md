@@ -5,3 +5,5 @@ The Conveyor Belt (working title), first draft 20 Dec 2026. Unlinked.
 - Left out: the 19 cars still on hold, the black cab (saved for later), lime and teal (too like green and blue).
 
 Voices now (20 Dec, third version): voice2.py gives the Bloke and the Auctioneer a natural, quick delivery with Pocket TTS (Kyutai, CC BY 4.0: credit needed if the game is released), speaking in the voice of our own Kokoro characters. crowd2.py quickens the crowd. tts.py is only needed for a new car's first crowd recording. EB's rules: every car called correctly, the Bloke on a random half, never overlapping, belt under 60 seconds, music stays as it is.
+
+Voices chosen by EB, 20 Dec: crowd D (crowd3.py, with names.py holding exactly how each car is said) and Bloke 3 (bloke3.py, voice sample gruff.wav). New car: add it to table.py, and to names.py if it has letters or a tricky name, then run crowd3, bloke3, auct2, mkdata. Never respell a name to fix it: that moves the stress. Use phonetics in names.py.
