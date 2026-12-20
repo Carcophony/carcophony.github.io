@@ -451,7 +451,7 @@ Each car below also has the colour it wears in Buy, Borrow, Flog, Scrap, copied 
 RULE (EB, 19 Dec 2026): every new car gets its BBFS game colour as well, saved as {key}_{colourname}.png next to the 12 house colours, and shown in the gallery as "(game)".
 
 RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's colour. The library chat picks it (EB's choice, or the colour the car is best known for) and saves it as library/heads/{key}_{colourname}.png. The BBFS card for that car must use exactly that colour: take it from the library file, never pick a new one. If a card colour ever needs changing, change the library file too.
-- velsatis_blue.png (Renault Vel Satis) + all 12 house colours; velsatis_bluegrey.png = its game colour, Blue-grey (#728cab), picked by EB (20 Dec 2026); velsatis_silver.png = spare
+- velsatis_blue.png (Renault Vel Satis) + all 12 house colours; velsatis_bluegrey.png = master colour, Blue grey, picked by EB (20 Dec 2026), copied from its master card; the spare silver file was removed
 - blackcab_black.png (London black cab, from EB's own drawing, stray windscreen marks removed, 20 Dec 2026). BLACK ONLY for now (EB): no blue and no house colours, so leave it out of anything that picks a random house colour. No master card yet.
 - reliantregal_blue.png (Reliant Regal Supervan III) + all 12 house colours; reliantregal_yellow.png = game colour, Yellow (#d9a520), picked by the library chat (20 Dec 2026)
 - fiat131abarth_blue.png (Fiat 131 Abarth) + all 12 house colours; fiat131abarth_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
