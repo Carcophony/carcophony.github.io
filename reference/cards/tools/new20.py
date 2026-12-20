@@ -6,10 +6,10 @@ os.chdir('/home/claude/site')
 N='Not known'
 C={ # key: make, name, full name, how the name splits, six facts
 'reliantregal':('Reliant','Regal','Regal Supervan',0,['701cc four','29 bhp',N,'70 mph','£437','110,000']),
-'fiat131abarth':('Fiat','131 Abarth',None,1,['2.0 sixteen-valve','140 bhp','7.7 sec','119 mph','9m lire','400']),
+'fiat131abarth':('Fiat','131 Abarth',None,1,['2.0 sixteen-valve','138 bhp','7.7 sec','119 mph','9m lire','400']),
 'fiat132':('Fiat','132','132 2000',0,['2.0 twin-cam','112 bhp','10.0 sec','105 mph','£4,425',N]),
 'x19':('Fiat','X1/9','X1/9 1500',0,['1.5 four','85 bhp','10.8 sec','110 mph','£5,323','180,000']),
-'alfasz':('Alfa Romeo','SZ',None,0,['3.0 V6','210 bhp','6.9 sec','152 mph','£40,000','1,036']),
+'alfasz':('Alfa Romeo','SZ',None,0,['3.0 V6','207 bhp','6.9 sec','152 mph','£40,000','1,036']),
 'montreal':('Alfa Romeo','Montreal',None,0,['2.6 V8','200 bhp','7.6 sec','137 mph','£5,077','3,925']),
 'ghibli2':('Maserati','Ghibli','Ghibli II',0,['2.8 twin-turbo V6','284 bhp','5.8 sec','161 mph',N,'About 2,300']),
 'gwagen':('Mercedes','G-Wagen','280 GE G-Wagen',0,['2.8 straight-six','154 bhp',N,'96 mph',N,N]),
@@ -18,7 +18,7 @@ C={ # key: make, name, full name, how the name splits, six facts
 'p1800':('Volvo','P1800',None,0,['1.8 four','100 bhp','13.2 sec','104 mph','£1,836','39,414']),
 'cortina2':('Ford','Cortina Mk2',None,2,['1.6 four','88 bhp','12.5 sec','98 mph',N,'1,159,389']),
 'cortina3':('Ford','Cortina Mk3',None,2,['2.0 four','98 bhp','10.6 sec','105 mph',N,'1,126,559']),
-'blenheim':('Bristol','Blenheim','Blenheim 3',0,['5.9 V8','Adequate','6.3 sec','150 mph','£141,995',N]),
+'blenheim':('Bristol','Blenheim','Blenheim 3',0,['5.9 V8','Adequate','6.3 sec','150 mph','Not known',N]),
 'cavaliersri':('Vauxhall','Cavalier SRi',None,2,['1.8 four','115 bhp','8.5 sec','114 mph',N,N]),
 'r11turbo':('Renault','11 Turbo',None,1,['1.4 turbo four','104 bhp',N,'116 mph',N,N]),
 'bxgti':('Citroën','BX GTi',None,0,['1.9 four','125 bhp','8.8 sec','123 mph',N,N]),
