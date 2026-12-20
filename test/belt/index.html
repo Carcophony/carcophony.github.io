@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="board"><div id="q"></div><div id="pics"></div><div id="say"></div></div><div id="glass"></div><div id="on"></div></div>
 <div id="panel"><div id="trim"></div><div id="box"></div></div>
 </div></div>
-<script src="data.js?v=6"></script><script src="logic.js?v=4"></script>
+<script src="data.js?v=7"></script><script src="logic.js?v=4"></script>
 <script>
 const $=s=>document.getElementById(s),{C,R,pick,mix}=GAME,box=$('box');
 const HEX={red:'#d3202a',blue:'#0d66c1',green:'#21873d',yellow:'#f2c71f',orange:'#e9761b',purple:'#7538a4',pink:'#e76aa8',brown:'#754b2e',black:'#1b1a1f',white:'#ffffff'};
@@ -107,7 +107,7 @@ function img(x){const i=new Image;i.alt='';i.draggable=false;const p=pic(x.k,x.c
 let ac,master,music,bufs={},muted=store.get('mute',false),tune=null;
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);music=ac.createGain();music.connect(master)}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
 const raw={};
-function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=6').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
+function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=7').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
 function sound(id){if(bufs[id])return Promise.resolve(bufs[id]);return fetchSound(id).then(a=>a&&ac?new Promise(r=>{const p=ac.decodeAudioData(a.slice(0),b=>{bufs[id]=b;r(b)},()=>r(null));if(p&&p.catch)p.catch(()=>r(null))}):null)}
 function hit(b,g,to,loop,fast){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;if(fast)s.playbackRate.value=fast;s.loop=!!loop;v.gain.value=g;s.connect(v);v.connect(to||master);s.start();s.v=v;return s}
 /* late: how long a sound may arrive after its moment and still be worth playing */
@@ -140,9 +140,9 @@ function ready(){const b=GAME.belt(store.get('recent',[])),w=GAME.wall(b);let m=
  let chat=[],ok=0;while(!ok){chat=b.map(x=>x.k=='multipla'||Math.random()<.5);const c=chat.filter(Boolean).length,t=chat.map(Number).join('');ok=c>8&&c<12&&!/0000|1111/.test(t)}
  const took=new Set;const say=b.map((x,i)=>{const call=BELT.call[x.k][GAME.ORDER.indexOf(x.c)]-.06,room=l=>call+(BELT.dur[l[0]]||1.5)<3.75;
   if(!chat[i])return{i,x,call,q:0,slot:Math.max(1.95,call+.6)};
-  const old=heard.own||[],mine=BELT.own[x.k],own=mine.filter(o=>!old.includes(o[0])),first=own.filter(o=>+o[0].slice(1)<82),any=BELT.bloke.filter(l=>(l[2]==1||C[x.k][4]==1||l[2]==C[x.k][4])&&!(heard.bloke||[]).includes(l[0])&&!took.has(l[0]));
-  /* mostly the short mutters and the first jokes; the newer ones only now and then */
-  const z=Math.random();let a,id='own';if(x.k=='multipla')a=own;else if(first.length&&z<.6)a=first;else if(any.length&&z<.88){a=any;id='bloke'}else a=own;
+  const old=heard.own||[],mine=BELT.own[x.k]||[],own=mine.filter(o=>!old.includes(o[0])),any=BELT.bloke.filter(l=>(l[2]==1||C[x.k][4]==1||l[2]==C[x.k][4])&&!(heard.bloke||[]).includes(l[0])&&!took.has(l[0]));
+  /* about half the time a line about this very car, otherwise a moan that suits anything */
+  let a,id='own';if(x.k=='multipla'||own.length&&Math.random()<.5)a=own.length?own:mine;else{a=any;id='bloke'}
   if(a.filter(room).length)a=a.filter(room);if(!a.length){a=any.length?any:BELT.bloke;id='bloke'}
   const l=draw(id,a),q=BELT.dur[l[0]]||1.5;took.add(l[0]);return{i,x,call,q,bloke:{id:l[0],t:l[1],name:C[x.k][0],d:q},slot:Math.max(2.3,call+q+.45)}});
  const ids=[...say.flatMap(s=>[s.x.k+'_'+s.x.c,s.bloke&&s.bloke.id]),...(q?q.map(x=>x.id):['s_clock','s_time','mu_tick']),'s_open','s_shut'].filter(Boolean);
