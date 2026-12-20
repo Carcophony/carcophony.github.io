@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="board"><div id="q"></div><div id="pics"></div><div id="say"></div></div><div id="glass"></div><div id="on"></div></div>
 <div id="panel"><div id="trim"></div><div id="box"></div></div>
 </div></div>
-<script src="data.js?v=3"></script><script src="logic.js?v=3"></script>
+<script src="data.js?v=4"></script><script src="logic.js?v=4"></script>
 <script>
 const $=s=>document.getElementById(s),{C,R,pick,mix}=GAME,box=$('box');
 const HEX={red:'#d3202a',blue:'#0d66c1',green:'#21873d',yellow:'#f2c71f',orange:'#e9761b',purple:'#7538a4',pink:'#e76aa8',brown:'#754b2e',black:'#1b1a1f',white:'#ffffff'};
@@ -107,7 +107,7 @@ function img(x){const i=new Image;i.alt='';i.draggable=false;const p=pic(x.k,x.c
 let ac,master,music,bufs={},muted=store.get('mute',false),tune=null;
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);music=ac.createGain();music.connect(master)}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
 const raw={};
-function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
+function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=4').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
 function sound(id){if(bufs[id])return Promise.resolve(bufs[id]);return fetchSound(id).then(a=>a&&ac?new Promise(r=>{const p=ac.decodeAudioData(a.slice(0),b=>{bufs[id]=b;r(b)},()=>r(null));if(p&&p.catch)p.catch(()=>r(null))}):null)}
 function hit(b,g,to,loop,fast){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;if(fast)s.playbackRate.value=fast;s.loop=!!loop;v.gain.value=g;s.connect(v);v.connect(to||master);s.start();s.v=v;return s}
 /* late: how long a sound may arrive after its moment and still be worth playing */
@@ -130,18 +130,20 @@ const BLOKE='<svg viewBox="0 0 92 116"><path d="M4 116Q6 84 30 80H62Q86 84 88 11
 
 /* ---------- the show ---------- */
 let state='title',belt,next=null,now=0,shown=[],plan=[],W,H,cw,gap,spd,modes=store.get('modes',[]);
-const FAST=1.1; /* the crowd is a touch quicker than it was recorded: more excited */
 /* Work out the next belt early, so its pictures are in before you press the button */
 function ready(){const b=GAME.belt(store.get('recent',[])),w=GAME.wall(b);let m=!modes.length?'ask':pick(['ask','clock']);if(modes.length>1&&modes.at(-1)==modes.at(-2))m=modes.at(-1)=='ask'?'clock':'ask';
  const q=m=='ask'?GAME.questions(b):null;
  const all=Promise.all(b.map(x=>pic(x.k,x.c)));all.then(()=>{(m=='clock'?w.no:q.flatMap(x=>x.t=='car'?x.opts:[])).forEach(x=>pic(x.k,x.c))});
  /* who says what, and when */
  /* The crowd calls every car, correctly. Then the Bloke has his say. Then, and only then, the next car comes through. */
- const say=b.map((x,i)=>{const call=BELT.call[x.k][GAME.ORDER.indexOf(x.c)]/FAST-.1,room=l=>call+(BELT.dur[l[0]]||1.5)<3.75;
+ /* He has a word about roughly half of them, at random, and always the Multipla. Never four in a row either way, or it sounds like a list. */
+ let chat=[],ok=0;while(!ok){chat=b.map(x=>x.k=='multipla'||Math.random()<.5);const c=chat.filter(Boolean).length,t=chat.map(Number).join('');ok=c>8&&c<12&&!/0000|1111/.test(t)}
+ const say=b.map((x,i)=>{const call=BELT.call[x.k][GAME.ORDER.indexOf(x.c)]-.06,room=l=>call+(BELT.dur[l[0]]||1.5)<3.75;
+  if(!chat[i])return{i,x,call,q:0,slot:Math.max(1.75,call+.45)};
   const old=heard.own||[],mine=BELT.own[x.k],own=mine.filter(o=>!old.includes(o[0])),any=BELT.bloke.filter(l=>(l[2]==1||C[x.k][4]==1||l[2]==C[x.k][4])&&!(heard.bloke||[]).includes(l[0]));
   let a=own.filter(room),id='own';if(!a.length)a=own;if(!a.length||x.k!='multipla'&&any.length&&Math.random()<.1){a=any.filter(room);id='bloke';if(!a.length){a=mine;id='own'}}
-  const l=draw(id,a),q=BELT.dur[l[0]]||1.5;return{i,x,call,q,bloke:{id:l[0],t:l[1],name:C[x.k][0],d:q},slot:Math.max(2.3,call+q+.3)}});
- const ids=[...say.flatMap(s=>[s.x.k+'_'+s.x.c,s.bloke.id]),...(q?q.map(x=>x.id):['s_clock','s_time','mu_tick']),'s_open','s_shut'].filter(Boolean);
+  const l=draw(id,a),q=BELT.dur[l[0]]||1.5;return{i,x,call,q,bloke:{id:l[0],t:l[1],name:C[x.k][0],d:q},slot:Math.max(2.1,call+q+.3)}});
+ const ids=[...say.flatMap(s=>[s.x.k+'_'+s.x.c,s.bloke&&s.bloke.id]),...(q?q.map(x=>x.id):['s_clock','s_time','mu_tick']),'s_open','s_shut'].filter(Boolean);
  all.then(()=>{fetchSound('mu_belt');['fx_door','fx_gavel','fx_clap','fx_cheer','fx_ooh','fx_aww','fx_buzz','fx_rumble','mu_right','mu_win','mu_lose'].forEach(fetchSound);ids.forEach(fetchSound)});
  return{b,w,m,q,say,ids,all}}
 function title(){state='title';box.innerHTML=`<button class="big" id="go">Start the show</button><div class="row"><span>ELECTRIC BLUE</span>${muteBtn()}</div>`;wireMute();$('go').onclick=start;next=ready()}
@@ -161,11 +163,11 @@ const LINE=.5;let u=0,rate=.4;const xOf=i=>W*.5+(LINE+i-u)*gap;
 function roll(t){if(state!='belt')return;const dt=tlast?Math.min(.05,(t-tlast)/1000):0;tlast=t;now+=dt;const k=Math.floor(u),goal=1/(plan[k]?plan[k].slot:2.4);rate+=(goal-rate)*Math.min(1,dt*9);u+=dt*rate;
  shown.forEach((el,i)=>{const x=xOf(i),on=x>-cw&&x<W+cw;el.style.visibility=on?'':'hidden';if(on){const h=hop.i==i?now-hop.t:9;el.style.transform=`translate3d(${x-el.w/2}px,${h<.42?-Math.sin(h/.42*Math.PI)*H*.035:0}px,0)`}});
  $('tread').style.transform=`translate3d(${-(((u+9)*gap)%40.62)}px,0,0)`;
- for(const s of plan){if(!s.a&&u>=s.i&&now>=free){s.a=now;free=now+s.call+s.q+.1;hop={i:s.i,t:now};shout(s.x,s.call)}
-  else if(s.a&&!s.b&&now>=s.a+s.call){s.b=1;bubble(s.bloke)}}
+ for(const s of plan){if(!s.a&&u>=s.i&&now>=free){s.a=now;free=now+s.call+s.q+.05;hop={i:s.i,t:now};shout(s.x,s.call)}
+  else if(s.bloke&&s.a&&!s.b&&now>=s.a+s.call){s.b=1;bubble(s.bloke)}}
  if(xOf(belt.length-1)<-cw*.5)return shut();requestAnimationFrame(roll)}
 let st,bt;
-function shout(x,d){const c=x.c,el=$('shout');el.innerHTML=`<span class="pop" style="rotate:${R(9)-4}deg">${c}<br>${C[x.k][0]}!</span>`;$('crowd').className='up';play(x.k+'_'+c,.95,250,FAST);clearTimeout(st);st=setTimeout(()=>{el.innerHTML='';$('crowd').className=''},Math.max(1500,d*1000+500))}
+function shout(x,d){const c=x.c,el=$('shout');el.innerHTML=`<span class="pop" style="rotate:${R(9)-4}deg">${c}<br>${C[x.k][0]}!</span>`;$('crowd').className='up';play(x.k+'_'+c,.95,250);clearTimeout(st);st=setTimeout(()=>{el.innerHTML='';$('crowd').className=''},Math.max(1250,d*1000+350))}
 function bubble(l){const b=$('bub');if(!b)return;b.className='pop';b.innerHTML='<span><small></small><i></i></span>';b.querySelector('small').textContent=l.name;b.querySelector('i').textContent=l.t.replace(/'/g,'’');play(l.id,1,250);clearTimeout(bt);bt=setTimeout(()=>b.className='hush',Math.max(1300,l.d*1000+250))}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function shut(){state='shut';rumbleOff();tuneOff(.5);clearTimeout(st);$('shout').innerHTML='';$('crowd').className='';play('fx_gavel',1);$('door').className='';setTimeout(()=>play('fx_door',.8),120);await wait(1300);$('crowd').style.display='none';

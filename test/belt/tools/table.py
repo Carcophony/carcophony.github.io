@@ -319,7 +319,7 @@ sagaris|It's got gills!
 tr7|The shape of things to come. And go.
 twingo|Aw. Look at his little face.
 812|Eight hundred horses. No hay.
-812|Superfast. Says so on the tin.
+812|They called it the Superfast. Modest.
 tz3|They only made nine.
 tz3|That's a Viper in a nice suit.
 r390|Le Mans car. With a number plate.
