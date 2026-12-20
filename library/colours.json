@@ -2486,6 +2486,19 @@
     "hex": "#5a2a82",
     "file": "tuscan_purple.png"
    }
+  },
+  "blackcab": {
+   "name": "London black cab",
+   "blue": null,
+   "map": null,
+   "rs": null,
+   "rv": null,
+   "master": {
+    "name": "Black",
+    "hex": "#141414",
+    "file": "blackcab_black.png"
+   },
+   "note": "black only: no blue original, cannot be repainted"
   }
  }
 }
