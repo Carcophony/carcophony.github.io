@@ -2339,9 +2339,9 @@
    "rs": 0.823,
    "rv": 0.8039,
    "master": {
-    "name": "Silver",
-    "hex": "#a3a7ab",
-    "file": "velsatis_silver.png"
+    "name": "Blue grey",
+    "hex": "#69819d",
+    "file": "velsatis_bluegrey.png"
    }
   },
   "viper": {
