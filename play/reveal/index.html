@@ -119,10 +119,13 @@
 {
 /* ============================================================
    THE CARS come straight from the EB car library (/library/heads).
-   Each day: one car, in one of the 12 house colours picked at random.
+   Each day: one car, in its own master colour (the colour it is best known for,
+   the same one the master cards and BBFS use).
    Every car comes up once before any repeats.
    ============================================================ */
 const CARS=[["Toyota 2000GT","2000gt",0,0,1013,692],["Mercedes 300SL Gullwing","300sl",0,0,980,717],["Ferrari 812 Superfast","812",0,0,1011,615],["Porsche 930 Turbo","930",0,0,945,671],["Porsche 959","959",0,0,1107,761],["Alfa Romeo 8C","alfa8c",0,0,972,634],["Alpine A110","alpine",0,0,977,692],["Bentley Arnage","arnage",0,0,1046,744],["Porsche Boxster Spyder","boxsterspyder",0,0,1202,782],["Rolls-Royce Camargue","camargue",0,0,1135,801],["Ford Capri","capri",0,0,977,821],["Chevrolet Corvette C1","corvette_c1",0,0,1104,777],["Lamborghini Countach","countach",0,0,929,576],["Aston Martin DB7","db7",1,1,1042,648],["Triumph Dolomite Sprint","dolomite",0,0,758,588],["Ferrari Enzo","enzo",0,0,948,523],["Ford Escort RS Cosworth","escortcosworth",0,0,1074,967],["Jaguar E-Type","etyperoadster",0,0,785,548],["McLaren F1","f1",0,0,1261,709],["Ferrari F40","f40",0,0,948,533],["Ferrari F430","f430",0,0,947,571],["Ferrari F50","f50",0,0,934,487],["Bentley Flying Spur","flyingspur",0,0,957,650],["Ford GT","fordgt",0,0,785,441],["Porsche 911 GT2 RS","gt2rs",0,0,785,525],["Jensen Interceptor","interceptor",0,0,1191,818],["LaFerrari","laferrari",0,0,852,482],["Lexus LFA","lfa",0,0,785,468],["Lamborghini LM002","lm002",8,76,881,748],["Lotus Omega","lotusomega",0,0,895,793],["Maserati MC20","mc20",0,0,785,456],["Mini 1275 GT","mini",0,0,731,622],["Lamborghini Miura","miura",0,0,785,519],["Honda NSX","nsx",0,0,1037,831],["TVR Sagaris","sagaris",0,0,880,600],["Ford Sierra Cosworth","sierra",1,0,1000,797],["Rolls-Royce Silver Cloud","silvercloud",0,0,970,827],["Mercedes SLR McLaren","slr",0,0,959,590],["Mercedes SLS","sls",0,0,951,576],["Spyker C8","spyker",0,0,935,692],["Dodge Viper","viper",0,0,785,441],["Jaguar XK150","xk150",0,0,785,556]];  // [name, library file, crop x, y, w, h]
+const MASTER={"2000gt": "2000gt_silver.png", "300sl": "300sl_silver.png", "812": "812_rossocorsa.png", "930": "930_red.png", "959": "959_silver.png", "alfa8c": "alfa8c_maroon.png", "alpine": "alpine_brightblue.png", "arnage": "arnage_darkbrown.png", "boxsterspyder": "boxsterspyder_white.png", "camargue": "camargue_darkbrown.png", "capri": "capri_daytona.png", "corvette_c1": "corvette_c1_lightgreen.png", "countach": "countach_black.png", "db7": "db7_red.png", "dolomite": "dolomite_yellow.png", "enzo": "enzo_red.png", "escortcosworth": "escortcosworth_teal.png", "etyperoadster": "etyperoadster_darkgreen.png", "f1": "f1_orange.png", "f40": "f40_red.png", "f430": "f430_rossocorsa.png", "f50": "f50_red.png", "flyingspur": "flyingspur_darkgreen.png", "fordgt": "fordgt_blue.png", "gt2rs": "gt2rs_miamiblue.png", "interceptor": "interceptor_brown.png", "laferrari": "laferrari_red.png", "lfa": "lfa_white.png", "lm002": "lm002_white.png", "lotusomega": "lotusomega_imperialgreen.png", "mc20": "mc20_white.png", "mini": "mini_orange.png", "miura": "miura_orange.png", "nsx": "nsx_yellow.png", "sagaris": "sagaris_purple.png", "sierra": "sierra_moonstone.png", "silvercloud": "silvercloud_silver.png", "slr": "slr_silver.png", "sls": "sls_silver.png", "spyker": "spyker_orange.png", "viper": "viper_red.png", "xk150": "xk150_oldenglishwhite.png"};
+const LIGHT=new Set(["2000gt", "300sl", "959", "boxsterspyder", "capri", "corvette_c1", "dolomite", "lfa", "lm002", "mc20", "nsx", "silvercloud", "slr", "sls", "xk150"]);
 const COLOURS=['red','blue','green','yellow','orange','purple','pink','lime','teal','brown','black','white'];
 const PIECES=40, OPTIONS=8, LIVES=3, PENALTY=4;
 
@@ -156,7 +159,7 @@ const $=id=>document.getElementById(id);
 
 $('date').textContent=dateText;
 (function(){const c=CARS[answer], cv=$('img'), g=cv.getContext('2d'), im=new Image();
-  const bg=colour==='white'?'#26304d':'#eef3fa';
+  const bg=LIGHT.has(c[1])?'#26304d':'#eef3fa';
   g.fillStyle=bg;g.fillRect(0,0,cv.width,cv.height);
   im.onload=()=>{
     // Measure where the car actually sits in this picture (sizes differ between colours)
@@ -168,7 +171,7 @@ $('date').textContent=dateText;
     if(x1<0){x0=0;y0=0;x1=o.width-1;y1=o.height-1}
     const cw=x1-x0+1, ch=y1-y0+1, m=0.02, W=cv.width*(1-2*m), H=cv.height*(1-2*m), k=Math.min(W/cw,H/ch), w=cw*k, h=ch*k;
     g.drawImage(im,x0,y0,cw,ch,(cv.width-w)/2,(cv.height-h)/2,w,h)};
-  im.src='/library/heads/'+c[1]+'_house'+colour+'.png';
+  im.src='/library/heads/'+MASTER[c[1]];
   cv.parentNode.style.background=bg;})();
 if(TEST){const t=$('tbar');t.hidden=false;
   t.innerHTML=`TEST AREA · day ${OFFSET>=0?'+':''}${OFFSET} from today<b>${CARS[answer][0]} · ${colour}</b>

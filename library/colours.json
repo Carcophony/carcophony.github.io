@@ -1,0 +1,2467 @@
+{
+ "note": "EB car library colours. house = the 12 house colours. Each car: blue drawing, paint map (library/maps), rs/rv paint settings, and its master colour (the colour it is best known for, shared with the master cards and BBFS).",
+ "house": {
+  "red": "#BC2127",
+  "blue": "#0D66C1",
+  "green": "#21873D",
+  "yellow": "#E6BD1F",
+  "orange": "#E1721B",
+  "purple": "#7538A4",
+  "pink": "#DD5B9F",
+  "lime": "#86C226",
+  "teal": "#0D8E8A",
+  "brown": "#754B2E",
+  "black": "#302F36",
+  "white": "#D6D7DB"
+ },
+ "cars": {
+  "190evo2": {
+   "name": "Mercedes-Benz 190E Evo II",
+   "blue": "190evo2_blue.png",
+   "map": "190evo2.png",
+   "rs": 0.8122,
+   "rv": 0.7216,
+   "master": {
+    "name": "Navy",
+    "hex": "#19212d",
+    "file": "190evo2_navy.png"
+   }
+  },
+  "2000gt": {
+   "name": "Toyota 2000GT",
+   "blue": "2000gt_blue.png",
+   "map": "2000gt.png",
+   "rs": 0.9065,
+   "rv": 0.8549,
+   "master": {
+    "name": "Silver",
+    "hex": "#d3d1c9",
+    "file": "2000gt_silver.png"
+   }
+  },
+  "2002turbo": {
+   "name": "BMW 2002 Turbo",
+   "blue": "2002turbo_blue.png",
+   "map": "2002turbo.png",
+   "rs": 0.8775,
+   "rv": 0.7922,
+   "master": {
+    "name": "White",
+    "hex": "#dbdddb",
+    "file": "2002turbo_white.png"
+   }
+  },
+  "205gti": {
+   "name": "Peugeot 205 GTi",
+   "blue": "205gti_blue.png",
+   "map": "205gti.png",
+   "rs": 0.8252,
+   "rv": 0.7882,
+   "master": {
+    "name": "Dark grey",
+    "hex": "#464a4f",
+    "file": "205gti_darkgrey.png"
+   }
+  },
+  "240z": {
+   "name": "Datsun 240Z",
+   "blue": "240z_blue.png",
+   "map": "240z.png",
+   "rs": 0.8273,
+   "rv": 0.8118,
+   "master": {
+    "name": "Orange",
+    "hex": "#ca531a",
+    "file": "240z_orange.png"
+   }
+  },
+  "288gto": {
+   "name": "Ferrari 288 GTO",
+   "blue": "288gto_blue.png",
+   "map": "288gto.png",
+   "rs": 0.8692,
+   "rv": 0.8118,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "288gto_rossocorsa.png"
+   }
+  },
+  "2cv": {
+   "name": "Citroen 2CV",
+   "blue": "2cv_blue.png",
+   "map": "2cv.png",
+   "rs": 0.881,
+   "rv": 0.8196,
+   "master": {
+    "name": "Gold",
+    "hex": "#d4b42b",
+    "file": "2cv_gold.png"
+   }
+  },
+  "300sl": {
+   "name": "Mercedes 300SL Gullwing",
+   "blue": "300sl_blue.png",
+   "map": "300sl.png",
+   "rs": 0.8472,
+   "rv": 0.8275,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7abb1",
+    "file": "300sl_silver.png"
+   }
+  },
+  "512bb": {
+   "name": "Ferrari 512 BB",
+   "blue": "512bb_blue.png",
+   "map": "512bb.png",
+   "rs": 0.9223,
+   "rv": 0.8667,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "512bb_rossocorsa.png"
+   }
+  },
+  "812": {
+   "name": "Ferrari 812 Superfast",
+   "blue": "812_blue.png",
+   "map": "812.png",
+   "rs": 0.811,
+   "rv": 0.7804,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "812_rossocorsa.png"
+   }
+  },
+  "911targa": {
+   "name": "Porsche 911 Targa",
+   "blue": "911targa_blue.png",
+   "map": "911targa.png",
+   "rs": 0.8306,
+   "rv": 0.6863,
+   "master": {
+    "name": "Navy",
+    "hex": "#282e37",
+    "file": "911targa_navy.png"
+   }
+  },
+  "930": {
+   "name": "Porsche 930 Turbo",
+   "blue": "930_blue.png",
+   "map": "930.png",
+   "rs": 0.8558,
+   "rv": 0.8275,
+   "master": {
+    "name": "Red",
+    "hex": "#b6171b",
+    "file": "930_red.png"
+   }
+  },
+  "930turbo": {
+   "name": "Porsche 911 Turbo 930 (Grid 1)",
+   "blue": "930turbo_blue.png",
+   "map": "930turbo.png",
+   "rs": 0.9224,
+   "rv": 0.8784,
+   "master": {
+    "name": "Red",
+    "hex": "#b6171b",
+    "file": "930turbo_red.png"
+   }
+  },
+  "959": {
+   "name": "Porsche 959",
+   "blue": "959.png",
+   "map": "959.png",
+   "rs": 1.0,
+   "rv": 0.6902,
+   "master": {
+    "name": "Silver",
+    "hex": "#a8acb1",
+    "file": "959_silver.png"
+   }
+  },
+  "abarth500": {
+   "name": "Fiat Abarth 595",
+   "blue": "abarth500_blue.png",
+   "map": "abarth500.png",
+   "rs": 0.7778,
+   "rv": 0.7608,
+   "master": {
+    "name": "Red",
+    "hex": "#a7141a",
+    "file": "abarth500_red.png"
+   }
+  },
+  "abarth595": {
+   "name": "Abarth 595 (modern)",
+   "blue": "abarth595_blue.png",
+   "map": "abarth595.png",
+   "rs": 0.8323,
+   "rv": 0.7529,
+   "master": {
+    "name": "Grey",
+    "hex": "#7b8084",
+    "file": "abarth595_grey.png"
+   }
+  },
+  "aero8": {
+   "name": "Morgan Aero 8",
+   "blue": "aero8_blue.png",
+   "map": "aero8.png",
+   "rs": 0.901,
+   "rv": 0.8235,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1d4430",
+    "file": "aero8_darkgreen.png"
+   }
+  },
+  "alfa164": {
+   "name": "Alfa Romeo 164",
+   "blue": "alfa164_blue.png",
+   "map": "alfa164.png",
+   "rs": 0.8429,
+   "rv": 0.8039,
+   "master": {
+    "name": "Red",
+    "hex": "#991019",
+    "file": "alfa164_red.png"
+   }
+  },
+  "alfa164sw": {
+   "name": "Alfa Romeo 164 Sportwagon (prototype)",
+   "blue": "alfa164sw_blue.png",
+   "map": "alfa164sw.png",
+   "rs": 0.8733,
+   "rv": 0.7961,
+   "master": {
+    "name": "Dark green",
+    "hex": "#214037",
+    "file": "alfa164sw_darkgreen.png"
+   }
+  },
+  "alfa75": {
+   "name": "Alfa Romeo 75",
+   "blue": "alfa75_blue.png",
+   "map": "alfa75.png",
+   "rs": 0.8889,
+   "rv": 0.7961,
+   "master": {
+    "name": "Red",
+    "hex": "#a71017",
+    "file": "alfa75_red.png"
+   }
+  },
+  "alfa8c": {
+   "name": "Alfa Romeo 8C",
+   "blue": "alfa8c_blue.png",
+   "map": "alfa8c.png",
+   "rs": 0.8378,
+   "rv": 0.7961,
+   "master": {
+    "name": "Maroon",
+    "hex": "#870f19",
+    "file": "alfa8c_maroon.png"
+   }
+  },
+  "alfaspider": {
+   "name": "Alfa Romeo Spider",
+   "blue": "alfaspider_blue.png",
+   "map": "alfaspider.png",
+   "rs": 0.9191,
+   "rv": 0.8745,
+   "master": {
+    "name": "Dark green",
+    "hex": "#0e6f4e",
+    "file": "alfaspider_darkgreen.png"
+   }
+  },
+  "alfasz": {
+   "name": "Alfa Romeo SZ",
+   "blue": "alfasz_blue.png",
+   "map": "alfasz.png",
+   "rs": 0.8354,
+   "rv": 0.7686,
+   "master": {
+    "name": "Alfa Red",
+    "hex": "#a8101a",
+    "file": "alfasz_alfared.png"
+   }
+  },
+  "allegro": {
+   "name": "Austin Allegro Estate",
+   "blue": "allegro_blue.png",
+   "map": "allegro.png",
+   "rs": 0.8301,
+   "rv": 0.7529,
+   "master": {
+    "name": "Orange",
+    "hex": "#b77e26",
+    "file": "allegro_orange.png"
+   }
+  },
+  "alpine": {
+   "name": "Alpine A110",
+   "blue": "alpine_blue.png",
+   "map": "alpine.png",
+   "rs": 0.9016,
+   "rv": 0.8353,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#155da5",
+    "file": "alpine_brightblue.png"
+   }
+  },
+  "ami6club": {
+   "name": "Citroen Ami 6 Club Break",
+   "blue": "ami6club_blue.png",
+   "map": "ami6club.png",
+   "rs": 0.7664,
+   "rv": 0.7804,
+   "master": {
+    "name": "Dark green",
+    "hex": "#2c4f45",
+    "file": "ami6club_darkgreen.png"
+   }
+  },
+  "arnage": {
+   "name": "Bentley Arnage",
+   "blue": "arnage_blue.png",
+   "map": "arnage.png",
+   "rs": 0.9252,
+   "rv": 0.8667,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#6f3f23",
+    "file": "arnage_darkbrown.png"
+   }
+  },
+  "astondb6": {
+   "name": "Aston Martin DB6",
+   "blue": "astondb6_blue.png",
+   "map": "astondb6.png",
+   "rs": 0.7665,
+   "rv": 0.7686,
+   "master": {
+    "name": "Dark green",
+    "hex": "#214939",
+    "file": "astondb6_darkgreen.png"
+   }
+  },
+  "astondbs": {
+   "name": "Aston Martin DBS",
+   "blue": "astondbs_blue.png",
+   "map": "astondbs.png",
+   "rs": 0.8744,
+   "rv": 0.8314,
+   "master": {
+    "name": "Gold",
+    "hex": "#cf9918",
+    "file": "astondbs_gold.png"
+   }
+  },
+  "astonv8": {
+   "name": "Aston Martin V8",
+   "blue": "astonv8_blue.png",
+   "map": "astonv8.png",
+   "rs": 0.9204,
+   "rv": 0.8667,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#2866a7",
+    "file": "astonv8_brightblue.png"
+   }
+  },
+  "astragte1": {
+   "name": "Vauxhall Astra GTE (Mk1)",
+   "blue": "astragte1_blue.png",
+   "map": "astragte1.png",
+   "rs": 0.7736,
+   "rv": 0.7922,
+   "master": {
+    "name": "Red",
+    "hex": "#af1419",
+    "file": "astragte1_red.png"
+   }
+  },
+  "astragte2": {
+   "name": "Vauxhall Astra GTE (Mk2)",
+   "blue": "astragte2_blue.png",
+   "map": "astragte2.png",
+   "rs": 0.8302,
+   "rv": 0.8,
+   "master": {
+    "name": "White",
+    "hex": "#d7d9d9",
+    "file": "astragte2_white.png"
+   }
+  },
+  "astravxr": {
+   "name": "Vauxhall Astra VXR",
+   "blue": "astravxr_blue.png",
+   "map": "astravxr.png",
+   "rs": 0.898,
+   "rv": 0.8353,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#195aae",
+    "file": "astravxr_brightblue.png"
+   }
+  },
+  "avantime": {
+   "name": "Renault Avantime",
+   "blue": "avantime_blue.png",
+   "map": "avantime.png",
+   "rs": 0.8612,
+   "rv": 0.7765,
+   "master": {
+    "name": "Teal",
+    "hex": "#123937",
+    "file": "avantime_teal.png"
+   }
+  },
+  "az1": {
+   "name": "Autozam AZ-1",
+   "blue": "az1_blue.png",
+   "map": "az1.png",
+   "rs": 0.8529,
+   "rv": 0.7608,
+   "master": {
+    "name": "Red",
+    "hex": "#bb171b",
+    "file": "az1_red.png"
+   }
+  },
+  "beaufighter": {
+   "name": "Bristol Beaufighter",
+   "blue": "beaufighter_blue.png",
+   "map": "beaufighter.png",
+   "rs": 0.8118,
+   "rv": 0.8392,
+   "master": {
+    "name": "Brown",
+    "hex": "#aa9672",
+    "file": "beaufighter_brown.png"
+   }
+  },
+  "beetle": {
+   "name": "VW Beetle",
+   "blue": "beetle_blue.png",
+   "map": "beetle.png",
+   "rs": 0.7857,
+   "rv": 0.7686,
+   "master": {
+    "name": "Cream",
+    "hex": "#d7d0bc",
+    "file": "beetle_cream.png"
+   }
+  },
+  "bentayga": {
+   "name": "Bentley Bentayga",
+   "blue": "bentayga_blue.png",
+   "map": "bentayga.png",
+   "rs": 0.7709,
+   "rv": 0.7176,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1f3a2c",
+    "file": "bentayga_darkgreen.png"
+   }
+  },
+  "blenheim": {
+   "name": "Bristol Blenheim",
+   "blue": "blenheim_blue.png",
+   "map": "blenheim.png",
+   "rs": 0.7176,
+   "rv": 0.8353,
+   "master": {
+    "name": "Burgundy",
+    "hex": "#5c1a24",
+    "file": "blenheim_burgundy.png"
+   }
+  },
+  "bmw850": {
+   "name": "BMW 8 Series (E31)",
+   "blue": "bmw850_blue.png",
+   "map": "bmw850.png",
+   "rs": 0.8302,
+   "rv": 0.8078,
+   "master": {
+    "name": "Maroon",
+    "hex": "#56101d",
+    "file": "bmw850_maroon.png"
+   }
+  },
+  "boxsterspyder": {
+   "name": "Porsche Boxster Spyder",
+   "blue": "boxsterspyder_blue.png",
+   "map": "boxsterspyder.png",
+   "rs": 0.9893,
+   "rv": 0.7412,
+   "master": {
+    "name": "White",
+    "hex": "#d9dada",
+    "file": "boxsterspyder_white.png"
+   }
+  },
+  "bristol411": {
+   "name": "Bristol 411 Series 3",
+   "blue": "bristol411_blue.png",
+   "map": "bristol411.png",
+   "rs": 0.8724,
+   "rv": 0.8235,
+   "master": {
+    "name": "Maroon",
+    "hex": "#551821",
+    "file": "bristol411_maroon.png"
+   }
+  },
+  "bristolfighter": {
+   "name": "Bristol Fighter",
+   "blue": "bristolfighter_blue.png",
+   "map": "bristolfighter.png",
+   "rs": 0.9533,
+   "rv": 0.7765,
+   "master": {
+    "name": "Electric Blue",
+    "hex": "#0e5ac8",
+    "file": "bristolfighter_blue.png"
+   }
+  },
+  "bxgti": {
+   "name": "Citroen BX GTi",
+   "blue": "bxgti_blue.png",
+   "map": "bxgti.png",
+   "rs": 0.7822,
+   "rv": 0.7961,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "bxgti_red.png"
+   }
+  },
+  "camargue": {
+   "name": "Rolls-Royce Camargue",
+   "blue": "camargue_blue.png",
+   "map": "camargue.png",
+   "rs": 0.9182,
+   "rv": 0.8627,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#643d27",
+    "file": "camargue_darkbrown.png"
+   }
+  },
+  "capri": {
+   "name": "Ford Capri",
+   "blue": "capri_blue.png",
+   "map": "capri.png",
+   "rs": 0.9471,
+   "rv": 0.7765,
+   "master": {
+    "name": "Daytona yellow",
+    "hex": "#f5c400",
+    "file": "capri_daytona.png"
+   }
+  },
+  "cavaliersri": {
+   "name": "Vauxhall Cavalier SRi Mk2",
+   "blue": "cavaliersri_blue.png",
+   "map": "cavaliersri.png",
+   "rs": 0.7442,
+   "rv": 0.8235,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "cavaliersri_red.png"
+   }
+  },
+  "citroends": {
+   "name": "Citroen DS",
+   "blue": "citroends_blue.png",
+   "map": "citroends.png",
+   "rs": 0.7731,
+   "rv": 0.7569,
+   "master": {
+    "name": "Navy",
+    "hex": "#1a2c4b",
+    "file": "citroends_navy.png"
+   }
+  },
+  "citroensm": {
+   "name": "Citroen SM",
+   "blue": "citroensm_blue.png",
+   "map": "citroensm.png",
+   "rs": 0.8794,
+   "rv": 0.6353,
+   "master": {
+    "name": "White",
+    "hex": "#d6d3ce",
+    "file": "citroensm_white.png"
+   }
+  },
+  "civicfk2": {
+   "name": "Honda Civic Type R (FK2)",
+   "blue": "civicfk2_blue.png",
+   "map": "civicfk2.png",
+   "rs": 0.9009,
+   "rv": 0.8314,
+   "master": {
+    "name": "White",
+    "hex": "#dbdddd",
+    "file": "civicfk2_white.png"
+   }
+  },
+  "cliov6": {
+   "name": "Renaultsport Clio V6 (230) Phase 1",
+   "blue": "cliov6_blue.png",
+   "map": "cliov6.png",
+   "rs": 0.8641,
+   "rv": 0.7843,
+   "master": {
+    "name": "Steel blue",
+    "hex": "#90a5b2",
+    "file": "cliov6_steelblue.png"
+   }
+  },
+  "clkdtm": {
+   "name": "Mercedes-Benz CLK DTM AMG",
+   "blue": "clkdtm_blue.png",
+   "map": "clkdtm.png",
+   "rs": 0.8789,
+   "rv": 0.8078,
+   "master": {
+    "name": "Black",
+    "hex": "#1a1b1e",
+    "file": "clkdtm_black.png"
+   }
+  },
+  "corrado": {
+   "name": "VW Corrado VR6",
+   "blue": "corrado_blue.png",
+   "map": "corrado.png",
+   "rs": 0.8921,
+   "rv": 0.8196,
+   "master": {
+    "name": "Dark green",
+    "hex": "#154431",
+    "file": "corrado_darkgreen.png"
+   }
+  },
+  "cortina2": {
+   "name": "Ford Cortina Mk2",
+   "blue": "cortina2_blue.png",
+   "map": "cortina2.png",
+   "rs": 0.8312,
+   "rv": 0.702,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "cortina2_white.png"
+   }
+  },
+  "cortina3": {
+   "name": "Ford Cortina Mk3",
+   "blue": "cortina3_blue.png",
+   "map": "cortina3.png",
+   "rs": 0.8173,
+   "rv": 0.6745,
+   "master": {
+    "name": "Bronze",
+    "hex": "#8a5a2b",
+    "file": "cortina3_bronze.png"
+   }
+  },
+  "cortina5": {
+   "name": "Ford Cortina Mk5 2.3 Ghia X Pack",
+   "blue": "cortina5_blue.png",
+   "map": "cortina5.png",
+   "rs": 0.8143,
+   "rv": 0.7451,
+   "master": {
+    "name": "Crystal Green",
+    "hex": "#9CB8A2",
+    "file": "cortina5_crystalgreen.png"
+   }
+  },
+  "corvette_c1": {
+   "name": "Chevrolet Corvette C1",
+   "blue": "corvette_c1_blue.png",
+   "map": "corvette_c1.png",
+   "rs": 0.9104,
+   "rv": 0.8078,
+   "master": {
+    "name": "Light green",
+    "hex": "#7fb2a3",
+    "file": "corvette_c1_lightgreen.png"
+   }
+  },
+  "countach": {
+   "name": "Lamborghini Countach",
+   "blue": "countach_blue.png",
+   "map": "countach.png",
+   "rs": 0.9055,
+   "rv": 0.8431,
+   "master": {
+    "name": "Black",
+    "hex": "#191a1e",
+    "file": "countach_black.png"
+   }
+  },
+  "countachlp400": {
+   "name": "Lamborghini Countach LP400",
+   "blue": "countachlp400_blue.png",
+   "map": "countachlp400.png",
+   "rs": 0.9231,
+   "rv": 0.8627,
+   "master": {
+    "name": "Green",
+    "hex": "#6ea41c",
+    "file": "countachlp400_green.png"
+   }
+  },
+  "cullinan": {
+   "name": "Rolls-Royce Cullinan",
+   "blue": "cullinan_blue.png",
+   "map": "cullinan.png",
+   "rs": 0.8397,
+   "rv": 0.6235,
+   "master": {
+    "name": "Black",
+    "hex": "#191a1e",
+    "file": "cullinan_black.png"
+   }
+  },
+  "daimlersov": {
+   "name": "Daimler Sovereign (Series 1)",
+   "blue": "daimlersov_blue.png",
+   "map": "daimlersov.png",
+   "rs": 0.8333,
+   "rv": 0.8118,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#44271c",
+    "file": "daimlersov_darkbrown.png"
+   }
+  },
+  "dawn": {
+   "name": "Rolls-Royce Dawn",
+   "blue": "dawn_blue.png",
+   "map": "dawn.png",
+   "rs": 0.8346,
+   "rv": 0.6941,
+   "master": {
+    "name": "Navy",
+    "hex": "#18274b",
+    "file": "dawn_navy.png"
+   }
+  },
+  "daytona": {
+   "name": "Ferrari 365 GTB/4 Daytona",
+   "blue": "daytona_blue.png",
+   "map": "daytona.png",
+   "rs": 0.8308,
+   "rv": 0.8235,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "daytona_rossocorsa.png"
+   }
+  },
+  "db7": {
+   "name": "Aston Martin DB7",
+   "blue": "db7_blue.png",
+   "map": "db7.png",
+   "rs": 0.9273,
+   "rv": 0.8627,
+   "master": {
+    "name": "Red",
+    "hex": "#c8102e",
+    "file": "db7_red.png"
+   }
+  },
+  "dbx": {
+   "name": "Aston Martin DBX",
+   "blue": "dbx_blue.png",
+   "map": "dbx.png",
+   "rs": 0.8462,
+   "rv": 0.8078,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1c4335",
+    "file": "dbx_darkgreen.png"
+   }
+  },
+  "defender": {
+   "name": "Land Rover Defender",
+   "blue": "defender_blue.png",
+   "map": "defender.png",
+   "rs": 0.7915,
+   "rv": 0.7647,
+   "master": {
+    "name": "Green",
+    "hex": "#43614b",
+    "file": "defender_green.png"
+   }
+  },
+  "delorean": {
+   "name": "DeLorean DMC-12",
+   "blue": "delorean_blue.png",
+   "map": "delorean.png",
+   "rs": 0.8249,
+   "rv": 0.8314,
+   "master": {
+    "name": "Silver",
+    "hex": "#a3a6a7",
+    "file": "delorean_silver.png"
+   }
+  },
+  "diablo": {
+   "name": "Lamborghini Diablo",
+   "blue": "diablo_blue.png",
+   "map": "diablo.png",
+   "rs": 0.9065,
+   "rv": 0.8314,
+   "master": {
+    "name": "Yellow",
+    "hex": "#ddb10f",
+    "file": "diablo_yellow.png"
+   }
+  },
+  "dino246": {
+   "name": "Ferrari Dino 246 GT",
+   "blue": "dino246_blue.png",
+   "map": "dino246.png",
+   "rs": 0.8672,
+   "rv": 0.8431,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "dino246_rossocorsa.png"
+   }
+  },
+  "dinocoupe": {
+   "name": "Fiat Dino Coupe",
+   "blue": "dinocoupe_blue.png",
+   "map": "dinocoupe.png",
+   "rs": 0.8646,
+   "rv": 0.8039,
+   "master": {
+    "name": "Maroon",
+    "hex": "#5c1621",
+    "file": "dinocoupe_maroon.png"
+   }
+  },
+  "dinospider": {
+   "name": "Fiat Dino Spider",
+   "blue": "dinospider_blue.png",
+   "map": "dinospider.png",
+   "rs": 0.8056,
+   "rv": 0.8275,
+   "master": {
+    "name": "Red",
+    "hex": "#a51219",
+    "file": "dinospider_red.png"
+   }
+  },
+  "discovery4": {
+   "name": "Land Rover Discovery 4",
+   "blue": "discovery4_blue.png",
+   "map": "discovery4.png",
+   "rs": 0.823,
+   "rv": 0.6039,
+   "master": {
+    "name": "Grey",
+    "hex": "#4c4f55",
+    "file": "discovery4_grey.png"
+   }
+  },
+  "dolomite": {
+   "name": "Triumph Dolomite Sprint",
+   "blue": "dolomite_blue.png",
+   "map": "dolomite.png",
+   "rs": 0.9279,
+   "rv": 0.8627,
+   "master": {
+    "name": "Yellow",
+    "hex": "#dcac14",
+    "file": "dolomite_yellow.png"
+   }
+  },
+  "enzo": {
+   "name": "Ferrari Enzo",
+   "blue": "enzo_blue.png",
+   "map": "enzo.png",
+   "rs": 0.9074,
+   "rv": 0.8314,
+   "master": {
+    "name": "Red",
+    "hex": "#c8102e",
+    "file": "enzo_red.png"
+   }
+  },
+  "escortcosworth": {
+   "name": "Ford Escort RS Cosworth",
+   "blue": "escortcosworth_blue.png",
+   "map": "escortcosworth.png",
+   "rs": 1.0,
+   "rv": 0.8824,
+   "master": {
+    "name": "Teal",
+    "hex": "#0e4842",
+    "file": "escortcosworth_teal.png"
+   }
+  },
+  "esprits3": {
+   "name": "Lotus Esprit S3 / Turbo",
+   "blue": "esprits3_blue.png",
+   "map": "esprits3.png",
+   "rs": 0.91,
+   "rv": 0.8275,
+   "master": {
+    "name": "Bronze",
+    "hex": "#994c26",
+    "file": "esprits3_bronze.png"
+   }
+  },
+  "espritv8": {
+   "name": "Lotus Esprit V8",
+   "blue": "espritv8_blue.png",
+   "map": "espritv8.png",
+   "rs": 0.8852,
+   "rv": 0.8196,
+   "master": {
+    "name": "Gold",
+    "hex": "#c49314",
+    "file": "espritv8_gold.png"
+   }
+  },
+  "etyperoadster": {
+   "name": "Jaguar E-Type Series 1 Roadster",
+   "blue": "etyperoadster_blue.png",
+   "map": "etyperoadster.png",
+   "rs": 0.854,
+   "rv": 0.8235,
+   "master": {
+    "name": "Dark green",
+    "hex": "#19432d",
+    "file": "etyperoadster_darkgreen.png"
+   }
+  },
+  "etypev12": {
+   "name": "Jaguar E-Type Series 3 V12",
+   "blue": "etypev12_blue.png",
+   "map": "etypev12.png",
+   "rs": 0.8973,
+   "rv": 0.8196,
+   "master": {
+    "name": "Cream",
+    "hex": "#d9ce95",
+    "file": "etypev12_cream.png"
+   }
+  },
+  "evo6": {
+   "name": "Mitsubishi Lancer Evo VI",
+   "blue": "evo6_blue.png",
+   "map": "evo6.png",
+   "rs": 0.7917,
+   "rv": 0.8235,
+   "master": {
+    "name": "Steel blue",
+    "hex": "#8197a7",
+    "file": "evo6_steelblue.png"
+   }
+  },
+  "evoque": {
+   "name": "Range Rover Evoque",
+   "blue": "evoque_blue.png",
+   "map": "evoque.png",
+   "rs": 0.803,
+   "rv": 0.749,
+   "master": {
+    "name": "White",
+    "hex": "#d7d9d9",
+    "file": "evoque_white.png"
+   }
+  },
+  "evora": {
+   "name": "Lotus Evora",
+   "blue": "evora_blue.png",
+   "map": "evora.png",
+   "rs": 0.8832,
+   "rv": 0.8353,
+   "master": {
+    "name": "Orange",
+    "hex": "#cb5412",
+    "file": "evora_orange.png"
+   }
+  },
+  "f1": {
+   "name": "McLaren F1",
+   "blue": "f1.png",
+   "map": "f1.png",
+   "rs": 0.8676,
+   "rv": 0.8078,
+   "master": {
+    "name": "Orange",
+    "hex": "#da6b0e",
+    "file": "f1_orange.png"
+   }
+  },
+  "f40": {
+   "name": "Ferrari F40",
+   "blue": "f40_blue.png",
+   "map": "f40.png",
+   "rs": 0.9121,
+   "rv": 0.8549,
+   "master": {
+    "name": "Red",
+    "hex": "#c8102e",
+    "file": "f40_red.png"
+   }
+  },
+  "f430": {
+   "name": "Ferrari F430",
+   "blue": "f430_blue.png",
+   "map": "f430.png",
+   "rs": 0.8612,
+   "rv": 0.8118,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "f430_rossocorsa.png"
+   }
+  },
+  "f50": {
+   "name": "Ferrari F50",
+   "blue": "f50_blue.png",
+   "map": "f50.png",
+   "rs": 0.914,
+   "rv": 0.8196,
+   "master": {
+    "name": "Red",
+    "hex": "#c8102e",
+    "file": "f50_red.png"
+   }
+  },
+  "facel": {
+   "name": "Facel Vega HK500",
+   "blue": "facel_blue.png",
+   "map": "facel.png",
+   "rs": 0.8293,
+   "rv": 0.7882,
+   "master": {
+    "name": "Black",
+    "hex": "#191a1d",
+    "file": "facel_black.png"
+   }
+  },
+  "ferrari400": {
+   "name": "Ferrari 365 GT4 2+2 / 400",
+   "blue": "ferrari400_blue.png",
+   "map": "ferrari400.png",
+   "rs": 0.7653,
+   "rv": 0.7333,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "ferrari400_rossocorsa.png"
+   }
+  },
+  "fiat127": {
+   "name": "Fiat 127",
+   "blue": "fiat127_blue.png",
+   "map": "fiat127.png",
+   "rs": 0.8966,
+   "rv": 0.8745,
+   "master": {
+    "name": "Brown",
+    "hex": "#995f2b",
+    "file": "fiat127_brown.png"
+   }
+  },
+  "fiat131abarth": {
+   "name": "Fiat 131 Abarth",
+   "blue": "fiat131abarth_blue.png",
+   "map": "fiat131abarth.png",
+   "rs": 0.85,
+   "rv": 0.7922,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "fiat131abarth_white.png"
+   }
+  },
+  "fiat132": {
+   "name": "Fiat 132",
+   "blue": "fiat132_blue.png",
+   "map": "fiat132.png",
+   "rs": 0.7941,
+   "rv": 0.8078,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "fiat132_silver.png"
+   }
+  },
+  "fiesta": {
+   "name": "Ford Fiesta Mk1",
+   "blue": "fiesta_blue.png",
+   "map": "fiesta.png",
+   "rs": 0.9216,
+   "rv": 0.8667,
+   "master": {
+    "name": "Red",
+    "hex": "#c92124",
+    "file": "fiesta_red.png"
+   }
+  },
+  "fiestaxr2": {
+   "name": "Ford Fiesta XR2 (Mk1)",
+   "blue": "fiestaxr2_blue.png",
+   "map": "fiestaxr2.png",
+   "rs": 0.8381,
+   "rv": 0.7922,
+   "master": {
+    "name": "Black",
+    "hex": "#1b1c20",
+    "file": "fiestaxr2_black.png"
+   }
+  },
+  "fiestaxr2mk2": {
+   "name": "Ford Fiesta XR2 (Mk2)",
+   "blue": "fiestaxr2mk2_blue.png",
+   "map": "fiestaxr2mk2.png",
+   "rs": 0.7005,
+   "rv": 0.8157,
+   "master": {
+    "name": "White",
+    "hex": "#d7d9d8",
+    "file": "fiestaxr2mk2_white.png"
+   }
+  },
+  "firenza": {
+   "name": "Vauxhall Firenza Droop Snoot",
+   "blue": "firenza_blue.png",
+   "map": "firenza.png",
+   "rs": 0.8093,
+   "rv": 0.7922,
+   "master": {
+    "name": "Silver Starfire",
+    "hex": "#B4BAC1",
+    "file": "firenza_silverstarfire.png"
+   }
+  },
+  "flyingspur": {
+   "name": "Bentley Flying Spur",
+   "blue": "flyingspur_blue.png",
+   "map": "flyingspur.png",
+   "rs": 0.8093,
+   "rv": 0.7961,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1c3a2f",
+    "file": "flyingspur_darkgreen.png"
+   }
+  },
+  "fordgt": {
+   "name": "Ford GT",
+   "blue": "fordgt_blue.png",
+   "map": "fordgt.png",
+   "rs": 0.9144,
+   "rv": 0.8235,
+   "master": {
+    "name": "Electric Blue",
+    "hex": "#0956cc",
+    "file": "fordgt_blue.png"
+   }
+  },
+  "frazertickford": {
+   "name": "Frazer Tickford Metro",
+   "blue": "frazertickford_blue.png",
+   "map": "frazertickford.png",
+   "rs": 0.8466,
+   "rv": 0.8,
+   "master": {
+    "name": "Grey",
+    "hex": "#8f959d",
+    "file": "frazertickford_grey.png"
+   }
+  },
+  "freelander": {
+   "name": "Land Rover Freelander",
+   "blue": "freelander_blue.png",
+   "map": "freelander.png",
+   "rs": 0.6154,
+   "rv": 0.7843,
+   "master": {
+    "name": "Red",
+    "hex": "#943a26",
+    "file": "freelander_red.png"
+   }
+  },
+  "gallardo": {
+   "name": "Lamborghini Gallardo",
+   "blue": "gallardo_blue.png",
+   "map": "gallardo.png",
+   "rs": 0.9073,
+   "rv": 0.8235,
+   "master": {
+    "name": "Yellow",
+    "hex": "#dcb00b",
+    "file": "gallardo_yellow.png"
+   }
+  },
+  "ghibli2": {
+   "name": "Maserati Ghibli II",
+   "blue": "ghibli2_blue.png",
+   "map": "ghibli2.png",
+   "rs": 0.8136,
+   "rv": 0.7843,
+   "master": {
+    "name": "Navy",
+    "hex": "#1d2a4e",
+    "file": "ghibli2_navy.png"
+   }
+  },
+  "golfgti2": {
+   "name": "VW Golf GTI (Mk2)",
+   "blue": "golfgti2_blue.png",
+   "map": "golfgti2.png",
+   "rs": 0.8354,
+   "rv": 0.7765,
+   "master": {
+    "name": "Red",
+    "hex": "#b01319",
+    "file": "golfgti2_red.png"
+   }
+  },
+  "griffith": {
+   "name": "TVR Griffith 500 SE",
+   "blue": "griffith_blue.png",
+   "map": "griffith.png",
+   "rs": 0.8857,
+   "rv": 0.8235,
+   "master": {
+    "name": "Purple",
+    "hex": "#4E1F78",
+    "file": "griffith_purple.png"
+   }
+  },
+  "gt2rs": {
+   "name": "Porsche 911 GT2 RS",
+   "blue": "gt2rs_blue.png",
+   "map": "gt2rs.png",
+   "rs": 0.996,
+   "rv": 0.9373,
+   "master": {
+    "name": "Miami Blue",
+    "hex": "#1395ba",
+    "file": "gt2rs_miamiblue.png"
+   }
+  },
+  "gtrnismo": {
+   "name": "Nissan GT-R Nismo",
+   "blue": "gtrnismo_blue.png",
+   "map": "gtrnismo.png",
+   "rs": 0.8047,
+   "rv": 0.8157,
+   "master": {
+    "name": "White",
+    "hex": "#d9dada",
+    "file": "gtrnismo_white.png"
+   }
+  },
+  "gwagen": {
+   "name": "Mercedes-Benz G-Wagen (W460)",
+   "blue": "gwagen_blue.png",
+   "map": "gwagen.png",
+   "rs": 0.8069,
+   "rv": 0.7922,
+   "master": {
+    "name": "Dark green",
+    "hex": "#2f4a34",
+    "file": "gwagen_darkgreen.png"
+   }
+  },
+  "hondabeat": {
+   "name": "Honda Beat",
+   "blue": "hondabeat_blue.png",
+   "map": "hondabeat.png",
+   "rs": 0.8788,
+   "rv": 0.8235,
+   "master": {
+    "name": "Yellow",
+    "hex": "#deb20b",
+    "file": "hondabeat_yellow.png"
+   }
+  },
+  "hondas800": {
+   "name": "Honda S800",
+   "blue": "hondas800_blue.png",
+   "map": "hondas800.png",
+   "rs": 0.8018,
+   "rv": 0.8314,
+   "master": {
+    "name": "Yellow",
+    "hex": "#d5a40f",
+    "file": "hondas800_yellow.png"
+   }
+  },
+  "hustler": {
+   "name": "Towns Hustler",
+   "blue": "hustler_blue.png",
+   "map": "hustler.png",
+   "rs": 0.8794,
+   "rv": 0.8078,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#54351f",
+    "file": "hustler_darkbrown.png"
+   }
+  },
+  "imprezagc8": {
+   "name": "Subaru Impreza WRX (GC8)",
+   "blue": "imprezagc8_blue.png",
+   "map": "imprezagc8.png",
+   "rs": 0.7955,
+   "rv": 0.7216,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#1c3988",
+    "file": "imprezagc8_brightblue.png"
+   }
+  },
+  "interceptor": {
+   "name": "Jensen Interceptor",
+   "blue": "interceptor_blue.png",
+   "map": "interceptor.png",
+   "rs": 0.8544,
+   "rv": 0.7922,
+   "master": {
+    "name": "Brown",
+    "hex": "#a08349",
+    "file": "interceptor_brown.png"
+   }
+  },
+  "jimny": {
+   "name": "Suzuki Jimny LJ80",
+   "blue": "jimny_blue.png",
+   "map": "jimny.png",
+   "rs": 0.8462,
+   "rv": 0.7647,
+   "master": {
+    "name": "Olive",
+    "hex": "#62673a",
+    "file": "jimny_olive.png"
+   }
+  },
+  "laferrari": {
+   "name": "LaFerrari",
+   "blue": "laferrari_blue.png",
+   "map": "laferrari.png",
+   "rs": 0.8269,
+   "rv": 0.8353,
+   "master": {
+    "name": "Red",
+    "hex": "#c8102e",
+    "file": "laferrari_red.png"
+   }
+  },
+  "lagonda": {
+   "name": "Aston Martin Lagonda (Series 4)",
+   "blue": "lagonda_blue.png",
+   "map": "lagonda.png",
+   "rs": 0.8777,
+   "rv": 0.8078,
+   "master": {
+    "name": "Maroon",
+    "hex": "#701728",
+    "file": "lagonda_maroon.png"
+   }
+  },
+  "landcruiser80": {
+   "name": "Toyota Land Cruiser 80",
+   "blue": "landcruiser80_blue.png",
+   "map": "landcruiser80.png",
+   "rs": 0.8294,
+   "rv": 0.7922,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "landcruiser80_white.png"
+   }
+  },
+  "lfa": {
+   "name": "Lexus LFA",
+   "blue": "lfa_blue.png",
+   "map": "lfa.png",
+   "rs": 0.9822,
+   "rv": 0.9059,
+   "master": {
+    "name": "White",
+    "hex": "#d9dadb",
+    "file": "lfa_white.png"
+   }
+  },
+  "lm002": {
+   "name": "Lamborghini LM002",
+   "blue": "lm002.png",
+   "map": "lm002.png",
+   "rs": 0.9186,
+   "rv": 0.8078,
+   "master": {
+    "name": "White",
+    "hex": "#d7d5ce",
+    "file": "lm002_white.png"
+   }
+  },
+  "lotusomega": {
+   "name": "Lotus Omega",
+   "blue": "lotusomega_blue.png",
+   "map": "lotusomega.png",
+   "rs": 0.8037,
+   "rv": 0.7961,
+   "master": {
+    "name": "Imperial Green",
+    "hex": "#1C3729",
+    "file": "lotusomega_imperialgreen.png"
+   }
+  },
+  "m1": {
+   "name": "BMW M1",
+   "blue": "m1_blue.png",
+   "map": "m1.png",
+   "rs": 0.8834,
+   "rv": 0.8275,
+   "master": {
+    "name": "Orange",
+    "hex": "#d35818",
+    "file": "m1_orange.png"
+   }
+  },
+  "m2cs": {
+   "name": "BMW M2 CS (F87)",
+   "blue": "m2cs_blue.png",
+   "map": "m2cs.png",
+   "rs": 0.8449,
+   "rv": 0.8235,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#186ebf",
+    "file": "m2cs_brightblue.png"
+   }
+  },
+  "m3e30": {
+   "name": "BMW M3 (E30)",
+   "blue": "m3e30_blue.png",
+   "map": "m3e30.png",
+   "rs": 0.8389,
+   "rv": 0.7059,
+   "master": {
+    "name": "White",
+    "hex": "#d7d8d8",
+    "file": "m3e30_white.png"
+   }
+  },
+  "m3e46": {
+   "name": "BMW M3 (E46)",
+   "blue": "m3e46_blue.png",
+   "map": "m3e46.png",
+   "rs": 0.8213,
+   "rv": 0.8039,
+   "master": {
+    "name": "Yellow",
+    "hex": "#d5b121",
+    "file": "m3e46_yellow.png"
+   }
+  },
+  "m5touring": {
+   "name": "BMW M5 Touring (E34)",
+   "blue": "m5touring_blue.png",
+   "map": "m5touring.png",
+   "rs": 0.7742,
+   "rv": 0.7333,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#1a54a0",
+    "file": "m5touring_brightblue.png"
+   }
+  },
+  "manta400": {
+   "name": "Opel Manta 400",
+   "blue": "manta400_blue.png",
+   "map": "manta400.png",
+   "rs": 0.8557,
+   "rv": 0.8118,
+   "master": {
+    "name": "White",
+    "hex": "#d9dbdb",
+    "file": "manta400_white.png"
+   }
+  },
+  "marcos": {
+   "name": "Marcos Martina",
+   "blue": "marcos_blue.png",
+   "map": "marcos.png",
+   "rs": 0.8836,
+   "rv": 0.8078,
+   "master": {
+    "name": "Red",
+    "hex": "#a91219",
+    "file": "marcos_red.png"
+   }
+  },
+  "marinatc": {
+   "name": "Morris Marina TC",
+   "blue": "marinatc_blue.png",
+   "map": "marinatc.png",
+   "rs": 0.8306,
+   "rv": 0.7647,
+   "master": {
+    "name": "Dark purple",
+    "hex": "#3c1d45",
+    "file": "marinatc_darkpurple.png"
+   }
+  },
+  "mc20": {
+   "name": "Maserati MC20",
+   "blue": "mc20_blue.png",
+   "map": "mc20.png",
+   "rs": 0.9222,
+   "rv": 0.8588,
+   "master": {
+    "name": "White",
+    "hex": "#d9dad9",
+    "file": "mc20_white.png"
+   }
+  },
+  "mercsl": {
+   "name": "Mercedes-Benz SL (R107)",
+   "blue": "mercsl_blue.png",
+   "map": "mercsl.png",
+   "rs": 0.8636,
+   "rv": 0.8667,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#643926",
+    "file": "mercsl_darkbrown.png"
+   }
+  },
+  "mgb": {
+   "name": "MG MGB Roadster",
+   "blue": "mgb_blue.png",
+   "map": "mgb.png",
+   "rs": 0.8416,
+   "rv": 0.8196,
+   "master": {
+    "name": "Orange",
+    "hex": "#c53e19",
+    "file": "mgb_orange.png"
+   }
+  },
+  "mgmontego": {
+   "name": "MG Montego",
+   "blue": "mgmontego_blue.png",
+   "map": "mgmontego.png",
+   "rs": 0.8341,
+   "rv": 0.7961,
+   "master": {
+    "name": "Silver",
+    "hex": "#a1a6aa",
+    "file": "mgmontego_silver.png"
+   }
+  },
+  "mgxpowersv": {
+   "name": "MG X-Power SV",
+   "blue": "mgxpowersv_blue.png",
+   "map": "mgxpowersv.png",
+   "rs": 0.8854,
+   "rv": 0.8196,
+   "master": {
+    "name": "Silver",
+    "hex": "#a5a8ad",
+    "file": "mgxpowersv_silver.png"
+   }
+  },
+  "mini": {
+   "name": "Mini 1275 GT",
+   "blue": "mini_blue.png",
+   "map": "mini.png",
+   "rs": 0.9253,
+   "rv": 0.8667,
+   "master": {
+    "name": "Orange",
+    "hex": "#d8581c",
+    "file": "mini_orange.png"
+   }
+  },
+  "minicoopers": {
+   "name": "MINI Cooper S (R53)",
+   "blue": "minicoopers_blue.png",
+   "map": "minicoopers.png",
+   "rs": 0.7696,
+   "rv": 0.6627,
+   "master": {
+    "name": "Red",
+    "hex": "#a5101a",
+    "file": "minicoopers_red.png"
+   }
+  },
+  "miura": {
+   "name": "Lamborghini Miura",
+   "blue": "miura_blue.png",
+   "map": "miura.png",
+   "rs": 0.8858,
+   "rv": 0.8471,
+   "master": {
+    "name": "Orange",
+    "hex": "#d3550e",
+    "file": "miura_orange.png"
+   }
+  },
+  "montreal": {
+   "name": "Alfa Romeo Montreal",
+   "blue": "montreal_blue.png",
+   "map": "montreal.png",
+   "rs": 0.7708,
+   "rv": 0.8,
+   "master": {
+    "name": "Orange",
+    "hex": "#d9661a",
+    "file": "montreal_orange.png"
+   }
+  },
+  "monzagse": {
+   "name": "Opel Monza GSE",
+   "blue": "monzagse_blue.png",
+   "map": "monzagse.png",
+   "rs": 0.802,
+   "rv": 0.7765,
+   "master": {
+    "name": "Dark grey",
+    "hex": "#353a42",
+    "file": "monzagse_darkgrey.png"
+   }
+  },
+  "mr2": {
+   "name": "Toyota MR2 (Mk2)",
+   "blue": "mr2_blue.png",
+   "map": "mr2.png",
+   "rs": 0.8255,
+   "rv": 0.8235,
+   "master": {
+    "name": "Red",
+    "hex": "#aa1119",
+    "file": "mr2_red.png"
+   }
+  },
+  "multipla": {
+   "name": "Fiat Multipla",
+   "blue": "multipla_blue.png",
+   "map": "multipla.png",
+   "rs": 0.8137,
+   "rv": 0.7686,
+   "master": {
+    "name": "Teal",
+    "hex": "#39837c",
+    "file": "multipla_teal.png"
+   }
+  },
+  "mx5": {
+   "name": "Mazda MX-5 (Mk1)",
+   "blue": "mx5_blue.png",
+   "map": "mx5.png",
+   "rs": 0.8491,
+   "rv": 0.8,
+   "master": {
+    "name": "Red",
+    "hex": "#b31219",
+    "file": "mx5_red.png"
+   }
+  },
+  "nsx": {
+   "name": "Honda NSX",
+   "blue": "nsx_blue.png",
+   "map": "nsx.png",
+   "rs": 0.9583,
+   "rv": 0.8431,
+   "master": {
+    "name": "Yellow",
+    "hex": "#f2c200",
+    "file": "nsx_yellow.png"
+   }
+  },
+  "nsx1": {
+   "name": "Honda NSX (1st gen)",
+   "blue": "nsx1_blue.png",
+   "map": "nsx1.png",
+   "rs": 0.8621,
+   "rv": 0.7961,
+   "master": {
+    "name": "Red",
+    "hex": "#b11219",
+    "file": "nsx1_red.png"
+   }
+  },
+  "p1800": {
+   "name": "Volvo P1800",
+   "blue": "p1800_blue.png",
+   "map": "p1800.png",
+   "rs": 0.7703,
+   "rv": 0.8157,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "p1800_white.png"
+   }
+  },
+  "p405": {
+   "name": "Peugeot 405",
+   "blue": "p405_blue.png",
+   "map": "p405.png",
+   "rs": 0.78,
+   "rv": 0.7922,
+   "master": {
+    "name": "White",
+    "hex": "#d7d9d9",
+    "file": "p405_white.png"
+   }
+  },
+  "p928": {
+   "name": "Porsche 928",
+   "blue": "p928_blue.png",
+   "map": "p928.png",
+   "rs": 0.7596,
+   "rv": 0.8,
+   "master": {
+    "name": "Brown",
+    "hex": "#998056",
+    "file": "p928_brown.png"
+   }
+  },
+  "panda4x4": {
+   "name": "Fiat Panda 4x4",
+   "blue": "panda4x4_blue.png",
+   "map": "panda4x4.png",
+   "rs": 0.7819,
+   "rv": 0.8,
+   "master": {
+    "name": "Dark green",
+    "hex": "#2b5439",
+    "file": "panda4x4_darkgreen.png"
+   }
+  },
+  "peugeot104": {
+   "name": "Peugeot 104",
+   "blue": "peugeot104_blue.png",
+   "map": "peugeot104.png",
+   "rs": 0.9137,
+   "rv": 0.8745,
+   "master": {
+    "name": "Dark green",
+    "hex": "#185437",
+    "file": "peugeot104_darkgreen.png"
+   }
+  },
+  "peugeot504": {
+   "name": "Peugeot 504 Cabriolet",
+   "blue": "peugeot504_blue.png",
+   "map": "peugeot504.png",
+   "rs": 0.9145,
+   "rv": 0.8863,
+   "master": {
+    "name": "Brown",
+    "hex": "#995f37",
+    "file": "peugeot504_brown.png"
+   }
+  },
+  "polo": {
+   "name": "VW Polo Mk1",
+   "blue": "polo_blue.png",
+   "map": "polo.png",
+   "rs": 0.8966,
+   "rv": 0.8902,
+   "master": {
+    "name": "Steel blue",
+    "hex": "#74a7c1",
+    "file": "polo_steelblue.png"
+   }
+  },
+  "puma": {
+   "name": "Ford Puma",
+   "blue": "puma_blue.png",
+   "map": "puma.png",
+   "rs": 0.8177,
+   "rv": 0.7882,
+   "master": {
+    "name": "Silver",
+    "hex": "#a0a6ab",
+    "file": "puma_silver.png"
+   }
+  },
+  "purosangue": {
+   "name": "Ferrari Purosangue",
+   "blue": "purosangue_blue.png",
+   "map": "purosangue.png",
+   "rs": 0.9286,
+   "rv": 0.8667,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "purosangue_rossocorsa.png"
+   }
+  },
+  "quattroporte3": {
+   "name": "Maserati Quattroporte III",
+   "blue": "quattroporte3_blue.png",
+   "map": "quattroporte3.png",
+   "rs": 0.8303,
+   "rv": 0.8431,
+   "master": {
+    "name": "Dark green",
+    "hex": "#4d5d39",
+    "file": "quattroporte3_darkgreen.png"
+   }
+  },
+  "r11turbo": {
+   "name": "Renault 11 Turbo",
+   "blue": "r11turbo_blue.png",
+   "map": "r11turbo.png",
+   "rs": 0.8063,
+   "rv": 0.7922,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "r11turbo_red.png"
+   }
+  },
+  "r390": {
+   "name": "Nissan R390 GT1",
+   "blue": "r390_blue.png",
+   "map": "r390.png",
+   "rs": 0.8561,
+   "rv": 0.8196,
+   "master": {
+    "name": "Navy",
+    "hex": "#142e65",
+    "file": "r390_navy.png"
+   }
+  },
+  "r5gtturbo": {
+   "name": "Renault 5 GT Turbo",
+   "blue": "r5gtturbo_blue.png",
+   "map": "r5gtturbo.png",
+   "rs": 0.8085,
+   "rv": 0.7176,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#2659a0",
+    "file": "r5gtturbo_brightblue.png"
+   }
+  },
+  "r5turbo": {
+   "name": "Renault 5 Turbo",
+   "blue": "r5turbo_blue.png",
+   "map": "r5turbo.png",
+   "rs": 0.8485,
+   "rv": 0.7608,
+   "master": {
+    "name": "Red",
+    "hex": "#b31219",
+    "file": "r5turbo_red.png"
+   }
+  },
+  "rapide": {
+   "name": "Aston Martin Rapide",
+   "blue": "rapide_blue.png",
+   "map": "rapide.png",
+   "rs": 0.8858,
+   "rv": 0.8275,
+   "master": {
+    "name": "Grey",
+    "hex": "#494e55",
+    "file": "rapide_grey.png"
+   }
+  },
+  "rclass": {
+   "name": "Mercedes-Benz R-Class",
+   "blue": "rclass_blue.png",
+   "map": "rclass.png",
+   "rs": 0.8373,
+   "rv": 0.7961,
+   "master": {
+    "name": "Dark grey",
+    "hex": "#3a3d44",
+    "file": "rclass_darkgrey.png"
+   }
+  },
+  "rcz": {
+   "name": "Peugeot RCZ",
+   "blue": "rcz_blue.png",
+   "map": "rcz.png",
+   "rs": 0.8173,
+   "rv": 0.7804,
+   "master": {
+    "name": "Maroon",
+    "hex": "#66141f",
+    "file": "rcz_maroon.png"
+   }
+  },
+  "reliantrobin": {
+   "name": "Reliant Robin",
+   "blue": "reliantrobin_blue.png",
+   "map": "reliantrobin.png",
+   "rs": 0.8562,
+   "rv": 0.8118,
+   "master": {
+    "name": "Yellow",
+    "hex": "#d9a520",
+    "file": "reliantrobin_yellow.png"
+   }
+  },
+  "roverp5b": {
+   "name": "Rover P5B",
+   "blue": "roverp5b_blue.png",
+   "map": "roverp5b.png",
+   "rs": 0.7317,
+   "rv": 0.6549,
+   "master": {
+    "name": "Black",
+    "hex": "#1a1b1f",
+    "file": "roverp5b_black.png"
+   }
+  },
+  "roverp6": {
+   "name": "Rover P6 3500 V8",
+   "blue": "roverp6_blue.png",
+   "map": "roverp6.png",
+   "rs": 0.8205,
+   "rv": 0.7922,
+   "master": {
+    "name": "Bronze",
+    "hex": "#a56728",
+    "file": "roverp6_bronze.png"
+   }
+  },
+  "rrcamargue": {
+   "name": "Rolls-Royce Camargue (Grid 1)",
+   "blue": "rrcamargue_blue.png",
+   "map": "rrcamargue.png",
+   "rs": 0.881,
+   "rv": 0.8706,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#643d27",
+    "file": null
+   }
+  },
+  "rrclassic": {
+   "name": "Range Rover Classic",
+   "blue": "rrclassic_blue.png",
+   "map": "rrclassic.png",
+   "rs": 0.8025,
+   "rv": 0.8196,
+   "master": {
+    "name": "Brown",
+    "hex": "#b58c47",
+    "file": "rrclassic_brown.png"
+   }
+  },
+  "rs2": {
+   "name": "Audi RS2 Avant",
+   "blue": "rs2_blue.png",
+   "map": "rs2.png",
+   "rs": 0.8832,
+   "rv": 0.7961,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#134da9",
+    "file": "rs2_brightblue.png"
+   }
+  },
+  "rs200": {
+   "name": "Ford RS200",
+   "blue": "rs200_blue.png",
+   "map": "rs200.png",
+   "rs": 0.8585,
+   "rv": 0.7804,
+   "master": {
+    "name": "White",
+    "hex": "#d9dad9",
+    "file": "rs200_white.png"
+   }
+  },
+  "saab900": {
+   "name": "Saab 900",
+   "blue": "saab900_blue.png",
+   "map": "saab900.png",
+   "rs": 0.7919,
+   "rv": 0.8118,
+   "master": {
+    "name": "Maroon",
+    "hex": "#721223",
+    "file": "saab900_maroon.png"
+   }
+  },
+  "sagaris": {
+   "name": "TVR Sagaris",
+   "blue": "sagaris_blue.png",
+   "map": "sagaris.png",
+   "rs": 0.9318,
+   "rv": 0.8627,
+   "master": {
+    "name": "Purple",
+    "hex": "#522681",
+    "file": "sagaris_purple.png"
+   }
+  },
+  "sambar": {
+   "name": "Subaru Sambar 4WD",
+   "blue": "sambar_blue.png",
+   "map": "sambar.png",
+   "rs": 0.8976,
+   "rv": 0.8078,
+   "master": {
+    "name": "Light blue",
+    "hex": "#94b4c5",
+    "file": "sambar_lightblue.png"
+   }
+  },
+  "scimitar": {
+   "name": "Reliant Scimitar GTE",
+   "blue": "scimitar_blue.png",
+   "map": "scimitar.png",
+   "rs": 0.8,
+   "rv": 0.8078,
+   "master": {
+    "name": "Steel blue",
+    "hex": "#587896",
+    "file": "scimitar_steelblue.png"
+   }
+  },
+  "sd1": {
+   "name": "Rover SD1",
+   "blue": "sd1_blue.png",
+   "map": "sd1.png",
+   "rs": 0.8374,
+   "rv": 0.8314,
+   "master": {
+    "name": "Green",
+    "hex": "#2b6f54",
+    "file": "sd1_green.png"
+   }
+  },
+  "sec": {
+   "name": "Mercedes-Benz SEC (C126)",
+   "blue": "sec_blue.png",
+   "map": "sec.png",
+   "rs": 0.7869,
+   "rv": 0.698,
+   "master": {
+    "name": "Black",
+    "hex": "#19191d",
+    "file": "sec_black.png"
+   }
+  },
+  "sierra": {
+   "name": "Ford Sierra Cosworth",
+   "blue": "sierra.png",
+   "map": "sierra.png",
+   "rs": 0.8128,
+   "rv": 0.7647,
+   "master": {
+    "name": "Moonstone",
+    "hex": "#4a5c80",
+    "file": "sierra_moonstone.png"
+   }
+  },
+  "silvercloud": {
+   "name": "Rolls-Royce Silver Cloud",
+   "blue": "silvercloud_blue.png",
+   "map": "silvercloud.png",
+   "rs": 0.8436,
+   "rv": 0.7804,
+   "master": {
+    "name": "Silver",
+    "hex": "#a4a7aa",
+    "file": "silvercloud_silver.png"
+   }
+  },
+  "slr": {
+   "name": "Mercedes SLR McLaren",
+   "blue": "slr_blue.png",
+   "map": "slr.png",
+   "rs": 0.8259,
+   "rv": 0.8157,
+   "master": {
+    "name": "Silver",
+    "hex": "#9a9ea4",
+    "file": "slr_silver.png"
+   }
+  },
+  "sls": {
+   "name": "Mercedes SLS",
+   "blue": "sls_blue.png",
+   "map": "sls.png",
+   "rs": 0.8512,
+   "rv": 0.8275,
+   "master": {
+    "name": "Silver",
+    "hex": "#a0a5ac",
+    "file": "sls_silver.png"
+   }
+  },
+  "spyker": {
+   "name": "Spyker C8",
+   "blue": "spyker_blue.png",
+   "map": "spyker.png",
+   "rs": 0.9087,
+   "rv": 0.8392,
+   "master": {
+    "name": "Orange",
+    "hex": "#d95d0c",
+    "file": "spyker_orange.png"
+   }
+  },
+  "stag": {
+   "name": "Triumph Stag",
+   "blue": "stag_blue.png",
+   "map": "stag.png",
+   "rs": 0.7585,
+   "rv": 0.7176,
+   "master": {
+    "name": "Orange",
+    "hex": "#c98d23",
+    "file": "stag_orange.png"
+   }
+  },
+  "stiletto": {
+   "name": "Sunbeam Stiletto Coupe",
+   "blue": "stiletto_blue.png",
+   "map": "stiletto.png",
+   "rs": 0.8605,
+   "rv": 0.7255,
+   "master": {
+    "name": "Green",
+    "hex": "#557e66",
+    "file": "stiletto_green.png"
+   }
+  },
+  "stratos": {
+   "name": "Lancia Stratos",
+   "blue": "stratos_blue.png",
+   "map": "stratos.png",
+   "rs": 0.8777,
+   "rv": 0.8275,
+   "master": {
+    "name": "Red",
+    "hex": "#cc320e",
+    "file": "stratos_red.png"
+   }
+  },
+  "streetwise": {
+   "name": "Rover Streetwise",
+   "blue": "streetwise_blue.png",
+   "map": "streetwise.png",
+   "rs": 0.8763,
+   "rv": 0.8078,
+   "master": {
+    "name": "Brown",
+    "hex": "#b2a284",
+    "file": "streetwise_brown.png"
+   }
+  },
+  "styper": {
+   "name": "Jaguar S-Type R",
+   "blue": "styper_blue.png",
+   "map": "styper.png",
+   "rs": 0.8418,
+   "rv": 0.7216,
+   "master": {
+    "name": "Grey",
+    "hex": "#52565a",
+    "file": "styper_grey.png"
+   }
+  },
+  "thema832": {
+   "name": "Lancia Thema 8.32",
+   "blue": "thema832_blue.png",
+   "map": "thema832.png",
+   "rs": 0.8365,
+   "rv": 0.7922,
+   "master": {
+    "name": "Steel blue",
+    "hex": "#627e94",
+    "file": "thema832_steelblue.png"
+   }
+  },
+  "thesis": {
+   "name": "Lancia Thesis",
+   "blue": "thesis_blue.png",
+   "map": "thesis.png",
+   "rs": 0.7772,
+   "rv": 0.7686,
+   "master": {
+    "name": "Navy",
+    "hex": "#182746",
+    "file": "thesis_navy.png"
+   }
+  },
+  "tr6": {
+   "name": "Triumph TR6",
+   "blue": "tr6_blue.png",
+   "map": "tr6.png",
+   "rs": 0.8832,
+   "rv": 0.8706,
+   "master": {
+    "name": "Red",
+    "hex": "#8e1823",
+    "file": "tr6_red.png"
+   }
+  },
+  "tr7": {
+   "name": "Triumph TR7",
+   "blue": "tr7_blue.png",
+   "map": "tr7.png",
+   "rs": 0.8649,
+   "rv": 0.8196,
+   "master": {
+    "name": "Green",
+    "hex": "#1c7e50",
+    "file": "tr7_green.png"
+   }
+  },
+  "transit": {
+   "name": "Ford Transit (Mk1)",
+   "blue": "transit_blue.png",
+   "map": "transit.png",
+   "rs": 0.8143,
+   "rv": 0.8078,
+   "master": {
+    "name": "White",
+    "hex": "#d7d9d3",
+    "file": "transit_white.png"
+   }
+  },
+  "twingo": {
+   "name": "Renault Twingo",
+   "blue": "twingo_blue.png",
+   "map": "twingo.png",
+   "rs": 0.9038,
+   "rv": 0.8118,
+   "master": {
+    "name": "Green",
+    "hex": "#2b8e6a",
+    "file": "twingo_green.png"
+   }
+  },
+  "tz3": {
+   "name": "Alfa Romeo TZ3 Stradale",
+   "blue": "tz3_blue.png",
+   "map": "tz3.png",
+   "rs": 0.9761,
+   "rv": 0.7882,
+   "master": {
+    "name": "Maroon",
+    "hex": "#800e18",
+    "file": "tz3_maroon.png"
+   }
+  },
+  "urquattro": {
+   "name": "Audi Quattro",
+   "blue": "urquattro_blue.png",
+   "map": "urquattro.png",
+   "rs": 0.8239,
+   "rv": 0.7686,
+   "master": {
+    "name": "Red",
+    "hex": "#a71219",
+    "file": "urquattro_red.png"
+   }
+  },
+  "vanquish": {
+   "name": "Aston Martin Vanquish",
+   "blue": "vanquish_blue.png",
+   "map": "vanquish.png",
+   "rs": 0.8815,
+   "rv": 0.8118,
+   "master": {
+    "name": "Grey",
+    "hex": "#83888f",
+    "file": "vanquish_grey.png"
+   }
+  },
+  "velsatis": {
+   "name": "Renault Vel Satis",
+   "blue": "velsatis_blue.png",
+   "map": "velsatis.png",
+   "rs": 0.823,
+   "rv": 0.8039,
+   "master": {
+    "name": "Silver",
+    "hex": "#a3a7ab",
+    "file": "velsatis_silver.png"
+   }
+  },
+  "viper": {
+   "name": "Dodge Viper",
+   "blue": "viper_blue.png",
+   "map": "viper.png",
+   "rs": 0.8992,
+   "rv": 0.8235,
+   "master": {
+    "name": "Red",
+    "hex": "#a80f18",
+    "file": "viper_red.png"
+   }
+  },
+  "visagti": {
+   "name": "Citroen Visa GTi",
+   "blue": "visagti_blue.png",
+   "map": "visagti.png",
+   "rs": 0.876,
+   "rv": 0.7686,
+   "master": {
+    "name": "Grey",
+    "hex": "#55595f",
+    "file": "visagti_grey.png"
+   }
+  },
+  "volvo850": {
+   "name": "Volvo 850 Estate",
+   "blue": "volvo850_blue.png",
+   "map": "volvo850.png",
+   "rs": 0.8719,
+   "rv": 0.7804,
+   "master": {
+    "name": "Gold",
+    "hex": "#d7c87f",
+    "file": "volvo850_gold.png"
+   }
+  },
+  "w116": {
+   "name": "Mercedes-Benz S-Class (W116)",
+   "blue": "w116_blue.png",
+   "map": "w116.png",
+   "rs": 0.757,
+   "rv": 0.5451,
+   "master": {
+    "name": "Silver",
+    "hex": "#a5a7a9",
+    "file": "w116_silver.png"
+   }
+  },
+  "w124estate": {
+   "name": "Mercedes-Benz W124 Estate",
+   "blue": "w124estate_blue.png",
+   "map": "w124estate.png",
+   "rs": 0.7883,
+   "rv": 0.6667,
+   "master": {
+    "name": "Grey",
+    "hex": "#9c9586",
+    "file": "w124estate_grey.png"
+   }
+  },
+  "wiesmann": {
+   "name": "Wiesmann GT MF5 V10",
+   "blue": "wiesmann_blue.png",
+   "map": "wiesmann.png",
+   "rs": 0.9008,
+   "rv": 0.8235,
+   "master": {
+    "name": "Maroon",
+    "hex": "#62131f",
+    "file": "wiesmann_maroon.png"
+   }
+  },
+  "x19": {
+   "name": "Fiat X1/9",
+   "blue": "x19_blue.png",
+   "map": "x19.png",
+   "rs": 0.7075,
+   "rv": 0.8196,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "x19_red.png"
+   }
+  },
+  "xj220": {
+   "name": "Jaguar XJ220",
+   "blue": "xj220_blue.png",
+   "map": "xj220.png",
+   "rs": 0.7762,
+   "rv": 0.8118,
+   "master": {
+    "name": "Silver",
+    "hex": "#9ba1a7",
+    "file": "xj220_silver.png"
+   }
+  },
+  "xj6": {
+   "name": "Jaguar XJ6 Series II",
+   "blue": "xj6_blue.png",
+   "map": "xj6.png",
+   "rs": 0.9,
+   "rv": 0.8706,
+   "master": {
+    "name": "Navy",
+    "hex": "#1f3a60",
+    "file": "xj6_navy.png"
+   }
+  },
+  "xjs": {
+   "name": "Jaguar XJ-S",
+   "blue": "xjs_blue.png",
+   "map": "xjs.png",
+   "rs": 0.9289,
+   "rv": 0.8745,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1a5236",
+    "file": "xjs_darkgreen.png"
+   }
+  },
+  "xk150": {
+   "name": "Jaguar XK150",
+   "blue": "xk150_blue.png",
+   "map": "xk150.png",
+   "rs": 0.8806,
+   "rv": 0.8078,
+   "master": {
+    "name": "Old English White",
+    "hex": "#d6ccb2",
+    "file": "xk150_oldenglishwhite.png"
+   }
+  },
+  "z1": {
+   "name": "BMW Z1",
+   "blue": "z1_blue.png",
+   "map": "z1.png",
+   "rs": 0.8874,
+   "rv": 0.8039,
+   "master": {
+    "name": "Red",
+    "hex": "#b5121a",
+    "file": "z1_red.png"
+   }
+  },
+  "z3mcoupe": {
+   "name": "BMW Z3 M Coupe",
+   "blue": "z3mcoupe_blue.png",
+   "map": "z3mcoupe.png",
+   "rs": 0.82,
+   "rv": 0.7882,
+   "master": {
+    "name": "Bright blue",
+    "hex": "#184990",
+    "file": "z3mcoupe_brightblue.png"
+   }
+  }
+ }
+}

@@ -102,4 +102,12 @@ secs.forEach(s=>s.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{con
 cp.onclick=async()=>{const t='Car Grid 1 picture check\n'+['Redo','Fine',''].map(v=>(v||'Not decided')+': '+(secs.map(s=>s.dataset.k).filter(k=>(S[k]||'')===v).join(', ')||'none')).join('\n');
  try{await navigator.clipboard.writeText(t);cp.textContent='Copied. Now paste it in the chat'}catch(e){ta.hidden=false;ta.value=t;ta.scrollIntoView();ta.focus();ta.select();cp.textContent='Copy the text in the box above'}};
 draw();
-</script></body></html>
+</script><script src="/library/painter.js"></script>
+<script>/* house colours are painted on the spot now (the files were retired 20 Dec 2026) */
+document.querySelectorAll('img[src*="_house"]').forEach(async im=>{
+  const m=im.getAttribute('src').match(/([a-z0-9_]+)_house([a-z]+)\.png/); if(!m) return;
+  im.removeAttribute('src');
+  try{ const cv=await EBPaint.car(m[1],m[2]); const u=cv.toDataURL('image/png'); im.src=u;
+    const a=im.closest('a'); if(a&&/_house/.test(a.getAttribute('href')||'')) a.removeAttribute('href'); }catch(e){}
+});</script>
+</body></html>
