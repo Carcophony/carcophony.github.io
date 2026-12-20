@@ -29,11 +29,12 @@ def shout(t,id):
     for d,g in((1900,.13),(3300,.07)): e[d:]+=o[:-d]*g
     save(e,id,rms=.17)
 def bloke(t,id): save(rs(speak(t,'bm_lewis',1.12),.97),id,rms=.15)
+def quip(t,id): save(rs(speak(t,'bm_lewis',1.22),.97),id,rms=.15)
 def auct(t,id): save(speak(t,'bm_george',1.0),id)
 jobs=[]
 for k,c in CARS.items(): jobs.append((auct,f"What colour was the {c['sp']}?",f'qc_{k}')); 
 for i,t in enumerate(BLOKE): jobs.append((bloke,t,f'b{i}'))
-for i,o in enumerate(OWN): jobs.append((bloke,o.split('|')[1].replace('HOW','How').replace('MOT','M O T'),f'o{i}'))
+for i,o in enumerate(OWN): jobs.append((quip,o.split('|')[1].replace('HOW','How'),f'o{i}'))
 for c in COLS:
     jobs.append((auct,f'How many were {c}, sir?',f'n_{c}'))
     for n in range(1,9): jobs.append((bloke,f"That's {NUM[n]} {c} one{'s' if n>1 else ''}.",f'm_{c}_{n}'))
