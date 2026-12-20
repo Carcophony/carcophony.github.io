@@ -476,6 +476,6 @@ RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's col
 Each car now keeps only: library/heads/{key}_blue.png (the blue original), its master colour file (the colour it is best known for, shared with the master cards and BBFS), and a paint map library/maps/{key}.png.
 library/colours.json holds the 12 house colour names and codes, and for every car its blue file, map, paint settings (rs, rv) and master colour (name, code, file).
 Any game can paint any car in any colour on the spot with library/painter.js:  EBPaint.car('xjs','red') / EBPaint.car('xjs','#2f4a34') / EBPaint.car('xjs','master').
-Check page: only9built.com/library/paint-check (painter v the old stored files, made before they were removed).
+Check page: only9built.com/library/paint-check (compared the painter against the old stored files before they were removed; now shows painter only).
 NEW CARS from now on: save {key}_blue.png + {key}_{mastercolour}.png + library/maps/{key}.png, and add the car to colours.json. No _house files.
 The old house files are still in the git history if ever needed.
