@@ -5,8 +5,8 @@ def rs(w,f): m=int(len(w)/f); return np.interp(np.arange(m)*f,np.arange(len(w)),
 def one(f):
     id=os.path.basename(f)[:-4];r=random.Random(id);w=np.load(f).astype('f4')/32767
     e=np.convolve(abs(w),np.ones(480)/480,'same');on=np.where(e>.012)[0];w=w[max(0,on[0]-300):on[-1]+900]
-    w=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','atempo=1.27','-f','f32le','-'],input=w.astype('f4').tobytes(),capture_output=True).stdout,'f4').copy()
-    w=rs(w,r.uniform(1.03,1.09));o=np.zeros(len(w)+3000);o[:len(w)]+=w
+    w=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af','atempo=1.1','-f','f32le','-'],input=w.astype('f4').tobytes(),capture_output=True).stdout,'f4').copy()
+    w=rs(w,r.uniform(.97,1.0));o=np.zeros(len(w)+3000);o[:len(w)]+=w
     for k,g in((.975,.3),(1.025,.25)): x=rs(w,k)[:len(w)];o[120:120+len(x)]+=x*g
     o=np.tanh(o*2.0);e=o.copy()
     for d,g in((1900,.13),(3300,.07)): e[d:]+=o[:-d]*g

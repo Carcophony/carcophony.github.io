@@ -38,6 +38,23 @@ def take(t,who,want=None,gap=.13,speed=1.0,tries=7,ref=None):
         if q>best[0]: best=(q,y,h)
         if q>=.93: break
     return best
+def call(t,ref,want=None,tries=8,lead='Oh, look at that one, then. '):
+    best=(-1,None,'')
+    for s in range(1,tries+1):
+        x,_=pocket(lead+t,ref[0],ref[1],seed=s);x=x/max(.05,abs(x).max())*.7
+        e=np.convolve(abs(x),np.ones(480)/480,'same');q=e<.012;cut=[];i=0
+        while i<len(x):
+            j=i
+            while j<len(x) and q[j]==q[i]: j+=1
+            if q[i] and j-i>.09*SR and .5*SR<i and j<len(x)-.35*SR: cut.append((j-i,(i+j)//2,j))
+            i=j
+        if not cut: continue
+        _,c,j=max(cut);y=tidy(x[max(c,j-1200):],.1,1.0)
+        if not .4<len(y)/SR<2.6: continue
+        h=hear(y);z=max(difflib.SequenceMatcher(None,n(k),n(h)).ratio() for k in([t]+(want or [])))
+        if z>best[0]: best=(z,y,h)
+        if z>=.95: break
+    return best
 SPELL=dict(multipla='Multipla',diablo='Diablo',imprezagc8='Impreza',scimitar='Scimitar',rapide='Rapeed',firenza='Firenza',sagaris='Sagaris',evora='Evora',avantime='Avon Team',camargue='Camargue',boxsterspyder='Boxster',marcos='Marcos',puma='Puma',miura='Miura',countach='Koontash',lagonda='Lagonda',thema832='Tayma',purosangue='Puro Sangway',facel='Fassel Vayga',velsatis='Vel Satis',mini='Mini',minicoopers='Mini',rs2='Audi R S two',arnage='Arnarge',dinocoupe='Dino Coopay',sec='Mercedes S E C')
 if __name__=='__main__':
     os.makedirs('ok2',exist_ok=True);jobs=[]
