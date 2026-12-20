@@ -471,6 +471,19 @@
     "file": "bentayga_darkgreen.png"
    }
   },
+  "blackcab": {
+   "name": "London black cab",
+   "blue": null,
+   "map": null,
+   "rs": null,
+   "rv": null,
+   "master": {
+    "name": "Black",
+    "hex": "#141414",
+    "file": "blackcab_black.png"
+   },
+   "note": "black only: no blue original, cannot be repainted"
+  },
   "blenheim": {
    "name": "Bristol Blenheim",
    "blue": "blenheim_blue.png",
@@ -1683,6 +1696,18 @@
     "file": "mx5_red.png"
    }
   },
+  "noblem400": {
+   "name": "Noble M400",
+   "blue": "noblem400_blue.png",
+   "map": "noblem400.png",
+   "rs": 0.8436,
+   "rv": 0.8235,
+   "master": {
+    "name": "Orange",
+    "hex": "#d9661a",
+    "file": "noblem400_orange.png"
+   }
+  },
   "nsx": {
    "name": "Honda NSX",
    "blue": "nsx_blue.png",
@@ -1911,16 +1936,16 @@
     "file": "rcz_maroon.png"
    }
   },
-  "reliantrobin": {
-   "name": "Reliant Robin",
-   "blue": "reliantrobin_blue.png",
-   "map": "reliantrobin.png",
+  "reliantregal": {
+   "name": "Reliant Regal Supervan III",
+   "blue": "reliantregal_blue.png",
+   "map": "reliantregal.png",
    "rs": 0.8562,
    "rv": 0.8118,
    "master": {
     "name": "Yellow",
     "hex": "#d9a520",
-    "file": "reliantrobin_yellow.png"
+    "file": "reliantregal_yellow.png"
    }
   },
   "roverp5b": {
@@ -2247,6 +2272,18 @@
     "file": "transit_white.png"
    }
   },
+  "tuscan": {
+   "name": "TVR Tuscan",
+   "blue": "tuscan_blue.png",
+   "map": "tuscan.png",
+   "rs": 0.8429,
+   "rv": 0.8235,
+   "master": {
+    "name": "Purple",
+    "hex": "#5a2a82",
+    "file": "tuscan_purple.png"
+   }
+  },
   "twingo": {
    "name": "Renault Twingo",
    "blue": "twingo_blue.png",
@@ -2462,43 +2499,6 @@
     "hex": "#184990",
     "file": "z3mcoupe_brightblue.png"
    }
-  },
-  "noblem400": {
-   "name": "Noble M400",
-   "blue": "noblem400_blue.png",
-   "map": "noblem400.png",
-   "rs": 0.8436,
-   "rv": 0.8235,
-   "master": {
-    "name": "Orange",
-    "hex": "#d9661a",
-    "file": "noblem400_orange.png"
-   }
-  },
-  "tuscan": {
-   "name": "TVR Tuscan",
-   "blue": "tuscan_blue.png",
-   "map": "tuscan.png",
-   "rs": 0.8429,
-   "rv": 0.8235,
-   "master": {
-    "name": "Purple",
-    "hex": "#5a2a82",
-    "file": "tuscan_purple.png"
-   }
-  },
-  "blackcab": {
-   "name": "London black cab",
-   "blue": null,
-   "map": null,
-   "rs": null,
-   "rv": null,
-   "master": {
-    "name": "Black",
-    "hex": "#141414",
-    "file": "blackcab_black.png"
-   },
-   "note": "black only: no blue original, cannot be repainted"
   }
  }
 }
