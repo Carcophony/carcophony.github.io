@@ -451,3 +451,4 @@ Each car below also has the colour it wears in Buy, Borrow, Flog, Scrap, copied 
 RULE (EB, 19 Dec 2026): every new car gets its BBFS game colour as well, saved as {key}_{colourname}.png next to the 12 house colours, and shown in the gallery as "(game)".
 
 RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's colour. The library chat picks it (EB's choice, or the colour the car is best known for) and saves it as library/heads/{key}_{colourname}.png. The BBFS card for that car must use exactly that colour: take it from the library file, never pick a new one. If a card colour ever needs changing, change the library file too.
+- velsatis_blue.png (Renault Vel Satis) + all 12 house colours; velsatis_silver.png = its game colour, Silver (#a3a7ab), picked by the library chat (20 Dec 2026)
