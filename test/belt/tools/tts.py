@@ -6,19 +6,19 @@ OUT='/home/claude/carcophony.github.io/test/belt/a/'; os.makedirs(OUT,exist_ok=T
 K=Kokoro('../tts/kokoro-v1.0.onnx','../tts/voices-v1.0.bin'); SR=24000
 CV=['bf_alice','bf_emma','bf_isabella','bf_lily','bm_daniel','bm_fable']
 def trim(w):
-    i=np.where(abs(w)>.012)[0]; return w[max(0,i[0]-240):i[-1]+1200] if len(i) else w
+    i=np.where(abs(w)>.003)[0]; return w[max(0,i[0]-360):i[-1]+2200] if len(i) else w
 def rs(w,f): n=int(len(w)/f); return np.interp(np.arange(n)*f,np.arange(len(w)),w)
 def save(w,id,peak=.8,rms=.14):
     w=w*rms/np.sqrt((w**2).mean()+1e-9); w=np.tanh(w*1.2)/1.2; w=w*min(1.4,peak/abs(w).max()); w[:120]*=np.linspace(0,1,120); w[-600:]*=np.linspace(1,0,600)
     p=subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','40k',OUT+id+'.mp3'],input=w.astype('f4').tobytes()); assert p.returncode==0
 import re
 def speak(t,v,s=1.0):
-    if '{' not in t: return trim(K.create(t,voice=v,speed=s,lang='en-gb')[0])
+    if '{' not in t: return trim(K.create(t,voice=v,speed=s,lang='en-gb',trim=False)[0])
     o=''
     for i,p in enumerate(re.split(r'\{(.*?)\}',t)):
         if i%2: o=o.rstrip()+' '+p
         elif p.strip(): q=K.tokenizer.phonemize(p.strip(),'en-gb').strip(); o=(o+(''if p.strip() in'?!.' else ' ')+(p.strip() if p.strip() in '?!.' else q)).strip()
-    return trim(K.create(o,voice=v,speed=s,is_phonemes=True)[0])
+    return trim(K.create(o,voice=v,speed=s,is_phonemes=True,trim=False)[0])
 def shout(t,id):
     os.makedirs('raw',exist_ok=True)
     r=random.Random(id); v=r.choice(CV); w=speak(t,v,r.uniform(.95,1.05)); np.save('raw/'+id,(w*32767).astype('i2'))
@@ -48,6 +48,6 @@ if sys.argv[1]=='all':
 only=set(sys.argv[2:])
 for f,t,id in jobs:
     if only and not(id in only or any(id.endswith('_'+o) or id.startswith(o+'_') for o in only)): continue
-    if not only and os.path.exists(OUT+id+'.mp3'): continue
-    f(t,id)
+    if not only and os.path.exists('ok/'+id): continue
+    f(t,id); open('ok/'+id,'w').close()
 print('done',len(jobs))

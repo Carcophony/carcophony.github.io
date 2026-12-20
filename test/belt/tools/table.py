@@ -306,3 +306,7 @@ CROWD=['You listened to the crowd, sir.','Never trust the crowd, sir.']
 BL=['You listened to him, sir.','He cannot count, sir.']
 SAY={'open':'Do pay attention, sir.','shut':'Let us see what you remember, sir.','clock':'Forty-five seconds, sir. Which cars went by?','notbelt':'Which of these was not on the belt?','onbelt':'Which one of these was on the belt?','last':'Which was the last car through?','first':'Which was the first car through?','time':'Time, sir.','multi':'How many {mˈʌltɪpləz}, sir?',
  'v0':'Were you facing the right way, sir?','v1':'Oh dear, sir.','v2':'One has seen worse. Once.','v3':'Respectable, sir.','v4':'Really rather good, sir.','v5':'Magnificent, sir. Every single one.'}
+
+# Lines that only suit some cars (by the made-up BBFS price, in thousands)
+NOT_DEAR=["Nan had one.","Can't give them away.","Smells of dog.","Lovely runner. Was.","That's all filler.","That'll need welding.","Cracking radio.","My brother-in-law had one.","Good heater, mind.","Rust.","Bit of T-Cut, good as new.","Two owners. Both crying.","Cut me up this morning.","Sold as seen.","Seen better days."]
+NOT_CHEAP=["Worth a fortune now.","Drinks petrol, that.","Sounds expensive.","How much?","Wouldn't pay that.","Murder to park."]
