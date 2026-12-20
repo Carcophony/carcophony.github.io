@@ -479,3 +479,5 @@ Any game can paint any car in any colour on the spot with library/painter.js:  E
 Check page: only9built.com/library/paint-check (compared the painter against the old stored files before they were removed; now shows painter only).
 NEW CARS from now on: save {key}_blue.png + {key}_{mastercolour}.png + library/maps/{key}.png, and add the car to colours.json. No _house files.
 The old house files are still in the git history if ever needed.
+- noblem400_blue.png (Noble M400); noblem400_orange.png = master colour, Orange (#d9661a); map library/maps/noblem400.png (20 Dec 2026)
+- tuscan_blue.png (TVR Tuscan); tuscan_purple.png = master colour, Purple (#5a2a82); map library/maps/tuscan.png (20 Dec 2026)

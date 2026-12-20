@@ -2462,6 +2462,30 @@
     "hex": "#184990",
     "file": "z3mcoupe_brightblue.png"
    }
+  },
+  "noblem400": {
+   "name": "Noble M400",
+   "blue": "noblem400_blue.png",
+   "map": "noblem400.png",
+   "rs": 0.8436,
+   "rv": 0.8235,
+   "master": {
+    "name": "Orange",
+    "hex": "#d9661a",
+    "file": "noblem400_orange.png"
+   }
+  },
+  "tuscan": {
+   "name": "TVR Tuscan",
+   "blue": "tuscan_blue.png",
+   "map": "tuscan.png",
+   "rs": 0.8429,
+   "rv": 0.8235,
+   "master": {
+    "name": "Purple",
+    "hex": "#5a2a82",
+    "file": "tuscan_purple.png"
+   }
   }
  }
 }
