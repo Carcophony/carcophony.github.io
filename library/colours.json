@@ -1408,6 +1408,19 @@
     "file": "landcruiser80_white.png"
    }
   },
+  "lc500": {
+   "name": "Lexus LC500",
+   "blue": "lc500_blue.png",
+   "map": "lc500.png",
+   "rs": 0.9318,
+   "rv": 0.8627,
+   "master": {
+    "name": "Structural Blue",
+    "hex": "#0247c0",
+    "file": "lc500_structuralblue.png"
+   },
+   "note": "supplied in its own blue; Electric Blue version made from it"
+  },
   "lfa": {
    "name": "Lexus LFA",
    "blue": "lfa_blue.png",
