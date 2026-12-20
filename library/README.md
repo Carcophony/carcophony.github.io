@@ -481,3 +481,4 @@ NEW CARS from now on: save {key}_blue.png + {key}_{mastercolour}.png + library/m
 The old house files are still in the git history if ever needed.
 - noblem400_blue.png (Noble M400); noblem400_orange.png = master colour, Orange (#d9661a); map library/maps/noblem400.png (20 Dec 2026)
 - tuscan_blue.png (TVR Tuscan); tuscan_purple.png = master colour, Purple (#5a2a82); map library/maps/tuscan.png (20 Dec 2026)
+- sc430_blue.png (Lexus SC430): EB supplied it in its real colour, so sc430_matadorred.png is his picture (master colour Matador Red Mica, paint code 3R1, #8E1B20) and the blue was made from it; map library/maps/sc430.png (20 Dec 2026)

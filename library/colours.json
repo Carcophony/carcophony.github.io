@@ -2056,6 +2056,19 @@
     "file": "sambar_lightblue.png"
    }
   },
+  "sc430": {
+   "name": "Lexus SC430",
+   "blue": "sc430_blue.png",
+   "map": "sc430.png",
+   "rs": 0.9318,
+   "rv": 0.8627,
+   "master": {
+    "name": "Matador Red Mica (3R1)",
+    "hex": "#8E1B20",
+    "file": "sc430_matadorred.png"
+   },
+   "note": "supplied in its real colour; blue made from it"
+  },
   "scimitar": {
    "name": "Reliant Scimitar GTE",
    "blue": "scimitar_blue.png",
