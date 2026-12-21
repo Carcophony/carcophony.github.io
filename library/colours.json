@@ -1781,6 +1781,18 @@
     "file": "mr2_red.png"
    }
   },
+  "mr2mk1": {
+   "name": "Toyota MR2 Mk1",
+   "blue": "mr2mk1_blue.png",
+   "map": "mr2mk1.png",
+   "rs": 0.901,
+   "rv": 0.7804,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "mr2mk1_red.png"
+   }
+  },
   "multipla": {
    "name": "Fiat Multipla",
    "blue": "multipla_blue.png",

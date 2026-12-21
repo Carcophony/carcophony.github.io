@@ -511,3 +511,4 @@ The old house files are still in the git history if ever needed.
 - f8_blue.png (Ferrari F8 Spider); master f8_rossocorsa.png = Rosso Corsa (#b90f0c); map library/maps/f8.png (21 Dec 2026)
 - vanquishzagato_blue.png (Aston Martin Vanquish Zagato); master vanquishzagato_darkgreen.png = Dark green (#1f3a2c); map library/maps/vanquishzagato.png (21 Dec 2026)
 - sf90: EB's picture was tilted; straightened by 1.1 degrees before cutting out
+- mr2mk1_blue.png (Toyota MR2 Mk1); master mr2mk1_red.png = Red (#b8141b); map library/maps/mr2mk1.png; chequered background showing through the windscreen replaced with glass (21 Dec 2026)
