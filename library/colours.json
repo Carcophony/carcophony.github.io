@@ -135,6 +135,18 @@
     "file": "512bb_rossocorsa.png"
    }
   },
+  "675lt": {
+   "name": "McLaren 675LT",
+   "blue": "675lt_blue.png",
+   "map": "675lt.png",
+   "rs": 0.9023,
+   "rv": 0.8392,
+   "master": {
+    "name": "Papaya Orange",
+    "hex": "#e8731a",
+    "file": "675lt_papayaorange.png"
+   }
+  },
   "812": {
    "name": "Ferrari 812 Superfast",
    "blue": "812_blue.png",
@@ -193,6 +205,18 @@
     "name": "Silver",
     "hex": "#a8acb1",
     "file": "959_silver.png"
+   }
+  },
+  "a2": {
+   "name": "Audi A2",
+   "blue": "a2_blue.png",
+   "map": "a2.png",
+   "rs": 0.9057,
+   "rv": 0.8314,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "a2_silver.png"
    }
   },
   "abarth500": {
@@ -433,6 +457,18 @@
     "name": "Teal",
     "hex": "#123937",
     "file": "avantime_teal.png"
+   }
+  },
+  "aventador": {
+   "name": "Lamborghini Aventador",
+   "blue": "aventador_blue.png",
+   "map": "aventador.png",
+   "rs": 0.9065,
+   "rv": 0.8314,
+   "master": {
+    "name": "Arancio Orange",
+    "hex": "#e0661a",
+    "file": "aventador_arancioorange.png"
    }
   },
   "az1": {
@@ -1096,6 +1132,18 @@
     "file": "f50_red.png"
    }
   },
+  "f8": {
+   "name": "Ferrari F8 Spider",
+   "blue": "f8_blue.png",
+   "map": "f8.png",
+   "rs": 0.9028,
+   "rv": 0.8392,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "f8_rossocorsa.png"
+   }
+  },
   "facel": {
    "name": "Facel Vega HK500",
    "blue": "facel_blue.png",
@@ -1298,6 +1346,18 @@
     "name": "Miami Blue",
     "hex": "#1395ba",
     "file": "gt2rs_miamiblue.png"
+   }
+  },
+  "gt500": {
+   "name": "Shelby GT500 (1967)",
+   "blue": "gt500_blue.png",
+   "map": "gt500.png",
+   "rs": 0.8615,
+   "rv": 0.7608,
+   "master": {
+    "name": "Highland Green",
+    "hex": "#2c4a38",
+    "file": "gt500_highlandgreen.png"
    }
   },
   "gtrnismo": {
@@ -1733,6 +1793,18 @@
     "file": "multipla_teal.png"
    }
   },
+  "murcielago": {
+   "name": "Lamborghini Murcielago LP640",
+   "blue": "murcielago_blue.png",
+   "map": "murcielago.png",
+   "rs": 0.9085,
+   "rv": 0.8314,
+   "master": {
+    "name": "Verde Ithaca",
+    "hex": "#5fae2e",
+    "file": "murcielago_verdeithaca.png"
+   }
+  },
   "mx5": {
    "name": "Mazda MX-5 (Mk1)",
    "blue": "mx5_blue.png",
@@ -1985,6 +2057,18 @@
     "file": "r5turbo_red.png"
    }
   },
+  "r8": {
+   "name": "Audi R8 V10",
+   "blue": "r8_blue.png",
+   "map": "r8.png",
+   "rs": 0.9112,
+   "rv": 0.8314,
+   "master": {
+    "name": "Suzuka Grey",
+    "hex": "#8d9095",
+    "file": "r8_suzukagrey.png"
+   }
+  },
   "rapide": {
    "name": "Aston Martin Rapide",
    "blue": "rapide_blue.png",
@@ -2202,6 +2286,18 @@
     "file": "sec_black.png"
    }
   },
+  "sf90": {
+   "name": "Ferrari SF90 Spider",
+   "blue": "sf90_blue.png",
+   "map": "sf90.png",
+   "rs": 0.9174,
+   "rv": 0.8471,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "sf90_rossocorsa.png"
+   }
+  },
   "shamal": {
    "name": "Maserati Shamal",
    "blue": "shamal_blue.png",
@@ -2358,6 +2454,18 @@
     "file": "styper_grey.png"
    }
   },
+  "testarossa": {
+   "name": "Ferrari Testarossa",
+   "blue": "testarossa_blue.png",
+   "map": "testarossa.png",
+   "rs": 0.9124,
+   "rv": 0.8392,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#b90f0c",
+    "file": "testarossa_rossocorsa.png"
+   }
+  },
   "thema832": {
    "name": "Lancia Thema 8.32",
    "blue": "thema832_blue.png",
@@ -2418,6 +2526,18 @@
     "file": "transit_white.png"
    }
   },
+  "ttmk1": {
+   "name": "Audi TT Mk1",
+   "blue": "ttmk1_blue.png",
+   "map": "ttmk1.png",
+   "rs": 0.8029,
+   "rv": 0.7922,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "ttmk1_silver.png"
+   }
+  },
   "tuscan": {
    "name": "TVR Tuscan",
    "blue": "tuscan_blue.png",
@@ -2476,6 +2596,18 @@
     "name": "Grey",
     "hex": "#83888f",
     "file": "vanquish_grey.png"
+   }
+  },
+  "vanquishzagato": {
+   "name": "Aston Martin Vanquish Zagato",
+   "blue": "vanquishzagato_blue.png",
+   "map": "vanquishzagato.png",
+   "rs": 0.8966,
+   "rv": 0.8235,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1f3a2c",
+    "file": "vanquishzagato_darkgreen.png"
    }
   },
   "velsatis": {

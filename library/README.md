@@ -499,3 +499,15 @@ The old house files are still in the git history if ever needed.
 - sp2_blue.png (VW SP2); master sp2_orange.png = Orange (#d9661a); map library/maps/sp2.png (21 Dec 2026)
 - scirocco3_blue.png (VW Scirocco); master scirocco3_vipergreen.png = Viper Green (#5f9e3a); map library/maps/scirocco3.png (21 Dec 2026)
 - veyron: EB sent a blue one and a blue-and-cream one; the two-tone picture is the master
+- r8_blue.png (Audi R8 V10); master r8_suzukagrey.png = Suzuka Grey (#8d9095); map library/maps/r8.png (21 Dec 2026)
+- ttmk1_blue.png (Audi TT Mk1); master ttmk1_silver.png = Silver (#a7a9ab); map library/maps/ttmk1.png (21 Dec 2026)
+- a2_blue.png (Audi A2); master a2_silver.png = Silver (#a7a9ab); map library/maps/a2.png (21 Dec 2026)
+- sf90_blue.png (Ferrari SF90 Spider); master sf90_rossocorsa.png = Rosso Corsa (#b90f0c); map library/maps/sf90.png (21 Dec 2026)
+- aventador_blue.png (Lamborghini Aventador); master aventador_arancioorange.png = Arancio Orange (#e0661a); map library/maps/aventador.png (21 Dec 2026)
+- murcielago_blue.png (Lamborghini Murcielago LP640); master murcielago_verdeithaca.png = Verde Ithaca (#5fae2e); map library/maps/murcielago.png (21 Dec 2026)
+- 675lt_blue.png (McLaren 675LT); master 675lt_papayaorange.png = Papaya Orange (#e8731a); map library/maps/675lt.png (21 Dec 2026)
+- testarossa_blue.png (Ferrari Testarossa); master testarossa_rossocorsa.png = Rosso Corsa (#b90f0c); map library/maps/testarossa.png (21 Dec 2026)
+- gt500_blue.png (Shelby GT500 (1967)); master gt500_highlandgreen.png = Highland Green (#2c4a38); map library/maps/gt500.png (21 Dec 2026)
+- f8_blue.png (Ferrari F8 Spider); master f8_rossocorsa.png = Rosso Corsa (#b90f0c); map library/maps/f8.png (21 Dec 2026)
+- vanquishzagato_blue.png (Aston Martin Vanquish Zagato); master vanquishzagato_darkgreen.png = Dark green (#1f3a2c); map library/maps/vanquishzagato.png (21 Dec 2026)
+- sf90: EB's picture was tilted; straightened by 1.1 degrees before cutting out
