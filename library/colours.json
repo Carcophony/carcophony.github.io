@@ -1415,11 +1415,11 @@
    "rs": 0.9318,
    "rv": 0.8627,
    "master": {
-    "name": "Structural Blue",
-    "hex": "#0247c0",
-    "file": "lc500_structuralblue.png"
+    "name": "Flare Yellow",
+    "hex": "#e8b90f",
+    "file": "lc500_flareyellow.png"
    },
-   "note": "supplied in its own blue; Electric Blue version made from it"
+   "note": "supplied in its own blue; master Flare Yellow (EB, 21 Dec 2026)"
   },
   "lfa": {
    "name": "Lexus LFA",
