@@ -23,16 +23,16 @@ h1{font:900 88px/0.95 Inter;color:var(--a);margin:26px 0 12px;letter-spacing:-2p
 .foot b{color:var(--a)}
 </style></head><body><div id="card"></div><script>
 const R=[
- {c:'#0f63dc',bg:'#0e1a3a',a:'#ffd228',title:'What on Earth is it?',q:'Name the car',pic:'r10_hustler_hidden_t',o:['Matra Rancho','Towns Hustler','Suzuki Jimny','Fiat Panda 4x4']},
- {c:'#bc2127',bg:'#5c0e12',a:'#ffd63c',title:'The Fib',q:'BMW Z1: spot the lie',pic:'r10_z1_lime_t',o:['Its doors drop down into the sills','Its body panels come off','All were built left-hand drive','James Bond drove one'],sm:1},
- {c:'#e6bd1f',bg:'#2a2414',a:'#ffcd00',title:'By the Numbers',q:'Price of a new Range Rover in 1970?',pic:'r10_rrclassic_white_t',o:['£998','£1,998','£4,998','£9,998']},
- {c:'#21873d',bg:'#103c22',a:'#bef05a',title:'Which is best?',q:'Pick EB’s best roof-down car',p:['r10_mgb_teal','r10_mx5_red','r10_griffith_purple','r10_dinospider_yellow'],n:['MGB','Mazda MX-5','TVR Griffith','Fiat Dino Spider']},
- {c:'#7538a4',bg:'#2c1242',a:'#dcb4ff',title:'Odd One Out',q:'Which name doesn’t belong?',p:['r10_daytona_blue','r10_monza_black','r10_marina_orange','r10_cortina_green'],n:['Ferrari Daytona','Opel Monza','Morris Marina','Ford Cortina']},
- {c:'#e1721b',bg:'#4e2206',a:'#ffb43c',title:'Buy, Borrow, Flog or Scrap?',q:'Mercedes R-Class',pic:'r10_rclass_brown_t',o:['Buy','Borrow','Flog','Scrap']}
+ {c:'#0f63dc',bg:'#0e1a3a',a:'#ffd228',title:'What on Earth is it?',q:'Name the car',pic:'r11_sz_hidden_t',o:['Subaru SVX','Maserati Shamal','Alfa Romeo SZ','Fiat Coupé']},
+ {c:'#bc2127',bg:'#5c0e12',a:'#ffd63c',title:'The Fib',q:'Reliant Regal van: spot the lie',pic:'r11_regal_yellow_t',o:['Del Boy drove a yellow one','Mr Bean bullied a blue one','A motorbike licence would do','Its body is made of steel'],sm:1},
+ {c:'#e6bd1f',bg:'#2a2414',a:'#ffcd00',title:'By the Numbers',q:'Most miles one owner drove his Volvo P1800?',pic:'r11_p1800_white_t',o:['320,000','920,000','3.2 million','32 million']},
+ {c:'#21873d',bg:'#103c22',a:'#bef05a',title:'Which is best?',q:'Pick EB’s best car for deep snow',p:['r11_defender_teal','r11_gwagen_black','r11_landcruiser_brown','r11_panda_orange'],n:['Defender','G-Wagen','Land Cruiser','Fiat Panda 4x4']},
+ {c:'#7538a4',bg:'#2c1242',a:'#dcb4ff',title:'Odd One Out',q:'Which badge doesn’t belong?',p:['r11_noble_lime','r11_evora_green','r11_tuscan_pink','r11_marcos_blue'],n:['Noble M400','Lotus Evora','TVR Tuscan','Marcos Martina']},
+ {c:'#e1721b',bg:'#4e2206',a:'#ffb43c',title:'Buy, Borrow, Flog or Scrap?',q:'Lexus SC430',pic:'r11_sc430_purple_t',o:['Buy','Borrow','Flog','Scrap']}
 ];
 const i=+location.hash.slice(1)||0, r=R[i], L='ABCD';
 document.getElementById('card').innerHTML=`<div class="card" style="--c:${r.c};--bg:${r.bg};--a:${r.a}">
- <div class="top"><span>EB'S MAGIC CAR · ROUND 10</span><span class="n">${i+1} OF 6</span></div>
+ <div class="top"><span>EB'S MAGIC CAR · ROUND 11</span><span class="n">${i+1} OF 6</span></div>
  <h1>${r.title}</h1><div class="q">${r.q}</div>
  ${r.pic?`<div class="hero"><img src="${r.pic}.webp"></div><div class="opts">${r.o.map((o,k)=>`<div class="opt ${r.sm?'sm':''}"><i class="let">${L[k]}</i>${o}</div>`).join('')}</div>`
         :`<div class="pics">${r.p.map((p,k)=>`<div class="opt${r.n?' named':''}"><i class="let">${L[k]}</i><img src="${p}.webp">${r.n?`<span class="nm">${r.n[k]}</span>`:''}</div>`).join('')}</div>`}
