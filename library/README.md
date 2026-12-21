@@ -271,10 +271,11 @@ Car Grid 1 cars: Electric Blue and all 12 house colours added 13 Dec 2026 (to be
 SIZE STANDARD (from 14 Dec 2026): new library cars are scaled to 785 px wide (overall, mirrors included), matching the Car Grid 1 reference set. All colour versions of a car share the same size.
 
 ## ON HOLD - do not use in any game yet (13 Dec 2026)
-FIXED and released: xjs (17 Dec 2026, remade from EB's new Electric Blue drawing).
-The 20 Car Grid 1 cars are on hold until EB has checked their colour versions one by one (some lighter colours show grey shadowing).
+FIXED and released: xjs (17 Dec 2026, remade from EB's new Electric Blue drawing); 911targa, ferrari400, citroensm, w116 (21 Dec 2026, remade 14 Dec from EB's blue pictures, released on EB's OK).
+RETIRED (EB, 21 Dec 2026): rrcamargue and 930turbo. They duplicate camargue and 930, which are cleaner: use those instead. Taken out of the gallery and moved from "cars" to "retired" in colours.json, so nothing picks them. Their picture files are kept for the Car Grid 1 set. (The BBFS/Magic Car card called 930turbo is separate and unaffected.)
+STILL ON HOLD, 13 cars, each waiting for a fresh Electric Blue drawing from EB.
 Do NOT add them to Reveal, Magic Car, Paint Shop, daily games or any random picker until EB says they are fixed:
-polo, fiesta, peugeot104, fiat127, tr6, peugeot504, alfaspider, 911targa, ferrari400, mercsl, citroensm, rrcamargue, xj6, quattroporte3, w116, astonv8, 930turbo, 512bb, countachlp400
+polo, fiesta, peugeot104, fiat127, tr6, peugeot504, alfaspider, mercsl, xj6, quattroporte3, astonv8, 512bb, countachlp400
 
 ## Game colours (BBFS), added 19 Dec 2026
 Each car below also has the colour it wears in Buy, Borrow, Flog, Scrap, copied from its game card. Already done before this: Capri, Firenza, Griffith, LaFerrari, F50, F40, Sierra, Cortina, NSX, Enzo, DB7, Lotus Omega. Ford GT and Bristol Fighter left out: their game colour is the same as the blue original. Cars marked (on hold) are the Grid 1 cars, whose game colour comes from the old drawing.
@@ -391,7 +392,7 @@ Each car below also has the colour it wears in Buy, Borrow, Flog, Scrap, copied 
 - styper_grey.png (Grey, #52565a)
 - mini_orange.png (Orange, #d8581c)
 - golfgti2_red.png (Red, #b01319)
-- 930turbo_red.png (Red, #b6171b) (on hold)
+- 930turbo_red.png (Red, #b6171b) (retired)
 - marinatc_darkpurple.png (Dark purple, #3c1d45)
 - abarth595_grey.png (Grey, #7b8084)
 - wiesmann_maroon.png (Maroon, #62131f)

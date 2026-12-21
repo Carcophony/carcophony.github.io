@@ -21,7 +21,7 @@
     return [[v,t,p],[q,v,p],[p,v,t],[p,q,v],[t,p,v],[v,p,q]][i];}
   function toCanvas(im){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c;}
   async function car(key,colour){
-    const d=await load(), c=d.cars[key]; if(!c) throw new Error('No car '+key);
+    const d=await load(), c=d.cars[key]||(d.retired||{})[key]; if(!c) throw new Error('No car '+key);
     if(colour==='blue-original') return toCanvas(await img(ROOT+'heads/'+c.blue));
     if(colour==='master'){ if(c.master&&c.master.file) return toCanvas(await img(ROOT+'heads/'+c.master.file)); colour=c.master?c.master.hex:'blue-original';
       if(colour==='blue-original') return toCanvas(await img(ROOT+'heads/'+c.blue)); }

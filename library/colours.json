@@ -183,18 +183,6 @@
     "file": "930_red.png"
    }
   },
-  "930turbo": {
-   "name": "Porsche 911 Turbo 930 (Grid 1)",
-   "blue": "930turbo_blue.png",
-   "map": "930turbo.png",
-   "rs": 0.9224,
-   "rv": 0.8784,
-   "master": {
-    "name": "Red",
-    "hex": "#b6171b",
-    "file": "930turbo_red.png"
-   }
-  },
   "959": {
    "name": "Porsche 959",
    "blue": "959.png",
@@ -2153,18 +2141,6 @@
     "file": "roverp6_bronze.png"
    }
   },
-  "rrcamargue": {
-   "name": "Rolls-Royce Camargue (Grid 1)",
-   "blue": "rrcamargue_blue.png",
-   "map": "rrcamargue.png",
-   "rs": 0.881,
-   "rv": 0.8706,
-   "master": {
-    "name": "Dark brown",
-    "hex": "#643d27",
-    "file": null
-   }
-  },
   "rrclassic": {
    "name": "Range Rover Classic",
    "blue": "rrclassic_blue.png",
@@ -2836,6 +2812,32 @@
     "name": "Bright blue",
     "hex": "#184990",
     "file": "z3mcoupe_brightblue.png"
+   }
+  }
+ },
+ "retired": {
+  "rrcamargue": {
+   "name": "Rolls-Royce Camargue (Grid 1)",
+   "blue": "rrcamargue_blue.png",
+   "map": "rrcamargue.png",
+   "rs": 0.881,
+   "rv": 0.8706,
+   "master": {
+    "name": "Dark brown",
+    "hex": "#643d27",
+    "file": null
+   }
+  },
+  "930turbo": {
+   "name": "Porsche 911 Turbo 930 (Grid 1)",
+   "blue": "930turbo_blue.png",
+   "map": "930turbo.png",
+   "rs": 0.9224,
+   "rv": 0.8784,
+   "master": {
+    "name": "Red",
+    "hex": "#b6171b",
+    "file": "930turbo_red.png"
    }
   }
  }
