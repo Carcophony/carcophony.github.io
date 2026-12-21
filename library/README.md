@@ -484,3 +484,18 @@ The old house files are still in the git history if ever needed.
 - sc430_blue.png (Lexus SC430): EB supplied it in its real colour, so sc430_matadorred.png is his picture (master colour Matador Red Mica, paint code 3R1, #8E1B20) and the blue was made from it; map library/maps/sc430.png (20 Dec 2026)
 - lc500_blue.png (Lexus LC500): EB supplied it in its own blue, kept as master lc500_structuralblue.png (Structural Blue, #0247c0); Electric Blue version and map library/maps/lc500.png made from it (20 Dec 2026)
 - lc500: master colour changed to Flare Yellow (#e8b90f), file lc500_flareyellow.png (EB, 21 Dec 2026); the Structural Blue file was removed
+- elise2_blue.png (Lotus Elise S2); master elise2_yellow.png = Yellow (#e3b113); map library/maps/elise2.png (21 Dec 2026)
+- veyron_blue.png (Bugatti Veyron); master veyron_blueandcream.png = Blue and cream (#1f4fae); map library/maps/veyron.png (21 Dec 2026)
+- 370znismo_blue.png (Nissan 370Z Nismo); master 370znismo_white.png = White (#ecebe6); map library/maps/370znismo.png (21 Dec 2026)
+- p924_blue.png (Porsche 924); master p924_guardsred.png = Guards Red (#b8141b); map library/maps/p924.png (21 Dec 2026)
+- cayman987_blue.png (Porsche Cayman (987)); master cayman987_speedyellow.png = Speed Yellow (#e8c30f); map library/maps/cayman987.png (21 Dec 2026)
+- p996_blue.png (Porsche 911 (996)); master p996_arcticsilver.png = Arctic Silver (#a7a9ab); map library/maps/p996.png (21 Dec 2026)
+- isuzu117_blue.png (Isuzu 117 Coupe); master isuzu117_darkgreen.png = Dark green (#2f4a34); map library/maps/isuzu117.png (21 Dec 2026)
+- r30_blue.png (Renault 30); master r30_brown.png = Brown (#5a3d2b); map library/maps/r30.png (21 Dec 2026)
+- volvo242gt_blue.png (Volvo 242 GT); master volvo242gt_silver.png = Silver (#a7a9ab); map library/maps/volvo242gt.png (21 Dec 2026)
+- volvo480_blue.png (Volvo 480 T5); master volvo480_red.png = Red (#b8141b); map library/maps/volvo480.png (21 Dec 2026)
+- volvo262_blue.png (Volvo 262); master volvo262_silver.png = Silver (#a7a9ab); map library/maps/volvo262.png (21 Dec 2026)
+- speed12_blue.png (TVR Speed 12); master speed12_orange.png = Orange (#d9661a); map library/maps/speed12.png (21 Dec 2026)
+- sp2_blue.png (VW SP2); master sp2_orange.png = Orange (#d9661a); map library/maps/sp2.png (21 Dec 2026)
+- scirocco3_blue.png (VW Scirocco); master scirocco3_vipergreen.png = Viper Green (#5f9e3a); map library/maps/scirocco3.png (21 Dec 2026)
+- veyron: EB sent a blue one and a blue-and-cream one; the two-tone picture is the master

@@ -111,6 +111,18 @@
     "file": "300sl_silver.png"
    }
   },
+  "370znismo": {
+   "name": "Nissan 370Z Nismo",
+   "blue": "370znismo_blue.png",
+   "map": "370znismo.png",
+   "rs": 0.9014,
+   "rv": 0.8353,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "370znismo_white.png"
+   }
+  },
   "512bb": {
    "name": "Ferrari 512 BB",
    "blue": "512bb_blue.png",
@@ -592,6 +604,18 @@
     "file": "cavaliersri_red.png"
    }
   },
+  "cayman987": {
+   "name": "Porsche Cayman (987)",
+   "blue": "cayman987_blue.png",
+   "map": "cayman987.png",
+   "rs": 0.8165,
+   "rv": 0.8824,
+   "master": {
+    "name": "Speed Yellow",
+    "hex": "#e8c30f",
+    "file": "cayman987_speedyellow.png"
+   }
+  },
   "citroends": {
    "name": "Citroen DS",
    "blue": "citroends_blue.png",
@@ -902,6 +926,18 @@
     "name": "Yellow",
     "hex": "#dcac14",
     "file": "dolomite_yellow.png"
+   }
+  },
+  "elise2": {
+   "name": "Lotus Elise S2",
+   "blue": "elise2_blue.png",
+   "map": "elise2.png",
+   "rs": 0.8689,
+   "rv": 0.7765,
+   "master": {
+    "name": "Yellow",
+    "hex": "#e3b113",
+    "file": "elise2_yellow.png"
    }
   },
   "enzo": {
@@ -1348,6 +1384,18 @@
     "file": "interceptor_brown.png"
    }
   },
+  "isuzu117": {
+   "name": "Isuzu 117 Coupe",
+   "blue": "isuzu117_blue.png",
+   "map": "isuzu117.png",
+   "rs": 0.8854,
+   "rv": 0.7882,
+   "master": {
+    "name": "Dark green",
+    "hex": "#2f4a34",
+    "file": "isuzu117_darkgreen.png"
+   }
+  },
   "jimny": {
    "name": "Suzuki Jimny LJ80",
    "blue": "jimny_blue.png",
@@ -1757,6 +1805,18 @@
     "file": "p405_white.png"
    }
   },
+  "p924": {
+   "name": "Porsche 924",
+   "blue": "p924_blue.png",
+   "map": "p924.png",
+   "rs": 0.7991,
+   "rv": 0.8078,
+   "master": {
+    "name": "Guards Red",
+    "hex": "#b8141b",
+    "file": "p924_guardsred.png"
+   }
+  },
   "p928": {
    "name": "Porsche 928",
    "blue": "p928_blue.png",
@@ -1767,6 +1827,18 @@
     "name": "Brown",
     "hex": "#998056",
     "file": "p928_brown.png"
+   }
+  },
+  "p996": {
+   "name": "Porsche 911 (996)",
+   "blue": "p996_blue.png",
+   "map": "p996.png",
+   "rs": 0.9038,
+   "rv": 0.8157,
+   "master": {
+    "name": "Arctic Silver",
+    "hex": "#a7a9ab",
+    "file": "p996_arcticsilver.png"
    }
   },
   "panda4x4": {
@@ -1863,6 +1935,18 @@
     "name": "Red",
     "hex": "#b8141b",
     "file": "r11turbo_red.png"
+   }
+  },
+  "r30": {
+   "name": "Renault 30",
+   "blue": "r30_blue.png",
+   "map": "r30.png",
+   "rs": 0.8393,
+   "rv": 0.7961,
+   "master": {
+    "name": "Brown",
+    "hex": "#5a3d2b",
+    "file": "r30_brown.png"
    }
   },
   "r390": {
@@ -2082,6 +2166,18 @@
     "file": "scimitar_steelblue.png"
    }
   },
+  "scirocco3": {
+   "name": "VW Scirocco",
+   "blue": "scirocco3_blue.png",
+   "map": "scirocco3.png",
+   "rs": 0.8667,
+   "rv": 0.8235,
+   "master": {
+    "name": "Viper Green",
+    "hex": "#5f9e3a",
+    "file": "scirocco3_vipergreen.png"
+   }
+  },
   "sd1": {
    "name": "Rover SD1",
    "blue": "sd1_blue.png",
@@ -2164,6 +2260,30 @@
     "name": "Silver",
     "hex": "#a0a5ac",
     "file": "sls_silver.png"
+   }
+  },
+  "sp2": {
+   "name": "VW SP2",
+   "blue": "sp2_blue.png",
+   "map": "sp2.png",
+   "rs": 0.878,
+   "rv": 0.7412,
+   "master": {
+    "name": "Orange",
+    "hex": "#d9661a",
+    "file": "sp2_orange.png"
+   }
+  },
+  "speed12": {
+   "name": "TVR Speed 12",
+   "blue": "speed12_blue.png",
+   "map": "speed12.png",
+   "rs": 0.8227,
+   "rv": 0.851,
+   "master": {
+    "name": "Orange",
+    "hex": "#d9661a",
+    "file": "speed12_orange.png"
    }
   },
   "spyker": {
@@ -2370,6 +2490,18 @@
     "file": "velsatis_bluegrey.png"
    }
   },
+  "veyron": {
+   "name": "Bugatti Veyron",
+   "blue": "veyron_blue.png",
+   "map": "veyron.png",
+   "rs": 0.8375,
+   "rv": 0.8,
+   "master": {
+    "name": "Blue and cream",
+    "hex": "#1f4fae",
+    "file": "veyron_blueandcream.png"
+   }
+  },
   "viper": {
    "name": "Dodge Viper",
    "blue": "viper_blue.png",
@@ -2392,6 +2524,42 @@
     "name": "Grey",
     "hex": "#55595f",
     "file": "visagti_grey.png"
+   }
+  },
+  "volvo242gt": {
+   "name": "Volvo 242 GT",
+   "blue": "volvo242gt_blue.png",
+   "map": "volvo242gt.png",
+   "rs": 0.8211,
+   "rv": 0.7765,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "volvo242gt_silver.png"
+   }
+  },
+  "volvo262": {
+   "name": "Volvo 262",
+   "blue": "volvo262_blue.png",
+   "map": "volvo262.png",
+   "rs": 0.8132,
+   "rv": 0.7569,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "volvo262_silver.png"
+   }
+  },
+  "volvo480": {
+   "name": "Volvo 480 T5",
+   "blue": "volvo480_blue.png",
+   "map": "volvo480.png",
+   "rs": 0.839,
+   "rv": 0.8275,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "volvo480_red.png"
    }
   },
   "volvo850": {
