@@ -417,7 +417,7 @@ h1{font:900 40px "Arial Black",Arial;color:#9c3f0c}p{font-size:22px;line-height:
 <div class="l" data-id="eb_corblimey" data-n="399"><b>399</b><div>Cor blimey! (your bonus)</div><button>▶</button></div>
 <div id="all"><button id="pa">Play all from…</button><button id="st">Stop</button></div><script>
 const a=new Audio,L=[...document.querySelectorAll('.l')];let run=0,cur=-1;
-function play(i,chain){const me=++run;L.forEach(x=>x.classList.remove('on'));if(i>=L.length)return;cur=i;const l=L[i];l.classList.add('on');l.scrollIntoView({block:'center',behavior:'smooth'});a.src='../belt/a/'+l.dataset.id+'.mp3?v=14';a.onended=()=>{if(chain&&me==run)setTimeout(()=>{if(me==run)play(i+1,1)},700)};a.play().catch(()=>{})}
+function play(i,chain){const me=++run;L.forEach(x=>x.classList.remove('on'));if(i>=L.length)return;cur=i;const l=L[i];l.classList.add('on');l.scrollIntoView({block:'center',behavior:'smooth'});a.src='../belt/a/'+l.dataset.id+'.mp3?v=22';a.onended=()=>{if(chain&&me==run)setTimeout(()=>{if(me==run)play(i+1,1)},700)};a.play().catch(()=>{})}
 L.forEach((l,i)=>l.onclick=()=>play(i,0));
 document.getElementById('pa').onclick=()=>{const n=prompt('Start from which number?',cur>=0?L[cur].dataset.n:'1');if(n){const i=L.findIndex(x=>x.dataset.n==n.trim());play(i<0?0:i,1)}};
 document.getElementById('st').onclick=()=>{run++;a.pause()};</script></body></html>

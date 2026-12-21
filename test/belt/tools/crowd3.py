@@ -11,6 +11,6 @@ for i,(k,c) in enumerate(CARS.items()):
     for j,co in enumerate(COLS):
         id=f'{k}_{co}'
         if os.path.exists('ok3/'+id) or (len(sys.argv)>1 and id not in sys.argv): continue
-        w=K.create(f'{col[co]} {p}!',voice=V[(i+j)%4],speed=1.1,is_phonemes=True,trim=False)[0]
+        w=K.create(f'{col[co]} {p}!',voice=(V[2+(j%2)] if k=='saab900' else V[(i+j)%4]),speed=1.1,is_phonemes=True,trim=False)[0]
         y=tidy(w,.1,1.0);save(y,id,.17);open('ok3/'+id,'w').close()
 print('crowd done')

@@ -112,7 +112,7 @@ function img(x){const i=new Image;i.alt='';i.draggable=false;const p=pic(x.k,x.c
 let ac,master,music,bufs={},muted=store.get('mute',false),tune=null;
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);music=ac.createGain();music.connect(master)}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
 const raw={};
-function fetchSound(id){return raw[id]=raw[id]||fetch('../belt/a/'+id+'.mp3?v=21').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
+function fetchSound(id){return raw[id]=raw[id]||fetch('../belt/a/'+id+'.mp3?v=22').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
 function sound(id){if(bufs[id])return Promise.resolve(bufs[id]);return fetchSound(id).then(a=>a&&ac?new Promise(r=>{const p=ac.decodeAudioData(a.slice(0),b=>{bufs[id]=b;r(b)},()=>r(null));if(p&&p.catch)p.catch(()=>r(null))}):null)}
 function hit(b,g,to,loop,fast){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;if(fast)s.playbackRate.value=fast;s.loop=!!loop;v.gain.value=g;s.connect(v);v.connect(to||master);s.start();s.v=v;return s}
 /* late: how long a sound may arrive after its moment and still be worth playing */

@@ -107,5 +107,5 @@ silvercloud|sˌɪlvə klˈaʊd
 laferrari|lˌa fəɹˈɑːɹi
 puma|pjˈuːmə
 enzo|ˈɛnzəʊ
-saab900|sˈab'''
+saab900|sˈɑːb'''
 IPA=dict(l.split('|') for l in T.split('\n'));assert not set(IPA)-set(CARS)
