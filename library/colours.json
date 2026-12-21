@@ -1228,18 +1228,6 @@
     "file": "gallardo_yellow.png"
    }
   },
-  "ghibli2": {
-   "name": "Maserati Ghibli II",
-   "blue": "ghibli2_blue.png",
-   "map": "ghibli2.png",
-   "rs": 0.8136,
-   "rv": 0.7843,
-   "master": {
-    "name": "Navy",
-    "hex": "#1d2a4e",
-    "file": "ghibli2_navy.png"
-   }
-  },
   "golfgti2": {
    "name": "VW Golf GTI (Mk2)",
    "blue": "golfgti2_blue.png",
@@ -2116,6 +2104,18 @@
     "name": "Black",
     "hex": "#19191d",
     "file": "sec_black.png"
+   }
+  },
+  "shamal": {
+   "name": "Maserati Shamal",
+   "blue": "shamal_blue.png",
+   "map": "shamal.png",
+   "rs": 0.8136,
+   "rv": 0.7843,
+   "master": {
+    "name": "Navy",
+    "hex": "#1d2a4e",
+    "file": "shamal_navy.png"
    }
   },
   "sierra": {

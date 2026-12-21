@@ -11,7 +11,7 @@ C={ # key: make, name, full name, how the name splits, six facts
 'x19':('Fiat','X1/9','X1/9 1500',0,['1.5 four','85 bhp','10.8 sec','110 mph','£5,323','180,000']),
 'alfasz':('Alfa Romeo','SZ',None,0,['3.0 V6','207 bhp','6.9 sec','152 mph','£40,000','1,036']),
 'montreal':('Alfa Romeo','Montreal',None,0,['2.6 V8','200 bhp','7.6 sec','137 mph','£5,077','3,925']),
-'ghibli2':('Maserati','Ghibli','Ghibli II',0,['2.8 twin-turbo V6','284 bhp','5.8 sec','161 mph',N,'About 2,300']),
+'shamal':('Maserati','Shamal','Shamal',0,['3.2 twin-turbo V8','322 bhp','5.3 sec','170 mph',N,'369']),
 'gwagen':('Mercedes','G-Wagen','280 GE G-Wagen',0,['2.8 straight-six','154 bhp',N,'96 mph',N,N]),
 'landcruiser80':('Toyota','Land Cruiser','Land Cruiser 80',1,['4.2 turbo diesel','165 bhp','15.2 sec','103 mph',N,N]),
 'ami6club':('Citroën','Ami 6','Ami 6 Club Break',0,['602cc flat-twin','35 bhp',N,'75 mph',N,'1,039,384']),

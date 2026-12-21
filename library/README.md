@@ -459,7 +459,7 @@ RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's col
 - x19_blue.png (Fiat X1/9) + all 12 house colours; x19_red.png = game colour, Red (#b8141b), picked by the library chat (20 Dec 2026)
 - alfasz_blue.png (Alfa Romeo SZ) + all 12 house colours; alfasz_alfared.png = game colour, Alfa Red (#a8101a), picked by the library chat (20 Dec 2026)
 - montreal_blue.png (Alfa Romeo Montreal) + all 12 house colours; montreal_orange.png = game colour, Orange (#d9661a), picked by the library chat (20 Dec 2026)
-- ghibli2_blue.png (Maserati Ghibli II) + all 12 house colours; ghibli2_navy.png = game colour, Navy (#1d2a4e), picked by the library chat (20 Dec 2026)
+- shamal_blue.png (Maserati Shamal) + all 12 house colours; shamal_navy.png = game colour, Navy (#1d2a4e), picked by the library chat (20 Dec 2026)
 - gwagen_blue.png (Mercedes-Benz G-Wagen (W460)) + all 12 house colours; gwagen_darkgreen.png = game colour, Dark green (#2f4a34), picked by the library chat (20 Dec 2026)
 - landcruiser80_blue.png (Toyota Land Cruiser 80) + all 12 house colours; landcruiser80_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
 - p1800_blue.png (Volvo P1800) + all 12 house colours; p1800_white.png = game colour, White (#ecebe6), picked by the library chat (20 Dec 2026)
