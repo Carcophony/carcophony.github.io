@@ -401,7 +401,7 @@ h1{font:900 40px "Arial Black",Arial;color:#5aa2ff}p{font-size:22px;line-height:
 <div class="l" data-id="qa_enzo" data-n="384"><b>384</b><div>What came straight after the Enzo?</div><button>▶</button></div>
 <div id="all"><button id="pa">Play all from…</button><button id="st">Stop</button></div><script>
 const a=new Audio,L=[...document.querySelectorAll('.l')];let run=0,cur=-1;
-function play(i,chain){const me=++run;L.forEach(x=>x.classList.remove('on'));if(i>=L.length)return;cur=i;const l=L[i];l.classList.add('on');l.scrollIntoView({block:'center',behavior:'smooth'});a.src='../belt/a/'+l.dataset.id+'.mp3?v=20';a.onended=a.onerror=()=>{if(chain&&me==run)setTimeout(()=>{if(me==run)play(i+1,1)},700)};a.play().catch(()=>{})}
+function play(i,chain){const me=++run;L.forEach(x=>x.classList.remove('on'));if(i>=L.length)return;cur=i;const l=L[i];l.classList.add('on');l.scrollIntoView({block:'center',behavior:'smooth'});a.src='../belt/a/'+l.dataset.id+'.mp3?v=21';a.onended=a.onerror=()=>{if(chain&&me==run)setTimeout(()=>{if(me==run)play(i+1,1)},700)};a.play().catch(()=>{})}
 L.forEach((l,i)=>l.onclick=()=>play(i,0));
 document.getElementById('pa').onclick=()=>{const n=prompt('Start from which number?',cur>=0?L[cur].dataset.n:'1');if(n){const i=L.findIndex(x=>x.dataset.n==n.trim());play(i<0?0:i,1)}};
 document.getElementById('st').onclick=()=>{run++;a.pause()};</script></body></html>
