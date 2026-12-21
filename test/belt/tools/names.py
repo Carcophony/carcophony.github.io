@@ -15,7 +15,7 @@ tr7|tˌiːˌɑː sˈɛvən
 tz3|ˌalfə tˌiːzˌɛd θɹˈiː
 r390|nˌɪsan ˌɑː θɹˌiː nˈaɪnti
 roverp5b|ɹˌəʊvə pˌiː fˈaɪv
-citroends|sˌɪtɹəʊən dˌiːˈɛs
+citroends|sˈɪtɹɒn dˌiːˈɛs
 escortcosworth|kˈɒzwɜːθ
 sierra|kˈɒzwɜːθ
 xk150|ˌɛkskˌeɪ wˌɒn fˈɪfti
@@ -39,8 +39,8 @@ xjs|ˌɛksdʒˌeɪˈɛs
 m2cs|ˌɛm tˈuː
 evora|ɛvˈɔːɹə
 aero8|mˌɔːɡən ˈeəɹəʊ
-nsx1|ˌɛnˌɛsˈɛks
-nsx|ˌɛnˌɛsˈɛks
+nsx1|ˈɛn ˈɛs ˈɛks
+nsx|ˈɛn ˈɛs ˈɛks
 2002turbo|tˌuː θˌaʊzənd ən tˈuː
 p405|fˌɔːɹ əʊ fˈaɪv
 clkdtm|sˌiːˌɛlkˈeɪ
@@ -90,7 +90,7 @@ dbx|dˌiːbˌiːˈɛks
 sambar|sˌuːbəɹuː sˈambɑː
 rs200|ˌɑːɹˌɛs tˌuː hˈʌndɹəd
 f1|məklˌaɹən ˌɛf wˈɒn
-visagti|sˌɪtɹəʊən vˈiːzə
+visagti|sˈɪtɹɒn vˈiːzə
 2cv|tˌuː sˌiːvˈiː
 facel|fasˌɛl vˈeɪɡə
 jimny|səzˌuːki ˌɛldʒˌeɪ ˈeɪti
@@ -100,11 +100,12 @@ lotusomega|lˌəʊtəs ˈəʊmɪɡə
 fordgt|fˌɔːd dʒˌiːtˈiː
 288gto|dʒˌiːtˌiːˈəʊ
 gtrnismo|dʒˌiːtˌiːˈɑː
-rrclassic|ɹˌeɪndʒ ɹˈəʊvə
+rrclassic|ɹˈeɪndʒɹəʊvə
 mc20|ˌɛmsˌiː twˈɛnti
 m5touring|ˌɛm fˌaɪv tˈʊəɹɪŋ
 silvercloud|sˌɪlvə klˈaʊd
 laferrari|lˌa fəɹˈɑːɹi
 puma|pjˈuːmə
-enzo|ˈɛnzəʊ'''
+enzo|ˈɛnzəʊ
+saab900|sˈab'''
 IPA=dict(l.split('|') for l in T.split('\n'));assert not set(IPA)-set(CARS)
