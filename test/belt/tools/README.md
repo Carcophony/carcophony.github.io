@@ -9,3 +9,5 @@ Voices now (20 Dec, third version): voice2.py gives the Bloke and the Auctioneer
 Voices chosen by EB, 20 Dec: crowd D (crowd3.py, with names.py holding exactly how each car is said) and Bloke 3 (bloke3.py, voice sample gruff.wav). New car: add it to table.py, and to names.py if it has letters or a tricky name, then run crowd3, bloke3, auct2, mkdata. Never respell a name to fix it: that moves the stress. Use phonetics in names.py.
 
 The Bloke is EB himself (20 Dec, late): ten recordings read from test/belt-script, split with words_all.py (Parakeet word timings), lined up with align4.py, cut by cutall.py, tightened by trim2.py; hand fixes in recut.py. Clips: a/eb<rec>_<line>.mp3, matching tools/script_recs.json. The computer Bloke clips are deleted.
+
+Carveyor (21 Dec): EB's first cut. No Bloke, no telly, Electric Blue colours, steel doors, crowd calls every car, Auctioneer welcome (s_intro) on the first go only, then 'Here they come, sir' (s_open2). The Bloke's clips stay in a/ for later.
