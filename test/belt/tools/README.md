@@ -11,3 +11,5 @@ Voices chosen by EB, 20 Dec: crowd D (crowd3.py, with names.py holding exactly h
 The Bloke is EB himself (20 Dec, late): ten recordings read from test/belt-script, split with words_all.py (Parakeet word timings), lined up with align4.py, cut by cutall.py, tightened by trim2.py; hand fixes in recut.py. Clips: a/eb<rec>_<line>.mp3, matching tools/script_recs.json. The computer Bloke clips are deleted.
 
 Carveyor (21 Dec): EB's first cut. No Bloke, no telly, Electric Blue colours, steel doors, crowd calls every car, Auctioneer welcome (s_intro) on the first go only, then 'Here they come, sir' (s_open2). The Bloke's clips stay in a/ for later.
+
+21 Dec evening: EB chose the 70s studio again. test/belt = Carveyor 70s (no Bloke), test/carveyor-bloke = Carveyor 70s with the Bloke. Electric Blue copies kept at test/carveyor-blue and test/carveyor-blue-bloke.
