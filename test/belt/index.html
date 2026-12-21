@@ -87,7 +87,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="board"><div id="q"></div><div id="pics"></div><div id="say"></div></div><div id="glass"></div><div id="on"></div></div>
 <div id="panel"><div id="trim"></div><div id="box"></div></div>
 </div></div>
-<script src="data.js?v=7"></script><script src="logic.js?v=4"></script>
+<script src="data.js?v=8"></script><script src="logic.js?v=4"></script>
 <script>
 const $=s=>document.getElementById(s),{C,R,pick,mix}=GAME,box=$('box');
 const HEX={red:'#d3202a',blue:'#0d66c1',green:'#21873d',yellow:'#f2c71f',orange:'#e9761b',purple:'#7538a4',pink:'#e76aa8',brown:'#754b2e',black:'#1b1a1f',white:'#ffffff'};
@@ -107,7 +107,7 @@ function img(x){const i=new Image;i.alt='';i.draggable=false;const p=pic(x.k,x.c
 let ac,master,music,bufs={},muted=store.get('mute',false),tune=null;
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);music=ac.createGain();music.connect(master)}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
 const raw={};
-function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=7').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
+function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=8').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
 function sound(id){if(bufs[id])return Promise.resolve(bufs[id]);return fetchSound(id).then(a=>a&&ac?new Promise(r=>{const p=ac.decodeAudioData(a.slice(0),b=>{bufs[id]=b;r(b)},()=>r(null));if(p&&p.catch)p.catch(()=>r(null))}):null)}
 function hit(b,g,to,loop,fast){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;if(fast)s.playbackRate.value=fast;s.loop=!!loop;v.gain.value=g;s.connect(v);v.connect(to||master);s.start();s.v=v;return s}
 /* late: how long a sound may arrive after its moment and still be worth playing */

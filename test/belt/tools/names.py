@@ -74,8 +74,8 @@ flyingspur|flˌaɪɪŋ spˈɜː
 bristol411|bɹˌɪstəl fˌɔːɹ ɪlˈɛvən
 bristolfighter|bɹˌɪstəl fˈaɪtə
 mr2|ˌɛmˌɑː tˈuː
-abarth500|fˌiːat ˈabɑːt
-abarth595|ˈabɑːt
+abarth500|fˌiːat ˈabɑːθ
+abarth595|ˈabɑːθ
 w124estate|θɹˌiː hˌʌndɹəd tˌiːˈiː
 frazertickford|tˌɪkfəd mˈɛtɹəʊ
 gallardo|ɡaɪˈɑːdəʊ
