@@ -518,3 +518,9 @@ The old house files are still in the git history if ever needed.
 - valhalla_blue.png (Aston Martin Valhalla); master valhalla_amrracinggreen.png = AMR Racing Green (#0b4a3b); map library/maps/valhalla.png (22 Dec 2026)
 - vulcan_blue.png (Aston Martin Vulcan); master vulcan_silver.png = Silver (#a7a9ab); map library/maps/vulcan.png (22 Dec 2026)
 - vantagev600_blue.png (Aston Martin V8 Vantage V600); master vantagev600_midnightblue.png = Midnight Blue (#1d2a4e); map library/maps/vantagev600.png (22 Dec 2026)
+- alpinab9_blue.png (Alpina B9 3.5); master alpinab9_alpinagreen.png = Alpina Green (#1e4d2b); map library/maps/alpinab9.png (22 Dec 2026)
+- csl_blue.png (BMW 3.0 CSL "Batmobile" (E9)); master csl_alpinewhite.png = Alpine White (#ecebe6); map library/maps/csl.png (22 Dec 2026); M stripes on the front spoiler are kept as drawn in every colour
+- z8_blue.png (BMW Z8); master z8_titaniumsilver.png = Titanium Silver (#a7a9ab); map library/maps/z8.png (22 Dec 2026)
+- e24_blue.png (BMW 6 Series (E24)); master e24_hennared.png = Henna Red (#7a1a1a); map library/maps/e24.png (22 Dec 2026)
+- m5e39_blue.png (BMW M5 (E39)); master m5e39_lemansblue.png = Le Mans Blue (#2c4c8f); map library/maps/m5e39.png (22 Dec 2026)
+- cygnet_blue.png (Aston Martin Cygnet); master cygnet_white.png = White (#ecebe6); map library/maps/cygnet.png (22 Dec 2026)

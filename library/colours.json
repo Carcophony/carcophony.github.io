@@ -2861,6 +2861,79 @@
     "hex": "#184990",
     "file": "z3mcoupe_brightblue.png"
    }
+  },
+  "alpinab9": {
+   "name": "Alpina B9 3.5",
+   "blue": "alpinab9_blue.png",
+   "map": "alpinab9.png",
+   "rs": 0.8421,
+   "rv": 0.7098,
+   "master": {
+    "name": "Alpina Green",
+    "hex": "#1e4d2b",
+    "file": "alpinab9_alpinagreen.png"
+   }
+  },
+  "csl": {
+   "name": "BMW 3.0 CSL \"Batmobile\" (E9)",
+   "blue": "csl_blue.png",
+   "map": "csl.png",
+   "rs": 0.8398,
+   "rv": 0.7255,
+   "master": {
+    "name": "Alpine White",
+    "hex": "#ecebe6",
+    "file": "csl_alpinewhite.png"
+   },
+   "note": "M stripes on the front spoiler are kept as drawn in every colour"
+  },
+  "z8": {
+   "name": "BMW Z8",
+   "blue": "z8_blue.png",
+   "map": "z8.png",
+   "rs": 0.875,
+   "rv": 0.6627,
+   "master": {
+    "name": "Titanium Silver",
+    "hex": "#a7a9ab",
+    "file": "z8_titaniumsilver.png"
+   }
+  },
+  "e24": {
+   "name": "BMW 6 Series (E24)",
+   "blue": "e24_blue.png",
+   "map": "e24.png",
+   "rs": 0.8512,
+   "rv": 0.7216,
+   "master": {
+    "name": "Henna Red",
+    "hex": "#7a1a1a",
+    "file": "e24_hennared.png"
+   }
+  },
+  "m5e39": {
+   "name": "BMW M5 (E39)",
+   "blue": "m5e39_blue.png",
+   "map": "m5e39.png",
+   "rs": 0.8863,
+   "rv": 0.7608,
+   "master": {
+    "name": "Le Mans Blue",
+    "hex": "#2c4c8f",
+    "file": "m5e39_lemansblue.png"
+   }
+  },
+  "cygnet": {
+   "name": "Aston Martin Cygnet",
+   "blue": "cygnet_blue.png",
+   "map": "cygnet.png",
+   "rs": 0.8761,
+   "rv": 0.749,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "cygnet_white.png"
+   }
   }
  },
  "retired": {
