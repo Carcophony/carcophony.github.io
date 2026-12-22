@@ -7,7 +7,7 @@
      const canvas = await EBPaint.car('xjs', 'blue-original'); // the blue drawing as is
    EBPaint.house  -> the 12 house colours {red:'#BC2127', ...}
    EBPaint.info(key) -> name, master colour etc.
-   Every car needs: library/heads/<key>_blue.png, library/maps/<key>.png, and its entry in library/colours.json. */
+   Every car needs: library/heads/<key>_blue.webp, library/maps/<key>.png, and its entry in library/colours.json. */
 (function(){
   const ROOT='/library/';
   let data=null, loading=null; const imgCache={};

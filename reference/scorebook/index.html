@@ -181,7 +181,7 @@ show(0);
 <script src="/library/painter.js"></script>
 <script>/* house colours are painted on the spot now (the files were retired 20 Dec 2026) */
 document.querySelectorAll('img[src*="_house"]').forEach(async im=>{
-  const m=im.getAttribute('src').match(/([a-z0-9_]+)_house([a-z]+)\.png/); if(!m) return;
+  const m=im.getAttribute('src').match(/([a-z0-9_]+)_house([a-z]+)\.(?:png|webp)/); if(!m) return;
   im.removeAttribute('src');
   try{ const cv=await EBPaint.car(m[1],m[2]); const u=cv.toDataURL('image/png'); im.src=u;
     const a=im.closest('a'); if(a&&/_house/.test(a.getAttribute('href')||'')) a.removeAttribute('href'); }catch(e){}

@@ -540,3 +540,9 @@ The old house files are still in the git history if ever needed.
 - bellett_blue.png (Isuzu Bellett 1600 GT-R); master bellett_orange.png = Orange (#d9661a); map library/maps/bellett.png (22 Dec 2026); matt black bonnet kept as drawn
 - stinger_blue.png (Kia Stinger 3.3 V6); master stinger_neonorange.png = Neon Orange (#e8611a); map library/maps/stinger.png (22 Dec 2026); orange picked by EB
 - p309gti_blue.png (Peugeot 309 GTi); master p309gti_cherryred.png = Cherry Red (#9e1b1e); map library/maps/p309gti.png (22 Dec 2026)
+
+## 22 Dec 2026: pictures are WebP
+- Every picture in library/heads is now WebP (quality 90, alpha quality 100, see-through background kept), to save space: 210 MB of PNGs became 54 MB. EB compared PNG and WebP side by side first and couldn't see a difference.
+- New cars: save `<key>_blue.webp` and the master `<key>_<colour>.webp` the same way. The paint maps in library/maps stay PNG (they need exact values).
+- colours.json, painter.js, the library page, play/reveal, test/reveal, reference/scorebook and reference/grid-check were all updated to the new names. Carveyor, BBFS, by-appointment and the master cards keep their own copies and were not touched.
+- The old PNGs are still in the git history; the Master Cards chat is doing one history tidy for the whole site.
