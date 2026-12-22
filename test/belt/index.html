@@ -92,7 +92,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <div id="board"><div id="q"></div><div id="pics"></div><div id="say"></div></div><div id="glass"></div><div id="on"></div></div>
 <div id="panel"><div id="trim"></div><div id="box"></div></div>
 </div></div>
-<script src="data.js?v=9"></script><script src="logic.js?v=4"></script>
+<script src="/carveyor/data.js?v=9"></script><script src="/carveyor/logic.js?v=4"></script>
 <script>
 const $=s=>document.getElementById(s),{C,R,pick,mix}=GAME,box=$('box');
 const HEX={red:'#d3202a',blue:'#0d66c1',green:'#21873d',yellow:'#f2c71f',orange:'#e9761b',purple:'#7538a4',pink:'#e76aa8',brown:'#754b2e',black:'#1b1a1f',white:'#ffffff'};
@@ -105,14 +105,14 @@ const line=(id,a)=>{const x=draw(id,a.map((t,i)=>[id+i,t]));return{id:x[0],t:x[1
 /* ---------- pictures: fetched before the doors open, tried again if the signal drops ---------- */
 const pics={};
 function pic(k,c){const id=k+'_'+c;return pics[id]=pics[id]||new Promise(done=>{let n=0;const go=()=>{const stop=new AbortController,late=setTimeout(()=>stop.abort(),12000);
- fetch('c/'+id+'.webp',{signal:stop.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{clearTimeout(late);const u=URL.createObjectURL(b);pics[id].url=u;const i=new Image;i.onload=i.onerror=()=>done(u);i.src=u}).catch(()=>{clearTimeout(late);setTimeout(go,Math.min(4000,500*++n))})};setTimeout(go)})}
+ fetch('/carveyor/c/'+id+'.webp',{signal:stop.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{clearTimeout(late);const u=URL.createObjectURL(b);pics[id].url=u;const i=new Image;i.onload=i.onerror=()=>done(u);i.src=u}).catch(()=>{clearTimeout(late);setTimeout(go,Math.min(4000,500*++n))})};setTimeout(go)})}
 function img(x){const i=new Image;i.alt='';i.draggable=false;const p=pic(x.k,x.c);if(p.url)i.src=p.url;else p.then(u=>i.src=u);return i}
 
 /* ---------- sound ---------- */
 let ac,master,music,bufs={},muted=store.get('mute',false),tune=null;
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=muted?0:1;master.connect(ac.destination);music=ac.createGain();music.connect(master)}if(ac.state!='running')ac.resume().catch(()=>{})}catch(e){}}
 const raw={};
-function fetchSound(id){return raw[id]=raw[id]||fetch('a/'+id+'.mp3?v=22').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
+function fetchSound(id){return raw[id]=raw[id]||fetch('/carveyor/a/'+id+'.mp3?v=22').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>{delete raw[id];return null})}
 function sound(id){if(bufs[id])return Promise.resolve(bufs[id]);return fetchSound(id).then(a=>a&&ac?new Promise(r=>{const p=ac.decodeAudioData(a.slice(0),b=>{bufs[id]=b;r(b)},()=>r(null));if(p&&p.catch)p.catch(()=>r(null))}):null)}
 function hit(b,g,to,loop,fast){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=b;if(fast)s.playbackRate.value=fast;s.loop=!!loop;v.gain.value=g;s.connect(v);v.connect(to||master);s.start();s.v=v;return s}
 /* late: how long a sound may arrive after its moment and still be worth playing */
