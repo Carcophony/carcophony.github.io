@@ -3014,10 +3014,11 @@
    "rs": 0.8824,
    "rv": 0.8039,
    "master": {
-    "name": "Dark green",
-    "hex": "#1f3a2c",
-    "file": "stelvio_darkgreen.png"
-   }
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "stelvio_red.png"
+   },
+   "note": "red picked by EB"
   },
   "prius5": {
    "name": "Toyota Prius (5th gen)",

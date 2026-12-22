@@ -530,7 +530,7 @@ The old house files are still in the git history if ever needed.
 - skyr33_blue.png (Nissan Skyline GT-R (R33)); master skyr33_midnightpurple.png = Midnight Purple (#3b1e48); map library/maps/skyr33.png (22 Dec 2026)
 - skyr34_blue.png (Nissan Skyline GT-R (R34)); master skyr34_baysideblue.png = Bayside Blue (#1c4fa3); map library/maps/skyr34.png (22 Dec 2026)
 - cosmo_blue.png (Mazda Cosmo Sport); master cosmo_white.png = White (#ecebe6); map library/maps/cosmo.png (22 Dec 2026)
-- stelvio_blue.png (Autech Zagato Stelvio AZ1); master stelvio_darkgreen.png = Dark green (#1f3a2c); map library/maps/stelvio.png (22 Dec 2026)
+- stelvio_blue.png (Autech Zagato Stelvio AZ1); master stelvio_red.png = Red (#b8141b); red picked by EB; map library/maps/stelvio.png (22 Dec 2026)
 - prius5_blue.png (Toyota Prius (5th gen)); master prius5_emotionalred.png = Emotional Red (#a3121c); map library/maps/prius5.png (22 Dec 2026)
 - micrar_blue.png (Nissan Micra R); master micrar_silver.png = Silver (#a7a9ab); map library/maps/micrar.png (22 Dec 2026)
 - micra350sr_blue.png (Nissan Micra 350SR (K12)); master micra350sr_red.png = Red (#b8141b); map library/maps/micra350sr.png (22 Dec 2026)
