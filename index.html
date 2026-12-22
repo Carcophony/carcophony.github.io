@@ -67,6 +67,7 @@ a{color:inherit;text-decoration:none}
 .badge{display:inline-block;padding:8px 14px;border-radius:30px;background:var(--gold);color:#1a1200;font-size:16px;font-weight:900;letter-spacing:1px}
 .feature h3{font:400 clamp(56px,10vw,88px)/.88 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;margin:14px 0 10px}
 .feature p{font-size:21px;color:#dbe6ff}
+.feature .xmas{margin:12px 0 18px;font-weight:800;color:#ffd84a}
 .squares{display:flex;gap:8px;margin:16px 0 22px}
 .squares i{width:38px;height:38px;border-radius:9px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .big{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:72px;padding:0 34px;border-radius:40px;
@@ -193,15 +194,15 @@ footer a{color:var(--electric)}
   </section>
 
   <!-- ============ THE BIG GAME — change these lines to feature another game ============ -->
-  <a class="feature" href="/magic-car/">
+  <a class="feature" href="/carveyor/">
     <div>
       <span class="badge">★ TODAY'S BIG GAME</span>
-      <h3>EB's Magic Car</h3>
-      <p>Six rounds. Six colours. One finger.<br>Can you think like EB?</p>
-      <div class="squares"><i style="background:#1e6bff"></i><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i><i style="background:var(--purple)"></i><i style="background:var(--orange)"></i></div>
-      <div class="playrow"><span class="big">PLAY NOW ▶</span><span class="nowround" id="nowround" hidden></span></div>
+      <h3>Carveyor</h3>
+      <p>Twenty cars roll past on the belt.<br>Watch closely. When the doors shut,<br>you'll be tested.</p>
+      <p class="xmas">🎄 A Christmas game for all the family</p>
+      <div class="playrow"><span class="big">PLAY NOW ▶</span></div>
     </div>
-    <img class="car" src="/magic-car/img/eb_blue.webp" alt="EB's blue car">
+    <img class="car" src="/carveyor/c/multipla_yellow.webp" alt="A yellow Fiat Multipla">
   </a>
 
   <div class="sec" id="dailies"><h2>EVERY <span>DAY</span></h2><small>Fresh puzzles each morning, the same for everyone.</small></div>
@@ -250,6 +251,7 @@ footer a{color:var(--electric)}
    This section only appears once there are two or more.
    ============================================================ */
 const GAMES = [
+  {name:"Carveyor", icon:"🎪", tag:"NEW", link:"/carveyor/", blurb:"Twenty cars roll past on a 1970s game-show belt. Then the doors shut and the questions start."},
   {name:"EB's Magic Car", icon:"🚙", tag:"NEW", link:"/magic-car/", blurb:"Six-round car quiz. Guess the car, spot the fib, match EB's verdict."},
   {name:"EB's Paint Shop", icon:"🎨", tag:"NEW", link:"/paint-shop/", blurb:"Four cars flicking through the colours. Stop each one in EB's colour before the clock runs out."}
 ];
@@ -321,7 +323,7 @@ const ROUND_LIST = [
 (function(){
   const now = Date.now(), started = ROUND_LIST.filter(r => Date.parse(r.start) <= now);
   const cur = started[started.length-1];
-  if (cur) { const b = document.getElementById('nowround'); b.textContent = `NEW · ROUND ${cur.n}`; b.hidden = false; }
+  if (cur) { const b = document.querySelector('a.card[href="/magic-car/"] .tag'); if (b) b.textContent = `ROUND ${cur.n}`; }
   const past = started.slice(0, -1).reverse();          // everything except the current round, newest first
   if (!past.length) return;
   document.getElementById('past-wrap').hidden = false;
