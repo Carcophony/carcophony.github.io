@@ -514,3 +514,7 @@ The old house files are still in the git history if ever needed.
 - sf90: EB's picture was tilted; straightened by 1.1 degrees before cutting out
 - mr2mk1_blue.png (Toyota MR2 Mk1); master mr2mk1_red.png = Red (#b8141b); map library/maps/mr2mk1.png; chequered background showing through the windscreen replaced with glass (21 Dec 2026)
 - mr2mk1 flipped to right-hand drive (EB, 21 Dec 2026)
+- v8zagato_blue.png (Aston Martin V8 Vantage Zagato); master v8zagato_red.png = Red (#8e1b20); map library/maps/v8zagato.png (22 Dec 2026)
+- valhalla_blue.png (Aston Martin Valhalla); master valhalla_amrracinggreen.png = AMR Racing Green (#0b4a3b); map library/maps/valhalla.png (22 Dec 2026)
+- vulcan_blue.png (Aston Martin Vulcan); master vulcan_silver.png = Silver (#a7a9ab); map library/maps/vulcan.png (22 Dec 2026)
+- vantagev600_blue.png (Aston Martin V8 Vantage V600); master vantagev600_midnightblue.png = Midnight Blue (#1d2a4e); map library/maps/vantagev600.png (22 Dec 2026)

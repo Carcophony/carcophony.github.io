@@ -2574,6 +2574,30 @@
     "file": "urquattro_red.png"
    }
   },
+  "v8zagato": {
+   "name": "Aston Martin V8 Vantage Zagato",
+   "blue": "v8zagato_blue.png",
+   "map": "v8zagato.png",
+   "rs": 0.8,
+   "rv": 0.8,
+   "master": {
+    "name": "Red",
+    "hex": "#8e1b20",
+    "file": "v8zagato_red.png"
+   }
+  },
+  "valhalla": {
+   "name": "Aston Martin Valhalla",
+   "blue": "valhalla_blue.png",
+   "map": "valhalla.png",
+   "rs": 0.8878,
+   "rv": 0.8157,
+   "master": {
+    "name": "AMR Racing Green",
+    "hex": "#0b4a3b",
+    "file": "valhalla_amrracinggreen.png"
+   }
+  },
   "vanquish": {
    "name": "Aston Martin Vanquish",
    "blue": "vanquish_blue.png",
@@ -2596,6 +2620,18 @@
     "name": "Dark green",
     "hex": "#1f3a2c",
     "file": "vanquishzagato_darkgreen.png"
+   }
+  },
+  "vantagev600": {
+   "name": "Aston Martin V8 Vantage V600",
+   "blue": "vantagev600_blue.png",
+   "map": "vantagev600.png",
+   "rs": 0.86,
+   "rv": 0.8235,
+   "master": {
+    "name": "Midnight Blue",
+    "hex": "#1d2a4e",
+    "file": "vantagev600_midnightblue.png"
    }
   },
   "velsatis": {
@@ -2692,6 +2728,18 @@
     "name": "Gold",
     "hex": "#d7c87f",
     "file": "volvo850_gold.png"
+   }
+  },
+  "vulcan": {
+   "name": "Aston Martin Vulcan",
+   "blue": "vulcan_blue.png",
+   "map": "vulcan.png",
+   "rs": 0.8977,
+   "rv": 0.8314,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "vulcan_silver.png"
    }
   },
   "w116": {
