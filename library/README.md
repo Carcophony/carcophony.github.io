@@ -524,3 +524,8 @@ The old house files are still in the git history if ever needed.
 - e24_blue.png (BMW 6 Series (E24)); master e24_hennared.png = Henna Red (#7a1a1a); map library/maps/e24.png (22 Dec 2026)
 - m5e39_blue.png (BMW M5 (E39)); master m5e39_lemansblue.png = Le Mans Blue (#2c4c8f); map library/maps/m5e39.png (22 Dec 2026)
 - cygnet_blue.png (Aston Martin Cygnet); master cygnet_white.png = White (#ecebe6); map library/maps/cygnet.png (22 Dec 2026)
+- skyr32_blue.png (Nissan Skyline GT-R (R32)); master skyr32_gungrey.png = Gun Grey (#55585c); map library/maps/skyr32.png (22 Dec 2026)
+- hakosuka_blue.png (Nissan Skyline 2000GT-R "Hakosuka" (KPGC10)); master hakosuka_silver.png = Silver (#a7a9ab); map library/maps/hakosuka.png (22 Dec 2026)
+- kenmeri_blue.png (Nissan Skyline 2000GT-R "Kenmeri" (KPGC110)); master kenmeri_white.png = White (#ecebe6); map library/maps/kenmeri.png (22 Dec 2026)
+- skyr33_blue.png (Nissan Skyline GT-R (R33)); master skyr33_midnightpurple.png = Midnight Purple (#3b1e48); map library/maps/skyr33.png (22 Dec 2026)
+- skyr34_blue.png (Nissan Skyline GT-R (R34)); master skyr34_baysideblue.png = Bayside Blue (#1c4fa3); map library/maps/skyr34.png (22 Dec 2026)

@@ -2934,6 +2934,66 @@
     "hex": "#ecebe6",
     "file": "cygnet_white.png"
    }
+  },
+  "skyr32": {
+   "name": "Nissan Skyline GT-R (R32)",
+   "blue": "skyr32_blue.png",
+   "map": "skyr32.png",
+   "rs": 0.8806,
+   "rv": 0.7922,
+   "master": {
+    "name": "Gun Grey",
+    "hex": "#55585c",
+    "file": "skyr32_gungrey.png"
+   }
+  },
+  "hakosuka": {
+   "name": "Nissan Skyline 2000GT-R \"Hakosuka\" (KPGC10)",
+   "blue": "hakosuka_blue.png",
+   "map": "hakosuka.png",
+   "rs": 0.8462,
+   "rv": 0.7333,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "hakosuka_silver.png"
+   }
+  },
+  "kenmeri": {
+   "name": "Nissan Skyline 2000GT-R \"Kenmeri\" (KPGC110)",
+   "blue": "kenmeri_blue.png",
+   "map": "kenmeri.png",
+   "rs": 0.8672,
+   "rv": 0.7451,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "kenmeri_white.png"
+   }
+  },
+  "skyr33": {
+   "name": "Nissan Skyline GT-R (R33)",
+   "blue": "skyr33_blue.png",
+   "map": "skyr33.png",
+   "rs": 0.8952,
+   "rv": 0.7647,
+   "master": {
+    "name": "Midnight Purple",
+    "hex": "#3b1e48",
+    "file": "skyr33_midnightpurple.png"
+   }
+  },
+  "skyr34": {
+   "name": "Nissan Skyline GT-R (R34)",
+   "blue": "skyr34_blue.png",
+   "map": "skyr34.png",
+   "rs": 0.8794,
+   "rv": 0.7843,
+   "master": {
+    "name": "Bayside Blue",
+    "hex": "#1c4fa3",
+    "file": "skyr34_baysideblue.png"
+   }
   }
  },
  "retired": {
