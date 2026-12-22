@@ -529,3 +529,14 @@ The old house files are still in the git history if ever needed.
 - kenmeri_blue.png (Nissan Skyline 2000GT-R "Kenmeri" (KPGC110)); master kenmeri_white.png = White (#ecebe6); map library/maps/kenmeri.png (22 Dec 2026)
 - skyr33_blue.png (Nissan Skyline GT-R (R33)); master skyr33_midnightpurple.png = Midnight Purple (#3b1e48); map library/maps/skyr33.png (22 Dec 2026)
 - skyr34_blue.png (Nissan Skyline GT-R (R34)); master skyr34_baysideblue.png = Bayside Blue (#1c4fa3); map library/maps/skyr34.png (22 Dec 2026)
+- cosmo_blue.png (Mazda Cosmo Sport); master cosmo_white.png = White (#ecebe6); map library/maps/cosmo.png (22 Dec 2026)
+- stelvio_blue.png (Autech Zagato Stelvio AZ1); master stelvio_darkgreen.png = Dark green (#1f3a2c); map library/maps/stelvio.png (22 Dec 2026)
+- prius5_blue.png (Toyota Prius (5th gen)); master prius5_emotionalred.png = Emotional Red (#a3121c); map library/maps/prius5.png (22 Dec 2026)
+- micrar_blue.png (Nissan Micra R); master micrar_silver.png = Silver (#a7a9ab); map library/maps/micrar.png (22 Dec 2026)
+- micra350sr_blue.png (Nissan Micra 350SR (K12)); master micra350sr_red.png = Red (#b8141b); map library/maps/micra350sr.png (22 Dec 2026)
+- marchnismo_blue.png (Nissan March Nismo S (K13)); master marchnismo_white.png = White (#ecebe6); map library/maps/marchnismo.png (22 Dec 2026); red mirrors and lip trim kept as drawn
+- starletgt_blue.png (Toyota Starlet GT Turbo (EP82)); master starletgt_superred.png = Super Red (#b8141b); map library/maps/starletgt.png (22 Dec 2026)
+- sunnygtir_blue.png (Nissan Sunny GTI-R); master sunnygtir_red.png = Red (#b8141b); map library/maps/sunnygtir.png (22 Dec 2026)
+- bellett_blue.png (Isuzu Bellett 1600 GT-R); master bellett_orange.png = Orange (#d9661a); map library/maps/bellett.png (22 Dec 2026); matt black bonnet kept as drawn
+- stinger_blue.png (Kia Stinger 3.3 V6); master stinger_neonorange.png = Neon Orange (#e8611a); map library/maps/stinger.png (22 Dec 2026); orange picked by EB
+- p309gti_blue.png (Peugeot 309 GTi); master p309gti_cherryred.png = Cherry Red (#9e1b1e); map library/maps/p309gti.png (22 Dec 2026)

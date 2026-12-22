@@ -2994,6 +2994,141 @@
     "hex": "#1c4fa3",
     "file": "skyr34_baysideblue.png"
    }
+  },
+  "cosmo": {
+   "name": "Mazda Cosmo Sport",
+   "blue": "cosmo_blue.png",
+   "map": "cosmo.png",
+   "rs": 0.8714,
+   "rv": 0.8118,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "cosmo_white.png"
+   }
+  },
+  "stelvio": {
+   "name": "Autech Zagato Stelvio AZ1",
+   "blue": "stelvio_blue.png",
+   "map": "stelvio.png",
+   "rs": 0.8824,
+   "rv": 0.8039,
+   "master": {
+    "name": "Dark green",
+    "hex": "#1f3a2c",
+    "file": "stelvio_darkgreen.png"
+   }
+  },
+  "prius5": {
+   "name": "Toyota Prius (5th gen)",
+   "blue": "prius5_blue.png",
+   "map": "prius5.png",
+   "rs": 0.9,
+   "rv": 0.7804,
+   "master": {
+    "name": "Emotional Red",
+    "hex": "#a3121c",
+    "file": "prius5_emotionalred.png"
+   }
+  },
+  "micrar": {
+   "name": "Nissan Micra R",
+   "blue": "micrar_blue.png",
+   "map": "micrar.png",
+   "rs": 0.8678,
+   "rv": 0.8196,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "micrar_silver.png"
+   }
+  },
+  "micra350sr": {
+   "name": "Nissan Micra 350SR (K12)",
+   "blue": "micra350sr_blue.png",
+   "map": "micra350sr.png",
+   "rs": 0.8815,
+   "rv": 0.8235,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "micra350sr_red.png"
+   }
+  },
+  "marchnismo": {
+   "name": "Nissan March Nismo S (K13)",
+   "blue": "marchnismo_blue.png",
+   "map": "marchnismo.png",
+   "rs": 0.8953,
+   "rv": 0.8235,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "marchnismo_white.png"
+   },
+   "note": "red mirrors and lip trim kept as drawn"
+  },
+  "starletgt": {
+   "name": "Toyota Starlet GT Turbo (EP82)",
+   "blue": "starletgt_blue.png",
+   "map": "starletgt.png",
+   "rs": 0.8547,
+   "rv": 0.7922,
+   "master": {
+    "name": "Super Red",
+    "hex": "#b8141b",
+    "file": "starletgt_superred.png"
+   }
+  },
+  "sunnygtir": {
+   "name": "Nissan Sunny GTI-R",
+   "blue": "sunnygtir_blue.png",
+   "map": "sunnygtir.png",
+   "rs": 0.8792,
+   "rv": 0.7529,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "sunnygtir_red.png"
+   }
+  },
+  "bellett": {
+   "name": "Isuzu Bellett 1600 GT-R",
+   "blue": "bellett_blue.png",
+   "map": "bellett.png",
+   "rs": 0.8492,
+   "rv": 0.7059,
+   "master": {
+    "name": "Orange",
+    "hex": "#d9661a",
+    "file": "bellett_orange.png"
+   },
+   "note": "matt black bonnet kept as drawn"
+  },
+  "stinger": {
+   "name": "Kia Stinger 3.3 V6",
+   "blue": "stinger_blue.png",
+   "map": "stinger.png",
+   "rs": 0.8889,
+   "rv": 0.7725,
+   "master": {
+    "name": "Neon Orange",
+    "hex": "#e8611a",
+    "file": "stinger_neonorange.png"
+   },
+   "note": "orange picked by EB"
+  },
+  "p309gti": {
+   "name": "Peugeot 309 GTi",
+   "blue": "p309gti_blue.png",
+   "map": "p309gti.png",
+   "rs": 0.8231,
+   "rv": 0.7686,
+   "master": {
+    "name": "Cherry Red",
+    "hex": "#9e1b1e",
+    "file": "p309gti_cherryred.png"
+   }
   }
  },
  "retired": {
