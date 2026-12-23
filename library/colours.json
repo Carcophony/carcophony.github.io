@@ -3130,6 +3130,248 @@
     "hex": "#9e1b1e",
     "file": "p309gti_cherryred.webp"
    }
+  },
+  "venturi": {
+   "name": "Venturi 260",
+   "blue": "venturi_blue.webp",
+   "map": "venturi.png",
+   "rs": 0.8651,
+   "rv": 0.8196,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "venturi_red.webp"
+   }
+  },
+  "aztek": {
+   "name": "Pontiac Aztek",
+   "blue": "aztek_blue.webp",
+   "map": "aztek.png",
+   "rs": 0.8879,
+   "rv": 0.8275,
+   "master": {
+    "name": "Light Pewter",
+    "hex": "#9d9580",
+    "file": "aztek_lightpewter.webp"
+   }
+  },
+  "bmaybach": {
+   "name": "Mercedes B-Class Maybach (EB concept)",
+   "blue": "bmaybach_blue.webp",
+   "map": "bmaybach.png",
+   "rs": 0.9009,
+   "rv": 0.8157,
+   "master": {
+    "name": "Obsidian Black",
+    "hex": "#1c1c20",
+    "file": "bmaybach_obsidianblack.webp"
+   },
+   "note": "EB's own concept; copper contrast roof and mirrors kept as drawn in every colour"
+  },
+  "deltaevo": {
+   "name": "Lancia Delta HF Integrale Evoluzione",
+   "blue": "deltaevo_blue.webp",
+   "map": "deltaevo.png",
+   "rs": 0.8524,
+   "rv": 0.7137,
+   "master": {
+    "name": "Rosso Monza",
+    "hex": "#a8141a",
+    "file": "deltaevo_rossomonza.webp"
+   }
+  },
+  "rs1600i": {
+   "name": "Ford Escort RS1600i",
+   "blue": "rs1600i_blue.webp",
+   "map": "rs1600i.png",
+   "rs": 0.8235,
+   "rv": 0.7765,
+   "master": {
+    "name": "Diamond White",
+    "hex": "#ecebe6",
+    "file": "rs1600i_diamondwhite.webp"
+   }
+  },
+  "gt40": {
+   "name": "Ford GT40",
+   "blue": "gt40_blue.webp",
+   "map": "gt40.png",
+   "rs": 0.851,
+   "rv": 0.8157,
+   "master": {
+    "name": "Gulf Blue",
+    "hex": "#8cc4e0",
+    "file": "gt40_gulfblue.webp"
+   }
+  },
+  "rx7fd": {
+   "name": "Mazda RX-7 (FD)",
+   "blue": "rx7fd_blue.webp",
+   "map": "rx7fd.png",
+   "rs": 0.9112,
+   "rv": 0.8392,
+   "master": {
+    "name": "Vintage Red",
+    "hex": "#a3121c",
+    "file": "rx7fd_vintagered.webp"
+   }
+  },
+  "eb110": {
+   "name": "Bugatti EB110",
+   "blue": "eb110_blue.webp",
+   "map": "eb110.png",
+   "rs": 0.8451,
+   "rv": 0.8314,
+   "master": {
+    "name": "Blu Bugatti",
+    "hex": "#1f5fb4",
+    "file": "eb110_blubugatti.webp"
+   }
+  },
+  "rs6c6": {
+   "name": "Audi RS6 Avant (C6)",
+   "blue": "rs6c6_blue.webp",
+   "map": "rs6c6.png",
+   "rs": 0.8716,
+   "rv": 0.7922,
+   "master": {
+    "name": "Daytona Grey",
+    "hex": "#5c5f63",
+    "file": "rs6c6_daytonagrey.webp"
+   }
+  },
+  "ferrariff": {
+   "name": "Ferrari FF",
+   "blue": "ferrariff_blue.webp",
+   "map": "ferrariff.png",
+   "rs": 0.8462,
+   "rv": 0.7569,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "ferrariff_rossocorsa.webp"
+   }
+  },
+  "giuliaqv": {
+   "name": "Alfa Romeo Giulia Quadrifoglio",
+   "blue": "giuliaqv_blue.webp",
+   "map": "giuliaqv.png",
+   "rs": 0.8762,
+   "rv": 0.8196,
+   "master": {
+    "name": "Rosso Competizione",
+    "hex": "#a3121c",
+    "file": "giuliaqv_rossocompetizione.webp"
+   }
+  },
+  "ct5v": {
+   "name": "Cadillac CT5-V Blackwing",
+   "blue": "ct5v_blue.webp",
+   "map": "ct5v.png",
+   "rs": 0.8889,
+   "rv": 0.7961,
+   "master": {
+    "name": "Electric Blue",
+    "hex": "#1f4fd1",
+    "file": "ct5v_electricblue.webp"
+   }
+  },
+  "c63coupe": {
+   "name": "Mercedes-AMG C63 Coupe",
+   "blue": "c63coupe_blue.webp",
+   "map": "c63coupe.png",
+   "rs": 0.872,
+   "rv": 0.8039,
+   "master": {
+    "name": "Selenite Grey",
+    "hex": "#6b6d6e",
+    "file": "c63coupe_selenitegrey.webp"
+   }
+  },
+  "cxgti": {
+   "name": "Citroen CX GTi",
+   "blue": "cxgti_blue.webp",
+   "map": "cxgti.png",
+   "rs": 0.7783,
+   "rv": 0.8706,
+   "master": {
+    "name": "Black",
+    "hex": "#1c1c20",
+    "file": "cxgti_black.webp"
+   },
+   "note": "blue-tinted windscreen kept as drawn"
+  },
+  "c6": {
+   "name": "Citroen C6",
+   "blue": "c6_blue.webp",
+   "map": "c6.png",
+   "rs": 0.9019,
+   "rv": 0.8118,
+   "master": {
+    "name": "Black",
+    "hex": "#1c1c20",
+    "file": "c6_black.webp"
+   }
+  },
+  "r25": {
+   "name": "Renault 25",
+   "blue": "r25_blue.webp",
+   "map": "r25.png",
+   "rs": 0.8684,
+   "rv": 0.8118,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "r25_silver.webp"
+   }
+  },
+  "scorpio2": {
+   "name": "Ford Scorpio Mk2",
+   "blue": "scorpio2_blue.webp",
+   "map": "scorpio2.png",
+   "rs": 0.8341,
+   "rv": 0.7882,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "scorpio2_silver.webp"
+   }
+  },
+  "kadettgte": {
+   "name": "Opel Kadett C GT/E",
+   "blue": "kadettgte_blue.webp",
+   "map": "kadettgte.png",
+   "rs": 0.85,
+   "rv": 0.7961,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "kadettgte_white.webp"
+   }
+  },
+  "strada130tc": {
+   "name": "Fiat Strada Abarth 130 TC",
+   "blue": "strada130tc_blue.webp",
+   "map": "strada130tc.png",
+   "rs": 0.75,
+   "rv": 0.8118,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "strada130tc_red.webp"
+   }
+  },
+  "unoturbo": {
+   "name": "Fiat Uno Turbo i.e.",
+   "blue": "unoturbo_blue.webp",
+   "map": "unoturbo.png",
+   "rs": 0.8879,
+   "rv": 0.8275,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "unoturbo_red.webp"
+   }
   }
  },
  "retired": {

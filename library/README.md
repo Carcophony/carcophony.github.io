@@ -546,3 +546,23 @@ The old house files are still in the git history if ever needed.
 - New cars: save `<key>_blue.webp` and the master `<key>_<colour>.webp` the same way. The paint maps in library/maps stay PNG (they need exact values).
 - colours.json, painter.js, the library page, play/reveal, test/reveal, reference/scorebook and reference/grid-check were all updated to the new names. Carveyor, BBFS, by-appointment and the master cards keep their own copies and were not touched.
 - The old PNGs are still in the git history; the Master Cards chat is doing one history tidy for the whole site.
+- venturi_blue.webp (Venturi 260); master venturi_red.webp = Red (#b8141b); map library/maps/venturi.png (22 Dec 2026)
+- aztek_blue.webp (Pontiac Aztek); master aztek_lightpewter.webp = Light Pewter (#9d9580); map library/maps/aztek.png (22 Dec 2026)
+- bmaybach_blue.webp (Mercedes B-Class Maybach (EB concept)); master bmaybach_obsidianblack.webp = Obsidian Black (#1c1c20); map library/maps/bmaybach.png (22 Dec 2026); EB's own concept; copper contrast roof and mirrors kept as drawn in every colour
+- deltaevo_blue.webp (Lancia Delta HF Integrale Evoluzione); master deltaevo_rossomonza.webp = Rosso Monza (#a8141a); map library/maps/deltaevo.png (22 Dec 2026)
+- rs1600i_blue.webp (Ford Escort RS1600i); master rs1600i_diamondwhite.webp = Diamond White (#ecebe6); map library/maps/rs1600i.png (22 Dec 2026)
+- gt40_blue.webp (Ford GT40); master gt40_gulfblue.webp = Gulf Blue (#8cc4e0); map library/maps/gt40.png (22 Dec 2026)
+- rx7fd_blue.webp (Mazda RX-7 (FD)); master rx7fd_vintagered.webp = Vintage Red (#a3121c); map library/maps/rx7fd.png (22 Dec 2026)
+- eb110_blue.webp (Bugatti EB110); master eb110_blubugatti.webp = Blu Bugatti (#1f5fb4); map library/maps/eb110.png (22 Dec 2026)
+- rs6c6_blue.webp (Audi RS6 Avant (C6)); master rs6c6_daytonagrey.webp = Daytona Grey (#5c5f63); map library/maps/rs6c6.png (22 Dec 2026)
+- ferrariff_blue.webp (Ferrari FF); master ferrariff_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/ferrariff.png (22 Dec 2026)
+- giuliaqv_blue.webp (Alfa Romeo Giulia Quadrifoglio); master giuliaqv_rossocompetizione.webp = Rosso Competizione (#a3121c); map library/maps/giuliaqv.png (22 Dec 2026)
+- ct5v_blue.webp (Cadillac CT5-V Blackwing); master ct5v_electricblue.webp = Electric Blue (#1f4fd1); map library/maps/ct5v.png (22 Dec 2026)
+- c63coupe_blue.webp (Mercedes-AMG C63 Coupe); master c63coupe_selenitegrey.webp = Selenite Grey (#6b6d6e); map library/maps/c63coupe.png (22 Dec 2026)
+- cxgti_blue.webp (Citroen CX GTi); master cxgti_black.webp = Black (#1c1c20); map library/maps/cxgti.png (22 Dec 2026); blue-tinted windscreen kept as drawn
+- c6_blue.webp (Citroen C6); master c6_black.webp = Black (#1c1c20); map library/maps/c6.png (22 Dec 2026)
+- r25_blue.webp (Renault 25); master r25_silver.webp = Silver (#a7a9ab); map library/maps/r25.png (22 Dec 2026)
+- scorpio2_blue.webp (Ford Scorpio Mk2); master scorpio2_silver.webp = Silver (#a7a9ab); map library/maps/scorpio2.png (22 Dec 2026)
+- kadettgte_blue.webp (Opel Kadett C GT/E); master kadettgte_white.webp = White (#ecebe6); map library/maps/kadettgte.png (22 Dec 2026)
+- strada130tc_blue.webp (Fiat Strada Abarth 130 TC); master strada130tc_red.webp = Red (#b8141b); map library/maps/strada130tc.png (22 Dec 2026)
+- unoturbo_blue.webp (Fiat Uno Turbo i.e.); master unoturbo_red.webp = Red (#b8141b); map library/maps/unoturbo.png (22 Dec 2026)
