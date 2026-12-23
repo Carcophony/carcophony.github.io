@@ -3132,16 +3132,17 @@
    }
   },
   "venturi": {
-   "name": "Venturi 260",
+   "name": "Venturi 400 GT",
    "blue": "venturi_blue.webp",
    "map": "venturi.png",
    "rs": 0.8651,
    "rv": 0.8196,
    "master": {
-    "name": "Red",
-    "hex": "#b8141b",
-    "file": "venturi_red.webp"
-   }
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "venturi_silver.webp"
+   },
+   "note": "silver picked by EB"
   },
   "aztek": {
    "name": "Pontiac Aztek",
@@ -3295,11 +3296,11 @@
    "rs": 0.7783,
    "rv": 0.8706,
    "master": {
-    "name": "Black",
-    "hex": "#1c1c20",
-    "file": "cxgti_black.webp"
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "cxgti_silver.webp"
    },
-   "note": "blue-tinted windscreen kept as drawn"
+   "note": "silver picked by EB; blue-tinted windscreen kept as drawn"
   },
   "c6": {
    "name": "Citroen C6",
@@ -3320,22 +3321,24 @@
    "rs": 0.8684,
    "rv": 0.8118,
    "master": {
-    "name": "Silver",
-    "hex": "#a7a9ab",
-    "file": "r25_silver.webp"
-   }
+    "name": "Monaco Brown",
+    "hex": "#5a3a28",
+    "file": "r25_monacobrown.webp"
+   },
+   "note": "Monaco Brown picked by EB"
   },
   "scorpio2": {
-   "name": "Ford Scorpio Mk2",
+   "name": "Ford Scorpio Cosworth 24v (Mk2)",
    "blue": "scorpio2_blue.webp",
    "map": "scorpio2.png",
    "rs": 0.8341,
    "rv": 0.7882,
    "master": {
-    "name": "Silver",
-    "hex": "#a7a9ab",
-    "file": "scorpio2_silver.webp"
-   }
+    "name": "Ebony Black",
+    "hex": "#1c1c20",
+    "file": "scorpio2_ebonyblack.webp"
+   },
+   "note": "EB: it is the Cosworth"
   },
   "kadettgte": {
    "name": "Opel Kadett C GT/E",

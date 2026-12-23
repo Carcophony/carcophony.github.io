@@ -570,3 +570,9 @@ The old house files are still in the git history if ever needed.
 - fuegoturbo_blue.webp (Renault Fuego Turbo); master fuegoturbo_red.webp = Red (#b8141b); map library/maps/fuegoturbo.png (22 Dec 2026)
 - alpinegta_blue.webp (Alpine GTA V6 Turbo); master alpinegta_bleualpine.webp = Bleu Alpine (#1d4fa8); map library/maps/alpinegta.png (22 Dec 2026)
 - s8d3_blue.webp (Audi S8 (D3)); master s8d3_phantomblack.webp = Phantom Black (#1c1c20); map library/maps/s8d3.png (22 Dec 2026); aluminium mirrors kept as drawn
+
+## 23 Dec 2026 corrections from EB
+- venturi: master now venturi_silver.webp = Silver (#a7a9ab); renamed from Venturi 260 to Venturi 400 GT; silver picked by EB
+- cxgti: master now cxgti_silver.webp = Silver (#a7a9ab); silver picked by EB; blue-tinted windscreen kept as drawn
+- r25: master now r25_monacobrown.webp = Monaco Brown (#5a3a28); Monaco Brown picked by EB
+- scorpio2: master now scorpio2_ebonyblack.webp = Ebony Black (#1c1c20); renamed from Ford Scorpio Mk2 to Ford Scorpio Cosworth 24v (Mk2); EB: it is the Cosworth
