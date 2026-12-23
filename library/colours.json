@@ -3372,6 +3372,55 @@
     "hex": "#b8141b",
     "file": "unoturbo_red.webp"
    }
+  },
+  "maestroturbo": {
+   "name": "MG Maestro Turbo",
+   "blue": "maestroturbo_blue.webp",
+   "map": "maestroturbo.png",
+   "rs": 0.875,
+   "rv": 0.7647,
+   "master": {
+    "name": "Flame Red",
+    "hex": "#b8141b",
+    "file": "maestroturbo_flamered.webp"
+   }
+  },
+  "fuegoturbo": {
+   "name": "Renault Fuego Turbo",
+   "blue": "fuegoturbo_blue.webp",
+   "map": "fuegoturbo.png",
+   "rs": 0.733,
+   "rv": 0.8196,
+   "master": {
+    "name": "Red",
+    "hex": "#b8141b",
+    "file": "fuegoturbo_red.webp"
+   }
+  },
+  "alpinegta": {
+   "name": "Alpine GTA V6 Turbo",
+   "blue": "alpinegta_blue.webp",
+   "map": "alpinegta.png",
+   "rs": 0.8824,
+   "rv": 0.8,
+   "master": {
+    "name": "Bleu Alpine",
+    "hex": "#1d4fa8",
+    "file": "alpinegta_bleualpine.webp"
+   }
+  },
+  "s8d3": {
+   "name": "Audi S8 (D3)",
+   "blue": "s8d3_blue.webp",
+   "map": "s8d3.png",
+   "rs": 0.8759,
+   "rv": 0.7961,
+   "master": {
+    "name": "Phantom Black",
+    "hex": "#1c1c20",
+    "file": "s8d3_phantomblack.webp"
+   },
+   "note": "aluminium mirrors kept as drawn"
   }
  },
  "retired": {

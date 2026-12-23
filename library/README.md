@@ -566,3 +566,7 @@ The old house files are still in the git history if ever needed.
 - kadettgte_blue.webp (Opel Kadett C GT/E); master kadettgte_white.webp = White (#ecebe6); map library/maps/kadettgte.png (22 Dec 2026)
 - strada130tc_blue.webp (Fiat Strada Abarth 130 TC); master strada130tc_red.webp = Red (#b8141b); map library/maps/strada130tc.png (22 Dec 2026)
 - unoturbo_blue.webp (Fiat Uno Turbo i.e.); master unoturbo_red.webp = Red (#b8141b); map library/maps/unoturbo.png (22 Dec 2026)
+- maestroturbo_blue.webp (MG Maestro Turbo); master maestroturbo_flamered.webp = Flame Red (#b8141b); map library/maps/maestroturbo.png (22 Dec 2026)
+- fuegoturbo_blue.webp (Renault Fuego Turbo); master fuegoturbo_red.webp = Red (#b8141b); map library/maps/fuegoturbo.png (22 Dec 2026)
+- alpinegta_blue.webp (Alpine GTA V6 Turbo); master alpinegta_bleualpine.webp = Bleu Alpine (#1d4fa8); map library/maps/alpinegta.png (22 Dec 2026)
+- s8d3_blue.webp (Audi S8 (D3)); master s8d3_phantomblack.webp = Phantom Black (#1c1c20); map library/maps/s8d3.png (22 Dec 2026); aluminium mirrors kept as drawn
