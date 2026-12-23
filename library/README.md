@@ -576,3 +576,4 @@ The old house files are still in the git history if ever needed.
 - cxgti: master now cxgti_silver.webp = Silver (#a7a9ab); silver picked by EB; blue-tinted windscreen kept as drawn
 - r25: master now r25_monacobrown.webp = Monaco Brown (#5a3a28); Monaco Brown picked by EB
 - scorpio2: master now scorpio2_ebonyblack.webp = Ebony Black (#1c1c20); renamed from Ford Scorpio Mk2 to Ford Scorpio Cosworth 24v (Mk2); EB: it is the Cosworth
+- kadettgte renamed mantab2gte: it is an Opel Manta B2 2.0 GT/E (EB), files renamed to match

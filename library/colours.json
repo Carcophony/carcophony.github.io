@@ -3340,18 +3340,6 @@
    },
    "note": "EB: it is the Cosworth"
   },
-  "kadettgte": {
-   "name": "Opel Kadett C GT/E",
-   "blue": "kadettgte_blue.webp",
-   "map": "kadettgte.png",
-   "rs": 0.85,
-   "rv": 0.7961,
-   "master": {
-    "name": "White",
-    "hex": "#ecebe6",
-    "file": "kadettgte_white.webp"
-   }
-  },
   "strada130tc": {
    "name": "Fiat Strada Abarth 130 TC",
    "blue": "strada130tc_blue.webp",
@@ -3424,6 +3412,19 @@
     "file": "s8d3_phantomblack.webp"
    },
    "note": "aluminium mirrors kept as drawn"
+  },
+  "mantab2gte": {
+   "name": "Opel Manta B2 2.0 GT/E",
+   "blue": "mantab2gte_blue.webp",
+   "map": "mantab2gte.png",
+   "rs": 0.85,
+   "rv": 0.7961,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "mantab2gte_white.webp"
+   },
+   "note": "EB: it is a Manta B2 2.0 GT/E (was wrongly named Kadett C GT/E)"
   }
  },
  "retired": {
