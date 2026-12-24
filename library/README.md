@@ -594,3 +594,8 @@ The old house files are still in the git history if ever needed.
 - f296_blue.webp (Ferrari 296 GTB); master f296_rossoimola.webp = Rosso Imola (#a61c1e); map library/maps/f296.png (22 Dec 2026)
 - dino308gt4_blue.webp (Ferrari Dino 308 GT4); master dino308gt4_rossodino.webp = Rosso Dino (#c1121c); map library/maps/dino308gt4.png (22 Dec 2026); Dino badge on the nose
 - f275gtb4: un-flipped back to EB's original drawing, which was already left-hand drive (head-on, the wheel shows on the opposite side)
+
+## 24 Dec 2026: driving side rule (EB)
+- Every library car is right-hand drive unless EB asks for left-hand drive for that car.
+- Head-on, a right-hand-drive car shows its steering wheel on the LEFT of the picture. If a picture comes in left-hand drive, flip it to RHD (keep badges/lettering the right way round) unless EB said otherwise.
+- If anything looks unusual (e.g. a whole batch drawn one way), ask EB before changing it.
