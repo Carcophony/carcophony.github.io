@@ -3450,6 +3450,42 @@
     "hex": "#c1121c",
     "file": "f308gts_rossocorsa.webp"
    }
+  },
+  "f355": {
+   "name": "Ferrari F355 Berlinetta",
+   "blue": "f355_blue.webp",
+   "map": "f355.png",
+   "rs": 0.8808,
+   "rv": 0.8235,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f355_rossocorsa.webp"
+   }
+  },
+  "f458": {
+   "name": "Ferrari 458 Italia",
+   "blue": "f458_blue.webp",
+   "map": "f458.png",
+   "rs": 0.8972,
+   "rv": 0.8353,
+   "master": {
+    "name": "Rosso Scuderia",
+    "hex": "#cc1a1a",
+    "file": "f458_rossoscuderia.webp"
+   }
+  },
+  "f250gto": {
+   "name": "Ferrari 250 GTO",
+   "blue": "f250gto_blue.webp",
+   "map": "f250gto.png",
+   "rs": 0.8972,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f250gto_rossocorsa.webp"
+   }
   }
  },
  "retired": {

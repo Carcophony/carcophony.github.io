@@ -579,3 +579,6 @@ The old house files are still in the git history if ever needed.
 - kadettgte renamed mantab2gte: it is an Opel Manta B2 2.0 GT/E (EB), files renamed to match
 - yetilk_blue.webp (Skoda Yeti 1.8 TSI 160 4x4 Laurin & Klement); master yetilk_moonwhite.webp = Moon White (#e8e8e3); map library/maps/yetilk.png (22 Dec 2026); silver mirrors and bumper trim kept as drawn
 - f308gts_blue.webp (Ferrari 308 GTS (the Magnum one)); master f308gts_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f308gts.png (22 Dec 2026)
+- f355_blue.webp (Ferrari F355 Berlinetta); master f355_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f355.png (22 Dec 2026)
+- f458_blue.webp (Ferrari 458 Italia); master f458_rossoscuderia.webp = Rosso Scuderia (#cc1a1a); map library/maps/f458.png (22 Dec 2026)
+- f250gto_blue.webp (Ferrari 250 GTO); master f250gto_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f250gto.png (22 Dec 2026)
