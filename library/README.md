@@ -607,3 +607,4 @@ The old house files are still in the git history if ever needed.
 - mclarengt_blue.webp (McLaren GT); master mclarengt_burnishedcopper.webp = Burnished Copper (#8a4b2a); map library/maps/mclarengt.png (22 Dec 2026)
 - amggtbs_blue.webp (Mercedes-AMG GT Black Series (C190)); master amggtbs_magmabeam.webp = Magmabeam (#e0651a); map library/maps/amggtbs.png (22 Dec 2026); flipped to RHD (EB rule); badges kept readable
 - fissoremagnum_blue.webp (Fissore Magnum VIP V6 4x4); master fissoremagnum_white.webp = White (#ecebe6); map library/maps/fissoremagnum.png (22 Dec 2026); flipped to RHD (EB rule); badge kept readable
+- ftypep7_blue.webp (Jaguar F-Type Project 7); master ftypep7_ultrablue.webp = Ultra Blue (#1f4fa8); map library/maps/ftypep7.png (22 Dec 2026); carbon mirrors and trim kept

@@ -3709,6 +3709,19 @@
     "file": "fissoremagnum_white.webp"
    },
    "note": "flipped to RHD (EB rule); badge kept readable"
+  },
+  "ftypep7": {
+   "name": "Jaguar F-Type Project 7",
+   "blue": "ftypep7_blue.webp",
+   "map": "ftypep7.png",
+   "rs": 0.8929,
+   "rv": 0.8235,
+   "master": {
+    "name": "Ultra Blue",
+    "hex": "#1f4fa8",
+    "file": "ftypep7_ultrablue.webp"
+   },
+   "note": "carbon mirrors and trim kept"
   }
  },
  "retired": {
