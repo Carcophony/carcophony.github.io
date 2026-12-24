@@ -3486,6 +3486,140 @@
     "hex": "#c1121c",
     "file": "f250gto_rossocorsa.webp"
    }
+  },
+  "f275gtb4": {
+   "name": "Ferrari 275 GTB/4",
+   "blue": "f275gtb4_blue.webp",
+   "map": "f275gtb4.png",
+   "rs": 0.8972,
+   "rv": 0.8235,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f275gtb4_rossocorsa.webp"
+   },
+   "note": "flipped to left-hand drive as most were built (EB); badges kept the right way round"
+  },
+  "f250california": {
+   "name": "Ferrari 250 GT SWB California Spyder",
+   "blue": "f250california_blue.webp",
+   "map": "f250california.png",
+   "rs": 0.8837,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f250california_rossocorsa.webp"
+   }
+  },
+  "f250swb": {
+   "name": "Ferrari 250 GT SWB Berlinetta",
+   "blue": "f250swb_blue.webp",
+   "map": "f250swb.png",
+   "rs": 0.8791,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f250swb_rossocorsa.webp"
+   }
+  },
+  "f360": {
+   "name": "Ferrari 360 Modena",
+   "blue": "f360_blue.webp",
+   "map": "f360.png",
+   "rs": 0.8977,
+   "rv": 0.8275,
+   "master": {
+    "name": "Giallo Modena",
+    "hex": "#f2c40f",
+    "file": "f360_giallomodena.webp"
+   }
+  },
+  "f550": {
+   "name": "Ferrari 550 Maranello",
+   "blue": "f550_blue.webp",
+   "map": "f550.png",
+   "rs": 0.8896,
+   "rv": 0.8157,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f550_rossocorsa.webp"
+   }
+  },
+  "mondialt": {
+   "name": "Ferrari Mondial t",
+   "blue": "mondialt_blue.webp",
+   "map": "mondialt.png",
+   "rs": 0.8678,
+   "rv": 0.8196,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "mondialt_rossocorsa.webp"
+   }
+  },
+  "f599": {
+   "name": "Ferrari 599 GTB Fiorano",
+   "blue": "f599_blue.webp",
+   "map": "f599.png",
+   "rs": 0.9009,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Fiorano",
+    "hex": "#8a1a1c",
+    "file": "f599_rossofiorano.webp"
+   }
+  },
+  "f12": {
+   "name": "Ferrari F12berlinetta",
+   "blue": "f12_blue.webp",
+   "map": "f12.png",
+   "rs": 0.8759,
+   "rv": 0.8196,
+   "master": {
+    "name": "Rosso Berlinetta",
+    "hex": "#a01822",
+    "file": "f12_rossoberlinetta.webp"
+   }
+  },
+  "f488": {
+   "name": "Ferrari 488 GTB",
+   "blue": "f488_blue.webp",
+   "map": "f488.png",
+   "rs": 0.8967,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f488_rossocorsa.webp"
+   }
+  },
+  "f296": {
+   "name": "Ferrari 296 GTB",
+   "blue": "f296_blue.webp",
+   "map": "f296.png",
+   "rs": 0.8915,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Imola",
+    "hex": "#a61c1e",
+    "file": "f296_rossoimola.webp"
+   }
+  },
+  "dino308gt4": {
+   "name": "Ferrari Dino 308 GT4",
+   "blue": "dino308gt4_blue.webp",
+   "map": "dino308gt4.png",
+   "rs": 0.883,
+   "rv": 0.8235,
+   "master": {
+    "name": "Rosso Dino",
+    "hex": "#c1121c",
+    "file": "dino308gt4_rossodino.webp"
+   },
+   "note": "Dino badge on the nose"
   }
  },
  "retired": {
