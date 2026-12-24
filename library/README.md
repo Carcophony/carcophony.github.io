@@ -577,3 +577,5 @@ The old house files are still in the git history if ever needed.
 - r25: master now r25_monacobrown.webp = Monaco Brown (#5a3a28); Monaco Brown picked by EB
 - scorpio2: master now scorpio2_ebonyblack.webp = Ebony Black (#1c1c20); renamed from Ford Scorpio Mk2 to Ford Scorpio Cosworth 24v (Mk2); EB: it is the Cosworth
 - kadettgte renamed mantab2gte: it is an Opel Manta B2 2.0 GT/E (EB), files renamed to match
+- yetilk_blue.webp (Skoda Yeti 1.8 TSI 160 4x4 Laurin & Klement); master yetilk_moonwhite.webp = Moon White (#e8e8e3); map library/maps/yetilk.png (22 Dec 2026); silver mirrors and bumper trim kept as drawn
+- f308gts_blue.webp (Ferrari 308 GTS (the Magnum one)); master f308gts_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f308gts.png (22 Dec 2026)

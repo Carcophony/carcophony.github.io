@@ -3425,6 +3425,31 @@
     "file": "mantab2gte_white.webp"
    },
    "note": "EB: it is a Manta B2 2.0 GT/E (was wrongly named Kadett C GT/E)"
+  },
+  "yetilk": {
+   "name": "Skoda Yeti 1.8 TSI 160 4x4 Laurin & Klement",
+   "blue": "yetilk_blue.webp",
+   "map": "yetilk.png",
+   "rs": 0.8769,
+   "rv": 0.7608,
+   "master": {
+    "name": "Moon White",
+    "hex": "#e8e8e3",
+    "file": "yetilk_moonwhite.webp"
+   },
+   "note": "silver mirrors and bumper trim kept as drawn"
+  },
+  "f308gts": {
+   "name": "Ferrari 308 GTS (the Magnum one)",
+   "blue": "f308gts_blue.webp",
+   "map": "f308gts.png",
+   "rs": 0.8944,
+   "rv": 0.8196,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f308gts_rossocorsa.webp"
+   }
   }
  },
  "retired": {
