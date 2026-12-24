@@ -600,3 +600,10 @@ The old house files are still in the git history if ever needed.
 - Head-on, a right-hand-drive car shows its steering wheel on the LEFT of the picture. If a picture comes in left-hand drive, flip it to RHD (keep badges/lettering the right way round) unless EB said otherwise.
 - If anything looks unusual (e.g. a whole batch drawn one way), ask EB before changing it.
 - Exception agreed 24 Dec 2026: the Ferraris added that day (f275gtb4, f250california, f250swb, f360, f550, mondialt, f599, f12, f488, f296, dino308gt4) stay left-hand drive as drawn, at EB's request.
+- zonda_blue.webp (Pagani Zonda); master zonda_silver.webp = Silver (#a7a9ab); map library/maps/zonda.png (22 Dec 2026); flipped to RHD (EB rule); carbon trim kept
+- jesko_blue.webp (Koenigsegg Jesko); master jesko_white.webp = White (#ecebe6); map library/maps/jesko.png (22 Dec 2026); flipped to RHD (EB rule); carbon trim kept
+- ftypesvr_blue.webp (Jaguar F-Type SVR Coupe); master ftypesvr_ultrablue.webp = Ultra Blue (#1f4fa8); map library/maps/ftypesvr.png (22 Dec 2026)
+- beetlersi_blue.webp (VW New Beetle RSi); master beetlersi_reflexsilver.webp = Reflex Silver (#a7a9ab); map library/maps/beetlersi.png (22 Dec 2026); left-hand drive at EB's request
+- mclarengt_blue.webp (McLaren GT); master mclarengt_burnishedcopper.webp = Burnished Copper (#8a4b2a); map library/maps/mclarengt.png (22 Dec 2026)
+- amggtbs_blue.webp (Mercedes-AMG GT Black Series (C190)); master amggtbs_magmabeam.webp = Magmabeam (#e0651a); map library/maps/amggtbs.png (22 Dec 2026); flipped to RHD (EB rule); badges kept readable
+- fissoremagnum_blue.webp (Fissore Magnum VIP V6 4x4); master fissoremagnum_white.webp = White (#ecebe6); map library/maps/fissoremagnum.png (22 Dec 2026); flipped to RHD (EB rule); badge kept readable

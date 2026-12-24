@@ -3620,6 +3620,95 @@
     "file": "dino308gt4_rossodino.webp"
    },
    "note": "Dino badge on the nose"
+  },
+  "zonda": {
+   "name": "Pagani Zonda",
+   "blue": "zonda_blue.webp",
+   "map": "zonda.png",
+   "rs": 0.8636,
+   "rv": 0.8275,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "zonda_silver.webp"
+   },
+   "note": "flipped to RHD (EB rule); carbon trim kept"
+  },
+  "jesko": {
+   "name": "Koenigsegg Jesko",
+   "blue": "jesko_blue.webp",
+   "map": "jesko.png",
+   "rs": 0.9065,
+   "rv": 0.8314,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "jesko_white.webp"
+   },
+   "note": "flipped to RHD (EB rule); carbon trim kept"
+  },
+  "ftypesvr": {
+   "name": "Jaguar F-Type SVR Coupe",
+   "blue": "ftypesvr_blue.webp",
+   "map": "ftypesvr.png",
+   "rs": 0.8857,
+   "rv": 0.8275,
+   "master": {
+    "name": "Ultra Blue",
+    "hex": "#1f4fa8",
+    "file": "ftypesvr_ultrablue.webp"
+   }
+  },
+  "beetlersi": {
+   "name": "VW New Beetle RSi",
+   "blue": "beetlersi_blue.webp",
+   "map": "beetlersi.png",
+   "rs": 0.8952,
+   "rv": 0.8235,
+   "master": {
+    "name": "Reflex Silver",
+    "hex": "#a7a9ab",
+    "file": "beetlersi_reflexsilver.webp"
+   },
+   "note": "left-hand drive at EB's request"
+  },
+  "mclarengt": {
+   "name": "McLaren GT",
+   "blue": "mclarengt_blue.webp",
+   "map": "mclarengt.png",
+   "rs": 0.8914,
+   "rv": 0.8235,
+   "master": {
+    "name": "Burnished Copper",
+    "hex": "#8a4b2a",
+    "file": "mclarengt_burnishedcopper.webp"
+   }
+  },
+  "amggtbs": {
+   "name": "Mercedes-AMG GT Black Series (C190)",
+   "blue": "amggtbs_blue.webp",
+   "map": "amggtbs.png",
+   "rs": 0.8963,
+   "rv": 0.8235,
+   "master": {
+    "name": "Magmabeam",
+    "hex": "#e0651a",
+    "file": "amggtbs_magmabeam.webp"
+   },
+   "note": "flipped to RHD (EB rule); badges kept readable"
+  },
+  "fissoremagnum": {
+   "name": "Fissore Magnum VIP V6 4x4",
+   "blue": "fissoremagnum_blue.webp",
+   "map": "fissoremagnum.png",
+   "rs": 0.8522,
+   "rv": 0.8,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "fissoremagnum_white.webp"
+   },
+   "note": "flipped to RHD (EB rule); badge kept readable"
   }
  },
  "retired": {
