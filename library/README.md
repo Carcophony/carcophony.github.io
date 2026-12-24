@@ -599,3 +599,4 @@ The old house files are still in the git history if ever needed.
 - Every library car is right-hand drive unless EB asks for left-hand drive for that car.
 - Head-on, a right-hand-drive car shows its steering wheel on the LEFT of the picture. If a picture comes in left-hand drive, flip it to RHD (keep badges/lettering the right way round) unless EB said otherwise.
 - If anything looks unusual (e.g. a whole batch drawn one way), ask EB before changing it.
+- Exception agreed 24 Dec 2026: the Ferraris added that day (f275gtb4, f250california, f250swb, f360, f550, mondialt, f599, f12, f488, f296, dino308gt4) stay left-hand drive as drawn, at EB's request.
