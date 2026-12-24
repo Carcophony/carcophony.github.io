@@ -582,7 +582,7 @@ The old house files are still in the git history if ever needed.
 - f355_blue.webp (Ferrari F355 Berlinetta); master f355_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f355.png (22 Dec 2026)
 - f458_blue.webp (Ferrari 458 Italia); master f458_rossoscuderia.webp = Rosso Scuderia (#cc1a1a); map library/maps/f458.png (22 Dec 2026)
 - f250gto_blue.webp (Ferrari 250 GTO); master f250gto_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f250gto.png (22 Dec 2026)
-- f275gtb4_blue.webp (Ferrari 275 GTB/4); master f275gtb4_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f275gtb4.png (22 Dec 2026); flipped to left-hand drive as most were built (EB); badges kept the right way round
+- f275gtb4_blue.webp (Ferrari 275 GTB/4); master f275gtb4_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f275gtb4.png (22 Dec 2026); left-hand drive, as EB drew it
 - f250california_blue.webp (Ferrari 250 GT SWB California Spyder); master f250california_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f250california.png (22 Dec 2026)
 - f250swb_blue.webp (Ferrari 250 GT SWB Berlinetta); master f250swb_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f250swb.png (22 Dec 2026)
 - f360_blue.webp (Ferrari 360 Modena); master f360_giallomodena.webp = Giallo Modena (#f2c40f); map library/maps/f360.png (22 Dec 2026)
@@ -593,3 +593,4 @@ The old house files are still in the git history if ever needed.
 - f488_blue.webp (Ferrari 488 GTB); master f488_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f488.png (22 Dec 2026)
 - f296_blue.webp (Ferrari 296 GTB); master f296_rossoimola.webp = Rosso Imola (#a61c1e); map library/maps/f296.png (22 Dec 2026)
 - dino308gt4_blue.webp (Ferrari Dino 308 GT4); master dino308gt4_rossodino.webp = Rosso Dino (#c1121c); map library/maps/dino308gt4.png (22 Dec 2026); Dino badge on the nose
+- f275gtb4: un-flipped back to EB's original drawing, which was already left-hand drive (head-on, the wheel shows on the opposite side)
