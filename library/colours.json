@@ -3875,6 +3875,104 @@
     "hex": "#a7a9ab",
     "file": "senatorb_starsilver.webp"
    }
+  },
+  "calibra4x4": {
+   "name": "Vauxhall Calibra Turbo 4x4",
+   "blue": "calibra4x4_blue.webp",
+   "map": "calibra4x4.png",
+   "rs": 0.8737,
+   "rv": 0.8118,
+   "master": {
+    "name": "Black",
+    "hex": "#1c1c1c",
+    "file": "calibra4x4_black.webp"
+   }
+  },
+  "xkrx150": {
+   "name": "Jaguar XKR Coupe (X150 facelift)",
+   "blue": "xkrx150_blue.webp",
+   "map": "xkrx150.png",
+   "rs": 0.8821,
+   "rv": 0.8039,
+   "master": {
+    "name": "French Racing Blue",
+    "hex": "#1f4fa8",
+    "file": "xkrx150_frenchracingblue.webp"
+   }
+  },
+  "jagmk2": {
+   "name": "Jaguar Mk2 3.8",
+   "blue": "jagmk2_blue.webp",
+   "map": "jagmk2.png",
+   "rs": 0.8169,
+   "rv": 0.7961,
+   "master": {
+    "name": "Regency Red",
+    "hex": "#6e1a1f",
+    "file": "jagmk2_regencyred.webp"
+   },
+   "note": "the Inspector Morse colour"
+  },
+  "jagmk10": {
+   "name": "Jaguar Mk 10 4.2",
+   "blue": "jagmk10_blue.webp",
+   "map": "jagmk10.png",
+   "rs": 0.8437,
+   "rv": 0.7569,
+   "master": {
+    "name": "Opalescent Silver Grey",
+    "hex": "#8e9294",
+    "file": "jagmk10_opalescentsilvergrey.webp"
+   }
+  },
+  "focusrs3": {
+   "name": "Ford Focus RS Mk3 2.3 EcoBoost AWD",
+   "blue": "focusrs3_blue.webp",
+   "map": "focusrs3.png",
+   "rs": 0.8757,
+   "rv": 0.8353,
+   "master": {
+    "name": "Nitrous Blue",
+    "hex": "#1f5fcc",
+    "file": "focusrs3_nitrousblue.webp"
+   }
+  },
+  "rx8": {
+   "name": "Mazda RX-8 Series 1 (231 PS)",
+   "blue": "rx8_blue.webp",
+   "map": "rx8.png",
+   "rs": 0.891,
+   "rv": 0.8196,
+   "master": {
+    "name": "Velocity Red",
+    "hex": "#a3121c",
+    "file": "rx8_velocityred.webp"
+   }
+  },
+  "mx6": {
+   "name": "Mazda MX-6 (GE) 2.5i V6",
+   "blue": "mx6_blue.webp",
+   "map": "mx6.png",
+   "rs": 0.8947,
+   "rv": 0.8118,
+   "master": {
+    "name": "Silver Stone",
+    "hex": "#a7a9ab",
+    "file": "mx6_silverstone.webp"
+   }
+  },
+  "cougar": {
+   "name": "Ford Cougar 2.5 V6 (UK spec)",
+   "blue": "cougar_blue.webp",
+   "map": "cougar.png",
+   "rs": 0.8924,
+   "rv": 0.7922,
+   "master": {
+    "name": "Moondust Silver",
+    "hex": "#a7a9ab",
+    "file": "cougar_moondustsilver.webp"
+   },
+   "note": "blue Ford oval on the grille"
   }
  },
  "retired": {

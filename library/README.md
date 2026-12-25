@@ -620,3 +620,11 @@ The old house files are still in the git history if ever needed.
 - opelgt_blue.webp (Opel GT); master opelgt_signalorange.webp = Signal Orange (#e1721b); map library/maps/opelgt.png (22 Dec 2026); left-hand drive at EB's request
 - mantaa_blue.webp (Opel Manta A); master mantaa_signalyellow.webp = Signal Yellow (#e8bd1f); map library/maps/mantaa.png (22 Dec 2026); left-hand drive at EB's request
 - senatorb_blue.webp (Vauxhall Senator B 3.0); master senatorb_starsilver.webp = Star Silver (#a7a9ab); map library/maps/senatorb.png (22 Dec 2026)
+- calibra4x4_blue.webp (Vauxhall Calibra Turbo 4x4); master calibra4x4_black.webp = Black (#1c1c1c); map library/maps/calibra4x4.png (22 Dec 2026)
+- xkrx150_blue.webp (Jaguar XKR Coupe (X150 facelift)); master xkrx150_frenchracingblue.webp = French Racing Blue (#1f4fa8); map library/maps/xkrx150.png (22 Dec 2026)
+- jagmk2_blue.webp (Jaguar Mk2 3.8); master jagmk2_regencyred.webp = Regency Red (#6e1a1f); map library/maps/jagmk2.png (22 Dec 2026); the Inspector Morse colour
+- jagmk10_blue.webp (Jaguar Mk 10 4.2); master jagmk10_opalescentsilvergrey.webp = Opalescent Silver Grey (#8e9294); map library/maps/jagmk10.png (22 Dec 2026)
+- focusrs3_blue.webp (Ford Focus RS Mk3 2.3 EcoBoost AWD); master focusrs3_nitrousblue.webp = Nitrous Blue (#1f5fcc); map library/maps/focusrs3.png (22 Dec 2026)
+- rx8_blue.webp (Mazda RX-8 Series 1 (231 PS)); master rx8_velocityred.webp = Velocity Red (#a3121c); map library/maps/rx8.png (22 Dec 2026)
+- mx6_blue.webp (Mazda MX-6 (GE) 2.5i V6); master mx6_silverstone.webp = Silver Stone (#a7a9ab); map library/maps/mx6.png (22 Dec 2026)
+- cougar_blue.webp (Ford Cougar 2.5 V6 (UK spec)); master cougar_moondustsilver.webp = Moondust Silver (#a7a9ab); map library/maps/cougar.png (22 Dec 2026); blue Ford oval on the grille
