@@ -3735,6 +3735,30 @@
     "file": "ghost2_midnightsapphire.webp"
    },
    "note": "silver contrast bonnet kept as drawn in every colour"
+  },
+  "e32750": {
+   "name": "BMW 750i / 750iL (E32)",
+   "blue": "e32750_blue.webp",
+   "map": "e32750.png",
+   "rs": 0.8491,
+   "rv": 0.8039,
+   "master": {
+    "name": "Diamond Black",
+    "hex": "#1c1c1c",
+    "file": "e32750_diamondblack.webp"
+   }
+  },
+  "e38750": {
+   "name": "BMW 750i / 750iL (E38)",
+   "blue": "e38750_blue.webp",
+   "map": "e38750.png",
+   "rs": 0.8619,
+   "rv": 0.7647,
+   "master": {
+    "name": "Cosmos Black",
+    "hex": "#18181a",
+    "file": "e38750_cosmosblack.webp"
+   }
   }
  },
  "retired": {

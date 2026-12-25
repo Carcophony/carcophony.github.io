@@ -609,3 +609,5 @@ The old house files are still in the git history if ever needed.
 - fissoremagnum_blue.webp (Fissore Magnum VIP V6 4x4); master fissoremagnum_white.webp = White (#ecebe6); map library/maps/fissoremagnum.png (22 Dec 2026); flipped to RHD (EB rule); badge kept readable
 - ftypep7_blue.webp (Jaguar F-Type Project 7); master ftypep7_ultrablue.webp = Ultra Blue (#1f4fa8); map library/maps/ftypep7.png (22 Dec 2026); carbon mirrors and trim kept
 - ghost2_blue.webp (Rolls-Royce Ghost (Series II)); master ghost2_midnightsapphire.webp = Midnight Sapphire (#1b2446); map library/maps/ghost2.png (22 Dec 2026); silver contrast bonnet kept as drawn in every colour
+- e32750_blue.webp (BMW 750i / 750iL (E32)); master e32750_diamondblack.webp = Diamond Black (#1c1c1c); map library/maps/e32750.png (22 Dec 2026)
+- e38750_blue.webp (BMW 750i / 750iL (E38)); master e38750_cosmosblack.webp = Cosmos Black (#18181a); map library/maps/e38750.png (22 Dec 2026)
