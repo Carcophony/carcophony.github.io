@@ -631,3 +631,6 @@ The old house files are still in the git history if ever needed.
 - kadettaero_blue.webp (Opel Kadett C Aero); master kadettaero_signalred.webp = Signal Red (#b8141b); map library/maps/kadettaero.png (22 Dec 2026); left-hand drive at EB's request
 - diplomatb_blue.webp (Opel Diplomat B V8); master diplomatb_black.webp = Black (#1c1c1c); map library/maps/diplomatb.png (22 Dec 2026); left-hand drive at EB's request
 - audi100coupe_blue.webp (Audi 100 Coupe S); master audi100coupe_silver.webp = Silver (#a7a9ab); map library/maps/audi100coupe.png (22 Dec 2026); flipped to RHD (EB)
+- vwcamper_blue.webp (VW Camper (T1 split-screen)); master vwcamper_turquoise.webp = Turquoise (#3aa6a0); map library/maps/vwcamper.png (22 Dec 2026); flipped to RHD (EB); white pop-top roof and bumpers kept as drawn
+- citroengs_blue.webp (Citroen GS); master citroengs_orangetenere.webp = Orange Tenere (#d9661a); map library/maps/citroengs.png (22 Dec 2026)
+- r16tx_blue.webp (Renault 16 TX); master r16tx_silver.webp = Silver (#a7a9ab); map library/maps/r16tx.png (22 Dec 2026)

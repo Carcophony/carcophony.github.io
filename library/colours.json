@@ -4012,6 +4012,43 @@
     "file": "audi100coupe_silver.webp"
    },
    "note": "flipped to RHD (EB)"
+  },
+  "vwcamper": {
+   "name": "VW Camper (T1 split-screen)",
+   "blue": "vwcamper_blue.webp",
+   "map": "vwcamper.png",
+   "rs": 0.8831,
+   "rv": 0.8078,
+   "master": {
+    "name": "Turquoise",
+    "hex": "#3aa6a0",
+    "file": "vwcamper_turquoise.webp"
+   },
+   "note": "flipped to RHD (EB); white pop-top roof and bumpers kept as drawn"
+  },
+  "citroengs": {
+   "name": "Citroen GS",
+   "blue": "citroengs_blue.webp",
+   "map": "citroengs.png",
+   "rs": 0.8224,
+   "rv": 0.8118,
+   "master": {
+    "name": "Orange Tenere",
+    "hex": "#d9661a",
+    "file": "citroengs_orangetenere.webp"
+   }
+  },
+  "r16tx": {
+   "name": "Renault 16 TX",
+   "blue": "r16tx_blue.webp",
+   "map": "r16tx.png",
+   "rs": 0.8525,
+   "rv": 0.8,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "r16tx_silver.webp"
+   }
   }
  },
  "retired": {
