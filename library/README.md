@@ -628,3 +628,6 @@ The old house files are still in the git history if ever needed.
 - rx8_blue.webp (Mazda RX-8 Series 1 (231 PS)); master rx8_velocityred.webp = Velocity Red (#a3121c); map library/maps/rx8.png (22 Dec 2026)
 - mx6_blue.webp (Mazda MX-6 (GE) 2.5i V6); master mx6_silverstone.webp = Silver Stone (#a7a9ab); map library/maps/mx6.png (22 Dec 2026)
 - cougar_blue.webp (Ford Cougar 2.5 V6 (UK spec)); master cougar_moondustsilver.webp = Moondust Silver (#a7a9ab); map library/maps/cougar.png (22 Dec 2026); blue Ford oval on the grille
+- kadettaero_blue.webp (Opel Kadett C Aero); master kadettaero_signalred.webp = Signal Red (#b8141b); map library/maps/kadettaero.png (22 Dec 2026); left-hand drive at EB's request
+- diplomatb_blue.webp (Opel Diplomat B V8); master diplomatb_black.webp = Black (#1c1c1c); map library/maps/diplomatb.png (22 Dec 2026); left-hand drive at EB's request
+- audi100coupe_blue.webp (Audi 100 Coupe S); master audi100coupe_silver.webp = Silver (#a7a9ab); map library/maps/audi100coupe.png (22 Dec 2026); flipped to RHD (EB)

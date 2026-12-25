@@ -3973,6 +3973,45 @@
     "file": "cougar_moondustsilver.webp"
    },
    "note": "blue Ford oval on the grille"
+  },
+  "kadettaero": {
+   "name": "Opel Kadett C Aero",
+   "blue": "kadettaero_blue.webp",
+   "map": "kadettaero.png",
+   "rs": 0.8347,
+   "rv": 0.7059,
+   "master": {
+    "name": "Signal Red",
+    "hex": "#b8141b",
+    "file": "kadettaero_signalred.webp"
+   },
+   "note": "left-hand drive at EB's request"
+  },
+  "diplomatb": {
+   "name": "Opel Diplomat B V8",
+   "blue": "diplomatb_blue.webp",
+   "map": "diplomatb.png",
+   "rs": 0.8676,
+   "rv": 0.8078,
+   "master": {
+    "name": "Black",
+    "hex": "#1c1c1c",
+    "file": "diplomatb_black.webp"
+   },
+   "note": "left-hand drive at EB's request"
+  },
+  "audi100coupe": {
+   "name": "Audi 100 Coupe S",
+   "blue": "audi100coupe_blue.webp",
+   "map": "audi100coupe.png",
+   "rs": 0.8672,
+   "rv": 0.7961,
+   "master": {
+    "name": "Silver",
+    "hex": "#a7a9ab",
+    "file": "audi100coupe_silver.webp"
+   },
+   "note": "flipped to RHD (EB)"
   }
  },
  "retired": {
