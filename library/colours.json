@@ -3759,6 +3759,122 @@
     "hex": "#18181a",
     "file": "e38750_cosmosblack.webp"
    }
+  },
+  "grosser600": {
+   "name": "Mercedes-Benz 600 Grosser (W100)",
+   "blue": "grosser600_blue.webp",
+   "map": "grosser600.png",
+   "rs": 0.8439,
+   "rv": 0.7725,
+   "master": {
+    "name": "Black",
+    "hex": "#1c1c1c",
+    "file": "grosser600_black.webp"
+   },
+   "note": "flipped to RHD (EB)"
+  },
+  "sel69": {
+   "name": "Mercedes-Benz 450 SEL 6.9 (W116)",
+   "blue": "sel69_blue.webp",
+   "map": "sel69.png",
+   "rs": 0.8137,
+   "rv": 0.7725,
+   "master": {
+    "name": "Icon Gold",
+    "hex": "#a89060",
+    "file": "sel69_icongold.webp"
+   },
+   "note": "flipped to RHD (EB)"
+  },
+  "slc450": {
+   "name": "Mercedes-Benz 450 SLC (C107)",
+   "blue": "slc450_blue.webp",
+   "map": "slc450.png",
+   "rs": 0.8301,
+   "rv": 0.8118,
+   "master": {
+    "name": "Astral Silver",
+    "hex": "#b9bcbf",
+    "file": "slc450_astralsilver.webp"
+   },
+   "note": "flipped to RHD (EB); colour from EB's reference car"
+  },
+  "g700widestar": {
+   "name": "Mercedes-AMG G63 Brabus G700 Widestar",
+   "blue": "g700widestar_blue.webp",
+   "map": "g700widestar.png",
+   "rs": 0.7927,
+   "rv": 0.6784,
+   "master": {
+    "name": "Magno Night Black",
+    "hex": "#1c1c1c",
+    "file": "g700widestar_magnonightblack.webp"
+   },
+   "note": "flipped to RHD (EB); Brabus badges kept readable"
+  },
+  "sl73s": {
+   "name": "Mercedes-Benz SL 7.3S Brabus (R129)",
+   "blue": "sl73s_blue.webp",
+   "map": "sl73s.png",
+   "rs": 0.8686,
+   "rv": 0.7961,
+   "master": {
+    "name": "Obsidian Black",
+    "hex": "#1c1c1c",
+    "file": "sl73s_obsidianblack.webp"
+   },
+   "note": "flipped to RHD (EB); Brabus badges kept readable"
+  },
+  "sl500r129": {
+   "name": "Mercedes-Benz SL 500 (R129)",
+   "blue": "sl500r129_blue.webp",
+   "map": "sl500r129.png",
+   "rs": 0.8667,
+   "rv": 0.7804,
+   "master": {
+    "name": "Brilliant Silver",
+    "hex": "#b5b7ba",
+    "file": "sl500r129_brilliantsilver.webp"
+   },
+   "note": "flipped to RHD (EB)"
+  },
+  "opelgt": {
+   "name": "Opel GT",
+   "blue": "opelgt_blue.webp",
+   "map": "opelgt.png",
+   "rs": 0.8629,
+   "rv": 0.8314,
+   "master": {
+    "name": "Signal Orange",
+    "hex": "#e1721b",
+    "file": "opelgt_signalorange.webp"
+   },
+   "note": "left-hand drive at EB's request"
+  },
+  "mantaa": {
+   "name": "Opel Manta A",
+   "blue": "mantaa_blue.webp",
+   "map": "mantaa.png",
+   "rs": 0.8508,
+   "rv": 0.749,
+   "master": {
+    "name": "Signal Yellow",
+    "hex": "#e8bd1f",
+    "file": "mantaa_signalyellow.webp"
+   },
+   "note": "left-hand drive at EB's request"
+  },
+  "senatorb": {
+   "name": "Vauxhall Senator B 3.0",
+   "blue": "senatorb_blue.webp",
+   "map": "senatorb.png",
+   "rs": 0.8824,
+   "rv": 0.8078,
+   "master": {
+    "name": "Star Silver",
+    "hex": "#a7a9ab",
+    "file": "senatorb_starsilver.webp"
+   }
   }
  },
  "retired": {

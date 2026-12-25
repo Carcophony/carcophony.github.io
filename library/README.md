@@ -611,3 +611,12 @@ The old house files are still in the git history if ever needed.
 - ghost2_blue.webp (Rolls-Royce Ghost (Series II)); master ghost2_midnightsapphire.webp = Midnight Sapphire (#1b2446); map library/maps/ghost2.png (22 Dec 2026); silver contrast bonnet kept as drawn in every colour
 - e32750_blue.webp (BMW 750i / 750iL (E32)); master e32750_diamondblack.webp = Diamond Black (#1c1c1c); map library/maps/e32750.png (22 Dec 2026)
 - e38750_blue.webp (BMW 750i / 750iL (E38)); master e38750_cosmosblack.webp = Cosmos Black (#18181a); map library/maps/e38750.png (22 Dec 2026)
+- grosser600_blue.webp (Mercedes-Benz 600 Grosser (W100)); master grosser600_black.webp = Black (#1c1c1c); map library/maps/grosser600.png (22 Dec 2026); flipped to RHD (EB)
+- sel69_blue.webp (Mercedes-Benz 450 SEL 6.9 (W116)); master sel69_icongold.webp = Icon Gold (#a89060); map library/maps/sel69.png (22 Dec 2026); flipped to RHD (EB)
+- slc450_blue.webp (Mercedes-Benz 450 SLC (C107)); master slc450_astralsilver.webp = Astral Silver (#b9bcbf); map library/maps/slc450.png (22 Dec 2026); flipped to RHD (EB); colour from EB's reference car
+- g700widestar_blue.webp (Mercedes-AMG G63 Brabus G700 Widestar); master g700widestar_magnonightblack.webp = Magno Night Black (#1c1c1c); map library/maps/g700widestar.png (22 Dec 2026); flipped to RHD (EB); Brabus badges kept readable
+- sl73s_blue.webp (Mercedes-Benz SL 7.3S Brabus (R129)); master sl73s_obsidianblack.webp = Obsidian Black (#1c1c1c); map library/maps/sl73s.png (22 Dec 2026); flipped to RHD (EB); Brabus badges kept readable
+- sl500r129_blue.webp (Mercedes-Benz SL 500 (R129)); master sl500r129_brilliantsilver.webp = Brilliant Silver (#b5b7ba); map library/maps/sl500r129.png (22 Dec 2026); flipped to RHD (EB)
+- opelgt_blue.webp (Opel GT); master opelgt_signalorange.webp = Signal Orange (#e1721b); map library/maps/opelgt.png (22 Dec 2026); left-hand drive at EB's request
+- mantaa_blue.webp (Opel Manta A); master mantaa_signalyellow.webp = Signal Yellow (#e8bd1f); map library/maps/mantaa.png (22 Dec 2026); left-hand drive at EB's request
+- senatorb_blue.webp (Vauxhall Senator B 3.0); master senatorb_starsilver.webp = Star Silver (#a7a9ab); map library/maps/senatorb.png (22 Dec 2026)
