@@ -4049,6 +4049,54 @@
     "hex": "#a7a9ab",
     "file": "r16tx_silver.webp"
    }
+  },
+  "renault4": {
+   "name": "Renault 4",
+   "blue": "renault4_blue.webp",
+   "map": "renault4.png",
+   "rs": 0.867,
+   "rv": 0.8039,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "renault4_white.webp"
+   }
+  },
+  "accobra": {
+   "name": "AC Cobra 427",
+   "blue": "accobra_blue.webp",
+   "map": "accobra.png",
+   "rs": 0.8852,
+   "rv": 0.8078,
+   "master": {
+    "name": "Guardsman Blue",
+    "hex": "#1f3c78",
+    "file": "accobra_guardsmanblue.webp"
+   }
+  },
+  "healey3000": {
+   "name": "Austin-Healey 3000",
+   "blue": "healey3000_blue.webp",
+   "map": "healey3000.png",
+   "rs": 0.8598,
+   "rv": 0.8157,
+   "master": {
+    "name": "British Racing Green",
+    "hex": "#1f3d2b",
+    "file": "healey3000_britishracinggreen.webp"
+   }
+  },
+  "ladariva": {
+   "name": "Lada Riva",
+   "blue": "ladariva_blue.webp",
+   "map": "ladariva.png",
+   "rs": 0.83,
+   "rv": 0.7333,
+   "master": {
+    "name": "Beige",
+    "hex": "#c9b48a",
+    "file": "ladariva_beige.webp"
+   }
   }
  },
  "retired": {

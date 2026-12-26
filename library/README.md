@@ -642,3 +642,7 @@ The old house files are still in the git history if ever needed.
 - vwcamper_blue.webp (VW Camper (T1 split-screen)); master vwcamper_turquoise.webp = Turquoise (#3aa6a0); map library/maps/vwcamper.png (22 Dec 2026); flipped to RHD (EB); white pop-top roof and bumpers kept as drawn
 - citroengs_blue.webp (Citroen GS); master citroengs_orangetenere.webp = Orange Tenere (#d9661a); map library/maps/citroengs.png (22 Dec 2026)
 - r16tx_blue.webp (Renault 16 TX); master r16tx_silver.webp = Silver (#a7a9ab); map library/maps/r16tx.png (22 Dec 2026)
+- renault4_blue.webp (Renault 4); master renault4_white.webp = White (#ecebe6); map library/maps/renault4.png (22 Dec 2026)
+- accobra_blue.webp (AC Cobra 427); master accobra_guardsmanblue.webp = Guardsman Blue (#1f3c78); map library/maps/accobra.png (22 Dec 2026)
+- healey3000_blue.webp (Austin-Healey 3000); master healey3000_britishracinggreen.webp = British Racing Green (#1f3d2b); map library/maps/healey3000.png (22 Dec 2026)
+- ladariva_blue.webp (Lada Riva); master ladariva_beige.webp = Beige (#c9b48a); map library/maps/ladariva.png (22 Dec 2026)
