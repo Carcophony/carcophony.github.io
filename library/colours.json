@@ -4357,6 +4357,45 @@
     "file": "morrisminor_almondgreen.webp"
    },
    "note": "drawn RHD"
+  },
+  "teslas": {
+   "name": "Tesla Model S Plaid (2021 facelift)",
+   "blue": "teslas_blue.webp",
+   "map": "teslas.png",
+   "rs": 0.9034,
+   "rv": 0.8196,
+   "master": {
+    "name": "pearlwhite",
+    "hex": "#ecebe6",
+    "file": "teslas_pearlwhite.webp"
+   },
+   "note": "steering wheel not visible; left as drawn"
+  },
+  "daf55": {
+   "name": "DAF 55 Coup\u00e9 Marathon",
+   "blue": "daf55_blue.webp",
+   "map": "daf55.png",
+   "rs": 0.8421,
+   "rv": 0.7098,
+   "master": {
+    "name": "marathonorange",
+    "hex": "#e8741e",
+    "file": "daf55_marathonorange.webp"
+   },
+   "note": "flipped to RHD, DAF badge kept readable"
+  },
+  "bluebirdt12": {
+   "name": "Nissan Bluebird 1.8 ZX Turbo (T12/T72, Sunderland-built)",
+   "blue": "bluebirdt12_blue.webp",
+   "map": "bluebirdt12.png",
+   "rs": 0.8449,
+   "rv": 0.7765,
+   "master": {
+    "name": "nissanred",
+    "hex": "#b01e23",
+    "file": "bluebirdt12_nissanred.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
