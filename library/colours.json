@@ -4097,6 +4097,123 @@
     "hex": "#c9b48a",
     "file": "ladariva_beige.webp"
    }
+  },
+  "lancia037": {
+   "name": "Lancia 037 Stradale",
+   "blue": "lancia037_blue.webp",
+   "map": "lancia037.png",
+   "rs": 0.8714,
+   "rv": 0.7843,
+   "master": {
+    "name": "Martini White",
+    "hex": "#ecebe6",
+    "file": "lancia037_martiniwhite.webp"
+   },
+   "note": "left-hand drive at EB's request"
+  },
+  "sp3": {
+   "name": "Ferrari Daytona SP3",
+   "blue": "sp3_blue.webp",
+   "map": "sp3.png",
+   "rs": 0.9159,
+   "rv": 0.8353,
+   "master": {
+    "name": "Rosso Magma",
+    "hex": "#a8231a",
+    "file": "sp3_rossomagma.webp"
+   },
+   "note": "flipped to RHD (EB)"
+  },
+  "f12cilindri": {
+   "name": "Ferrari 12Cilindri",
+   "blue": "f12cilindri_blue.webp",
+   "map": "f12cilindri.png",
+   "rs": 0.9009,
+   "rv": 0.8314,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f12cilindri_rossocorsa.webp"
+   },
+   "note": "flipped to RHD (EB)"
+  },
+  "f575m": {
+   "name": "Ferrari 575M Maranello",
+   "blue": "f575m_blue.webp",
+   "map": "f575m.png",
+   "rs": 0.892,
+   "rv": 0.8196,
+   "master": {
+    "name": "Grigio Titanio",
+    "hex": "#6f7376",
+    "file": "f575m_grigiotitanio.webp"
+   },
+   "note": "flipped to RHD (EB); horse badge kept the right way round"
+  },
+  "f612": {
+   "name": "Ferrari 612 Scaglietti",
+   "blue": "f612_blue.webp",
+   "map": "f612.png",
+   "rs": 0.8798,
+   "rv": 0.8275,
+   "master": {
+    "name": "Grigio Silverstone",
+    "hex": "#7c7f82",
+    "file": "f612_grigiosilverstone.webp"
+   },
+   "note": "flipped to RHD (EB); horse badge kept the right way round"
+  },
+  "f365gtc4": {
+   "name": "Ferrari 365 GTC/4",
+   "blue": "f365gtc4_blue.webp",
+   "map": "f365gtc4.png",
+   "rs": 0.87,
+   "rv": 0.8235,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f365gtc4_rossocorsa.webp"
+   },
+   "note": "flipped to RHD (EB); horse badge kept the right way round"
+  },
+  "f250lusso": {
+   "name": "Ferrari 250 GT Lusso",
+   "blue": "f250lusso_blue.webp",
+   "map": "f250lusso.png",
+   "rs": 0.891,
+   "rv": 0.8196,
+   "master": {
+    "name": "Marrone Metallizzato",
+    "hex": "#4a2c20",
+    "file": "f250lusso_marronemetallizzato.webp"
+   },
+   "note": "the Steve McQueen colour; flipped to RHD (EB); horse badge kept"
+  },
+  "f456gt": {
+   "name": "Ferrari 456 GT",
+   "blue": "f456gt_blue.webp",
+   "map": "f456gt.png",
+   "rs": 0.8808,
+   "rv": 0.8235,
+   "master": {
+    "name": "Blu Tour de France",
+    "hex": "#1a2a4a",
+    "file": "f456gt_blutourdefrance.webp"
+   },
+   "note": "flipped to RHD (EB); horse badge kept the right way round"
+  },
+  "f348": {
+   "name": "Ferrari 348",
+   "blue": "f348_blue.webp",
+   "map": "f348.png",
+   "rs": 0.8972,
+   "rv": 0.8275,
+   "master": {
+    "name": "Rosso Corsa",
+    "hex": "#c1121c",
+    "file": "f348_rossocorsa.webp"
+   },
+   "note": "flipped to RHD (EB); horse badge kept the right way round"
   }
  },
  "retired": {

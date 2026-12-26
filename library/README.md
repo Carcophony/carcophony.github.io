@@ -646,3 +646,12 @@ The old house files are still in the git history if ever needed.
 - accobra_blue.webp (AC Cobra 427); master accobra_guardsmanblue.webp = Guardsman Blue (#1f3c78); map library/maps/accobra.png (22 Dec 2026)
 - healey3000_blue.webp (Austin-Healey 3000); master healey3000_britishracinggreen.webp = British Racing Green (#1f3d2b); map library/maps/healey3000.png (22 Dec 2026)
 - ladariva_blue.webp (Lada Riva); master ladariva_beige.webp = Beige (#c9b48a); map library/maps/ladariva.png (22 Dec 2026)
+- lancia037_blue.webp (Lancia 037 Stradale); master lancia037_martiniwhite.webp = Martini White (#ecebe6); map library/maps/lancia037.png (22 Dec 2026); left-hand drive at EB's request
+- sp3_blue.webp (Ferrari Daytona SP3); master sp3_rossomagma.webp = Rosso Magma (#a8231a); map library/maps/sp3.png (22 Dec 2026); flipped to RHD (EB)
+- f12cilindri_blue.webp (Ferrari 12Cilindri); master f12cilindri_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f12cilindri.png (22 Dec 2026); flipped to RHD (EB)
+- f575m_blue.webp (Ferrari 575M Maranello); master f575m_grigiotitanio.webp = Grigio Titanio (#6f7376); map library/maps/f575m.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
+- f612_blue.webp (Ferrari 612 Scaglietti); master f612_grigiosilverstone.webp = Grigio Silverstone (#7c7f82); map library/maps/f612.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
+- f365gtc4_blue.webp (Ferrari 365 GTC/4); master f365gtc4_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f365gtc4.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
+- f250lusso_blue.webp (Ferrari 250 GT Lusso); master f250lusso_marronemetallizzato.webp = Marrone Metallizzato (#4a2c20); map library/maps/f250lusso.png (22 Dec 2026); the Steve McQueen colour; flipped to RHD (EB); horse badge kept
+- f456gt_blue.webp (Ferrari 456 GT); master f456gt_blutourdefrance.webp = Blu Tour de France (#1a2a4a); map library/maps/f456gt.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
+- f348_blue.webp (Ferrari 348); master f348_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f348.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
