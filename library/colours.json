@@ -4214,6 +4214,32 @@
     "file": "f348_rossocorsa.webp"
    },
    "note": "flipped to RHD (EB); horse badge kept the right way round"
+  },
+  "kitt": {
+   "name": "Pontiac Firebird Trans Am \"KITT\" (1982)",
+   "blue": "kitt_blue.webp",
+   "map": "kitt.png",
+   "rs": 0.8708,
+   "rv": 0.8275,
+   "master": {
+    "name": "black",
+    "hex": "#1a1a1a",
+    "file": "kitt_black.webp"
+   },
+   "note": "Knight Rider; kept LHD"
+  },
+  "bandit": {
+   "name": "Pontiac Firebird Trans Am SE (1977) \"Bandit\"",
+   "blue": "bandit_blue.webp",
+   "map": "bandit.png",
+   "rs": 0.8229,
+   "rv": 0.7529,
+   "master": {
+    "name": "starlightblack",
+    "hex": "#1a1a1a",
+    "file": "bandit_starlightblack.webp"
+   },
+   "note": "Smokey and the Bandit; Starlight Black; kept LHD"
   }
  },
  "retired": {

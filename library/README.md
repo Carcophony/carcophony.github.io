@@ -655,3 +655,5 @@ The old house files are still in the git history if ever needed.
 - f250lusso_blue.webp (Ferrari 250 GT Lusso); master f250lusso_marronemetallizzato.webp = Marrone Metallizzato (#4a2c20); map library/maps/f250lusso.png (22 Dec 2026); the Steve McQueen colour; flipped to RHD (EB); horse badge kept
 - f456gt_blue.webp (Ferrari 456 GT); master f456gt_blutourdefrance.webp = Blu Tour de France (#1a2a4a); map library/maps/f456gt.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
 - f348_blue.webp (Ferrari 348); master f348_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f348.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
+- kitt_blue.webp (Pontiac Firebird Trans Am "KITT" (1982)); master kitt_black.webp = black (#1a1a1a); map library/maps/kitt.png (22 Dec 2026); Knight Rider; kept LHD
+- bandit_blue.webp (Pontiac Firebird Trans Am SE (1977) "Bandit"); master bandit_starlightblack.webp = starlightblack (#1a1a1a); map library/maps/bandit.png (22 Dec 2026); Smokey and the Bandit; Starlight Black; kept LHD
