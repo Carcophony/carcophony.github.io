@@ -1,5 +1,7 @@
 # Magic Car round tools (for Claude)
 
+**Clone `Carcophony/car-library-private` next to this repo first** (add_repo, then clone). The pictures in this public repo are small copies; `tools/house_paint.py` finds the private originals by itself when they are alongside. If it prints a NOTE about small copies, they were not found.
+
 - `make-images-example.py` — how Round 11's images were made (run it as is from the repo): paints each car on the spot with
   `tools/house_paint.py` (the `_house` files were retired 20 Dec 2026), trims each library car (removes aerials),
   sizes them the same, and builds the blue-row silhouette with one feature showing through an ellipse.

@@ -1,4 +1,5 @@
 /* EB car painter — paints any library car in any colour, on the spot.
+   The pictures on this site are small copies (480 wide); the originals are in the private repo car-library-private.
    Usage in a game:
      <script src="/library/painter.js"></script>
      const canvas = await EBPaint.car('xjs', 'red');        // a house colour by name

@@ -1,5 +1,13 @@
 # EB car library
 
+> **STOP: READ THIS FIRST (EB, 26 Dec 2026).** The pictures here are SMALL COPIES (480 wide at most). The originals live in the PRIVATE repo
+> `Carcophony/car-library-private`: attach it with push access (add_repo) and read its README before adding or changing any car.
+> New or changed cars go THERE first at full size, then `python3 tools/publish.py ../carcophony.github.io` (run from the private repo) puts the small copies here.
+> NEVER save a full-size car picture in this repo, not even for a moment: it is public and its history keeps everything.
+> Games need no changes: same folders, same file names, and `/library/painter.js` works as before. To make pictures for a game, card, post or video, work from the private originals.
+> The history tidy planned for after Christmas was done on 26 Dec 2026. Any clone of this repo from before then is out of date: DELETE it and clone again. Never push from an old clone.
+
+
 Head-on car illustrations, cut out on transparent backgrounds, numbers and shadows removed.
 House style ONLY: comic-book vector illustration with black outlines, dead-straight front view, no ground shadow. Photos and 3D renders are not used.
 Four-car grids: size every car to the same HEIGHT, using the F50 as the guide (in a 578x505 tile: F50 fits 560 wide, about 292 tall; all others match that height). For MIXED shapes (tall classics with low supercars), size each car to the same AREA as the F1 at 600px wide, in a 640x440 frame.

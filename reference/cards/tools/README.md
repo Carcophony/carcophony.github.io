@@ -1,3 +1,10 @@
+> **STOP: READ THIS FIRST (EB, 26 Dec 2026).** The pictures here are SMALL COPIES (480 wide at most). The originals live in the PRIVATE repo
+> `Carcophony/car-library-private`: attach it with push access (add_repo) and read its README before adding or changing any car or card.
+> New or changed cars go THERE first at full size, then `python3 tools/publish.py ../carcophony.github.io` (run from the private repo) puts the small copies here.
+> NEVER save a full-size car picture in this repo, not even for a moment: it is public and its history keeps everything.
+> Games need no changes: same folders, same file names, and `/library/painter.js` works as before. To make pictures for a game, card, post or video, work from the private originals.
+> The history tidy planned for after Christmas was done on 26 Dec 2026. Any clone of this repo from before then is out of date: DELETE it and clone again. Never push from an old clone.
+
 How new cars become cards: new16.py (which uses paint.py) paints the blue library drawing in its real colour. Then check by eye for stray blue, paint in the windscreen and repainted badges (BMW's is blue). Add the car to CARS in master/index.html and test/dealer/cars.js, its price, bay and temperament to test/dealer/engine.js, and its own gag to W.car in test/dealer/more.js.
 
 The 18 December 2026 cars: new18.py painted them, add18.py made the cards, test/dealer-work/new27.js has everything they say in the game (copy its layout for the next batch).
