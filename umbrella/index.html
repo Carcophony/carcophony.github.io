@@ -45,7 +45,7 @@ const TIERS=[
  {n:'Bristol Fighter',p:500000,v:1.5,move:'dart',count:0,cars:'bristolfighter'}];
 const FIGHTER=.1;           /* one game in ten */
 const TIER={};TIERS.forEach((t,i)=>{t.cars=t.cars.split(' ');t.cars.forEach(k=>TIER[k]=i)});
-const money=n=>n>=1e6?'£'+(+(n/1e6).toFixed(2))+'m':'£'+n.toLocaleString('en-GB');
+const money=n=>'£'+n.toLocaleString('en-GB');
 const KEYS=Object.keys(TIER),IMG={};let ready=0,open=false;const opened=()=>{if(!open){open=true;$('go').disabled=false;$('go').textContent='Let it rain'}};setTimeout(()=>{if(ready>40)opened()},8000);
 KEYS.forEach(k=>{const i=new Image();i.onload=()=>{IMG[k]=i;if(++ready==KEYS.length)opened()};i.src='f/'+k+'.webp'});
 /* ---------- HOW IT GETS HARDER: each round multiplies the last ---------- */
