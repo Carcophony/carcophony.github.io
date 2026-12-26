@@ -657,3 +657,12 @@ The old house files are still in the git history if ever needed.
 - f348_blue.webp (Ferrari 348); master f348_rossocorsa.webp = Rosso Corsa (#c1121c); map library/maps/f348.png (22 Dec 2026); flipped to RHD (EB); horse badge kept the right way round
 - kitt_blue.webp (Pontiac Firebird Trans Am "KITT" (1982)); master kitt_black.webp = black (#1a1a1a); map library/maps/kitt.png (22 Dec 2026); Knight Rider; kept LHD
 - bandit_blue.webp (Pontiac Firebird Trans Am SE (1977) "Bandit"); master bandit_starlightblack.webp = starlightblack (#1a1a1a); map library/maps/bandit.png (22 Dec 2026); Smokey and the Bandit; Starlight Black; kept LHD
+- mustang67_blue.webp (Ford Mustang (1967)); master mustang67_highlandgreen.webp = highlandgreen (#2f4a3a); map library/maps/mustang67.png (22 Dec 2026); Bullitt colour; kept LHD
+- corvette63_blue.webp (Chevrolet Corvette Sting Ray split-window (1963)); master corvette63_riversidered.webp = riversidered (#a3121c); map library/maps/corvette63.png (22 Dec 2026); kept LHD
+- charger69_blue.webp (Dodge Charger R/T (1969)); master charger69_hemiorange.webp = hemiorange (#e2561b); map library/maps/charger69.png (22 Dec 2026); General Lee colour; kept LHD
+- camaro69_blue.webp (Chevrolet Camaro Z/28 (1969)); master camaro69_huggerorange.webp = huggerorange (#e8601c); map library/maps/camaro69.png (22 Dec 2026); white stripes kept; kept LHD
+- eldorado59_blue.webp (Cadillac Eldorado Biarritz convertible (1959)); master eldorado59_persiansand.webp = persiansand (#e0b4a6); map library/maps/eldorado59.png (22 Dec 2026); kept LHD
+- wrangler_blue.webp (Jeep Wrangler Rubicon (JL)); master wrangler_firecrackerred.webp = firecrackerred (#c8102e); map library/maps/wrangler.png (22 Dec 2026); kept LHD
+- pacer_blue.webp (AMC Pacer); master pacer_pacerlightblue.webp = pacerlightblue (#8fb4d6); map library/maps/pacer.png (22 Dec 2026); Wayne's World colour; kept LHD
+- gremlin_blue.webp (AMC Gremlin); master gremlin_bigbadgreen.webp = bigbadgreen (#5a9a2c); map library/maps/gremlin.png (22 Dec 2026); kept LHD
+- morrisminor_blue.webp (Morris Minor 1000 (c1970)); master morrisminor_almondgreen.webp = almondgreen (#8fa98a); map library/maps/morrisminor.png (22 Dec 2026); drawn RHD

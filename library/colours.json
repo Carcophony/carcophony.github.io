@@ -4240,6 +4240,123 @@
     "file": "bandit_starlightblack.webp"
    },
    "note": "Smokey and the Bandit; Starlight Black; kept LHD"
+  },
+  "mustang67": {
+   "name": "Ford Mustang (1967)",
+   "blue": "mustang67_blue.webp",
+   "map": "mustang67.png",
+   "rs": 0.8377,
+   "rv": 0.7216,
+   "master": {
+    "name": "highlandgreen",
+    "hex": "#2f4a3a",
+    "file": "mustang67_highlandgreen.webp"
+   },
+   "note": "Bullitt colour; kept LHD"
+  },
+  "corvette63": {
+   "name": "Chevrolet Corvette Sting Ray split-window (1963)",
+   "blue": "corvette63_blue.webp",
+   "map": "corvette63.png",
+   "rs": 0.8571,
+   "rv": 0.8118,
+   "master": {
+    "name": "riversidered",
+    "hex": "#a3121c",
+    "file": "corvette63_riversidered.webp"
+   },
+   "note": "kept LHD"
+  },
+  "charger69": {
+   "name": "Dodge Charger R/T (1969)",
+   "blue": "charger69_blue.webp",
+   "map": "charger69.png",
+   "rs": 0.8613,
+   "rv": 0.7529,
+   "master": {
+    "name": "hemiorange",
+    "hex": "#e2561b",
+    "file": "charger69_hemiorange.webp"
+   },
+   "note": "General Lee colour; kept LHD"
+  },
+  "camaro69": {
+   "name": "Chevrolet Camaro Z/28 (1969)",
+   "blue": "camaro69_blue.webp",
+   "map": "camaro69.png",
+   "rs": 0.8571,
+   "rv": 0.6824,
+   "master": {
+    "name": "huggerorange",
+    "hex": "#e8601c",
+    "file": "camaro69_huggerorange.webp"
+   },
+   "note": "white stripes kept; kept LHD"
+  },
+  "eldorado59": {
+   "name": "Cadillac Eldorado Biarritz convertible (1959)",
+   "blue": "eldorado59_blue.webp",
+   "map": "eldorado59.png",
+   "rs": 0.8561,
+   "rv": 0.8275,
+   "master": {
+    "name": "persiansand",
+    "hex": "#e0b4a6",
+    "file": "eldorado59_persiansand.webp"
+   },
+   "note": "kept LHD"
+  },
+  "wrangler": {
+   "name": "Jeep Wrangler Rubicon (JL)",
+   "blue": "wrangler_blue.webp",
+   "map": "wrangler.png",
+   "rs": 0.8136,
+   "rv": 0.749,
+   "master": {
+    "name": "firecrackerred",
+    "hex": "#c8102e",
+    "file": "wrangler_firecrackerred.webp"
+   },
+   "note": "kept LHD"
+  },
+  "pacer": {
+   "name": "AMC Pacer",
+   "blue": "pacer_blue.webp",
+   "map": "pacer.png",
+   "rs": 0.8273,
+   "rv": 0.8196,
+   "master": {
+    "name": "pacerlightblue",
+    "hex": "#8fb4d6",
+    "file": "pacer_pacerlightblue.webp"
+   },
+   "note": "Wayne's World colour; kept LHD"
+  },
+  "gremlin": {
+   "name": "AMC Gremlin",
+   "blue": "gremlin_blue.webp",
+   "map": "gremlin.png",
+   "rs": 0.8246,
+   "rv": 0.7725,
+   "master": {
+    "name": "bigbadgreen",
+    "hex": "#5a9a2c",
+    "file": "gremlin_bigbadgreen.webp"
+   },
+   "note": "kept LHD"
+  },
+  "morrisminor": {
+   "name": "Morris Minor 1000 (c1970)",
+   "blue": "morrisminor_blue.webp",
+   "map": "morrisminor.png",
+   "rs": 0.8531,
+   "rv": 0.7804,
+   "master": {
+    "name": "almondgreen",
+    "hex": "#8fa98a",
+    "file": "morrisminor_almondgreen.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
