@@ -161,7 +161,10 @@ function size(){W=innerWidth;H=innerHeight;pr=Math.min(2,devicePixelRatio||1);cv
  puffs=Array.from({length:7},(_,i)=>({x:W*(i/6)+R(-40,40),y:H*R(.03,.2),r:Math.min(120,R(.09,.16)*Math.max(W,500)),v:R(.08,.25)}));drops=Array.from({length:Math.min(260,W*H/3200)},()=>({x:R(0,W*1.15),y:R(0,H),v:R(11,19)}));
  build();reset()}
 function reset(){cars=[];pops=[];tags=[];total=got=0;t=0;bt=0;high=0;banner=null;setRound(1);phase='rest';deal();sunny=0;flash=0;shake=0;world()}
-$('go').onclick=()=>{wake();reset();run=true;phase='rain';$('card').hidden=true;last=performance.now()};
+/* Counters (numbers only, shown on reference/stats). They run on the real site only, never in tests or private copies. */
+const COUNT=k=>{if(location.hostname!='only9built.com'||navigator.webdriver)return;try{fetch('https://abacus.jasoncameron.dev/hit/only9built/carrain-'+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
+COUNT('open');try{if(!localStorage.getItem('car-rain-seen')){localStorage.setItem('car-rain-seen','1');COUNT('player')}}catch(e){}
+$('go').onclick=()=>{COUNT('play');wake();reset();run=true;phase='rain';$('card').hidden=true;last=performance.now()};
 cv.addEventListener('pointerdown',e=>{if(!run)return;const at=(c,x,y,ok)=>{const dx=e.clientX-x,dy=e.clientY-y,a=-c.b.angle,X=dx*Math.cos(a)-dy*Math.sin(a),Y=dx*Math.sin(a)+dy*Math.cos(a),m=ok?.6:.46,z=ok?28:0;return Math.abs(X)<Math.max(c.w*m,z)&&Math.abs(Y)<Math.max(c.h*m,z)},
  spots=c=>[[c.b.position.x,c.b.position.y],...c.seen],under=c=>at(c,c.b.position.x,c.b.position.y,false),D=c=>Math.min(...spots(c).map(([x,y])=>Math.hypot(e.clientX-x,e.clientY-y))),
  hit=cars.filter(c=>live(c)&&spots(c).some(([x,y])=>at(c,x,y,true))).sort((a,b)=>D(a)-D(b))[0];
