@@ -4,7 +4,12 @@
 import json, os
 import numpy as np
 from PIL import Image
-LIB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','library')
+# The pictures on this public site are SMALL COPIES. Work from the originals when they are here: clone the private repo
+# Carcophony/car-library-private next to this one (or set EB_LIBRARY to its library folder). Without it, the small copies are used.
+_SITE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
+_TRY=[os.environ.get('EB_LIBRARY',''),os.path.join(_SITE,'..','car-library-private','library')]
+LIB=next((p for p in _TRY if p and os.path.isdir(os.path.join(p,'heads'))),os.path.join(_SITE,'library'))
+if LIB==os.path.join(_SITE,'library'): print('NOTE: using the SMALL public copies; clone car-library-private next to this repo for full quality')
 D=json.load(open(os.path.join(LIB,'colours.json')))
 def _hsv1(r,g,b):
     mx,mn=max(r,g,b),min(r,g,b); d=mx-mn+1e-9
