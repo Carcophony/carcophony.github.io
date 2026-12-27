@@ -244,7 +244,7 @@ function finish(){G.up=true;const r=G.round,oaf=G.wrong>=5&&G.wrong/(G.wrong+G.c
  const band=r<=2?0:r<=4?1:r<=6?2:r<=9?3:4,job=oaf?pick(BJOB):pick(JOBS[band]),com=oaf?pick(BCOM):pick(COMS[r<=2?0:r<=4?1:r>=10||(r>=6&&G.score>=.85*75*r*(r-1))?3:2].split('|'));
  $('r1').textContent=num(G.score);$('r2').textContent=G.wrong;$('r3').textContent=r;$('r5').textContent=G.firsts;$('r4').textContent=rec?'New best!':num(best.c);$('com').textContent=com;
  const b=document.createElement('b');b.textContent=job;$('job').replaceChildren('Career advice: ',b);
- report=`FERRARI IN THE HOLE 🧩🚗\nScore: ${num(G.score)}\nReached round ${r}\nRounds done first go: ${G.firsts}\nWrong holes: ${G.wrong}\nCareer advice: ${job}\nBeat that.`;
+ report=`FERRARI IN THE HOLE 🕳️🚗\nScore: ${num(G.score)}\nReached round ${r}\nRounds done first go: ${G.firsts}\nWrong holes: ${G.wrong}\nCareer advice: ${job}\nBeat that.`;
  $('shr').textContent=r>=6&&!oaf?'Share my genius':'Share my shame';$('start').hidden=true;$('end').hidden=false;$('card').hidden=false;$('card').scrollTop=0}
 $('go').onclick=begin;$('again').onclick=begin;
 const COUNT=k=>{if(location.hostname!='only9built.com'||navigator.webdriver)return;try{fetch('https://abacus.jasoncameron.dev/hit/only9built/ferrarihole-'+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
