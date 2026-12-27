@@ -4422,6 +4422,58 @@
     "file": "vx220_lightningyellow.webp"
    },
    "note": "drawn RHD"
+  },
+  "chevettehs": {
+   "name": "Vauxhall Chevette HS / HSR",
+   "blue": "chevettehs_blue.webp",
+   "map": "chevettehs.png",
+   "rs": 0.8542,
+   "rv": 0.7922,
+   "master": {
+    "name": "silver",
+    "hex": "#b9bcc0",
+    "file": "chevettehs_silver.webp"
+   },
+   "note": "red stripe kept; drawn RHD"
+  },
+  "novagsi": {
+   "name": "Vauxhall Nova GSi",
+   "blue": "novagsi_blue.webp",
+   "map": "novagsi.png",
+   "rs": 0.8765,
+   "rv": 0.7882,
+   "master": {
+    "name": "carminered",
+    "hex": "#b2141e",
+    "file": "novagsi_carminered.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "cavaliergsi": {
+   "name": "Vauxhall Cavalier GSi 2000 (Mk3)",
+   "blue": "cavaliergsi_blue.webp",
+   "map": "cavaliergsi.png",
+   "rs": 0.8775,
+   "rv": 0.7882,
+   "master": {
+    "name": "black",
+    "hex": "#1c1c1c",
+    "file": "cavaliergsi_black.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "monarovxr": {
+   "name": "Vauxhall Monaro VXR",
+   "blue": "monarovxr_blue.webp",
+   "map": "monarovxr.png",
+   "rs": 0.8767,
+   "rv": 0.8,
+   "master": {
+    "name": "torchred",
+    "hex": "#c4161c",
+    "file": "monarovxr_torchred.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {

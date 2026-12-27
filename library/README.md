@@ -671,3 +671,7 @@ The old house files are still in the git history if ever needed.
 - bluebirdt12_blue.webp (Nissan Bluebird 1.8 ZX Turbo (T12/T72, Sunderland-built)); master bluebirdt12_nissanred.webp = nissanred (#b01e23); map library/maps/bluebirdt12.png (22 Dec 2026); drawn RHD
 - cooperss_blue.webp (Morris Mini Cooper S (classic, 1960s)); master cooperss_tartanred.webp = tartanred (#b3121f); map library/maps/cooperss.png (22 Dec 2026); white roof kept; drawn RHD
 - vx220_blue.webp (Vauxhall VX220); master vx220_lightningyellow.webp = lightningyellow (#f0c419); map library/maps/vx220.png (22 Dec 2026); drawn RHD
+- chevettehs_blue.webp (Vauxhall Chevette HS / HSR); master chevettehs_silver.webp = silver (#b9bcc0); map library/maps/chevettehs.png (22 Dec 2026); red stripe kept; drawn RHD
+- novagsi_blue.webp (Vauxhall Nova GSi); master novagsi_carminered.webp = carminered (#b2141e); map library/maps/novagsi.png (22 Dec 2026); drawn RHD
+- cavaliergsi_blue.webp (Vauxhall Cavalier GSi 2000 (Mk3)); master cavaliergsi_black.webp = black (#1c1c1c); map library/maps/cavaliergsi.png (22 Dec 2026); drawn RHD
+- monarovxr_blue.webp (Vauxhall Monaro VXR); master monarovxr_torchred.webp = torchred (#c4161c); map library/maps/monarovxr.png (22 Dec 2026); drawn RHD
