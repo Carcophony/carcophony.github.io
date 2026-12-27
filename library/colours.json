@@ -4682,6 +4682,45 @@
     "file": "ghibli67_rosso.webp"
    },
    "note": "flipped to RHD"
+  },
+  "nevera": {
+   "name": "Rimac Nevera",
+   "blue": "nevera_blue.webp",
+   "map": "nevera.png",
+   "rs": 0.8889,
+   "rv": 0.8196,
+   "master": {
+    "name": "icewhite",
+    "hex": "#ecebe6",
+    "file": "nevera_icewhite.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "t50": {
+   "name": "Gordon Murray T.50",
+   "blue": "t50_blue.webp",
+   "map": "t50.png",
+   "rs": 0.9048,
+   "rv": 0.8235,
+   "master": {
+    "name": "racinggreen",
+    "hex": "#1f4d2b",
+    "file": "t50_racinggreen.webp"
+   },
+   "note": "central driving seat, left as drawn"
+  },
+  "agerars": {
+   "name": "Koenigsegg Agera RS",
+   "blue": "agerars_blue.webp",
+   "map": "agerars.png",
+   "rs": 0.8821,
+   "rv": 0.7961,
+   "master": {
+    "name": "orange",
+    "hex": "#e8601c",
+    "file": "agerars_orange.webp"
+   },
+   "note": "flipped to RHD, badge kept; carbon stripe kept"
   }
  },
  "retired": {

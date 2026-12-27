@@ -691,3 +691,6 @@ The old house files are still in the git history if ever needed.
 - urraco_blue.webp (Lamborghini Urraco); master urraco_verdescandal.webp = verdescandal (#8cc63e); map library/maps/urraco.png (22 Dec 2026); flipped to RHD, badge kept
 - bora_blue.webp (Maserati Bora); master bora_giallofly.webp = giallofly (#f0c419); map library/maps/bora.png (22 Dec 2026); flipped to RHD; steel roof kept
 - ghibli67_blue.webp (Maserati Ghibli (1967)); master ghibli67_rosso.webp = rosso (#a3121c); map library/maps/ghibli67.png (22 Dec 2026); flipped to RHD
+- nevera_blue.webp (Rimac Nevera); master nevera_icewhite.webp = icewhite (#ecebe6); map library/maps/nevera.png (22 Dec 2026); flipped to RHD, badge kept
+- t50_blue.webp (Gordon Murray T.50); master t50_racinggreen.webp = racinggreen (#1f4d2b); map library/maps/t50.png (22 Dec 2026); central driving seat, left as drawn
+- agerars_blue.webp (Koenigsegg Agera RS); master agerars_orange.webp = orange (#e8601c); map library/maps/agerars.png (22 Dec 2026); flipped to RHD, badge kept; carbon stripe kept
