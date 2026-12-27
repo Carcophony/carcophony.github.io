@@ -4396,6 +4396,19 @@
     "file": "bluebirdt12_nissanred.webp"
    },
    "note": "drawn RHD"
+  },
+  "cooperss": {
+   "name": "Morris Mini Cooper S (classic, 1960s)",
+   "blue": "cooperss_blue.webp",
+   "map": "cooperss.png",
+   "rs": 0.8333,
+   "rv": 0.7451,
+   "master": {
+    "name": "tartanred",
+    "hex": "#b3121f",
+    "file": "cooperss_tartanred.webp"
+   },
+   "note": "white roof kept; drawn RHD"
   }
  },
  "retired": {
