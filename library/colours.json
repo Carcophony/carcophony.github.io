@@ -4409,6 +4409,19 @@
     "file": "cooperss_tartanred.webp"
    },
    "note": "white roof kept; drawn RHD"
+  },
+  "vx220": {
+   "name": "Vauxhall VX220",
+   "blue": "vx220_blue.webp",
+   "map": "vx220.png",
+   "rs": 0.8805,
+   "rv": 0.7922,
+   "master": {
+    "name": "lightningyellow",
+    "hex": "#f0c419",
+    "file": "vx220_lightningyellow.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {

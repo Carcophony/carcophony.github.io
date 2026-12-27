@@ -670,3 +670,4 @@ The old house files are still in the git history if ever needed.
 - daf55_blue.webp (DAF 55 Coupé Marathon); master daf55_marathonorange.webp = marathonorange (#e8741e); map library/maps/daf55.png (22 Dec 2026); flipped to RHD, DAF badge kept readable
 - bluebirdt12_blue.webp (Nissan Bluebird 1.8 ZX Turbo (T12/T72, Sunderland-built)); master bluebirdt12_nissanred.webp = nissanred (#b01e23); map library/maps/bluebirdt12.png (22 Dec 2026); drawn RHD
 - cooperss_blue.webp (Morris Mini Cooper S (classic, 1960s)); master cooperss_tartanred.webp = tartanred (#b3121f); map library/maps/cooperss.png (22 Dec 2026); white roof kept; drawn RHD
+- vx220_blue.webp (Vauxhall VX220); master vx220_lightningyellow.webp = lightningyellow (#f0c419); map library/maps/vx220.png (22 Dec 2026); drawn RHD
