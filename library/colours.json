@@ -4474,6 +4474,214 @@
     "file": "monarovxr_torchred.webp"
    },
    "note": "drawn RHD"
+  },
+  "gto3000": {
+   "name": "Mitsubishi 3000GT / GTO",
+   "blue": "gto3000_blue.webp",
+   "map": "gto3000.png",
+   "rs": 0.891,
+   "rv": 0.8235,
+   "master": {
+    "name": "passionred",
+    "hex": "#b51a1f",
+    "file": "gto3000_passionred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "i8": {
+   "name": "BMW i8",
+   "blue": "i8_blue.webp",
+   "map": "i8.png",
+   "rs": 0.9023,
+   "rv": 0.8392,
+   "master": {
+    "name": "ionicsilver",
+    "hex": "#a9adb1",
+    "file": "i8_ionicsilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "db9": {
+   "name": "Aston Martin DB9",
+   "blue": "db9_blue.webp",
+   "map": "db9.png",
+   "rs": 0.8903,
+   "rv": 0.8118,
+   "master": {
+    "name": "tungstensilver",
+    "hex": "#8f9396",
+    "file": "db9_tungstensilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "supramk4": {
+   "name": "Toyota Supra Mk4 (A80)",
+   "blue": "supramk4_blue.webp",
+   "map": "supramk4.png",
+   "rs": 0.9009,
+   "rv": 0.8235,
+   "master": {
+    "name": "renaissancered",
+    "hex": "#b3121c",
+    "file": "supramk4_renaissancered.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "z300zx": {
+   "name": "Nissan 300ZX (Z32)",
+   "blue": "z300zx_blue.webp",
+   "map": "z300zx.png",
+   "rs": 0.8768,
+   "rv": 0.8118,
+   "master": {
+    "name": "pearlwhite",
+    "hex": "#ecebe6",
+    "file": "z300zx_pearlwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "s2000": {
+   "name": "Honda S2000",
+   "blue": "s2000_blue.webp",
+   "map": "s2000.png",
+   "rs": 0.8738,
+   "rv": 0.7961,
+   "master": {
+    "name": "newformulared",
+    "hex": "#c4161c",
+    "file": "s2000_newformulared.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "caterham7": {
+   "name": "Caterham Seven",
+   "blue": "caterham7_blue.webp",
+   "map": "caterham7.png",
+   "rs": 0.8986,
+   "rv": 0.8118,
+   "master": {
+    "name": "britishracinggreen",
+    "hex": "#1f4d2b",
+    "file": "caterham7_britishracinggreen.webp"
+   },
+   "note": "aluminium bonnet kept; drawn RHD"
+  },
+  "chimaera": {
+   "name": "TVR Chimaera",
+   "blue": "chimaera_blue.webp",
+   "map": "chimaera.png",
+   "rs": 0.8842,
+   "rv": 0.8275,
+   "master": {
+    "name": "tvrpurple",
+    "hex": "#4b2a6b",
+    "file": "chimaera_tvrpurple.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "cerbera": {
+   "name": "TVR Cerbera",
+   "blue": "cerbera_blue.webp",
+   "map": "cerbera.png",
+   "rs": 0.8896,
+   "rv": 0.8196,
+   "master": {
+    "name": "tvrorange",
+    "hex": "#e05a17",
+    "file": "cerbera_tvrorange.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "giuliagta": {
+   "name": "Alfa Romeo Giulia Sprint GT",
+   "blue": "giuliagta_blue.webp",
+   "map": "giuliagta.png",
+   "rs": 0.8039,
+   "rv": 0.749,
+   "master": {
+    "name": "rossoalfa",
+    "hex": "#b5121b",
+    "file": "giuliagta_rossoalfa.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "corvettec3": {
+   "name": "Chevrolet Corvette C3 Stingray (1970-72)",
+   "blue": "corvettec3_blue.webp",
+   "map": "corvettec3.png",
+   "rs": 0.8394,
+   "rv": 0.8,
+   "master": {
+    "name": "brightyellow",
+    "hex": "#e8b81a",
+    "file": "corvettec3_brightyellow.webp"
+   },
+   "note": "American, kept LHD"
+  },
+  "corvettec8": {
+   "name": "Chevrolet Corvette C8 Z06",
+   "blue": "corvettec8_blue.webp",
+   "map": "corvettec8.png",
+   "rs": 0.8402,
+   "rv": 0.8314,
+   "master": {
+    "name": "amplifyorange",
+    "hex": "#e8601c",
+    "file": "corvettec8_amplifyorange.webp"
+   },
+   "note": "American, kept LHD"
+  },
+  "espada": {
+   "name": "Lamborghini Espada",
+   "blue": "espada_blue.webp",
+   "map": "espada.png",
+   "rs": 0.855,
+   "rv": 0.8039,
+   "master": {
+    "name": "orometallizzato",
+    "hex": "#b8924a",
+    "file": "espada_orometallizzato.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "urraco": {
+   "name": "Lamborghini Urraco",
+   "blue": "urraco_blue.webp",
+   "map": "urraco.png",
+   "rs": 0.9095,
+   "rv": 0.8196,
+   "master": {
+    "name": "verdescandal",
+    "hex": "#8cc63e",
+    "file": "urraco_verdescandal.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "bora": {
+   "name": "Maserati Bora",
+   "blue": "bora_blue.webp",
+   "map": "bora.png",
+   "rs": 0.881,
+   "rv": 0.8235,
+   "master": {
+    "name": "giallofly",
+    "hex": "#f0c419",
+    "file": "bora_giallofly.webp"
+   },
+   "note": "flipped to RHD; steel roof kept"
+  },
+  "ghibli67": {
+   "name": "Maserati Ghibli (1967)",
+   "blue": "ghibli67_blue.webp",
+   "map": "ghibli67.png",
+   "rs": 0.8925,
+   "rv": 0.8235,
+   "master": {
+    "name": "rosso",
+    "hex": "#a3121c",
+    "file": "ghibli67_rosso.webp"
+   },
+   "note": "flipped to RHD"
   }
  },
  "retired": {
