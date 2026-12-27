@@ -694,3 +694,5 @@ The old house files are still in the git history if ever needed.
 - nevera_blue.webp (Rimac Nevera); master nevera_icewhite.webp = icewhite (#ecebe6); map library/maps/nevera.png (22 Dec 2026); flipped to RHD, badge kept
 - t50_blue.webp (Gordon Murray T.50); master t50_racinggreen.webp = racinggreen (#1f4d2b); map library/maps/t50.png (22 Dec 2026); central driving seat, left as drawn
 - agerars_blue.webp (Koenigsegg Agera RS); master agerars_orange.webp = orange (#e8601c); map library/maps/agerars.png (22 Dec 2026); flipped to RHD, badge kept; carbon stripe kept
+- dtype_blue.webp (Jaguar D-Type); master dtype_britishracinggreen.webp = britishracinggreen (#1f4d2b); map library/maps/dtype.png (22 Dec 2026); drawn RHD
+- huracan_blue.webp (Lamborghini Huracán Tecnica); master huracan_verdemantis.webp = verdemantis (#7cc242); map library/maps/huracan.png (22 Dec 2026); flipped to RHD, badge kept

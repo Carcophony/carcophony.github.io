@@ -4721,6 +4721,32 @@
     "file": "agerars_orange.webp"
    },
    "note": "flipped to RHD, badge kept; carbon stripe kept"
+  },
+  "dtype": {
+   "name": "Jaguar D-Type",
+   "blue": "dtype_blue.webp",
+   "map": "dtype.png",
+   "rs": 0.8932,
+   "rv": 0.8078,
+   "master": {
+    "name": "britishracinggreen",
+    "hex": "#1f4d2b",
+    "file": "dtype_britishracinggreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "huracan": {
+   "name": "Lamborghini Hurac\u00e1n Tecnica",
+   "blue": "huracan_blue.webp",
+   "map": "huracan.png",
+   "rs": 0.9116,
+   "rv": 0.8431,
+   "master": {
+    "name": "verdemantis",
+    "hex": "#7cc242",
+    "file": "huracan_verdemantis.webp"
+   },
+   "note": "flipped to RHD, badge kept"
   }
  },
  "retired": {
