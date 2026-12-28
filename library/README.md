@@ -698,7 +698,7 @@ The old house files are still in the git history if ever needed.
 - huracan_blue.webp (Lamborghini Huracán Tecnica); master huracan_verdemantis.webp = verdemantis (#7cc242); map library/maps/huracan.png (22 Dec 2026); flipped to RHD, badge kept
 - p1_blue.webp (McLaren P1); master p1_volcanoyellow.webp = volcanoyellow (#f2c219); map library/maps/p1.png (22 Dec 2026); drawn RHD
 - deltaint_blue.webp (Lancia Delta HF Integrale); master deltaint_rossomonza.webp = rossomonza (#b3121c); map library/maps/deltaint.png (22 Dec 2026); flipped to RHD, grille and badges kept
-- t16_blue.webp (Peugeot 205 Turbo 16); master t16_griswinchester.webp = griswinchester (#4a4d52); map library/maps/t16.png (22 Dec 2026); flipped to RHD, grille and lion kept
+- t16_blue.webp (Peugeot 205 Turbo 16); master t16_griswinchester.webp = griswinchester (#4a4d52); map library/maps/t16.png (22 Dec 2026); kept LHD as drawn (EB, 28 Dec)
 - ae86_blue.webp (Toyota Sprinter Trueno GT-Apex (AE86)); master ae86_hightechwhite.webp = hightechwhite (#ecebe6); map library/maps/ae86.png (22 Dec 2026); drawn RHD
 - golfgti1_blue.webp (VW Golf GTI (Mk1)); master golfgti1_marsred.webp = marsred (#b5121b); map library/maps/golfgti1.png (22 Dec 2026); steering wheel hidden; left as drawn
 - sportquattro_blue.webp (Audi Sport quattro); master sportquattro_tornadored.webp = tornadored (#c4161c); map library/maps/sportquattro.png (22 Dec 2026); flipped to RHD
@@ -706,7 +706,7 @@ The old house files are still in the git history if ever needed.
 - escortrst_blue.webp (Ford Escort RS Turbo); master escortrst_diamondwhite.webp = diamondwhite (#ecebe6); map library/maps/escortrst.png (22 Dec 2026); drawn RHD
 - merc500e_blue.webp (Mercedes-Benz 500E (W124)); master merc500e_black.webp = black (#1c1c1c); map library/maps/merc500e.png (22 Dec 2026); flipped to RHD
 - ro80_blue.webp (NSU Ro80); master ro80_silver.webp = silver (#b9bcc0); map library/maps/ro80.png (22 Dec 2026); flipped to RHD, badge kept
-- trabant_blue.webp (Trabant 601); master trabant_papyrusbeige.webp = papyrusbeige (#e3d9b8); map library/maps/trabant.png (22 Dec 2026); flipped to RHD, badge kept
+- trabant_blue.webp (Trabant 601); master trabant_papyrusbeige.webp = papyrusbeige (#e3d9b8); map library/maps/trabant.png (22 Dec 2026); kept LHD as drawn (EB, 28 Dec)
 - smart_blue.webp (Smart ForTwo); master smart_smartyellow.webp = smartyellow (#f2c419); map library/maps/smart.png (22 Dec 2026); drawn RHD
 - w123_blue.webp (Mercedes-Benz W123); master w123_taxiivory.webp = taxiivory (#e8dfbf); map library/maps/w123.png (22 Dec 2026); flipped to RHD
 - karmannghia_blue.webp (VW Karmann Ghia); master karmannghia_turquoise.webp = turquoise (#3fa6a0); map library/maps/karmannghia.png (22 Dec 2026); flipped to RHD
