@@ -4222,7 +4222,7 @@
    "rs": 0.8708,
    "rv": 0.8275,
    "master": {
-    "name": "black",
+    "name": "Black",
     "hex": "#1a1a1a",
     "file": "kitt_black.webp"
    },
@@ -4235,7 +4235,7 @@
    "rs": 0.8229,
    "rv": 0.7529,
    "master": {
-    "name": "starlightblack",
+    "name": "Starlight Black",
     "hex": "#1a1a1a",
     "file": "bandit_starlightblack.webp"
    },
@@ -4248,7 +4248,7 @@
    "rs": 0.8377,
    "rv": 0.7216,
    "master": {
-    "name": "highlandgreen",
+    "name": "Highland Green",
     "hex": "#2f4a3a",
     "file": "mustang67_highlandgreen.webp"
    },
@@ -4261,7 +4261,7 @@
    "rs": 0.8571,
    "rv": 0.8118,
    "master": {
-    "name": "riversidered",
+    "name": "Riverside Red",
     "hex": "#a3121c",
     "file": "corvette63_riversidered.webp"
    },
@@ -4274,7 +4274,7 @@
    "rs": 0.8613,
    "rv": 0.7529,
    "master": {
-    "name": "hemiorange",
+    "name": "Hemi Orange",
     "hex": "#e2561b",
     "file": "charger69_hemiorange.webp"
    },
@@ -4287,7 +4287,7 @@
    "rs": 0.8571,
    "rv": 0.6824,
    "master": {
-    "name": "huggerorange",
+    "name": "Hugger Orange",
     "hex": "#e8601c",
     "file": "camaro69_huggerorange.webp"
    },
@@ -4300,7 +4300,7 @@
    "rs": 0.8561,
    "rv": 0.8275,
    "master": {
-    "name": "persiansand",
+    "name": "Persian Sand",
     "hex": "#e0b4a6",
     "file": "eldorado59_persiansand.webp"
    },
@@ -4313,7 +4313,7 @@
    "rs": 0.8136,
    "rv": 0.749,
    "master": {
-    "name": "firecrackerred",
+    "name": "Firecracker Red",
     "hex": "#c8102e",
     "file": "wrangler_firecrackerred.webp"
    },
@@ -4326,7 +4326,7 @@
    "rs": 0.8273,
    "rv": 0.8196,
    "master": {
-    "name": "pacerlightblue",
+    "name": "Pacer Light Blue",
     "hex": "#8fb4d6",
     "file": "pacer_pacerlightblue.webp"
    },
@@ -4339,7 +4339,7 @@
    "rs": 0.8246,
    "rv": 0.7725,
    "master": {
-    "name": "bigbadgreen",
+    "name": "Big Bad Green",
     "hex": "#5a9a2c",
     "file": "gremlin_bigbadgreen.webp"
    },
@@ -4352,7 +4352,7 @@
    "rs": 0.8531,
    "rv": 0.7804,
    "master": {
-    "name": "almondgreen",
+    "name": "Almond Green",
     "hex": "#8fa98a",
     "file": "morrisminor_almondgreen.webp"
    },
@@ -4365,7 +4365,7 @@
    "rs": 0.9034,
    "rv": 0.8196,
    "master": {
-    "name": "pearlwhite",
+    "name": "Pearl White",
     "hex": "#ecebe6",
     "file": "teslas_pearlwhite.webp"
    },
@@ -4378,7 +4378,7 @@
    "rs": 0.8421,
    "rv": 0.7098,
    "master": {
-    "name": "marathonorange",
+    "name": "Marathon Orange",
     "hex": "#e8741e",
     "file": "daf55_marathonorange.webp"
    },
@@ -4391,7 +4391,7 @@
    "rs": 0.8449,
    "rv": 0.7765,
    "master": {
-    "name": "nissanred",
+    "name": "Nissan Red",
     "hex": "#b01e23",
     "file": "bluebirdt12_nissanred.webp"
    },
@@ -4404,7 +4404,7 @@
    "rs": 0.8333,
    "rv": 0.7451,
    "master": {
-    "name": "tartanred",
+    "name": "Tartan Red",
     "hex": "#b3121f",
     "file": "cooperss_tartanred.webp"
    },
@@ -4417,7 +4417,7 @@
    "rs": 0.8805,
    "rv": 0.7922,
    "master": {
-    "name": "lightningyellow",
+    "name": "Lightning Yellow",
     "hex": "#f0c419",
     "file": "vx220_lightningyellow.webp"
    },
@@ -4430,7 +4430,7 @@
    "rs": 0.8542,
    "rv": 0.7922,
    "master": {
-    "name": "silver",
+    "name": "Silver",
     "hex": "#b9bcc0",
     "file": "chevettehs_silver.webp"
    },
@@ -4443,7 +4443,7 @@
    "rs": 0.8765,
    "rv": 0.7882,
    "master": {
-    "name": "carminered",
+    "name": "Carmine Red",
     "hex": "#b2141e",
     "file": "novagsi_carminered.webp"
    },
@@ -4456,7 +4456,7 @@
    "rs": 0.8775,
    "rv": 0.7882,
    "master": {
-    "name": "black",
+    "name": "Black",
     "hex": "#1c1c1c",
     "file": "cavaliergsi_black.webp"
    },
@@ -4469,7 +4469,7 @@
    "rs": 0.8767,
    "rv": 0.8,
    "master": {
-    "name": "torchred",
+    "name": "Torch Red",
     "hex": "#c4161c",
     "file": "monarovxr_torchred.webp"
    },
@@ -4482,7 +4482,7 @@
    "rs": 0.891,
    "rv": 0.8235,
    "master": {
-    "name": "passionred",
+    "name": "Passion Red",
     "hex": "#b51a1f",
     "file": "gto3000_passionred.webp"
    },
@@ -4495,7 +4495,7 @@
    "rs": 0.9023,
    "rv": 0.8392,
    "master": {
-    "name": "ionicsilver",
+    "name": "Ionic Silver",
     "hex": "#a9adb1",
     "file": "i8_ionicsilver.webp"
    },
@@ -4508,7 +4508,7 @@
    "rs": 0.8903,
    "rv": 0.8118,
    "master": {
-    "name": "tungstensilver",
+    "name": "Tungsten Silver",
     "hex": "#8f9396",
     "file": "db9_tungstensilver.webp"
    },
@@ -4521,7 +4521,7 @@
    "rs": 0.9009,
    "rv": 0.8235,
    "master": {
-    "name": "renaissancered",
+    "name": "Renaissance Red",
     "hex": "#b3121c",
     "file": "supramk4_renaissancered.webp"
    },
@@ -4534,7 +4534,7 @@
    "rs": 0.8768,
    "rv": 0.8118,
    "master": {
-    "name": "pearlwhite",
+    "name": "Pearl White",
     "hex": "#ecebe6",
     "file": "z300zx_pearlwhite.webp"
    },
@@ -4547,7 +4547,7 @@
    "rs": 0.8738,
    "rv": 0.7961,
    "master": {
-    "name": "newformulared",
+    "name": "New Formula Red",
     "hex": "#c4161c",
     "file": "s2000_newformulared.webp"
    },
@@ -4560,7 +4560,7 @@
    "rs": 0.8986,
    "rv": 0.8118,
    "master": {
-    "name": "britishracinggreen",
+    "name": "British Racing Green",
     "hex": "#1f4d2b",
     "file": "caterham7_britishracinggreen.webp"
    },
@@ -4573,7 +4573,7 @@
    "rs": 0.8842,
    "rv": 0.8275,
    "master": {
-    "name": "tvrpurple",
+    "name": "TVR Purple",
     "hex": "#4b2a6b",
     "file": "chimaera_tvrpurple.webp"
    },
@@ -4586,7 +4586,7 @@
    "rs": 0.8896,
    "rv": 0.8196,
    "master": {
-    "name": "tvrorange",
+    "name": "TVR Orange",
     "hex": "#e05a17",
     "file": "cerbera_tvrorange.webp"
    },
@@ -4599,7 +4599,7 @@
    "rs": 0.8039,
    "rv": 0.749,
    "master": {
-    "name": "rossoalfa",
+    "name": "Rosso Alfa",
     "hex": "#b5121b",
     "file": "giuliagta_rossoalfa.webp"
    },
@@ -4612,7 +4612,7 @@
    "rs": 0.8394,
    "rv": 0.8,
    "master": {
-    "name": "brightyellow",
+    "name": "Bright Yellow",
     "hex": "#e8b81a",
     "file": "corvettec3_brightyellow.webp"
    },
@@ -4625,7 +4625,7 @@
    "rs": 0.8402,
    "rv": 0.8314,
    "master": {
-    "name": "amplifyorange",
+    "name": "Amplify Orange",
     "hex": "#e8601c",
     "file": "corvettec8_amplifyorange.webp"
    },
@@ -4638,7 +4638,7 @@
    "rs": 0.855,
    "rv": 0.8039,
    "master": {
-    "name": "orometallizzato",
+    "name": "Oro Metallizzato",
     "hex": "#b8924a",
     "file": "espada_orometallizzato.webp"
    },
@@ -4651,7 +4651,7 @@
    "rs": 0.9095,
    "rv": 0.8196,
    "master": {
-    "name": "verdescandal",
+    "name": "Verde Scandal",
     "hex": "#8cc63e",
     "file": "urraco_verdescandal.webp"
    },
@@ -4664,7 +4664,7 @@
    "rs": 0.881,
    "rv": 0.8235,
    "master": {
-    "name": "giallofly",
+    "name": "Giallo Fly",
     "hex": "#f0c419",
     "file": "bora_giallofly.webp"
    },
@@ -4677,7 +4677,7 @@
    "rs": 0.8925,
    "rv": 0.8235,
    "master": {
-    "name": "rosso",
+    "name": "Rosso",
     "hex": "#a3121c",
     "file": "ghibli67_rosso.webp"
    },
@@ -4690,7 +4690,7 @@
    "rs": 0.8889,
    "rv": 0.8196,
    "master": {
-    "name": "icewhite",
+    "name": "Ice White",
     "hex": "#ecebe6",
     "file": "nevera_icewhite.webp"
    },
@@ -4703,7 +4703,7 @@
    "rs": 0.9048,
    "rv": 0.8235,
    "master": {
-    "name": "racinggreen",
+    "name": "Racing Green",
     "hex": "#1f4d2b",
     "file": "t50_racinggreen.webp"
    },
@@ -4716,7 +4716,7 @@
    "rs": 0.8821,
    "rv": 0.7961,
    "master": {
-    "name": "orange",
+    "name": "Orange",
     "hex": "#e8601c",
     "file": "agerars_orange.webp"
    },
@@ -4729,7 +4729,7 @@
    "rs": 0.8932,
    "rv": 0.8078,
    "master": {
-    "name": "britishracinggreen",
+    "name": "British Racing Green",
     "hex": "#1f4d2b",
     "file": "dtype_britishracinggreen.webp"
    },
@@ -4742,7 +4742,7 @@
    "rs": 0.9116,
    "rv": 0.8431,
    "master": {
-    "name": "verdemantis",
+    "name": "Verde Mantis",
     "hex": "#7cc242",
     "file": "huracan_verdemantis.webp"
    },
@@ -4755,7 +4755,7 @@
    "rs": 0.89,
    "rv": 0.8353,
    "master": {
-    "name": "volcanoyellow",
+    "name": "Volcano Yellow",
     "hex": "#f2c219",
     "file": "p1_volcanoyellow.webp"
    },
@@ -4768,7 +4768,7 @@
    "rs": 0.8419,
    "rv": 0.6941,
    "master": {
-    "name": "rossomonza",
+    "name": "Rosso Monza",
     "hex": "#b3121c",
     "file": "deltaint_rossomonza.webp"
    },
@@ -4781,7 +4781,7 @@
    "rs": 0.8385,
    "rv": 0.7647,
    "master": {
-    "name": "griswinchester",
+    "name": "Gris Winchester",
     "hex": "#4a4d52",
     "file": "t16_griswinchester.webp"
    },
@@ -4794,7 +4794,7 @@
    "rs": 0.8819,
    "rv": 0.8,
    "master": {
-    "name": "hightechwhite",
+    "name": "High Tech White",
     "hex": "#ecebe6",
     "file": "ae86_hightechwhite.webp"
    },
@@ -4807,7 +4807,7 @@
    "rs": 0.8451,
    "rv": 0.7059,
    "master": {
-    "name": "marsred",
+    "name": "Mars Red",
     "hex": "#b5121b",
     "file": "golfgti1_marsred.webp"
    },
@@ -4820,7 +4820,7 @@
    "rs": 0.8352,
    "rv": 0.749,
    "master": {
-    "name": "tornadored",
+    "name": "Tornado Red",
     "hex": "#c4161c",
     "file": "sportquattro_tornadored.webp"
    },
@@ -4833,7 +4833,7 @@
    "rs": 0.8545,
    "rv": 0.7686,
    "master": {
-    "name": "superred",
+    "name": "Super Red",
     "hex": "#c4161c",
     "file": "celicagt4_superred.webp"
    },
@@ -4846,7 +4846,7 @@
    "rs": 0.875,
    "rv": 0.8,
    "master": {
-    "name": "diamondwhite",
+    "name": "Diamond White",
     "hex": "#ecebe6",
     "file": "escortrst_diamondwhite.webp"
    },
@@ -4859,7 +4859,7 @@
    "rs": 0.8204,
    "rv": 0.7373,
    "master": {
-    "name": "black",
+    "name": "Black",
     "hex": "#1c1c1c",
     "file": "merc500e_black.webp"
    },
@@ -4872,7 +4872,7 @@
    "rs": 0.8015,
    "rv": 0.7961,
    "master": {
-    "name": "silver",
+    "name": "Silver",
     "hex": "#b9bcc0",
     "file": "ro80_silver.webp"
    },
@@ -4885,7 +4885,7 @@
    "rs": 0.8683,
    "rv": 0.8078,
    "master": {
-    "name": "papyrusbeige",
+    "name": "Papyrus Beige",
     "hex": "#e3d9b8",
     "file": "trabant_papyrusbeige.webp"
    },
@@ -4898,7 +4898,7 @@
    "rs": 0.8976,
    "rv": 0.8118,
    "master": {
-    "name": "smartyellow",
+    "name": "Smart Yellow",
     "hex": "#f2c419",
     "file": "smart_smartyellow.webp"
    },
@@ -4911,7 +4911,7 @@
    "rs": 0.8542,
    "rv": 0.7333,
    "master": {
-    "name": "taxiivory",
+    "name": "Taxi Ivory",
     "hex": "#e8dfbf",
     "file": "w123_taxiivory.webp"
    },
@@ -4924,7 +4924,7 @@
    "rs": 0.87,
    "rv": 0.7569,
    "master": {
-    "name": "turquoise",
+    "name": "Turquoise",
     "hex": "#3fa6a0",
     "file": "karmannghia_turquoise.webp"
    },
@@ -4937,7 +4937,7 @@
    "rs": 0.9043,
    "rv": 0.8235,
    "master": {
-    "name": "signalorange",
+    "name": "Signal Orange",
     "hex": "#e8601c",
     "file": "p914_signalorange.webp"
    },
@@ -4950,7 +4950,7 @@
    "rs": 0.8708,
    "rv": 0.698,
    "master": {
-    "name": "sundanceyellow",
+    "name": "Sundance Yellow",
     "hex": "#f0b81c",
     "file": "avengertiger_sundanceyellow.webp"
    },
@@ -4963,7 +4963,7 @@
    "rs": 0.8378,
    "rv": 0.7294,
    "master": {
-    "name": "snowberrywhite",
+    "name": "Snowberry White",
     "hex": "#f1efe6",
     "file": "morris1300_snowberrywhite.webp"
    },
@@ -4976,7 +4976,7 @@
    "rs": 0.8917,
    "rv": 0.8353,
    "master": {
-    "name": "pimentored",
+    "name": "Pimento Red",
     "hex": "#b01e1e",
     "file": "spitfire1500_pimentored.webp"
    },
@@ -4989,7 +4989,7 @@
    "rs": 0.8113,
    "rv": 0.7843,
    "master": {
-    "name": "black",
+    "name": "Black",
     "hex": "#1c1c1c",
     "file": "sunbeamlotus_black.webp"
    },
@@ -5002,7 +5002,7 @@
    "rs": 0.8621,
    "rv": 0.7451,
    "master": {
-    "name": "goldensand",
+    "name": "Golden Sand",
     "hex": "#b8924a",
     "file": "rapier_goldensand.webp"
    },
@@ -5015,7 +5015,7 @@
    "rs": 0.8563,
    "rv": 0.7216,
    "master": {
-    "name": "harvestgold",
+    "name": "Harvest Gold",
     "hex": "#c9952e",
     "file": "maxi_harvestgold.webp"
    },
@@ -5028,7 +5028,7 @@
    "rs": 0.8824,
    "rv": 0.7922,
    "master": {
-    "name": "reflexsilver",
+    "name": "Reflex Silver",
     "hex": "#b9bcc0",
     "file": "phaeton_reflexsilver.webp"
    },
@@ -5041,7 +5041,7 @@
    "rs": 0.8653,
    "rv": 0.7725,
    "master": {
-    "name": "salukibronze",
+    "name": "Saluki Bronze",
     "hex": "#8a5a2b",
     "file": "granada1_salukibronze.webp"
    },
@@ -5054,7 +5054,7 @@
    "rs": 0.7731,
    "rv": 0.7647,
    "master": {
-    "name": "crystalgreen",
+    "name": "Crystal Green",
     "hex": "#8db39a",
     "file": "granada2est_crystalgreen.webp"
    },
