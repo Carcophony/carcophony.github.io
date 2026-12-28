@@ -14,3 +14,5 @@ RULE (EB, 19 Dec 2026): the library and BBFS must always agree on each car's col
 FROM 20 DECEMBER 2026: no painting here any more. The library picks and paints the colour. Copy new20.py for the next batch: it takes each car's master colour and picture straight from library/colours.json. The Montego's card is filed as mgmaestro (library key mgmontego).
 
 CARD FRONTS TO COPY (22 Dec 2026): reference/cards/fronts/ holds every master card front as a clean picture. After adding cards, run /tmp-style fronts.py (photographs each .card with a see-through background) then fronts_page.py to rebuild the pictures and page.
+
+FROM 28 DEC 2026 (after the tidy): card batches run FROM car-library-private. Copy new26.py: it reads the full-size library there, saves full-size card pictures there (reference/cards/<batch>/img), then copy master/index.html (and fronts/index.html) to the site and run tools/publish.py ../carcophony.github.io for the small copies, then --check must say 0. Fronts: run fronts.py with the server pointed at car-library-private, then fronts_page.py with chdir there.
