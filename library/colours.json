@@ -4747,6 +4747,201 @@
     "file": "huracan_verdemantis.webp"
    },
    "note": "flipped to RHD, badge kept"
+  },
+  "p1": {
+   "name": "McLaren P1",
+   "blue": "p1_blue.webp",
+   "map": "p1.png",
+   "rs": 0.89,
+   "rv": 0.8353,
+   "master": {
+    "name": "volcanoyellow",
+    "hex": "#f2c219",
+    "file": "p1_volcanoyellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "deltaint": {
+   "name": "Lancia Delta HF Integrale",
+   "blue": "deltaint_blue.webp",
+   "map": "deltaint.png",
+   "rs": 0.8419,
+   "rv": 0.6941,
+   "master": {
+    "name": "rossomonza",
+    "hex": "#b3121c",
+    "file": "deltaint_rossomonza.webp"
+   },
+   "note": "flipped to RHD, grille and badges kept"
+  },
+  "t16": {
+   "name": "Peugeot 205 Turbo 16",
+   "blue": "t16_blue.webp",
+   "map": "t16.png",
+   "rs": 0.8385,
+   "rv": 0.7647,
+   "master": {
+    "name": "griswinchester",
+    "hex": "#4a4d52",
+    "file": "t16_griswinchester.webp"
+   },
+   "note": "flipped to RHD, grille and lion kept"
+  },
+  "ae86": {
+   "name": "Toyota Sprinter Trueno GT-Apex (AE86)",
+   "blue": "ae86_blue.webp",
+   "map": "ae86.png",
+   "rs": 0.8819,
+   "rv": 0.8,
+   "master": {
+    "name": "hightechwhite",
+    "hex": "#ecebe6",
+    "file": "ae86_hightechwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "golfgti1": {
+   "name": "VW Golf GTI (Mk1)",
+   "blue": "golfgti1_blue.webp",
+   "map": "golfgti1.png",
+   "rs": 0.8451,
+   "rv": 0.7059,
+   "master": {
+    "name": "marsred",
+    "hex": "#b5121b",
+    "file": "golfgti1_marsred.webp"
+   },
+   "note": "steering wheel hidden; left as drawn"
+  },
+  "sportquattro": {
+   "name": "Audi Sport quattro",
+   "blue": "sportquattro_blue.webp",
+   "map": "sportquattro.png",
+   "rs": 0.8352,
+   "rv": 0.749,
+   "master": {
+    "name": "tornadored",
+    "hex": "#c4161c",
+    "file": "sportquattro_tornadored.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "celicagt4": {
+   "name": "Toyota Celica GT-Four (ST205)",
+   "blue": "celicagt4_blue.webp",
+   "map": "celicagt4.png",
+   "rs": 0.8545,
+   "rv": 0.7686,
+   "master": {
+    "name": "superred",
+    "hex": "#c4161c",
+    "file": "celicagt4_superred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "escortrst": {
+   "name": "Ford Escort RS Turbo",
+   "blue": "escortrst_blue.webp",
+   "map": "escortrst.png",
+   "rs": 0.875,
+   "rv": 0.8,
+   "master": {
+    "name": "diamondwhite",
+    "hex": "#ecebe6",
+    "file": "escortrst_diamondwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "merc500e": {
+   "name": "Mercedes-Benz 500E (W124)",
+   "blue": "merc500e_blue.webp",
+   "map": "merc500e.png",
+   "rs": 0.8204,
+   "rv": 0.7373,
+   "master": {
+    "name": "black",
+    "hex": "#1c1c1c",
+    "file": "merc500e_black.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "ro80": {
+   "name": "NSU Ro80",
+   "blue": "ro80_blue.webp",
+   "map": "ro80.png",
+   "rs": 0.8015,
+   "rv": 0.7961,
+   "master": {
+    "name": "silver",
+    "hex": "#b9bcc0",
+    "file": "ro80_silver.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "trabant": {
+   "name": "Trabant 601",
+   "blue": "trabant_blue.webp",
+   "map": "trabant.png",
+   "rs": 0.8683,
+   "rv": 0.8078,
+   "master": {
+    "name": "papyrusbeige",
+    "hex": "#e3d9b8",
+    "file": "trabant_papyrusbeige.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "smart": {
+   "name": "Smart ForTwo",
+   "blue": "smart_blue.webp",
+   "map": "smart.png",
+   "rs": 0.8976,
+   "rv": 0.8118,
+   "master": {
+    "name": "smartyellow",
+    "hex": "#f2c419",
+    "file": "smart_smartyellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "w123": {
+   "name": "Mercedes-Benz W123",
+   "blue": "w123_blue.webp",
+   "map": "w123.png",
+   "rs": 0.8542,
+   "rv": 0.7333,
+   "master": {
+    "name": "taxiivory",
+    "hex": "#e8dfbf",
+    "file": "w123_taxiivory.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "karmannghia": {
+   "name": "VW Karmann Ghia",
+   "blue": "karmannghia_blue.webp",
+   "map": "karmannghia.png",
+   "rs": 0.87,
+   "rv": 0.7569,
+   "master": {
+    "name": "turquoise",
+    "hex": "#3fa6a0",
+    "file": "karmannghia_turquoise.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "p914": {
+   "name": "Porsche 914/6",
+   "blue": "p914_blue.webp",
+   "map": "p914.png",
+   "rs": 0.9043,
+   "rv": 0.8235,
+   "master": {
+    "name": "signalorange",
+    "hex": "#e8601c",
+    "file": "p914_signalorange.webp"
+   },
+   "note": "flipped to RHD, crest kept"
   }
  },
  "retired": {
