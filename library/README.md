@@ -719,4 +719,4 @@ The old house files are still in the git history if ever needed.
 - maxi_blue.webp (Austin Maxi); master maxi_harvestgold.webp = harvestgold (#c9952e); map library/maps/maxi.png (22 Dec 2026); drawn RHD
 - phaeton_blue.webp (VW Phaeton W12); master phaeton_reflexsilver.webp = reflexsilver (#b9bcc0); map library/maps/phaeton.png (22 Dec 2026); flipped to RHD, grille and W12 badge kept
 - granada1_blue.webp (Ford Granada Mk1 3.0); master granada1_salukibronze.webp = salukibronze (#8a5a2b); map library/maps/granada1.png (22 Dec 2026); drawn RHD
-- granada2est_blue.webp (Ford Granada Mk2 2.8i Ghia X Estate); master granada2est_graphitegrey.webp = graphitegrey (#55595e); map library/maps/granada2est.png (22 Dec 2026); drawn RHD
+- granada2est_blue.webp (Ford Granada Mk2 2.8i Ghia X Estate); master granada2est_crystalgreen.webp = crystalgreen (#8db39a); map library/maps/granada2est.png (22 Dec 2026); drawn RHD
