@@ -711,3 +711,12 @@ The old house files are still in the git history if ever needed.
 - w123_blue.webp (Mercedes-Benz W123); master w123_taxiivory.webp = taxiivory (#e8dfbf); map library/maps/w123.png (22 Dec 2026); flipped to RHD
 - karmannghia_blue.webp (VW Karmann Ghia); master karmannghia_turquoise.webp = turquoise (#3fa6a0); map library/maps/karmannghia.png (22 Dec 2026); flipped to RHD
 - p914_blue.webp (Porsche 914/6); master p914_signalorange.webp = signalorange (#e8601c); map library/maps/p914.png (22 Dec 2026); flipped to RHD, crest kept
+- avengertiger_blue.webp (Hillman Avenger Tiger); master avengertiger_sundanceyellow.webp = sundanceyellow (#f0b81c); map library/maps/avengertiger.png (22 Dec 2026); drawn RHD
+- morris1300_blue.webp (Morris 1300 Automatic (1972/3)); master morris1300_snowberrywhite.webp = snowberrywhite (#f1efe6); map library/maps/morris1300.png (22 Dec 2026); drawn RHD; colour EB chose
+- spitfire1500_blue.webp (Triumph Spitfire 1500); master spitfire1500_pimentored.webp = pimentored (#b01e1e); map library/maps/spitfire1500.png (22 Dec 2026); drawn RHD
+- sunbeamlotus_blue.webp (Talbot Sunbeam Lotus); master sunbeamlotus_black.webp = black (#1c1c1c); map library/maps/sunbeamlotus.png (22 Dec 2026); drawn RHD
+- rapier_blue.webp (Sunbeam Rapier (fastback)); master rapier_goldensand.webp = goldensand (#b8924a); map library/maps/rapier.png (22 Dec 2026); drawn RHD
+- maxi_blue.webp (Austin Maxi); master maxi_harvestgold.webp = harvestgold (#c9952e); map library/maps/maxi.png (22 Dec 2026); drawn RHD
+- phaeton_blue.webp (VW Phaeton W12); master phaeton_reflexsilver.webp = reflexsilver (#b9bcc0); map library/maps/phaeton.png (22 Dec 2026); flipped to RHD, grille and W12 badge kept
+- granada1_blue.webp (Ford Granada Mk1 3.0); master granada1_salukibronze.webp = salukibronze (#8a5a2b); map library/maps/granada1.png (22 Dec 2026); drawn RHD
+- granada2est_blue.webp (Ford Granada Mk2 2.8i Ghia X Estate); master granada2est_graphitegrey.webp = graphitegrey (#55595e); map library/maps/granada2est.png (22 Dec 2026); drawn RHD

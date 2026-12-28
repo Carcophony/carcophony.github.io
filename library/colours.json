@@ -4942,6 +4942,123 @@
     "file": "p914_signalorange.webp"
    },
    "note": "flipped to RHD, crest kept"
+  },
+  "avengertiger": {
+   "name": "Hillman Avenger Tiger",
+   "blue": "avengertiger_blue.webp",
+   "map": "avengertiger.png",
+   "rs": 0.8708,
+   "rv": 0.698,
+   "master": {
+    "name": "sundanceyellow",
+    "hex": "#f0b81c",
+    "file": "avengertiger_sundanceyellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "morris1300": {
+   "name": "Morris 1300 Automatic (1972/3)",
+   "blue": "morris1300_blue.webp",
+   "map": "morris1300.png",
+   "rs": 0.8378,
+   "rv": 0.7294,
+   "master": {
+    "name": "snowberrywhite",
+    "hex": "#f1efe6",
+    "file": "morris1300_snowberrywhite.webp"
+   },
+   "note": "drawn RHD; colour EB chose"
+  },
+  "spitfire1500": {
+   "name": "Triumph Spitfire 1500",
+   "blue": "spitfire1500_blue.webp",
+   "map": "spitfire1500.png",
+   "rs": 0.8917,
+   "rv": 0.8353,
+   "master": {
+    "name": "pimentored",
+    "hex": "#b01e1e",
+    "file": "spitfire1500_pimentored.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "sunbeamlotus": {
+   "name": "Talbot Sunbeam Lotus",
+   "blue": "sunbeamlotus_blue.webp",
+   "map": "sunbeamlotus.png",
+   "rs": 0.8113,
+   "rv": 0.7843,
+   "master": {
+    "name": "black",
+    "hex": "#1c1c1c",
+    "file": "sunbeamlotus_black.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "rapier": {
+   "name": "Sunbeam Rapier (fastback)",
+   "blue": "rapier_blue.webp",
+   "map": "rapier.png",
+   "rs": 0.8621,
+   "rv": 0.7451,
+   "master": {
+    "name": "goldensand",
+    "hex": "#b8924a",
+    "file": "rapier_goldensand.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "maxi": {
+   "name": "Austin Maxi",
+   "blue": "maxi_blue.webp",
+   "map": "maxi.png",
+   "rs": 0.8563,
+   "rv": 0.7216,
+   "master": {
+    "name": "harvestgold",
+    "hex": "#c9952e",
+    "file": "maxi_harvestgold.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "phaeton": {
+   "name": "VW Phaeton W12",
+   "blue": "phaeton_blue.webp",
+   "map": "phaeton.png",
+   "rs": 0.8824,
+   "rv": 0.7922,
+   "master": {
+    "name": "reflexsilver",
+    "hex": "#b9bcc0",
+    "file": "phaeton_reflexsilver.webp"
+   },
+   "note": "flipped to RHD, grille and W12 badge kept"
+  },
+  "granada1": {
+   "name": "Ford Granada Mk1 3.0",
+   "blue": "granada1_blue.webp",
+   "map": "granada1.png",
+   "rs": 0.8653,
+   "rv": 0.7725,
+   "master": {
+    "name": "salukibronze",
+    "hex": "#8a5a2b",
+    "file": "granada1_salukibronze.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "granada2est": {
+   "name": "Ford Granada Mk2 2.8i Ghia X Estate",
+   "blue": "granada2est_blue.webp",
+   "map": "granada2est.png",
+   "rs": 0.7731,
+   "rv": 0.7647,
+   "master": {
+    "name": "graphitegrey",
+    "hex": "#55595e",
+    "file": "granada2est_graphitegrey.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
