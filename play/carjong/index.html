@@ -988,11 +988,11 @@ function doShuffle() {
 
 // ── Share
 function buildShareText() {
-  if (state.mode === 'daily') return `⚡ Daily Blues · CarJong\n${DAY_TEXT}\n⏱ ${state.lastTime} · ${state.lastScore} pts\nPlay free: https://only9built.com/play/carjong/?c=2`;
+  if (state.mode === 'daily') return `⚡ Daily Blues · CarJong\n${DAY_TEXT}\n⏱ ${state.lastTime} · ${state.lastScore} pts\n@only9builtgames\nPlay free: https://only9built.com/play/carjong/?c=2`;
   const mode = state.mode === 'rush' ? 'Rush Hour' : 'Classic';
   const pb = state.pb[state.mode];
   const pbStr = pb ? ` (PB: ${formatTime(pb)})` : '';
-  return `🏎️ CarJong ${mode} – Score: ${state.lastScore} | Time: ${state.lastTime}${pbStr}\nCan you beat me? Play free at https://only9built.com/play/carjong/?c=2`;
+  return `🏎️ CarJong ${mode} – Score: ${state.lastScore} | Time: ${state.lastTime}${pbStr}\n@only9builtgames\nCan you beat me? Play free at https://only9built.com/play/carjong/?c=2`;
 }
 function shareResult() {
   const text = buildShareText();

@@ -251,8 +251,8 @@ const COUNT=k=>{if(location.hostname!='only9built.com'||navigator.webdriver)retu
 COUNT('open');try{if(!localStorage.getItem('ferrari-hole-seen')){localStorage.setItem('ferrari-hole-seen','1');COUNT('player')}}catch(e){}
 /* Share: the phone's own share sheet; where there isn't one, copy the words and the link */
 $('shr').onclick=async()=>{const b=$('shr'),was=b.textContent,url='https://only9built.com/ferrari-in-the-hole/',back=()=>setTimeout(()=>b.textContent=was,3500);COUNT('share');
- if(navigator.share)try{await navigator.share({title:'Ferrari in the Hole',text:report,url});return}catch(e){if(e&&e.name=='AbortError')return}
- try{await navigator.clipboard.writeText(report+'\n'+url);b.textContent='Copied. Now paste it!'}catch(e){b.textContent='Take a screenshot'}back()};
+ if(navigator.share)try{await navigator.share({title:'Ferrari in the Hole',text:report+'\n@only9builtgames',url});return}catch(e){if(e&&e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(report+'\n@only9builtgames\n'+url);b.textContent='Copied. Now paste it!'}catch(e){b.textContent='Take a screenshot'}back()};
 /* ---------- HANDS ---------- */
 let hand=null;
 const nearest=(p,reach)=>{const b=toBoard(p);let m=null,d=1e9;for(const c of G.cells){if(c.full)continue;const a=at(c),q=Math.max(Math.abs(a.x-b.x)/B.cw,Math.abs(a.y-b.y)/B.ch);if(q<d){d=q;m=c}}return d<=reach?m:null};

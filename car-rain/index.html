@@ -185,7 +185,7 @@ function reset(){cars=[];pops=[];tags=[];total=got=0;t=0;bt=0;high=0;banner=null
 const COUNT=k=>{if(location.hostname!='only9built.com'||navigator.webdriver)return;try{fetch('https://abacus.jasoncameron.dev/hit/only9built/carrainlive-'+k,{mode:'cors',keepalive:true}).catch(()=>{})}catch(e){}};
 COUNT('open');try{if(!localStorage.getItem('car-rain-seen-live')){localStorage.setItem('car-rain-seen-live','1');COUNT('player')}}catch(e){}
 /* Share: the phone's own share sheet; where there isn't one, copy the words and the link */
-$('shr').onclick=async()=>{const b=$('shr'),url='https://only9built.com/car-rain/',text=`I grabbed ${got} car${got==1?'':'s'} worth ${money(total)} in Car Rain ☔ The heap got me in round ${round}. How long would you last?`,back=()=>setTimeout(()=>b.textContent='Share my score',3500);COUNT('share');
+$('shr').onclick=async()=>{const b=$('shr'),url='https://only9built.com/car-rain/',text=`I grabbed ${got} car${got==1?'':'s'} worth ${money(total)} in Car Rain ☔ The heap got me in round ${round}. How long would you last? @only9builtgames`,back=()=>setTimeout(()=>b.textContent='Share my score',3500);COUNT('share');
  if(navigator.share)try{await navigator.share({title:'Car Rain',text,url});return}catch(e){if(e&&e.name=='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);b.textContent='Copied. Now paste it!'}catch(e){b.textContent='only9built.com/car-rain'}back()};
 $('go').onclick=()=>{COUNT('play');wake();changed()?size():reset();run=true;phase='rain';$('card').hidden=true;last=performance.now()};
