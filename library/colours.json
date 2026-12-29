@@ -5384,6 +5384,19 @@
     "file": "p944turbo_guardsred.webp"
    },
    "note": "flipped to RHD, crest kept"
+  },
+  "xantiaactiva": {
+   "name": "Citroen Xantia Activa 3.0 V6",
+   "blue": "xantiaactiva_blue.webp",
+   "map": "xantiaactiva.png",
+   "rs": 0.8777,
+   "rv": 0.7961,
+   "master": {
+    "name": "Vert Venitien",
+    "hex": "#2f4a3a",
+    "file": "xantiaactiva_vertvenitien.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {

@@ -745,3 +745,4 @@ The old house files are still in the git history if ever needed.
 - legend_blue.webp (Honda Legend); master legend_nighthawkblack.webp = Nighthawk Black (#1c1c1c); map library/maps/legend.png (22 Dec 2026); drawn RHD
 - s80v8_blue.webp (Volvo S80 V8); master s80v8_titaniumgrey.webp = Titanium Grey (#6e7175); map library/maps/s80v8.png (22 Dec 2026); drawn RHD
 - p944turbo_blue.webp (Porsche 944 Turbo); master p944turbo_guardsred.webp = Guards Red (#c4161c); map library/maps/p944turbo.png (22 Dec 2026); flipped to RHD, crest kept
+- xantiaactiva_blue.webp (Citroen Xantia Activa 3.0 V6); master xantiaactiva_vertvenitien.webp = Vert Venitien (#2f4a3a); map library/maps/xantiaactiva.png (22 Dec 2026); drawn RHD
