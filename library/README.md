@@ -743,3 +743,5 @@ The old house files are still in the git history if ever needed.
 - crx_blue.webp (Honda CR-X); master crx_milanored.webp = Milano Red (#c4161c); map library/maps/crx.png (22 Dec 2026); drawn RHD
 - insight_blue.webp (Honda Insight (1st gen)); master insight_silverstonemetallic.webp = Silverstone Metallic (#b9bcc0); map library/maps/insight.png (22 Dec 2026); drawn RHD
 - legend_blue.webp (Honda Legend); master legend_nighthawkblack.webp = Nighthawk Black (#1c1c1c); map library/maps/legend.png (22 Dec 2026); drawn RHD
+- s80v8_blue.webp (Volvo S80 V8); master s80v8_titaniumgrey.webp = Titanium Grey (#6e7175); map library/maps/s80v8.png (22 Dec 2026); drawn RHD
+- p944turbo_blue.webp (Porsche 944 Turbo); master p944turbo_guardsred.webp = Guards Red (#c4161c); map library/maps/p944turbo.png (22 Dec 2026); flipped to RHD, crest kept

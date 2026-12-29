@@ -5358,6 +5358,32 @@
     "file": "legend_nighthawkblack.webp"
    },
    "note": "drawn RHD"
+  },
+  "s80v8": {
+   "name": "Volvo S80 V8",
+   "blue": "s80v8_blue.webp",
+   "map": "s80v8.png",
+   "rs": 0.8611,
+   "rv": 0.7686,
+   "master": {
+    "name": "Titanium Grey",
+    "hex": "#6e7175",
+    "file": "s80v8_titaniumgrey.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "p944turbo": {
+   "name": "Porsche 944 Turbo",
+   "blue": "p944turbo_blue.webp",
+   "map": "p944turbo.png",
+   "rs": 0.8673,
+   "rv": 0.8118,
+   "master": {
+    "name": "Guards Red",
+    "hex": "#c4161c",
+    "file": "p944turbo_guardsred.webp"
+   },
+   "note": "flipped to RHD, crest kept"
   }
  },
  "retired": {
