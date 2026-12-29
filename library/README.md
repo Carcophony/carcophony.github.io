@@ -738,3 +738,8 @@ The old house files are still in the git history if ever needed.
 - r5alpine_blue.webp (Renault 5 Alpine (Gordini)); master r5alpine_rougefeu.webp = Rouge Feu (#c4161c); map library/maps/r5alpine.png (22 Dec 2026); drawn RHD
 - bagheera_blue.webp (Matra Bagheera); master bagheera_vertbagheera.webp = Vert Bagheera (#7cb342); map library/maps/bagheera.png (22 Dec 2026); flipped to RHD, lettering kept
 - p406coupe_blue.webp (Peugeot 406 Coupe 3.0 V6); master p406coupe_gristhallium.webp = Gris Thallium (#8f9396); map library/maps/p406coupe.png (22 Dec 2026); drawn RHD
+- meganer26r_blue.webp (Renault Megane R26.R); master meganer26r_liquidyellow.webp = Liquid Yellow (#f2c419); map library/maps/meganer26r.png (22 Dec 2026); drawn RHD; carbon bonnet kept
+- cube_blue.webp (Nissan Cube); master cube_bitterchocolate.webp = Bitter Chocolate (#5a3a28); map library/maps/cube.png (22 Dec 2026); drawn RHD
+- crx_blue.webp (Honda CR-X); master crx_milanored.webp = Milano Red (#c4161c); map library/maps/crx.png (22 Dec 2026); drawn RHD
+- insight_blue.webp (Honda Insight (1st gen)); master insight_silverstonemetallic.webp = Silverstone Metallic (#b9bcc0); map library/maps/insight.png (22 Dec 2026); drawn RHD
+- legend_blue.webp (Honda Legend); master legend_nighthawkblack.webp = Nighthawk Black (#1c1c1c); map library/maps/legend.png (22 Dec 2026); drawn RHD

@@ -5293,6 +5293,71 @@
     "file": "p406coupe_gristhallium.webp"
    },
    "note": "drawn RHD"
+  },
+  "meganer26r": {
+   "name": "Renault Megane R26.R",
+   "blue": "meganer26r_blue.webp",
+   "map": "meganer26r.png",
+   "rs": 0.8832,
+   "rv": 0.7882,
+   "master": {
+    "name": "Liquid Yellow",
+    "hex": "#f2c419",
+    "file": "meganer26r_liquidyellow.webp"
+   },
+   "note": "drawn RHD; carbon bonnet kept"
+  },
+  "cube": {
+   "name": "Nissan Cube",
+   "blue": "cube_blue.webp",
+   "map": "cube.png",
+   "rs": 0.8808,
+   "rv": 0.8118,
+   "master": {
+    "name": "Bitter Chocolate",
+    "hex": "#5a3a28",
+    "file": "cube_bitterchocolate.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "crx": {
+   "name": "Honda CR-X",
+   "blue": "crx_blue.webp",
+   "map": "crx.png",
+   "rs": 0.8588,
+   "rv": 0.8039,
+   "master": {
+    "name": "Milano Red",
+    "hex": "#c4161c",
+    "file": "crx_milanored.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "insight": {
+   "name": "Honda Insight (1st gen)",
+   "blue": "insight_blue.webp",
+   "map": "insight.png",
+   "rs": 0.8927,
+   "rv": 0.8235,
+   "master": {
+    "name": "Silverstone Metallic",
+    "hex": "#b9bcc0",
+    "file": "insight_silverstonemetallic.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "legend": {
+   "name": "Honda Legend",
+   "blue": "legend_blue.webp",
+   "map": "legend.png",
+   "rs": 0.875,
+   "rv": 0.7843,
+   "master": {
+    "name": "Nighthawk Black",
+    "hex": "#1c1c1c",
+    "file": "legend_nighthawkblack.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
