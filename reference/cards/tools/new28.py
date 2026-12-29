@@ -15,22 +15,23 @@ C={ # 29 Dec 2026 (evening)
 'moke':('Mini','Moke',None,0,['848cc four',N,N,N,N,N]),
 'ampera':('Vauxhall','Ampera',None,0,['Range-extender EV',N,N,N,N,N]),
 'a310':('Alpine','A310 V6',None,2,['2.7 V6',N,N,N,N,N]),
-'cliowilliams':('Renault','Clio Williams',None,2,['2.0 four','148 bhp',N,N,N,N]),
-'p306gti6':('Peugeot','306 GTi-6',None,2,['2.0 four','165 bhp',N,N,N,N]),
+'cliowilliams':('Renault','Clio Williams',None,2,['2.0 four','148 bhp','7.8 sec','134 mph','£13,275','About 12,000']),
+'p306gti6':('Peugeot','306 GTi-6',None,2,['2.0 four','165 bhp','8.5 sec','135 mph',N,N]),
 'amceagle':('AMC','Eagle','Eagle Wagon',0,['4.2 straight-six',N,N,N,N,N]),
-'chiron':('Bugatti','Chiron',None,0,['8.0 quad-turbo W16','1,479 bhp','2.4 sec','261 mph',N,N]),
+'chiron':('Bugatti','Chiron',None,0,['8.0 quad-turbo W16','1,479 bhp','2.4 sec','261 mph','£2.1m','500']),
 'capri3000':('Ford','Capri 3000','Capri Mk1 3000',2,['3.0 V6','138 bhp',N,N,N,N]),
-'saxovts':('Citroën','Saxo VTS',None,2,['1.6 four','118 bhp',N,N,N,N]),
+'saxovts':('Citroën','Saxo VTS',None,2,['1.6 four','118 bhp','7.8 sec','127 mph',N,N]),
 'r5alpine':('Renault','5 Alpine',None,2,['1.4 four',N,N,N,N,N]),
 'bagheera':('Matra','Bagheera',None,0,[N,N,N,N,N,'47,802']),
 'p406coupe':('Peugeot','406 Coupé','406 Coupé V6',2,['3.0 V6',N,N,N,N,N]),
-'meganer26r':('Renault','Mégane R26.R',None,2,['2.0 turbo four','227 bhp',N,N,N,'450']),
+'meganer26r':('Renault','Mégane R26.R',None,2,['2.0 turbo four','227 bhp',N,'147 mph','£23,815','450']),
 'cube':('Nissan','Cube',None,0,[N,N,N,N,N,N]),
 'crx':('Honda','CR-X',None,0,[N,N,N,N,N,N]),
 'insight':('Honda','Insight',None,0,['Hybrid 1.0 three',N,N,N,N,N]),
 'legend':('Honda','Legend',None,0,[N,N,N,N,N,N]),
 's80v8':('Volvo','S80 V8',None,2,['4.4 V8','311 bhp',N,'155 mph',N,N]),
-'p944turbo':('Porsche','944 Turbo',None,2,['2.5 turbo four','217 bhp',N,N,N,N])}
+'xantiaactiva':('Citroën','Xantia Activa','Xantia Activa V6',2,['3.0 V6',N,N,'143 mph',N,N]),
+'p944turbo':('Porsche','944 Turbo',None,2,['2.5 turbo four','217 bhp','5.9 sec','152 mph',N,'25,245'])}
 L=json.load(open('library/colours.json'))['cars']
 def trim(im):
     a=np.array(im)[...,3]>40; ys=np.where(a.sum(1)>a.shape[1]*.01)[0]; xs=np.where(a.sum(0)>2)[0]; return (xs[0],ys[0],xs[-1]+1,ys[-1]+1)
