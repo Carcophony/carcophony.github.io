@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="EB Games">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Electric Blue Games · Free car games by EB</title>
-<meta name="description" content="Free car games by Electric Blue (@only9builtgames). No sign-up, just play. EB's Magic Car, Daily Blues puzzles, CarJong, Car Invaders and more.">
+<meta name="description" content="Free car games by Electric Blue (@only9builtgames). No sign-up, just play. EB's Magic Car, Daily Blues puzzles, Car Rain, Carveyor and more.">
 <meta name="theme-color" content="#060b1a">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
@@ -218,13 +218,8 @@ footer a{color:var(--electric)}
     <div class="shelf" id="shelf"></div>
   </div>
 
-  <div class="sec" id="workshop"><h2>IN THE <span>WORKSHOP</span></h2><small>Being built and polished. Coming soon.</small></div>
-  <div class="grid" id="shop"></div>
-
-  <div class="sec" id="crew"><h2>JOIN THE <span>CREW</span></h2><small>Play, share, shout about it.</small></div>
+  <div class="sec" id="crew"><h2>JOIN THE <span>CREW</span></h2><small>Keep up with EB, and keep the games handy.</small></div>
   <div class="crew">
-    <div class="c"><div class="e">📣</div><h3>Share your score</h3><p>Every game gives you a result to copy. Post it on X and tag @only9builtgames so EB can see how you did.</p>
-      <a class="btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=Just%20played%20Electric%20Blue%20Games%20%40only9builtgames%20%E2%9A%A1">Post on X</a></div>
     <div class="c"><div class="e">🧢</div><h3>Follow EB</h3><p>New games, new puzzles and the odd brown car. All on X first.</p>
       <a class="btn" target="_blank" rel="noopener" href="https://x.com/only9builtgames">@only9builtgames</a></div>
     <div class="c" id="homecard"><div class="e">📱</div><h3>Put EB on your phone</h3><p>Add EB Games to your home screen and it opens like an app, with EB's blue car as the icon.</p>
@@ -234,8 +229,6 @@ footer a{color:var(--electric)}
         <div data-os="android"><b>On an Android phone (in Chrome):</b><ol><li>Tap the <b>three dots ⋮</b> at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Tap <b>Add</b> or <b>Install</b>.</li></ol></div>
       </div>
     </div>
-    <div class="c soon"><div class="e">🏆</div><h3>The league</h3><p>A weekly table of the best scores, so you can see how you stack up against everyone else.</p>
-      <span class="when">Coming soon</span></div>
   </div>
 
   <footer>
@@ -258,24 +251,12 @@ const GAMES = [
   {name:"EB's Paint Shop", icon:"🎨", tag:"NEW", link:"/paint-shop/", blurb:"Four cars flicking through the colours. Stop each one in EB's colour before the clock runs out."}
 ];
 
-/* ============================================================
-   IN THE WORKSHOP — games being built or fixed. Not playable yet.
-   When one is ready, move its line up into GAMES with a link.
-   ============================================================ */
-const WORKSHOP = [
-  {name:"EB Racing",    icon:"🏁", tag:"COMING SOON", blurb:"Earn your licence, practise all you like, then set one qualifying lap a day."},
-  {name:"Car Invaders", icon:"👾", tag:"BEING FIXED", blurb:"The arcade classic with legendary cars. Getting a tune-up so it plays on every device."},
-  {name:"Turncoat",     icon:"🕵️", tag:"BEING POLISHED", blurb:"Pick your square, dodge the clashes, turn enemy agents to your side."}
-];
-
 const live = GAMES.filter(g => g.link);
 if (live.length >= 2) {
   document.getElementById('games-wrap').hidden = false;
   document.getElementById('grid').innerHTML = live.map(g =>
     `<a class="card" href="${g.link}"><span class="tag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">Play ▶</span></a>`).join('');
 }
-document.getElementById('shop').innerHTML = WORKSHOP.map(g =>
-  `<div class="card soon"><span class="tag wtag">${g.tag}</span><div class="icon">${g.icon}</div><h3>${g.name}</h3><p>${g.blurb}</p><span class="go">🔧 In the workshop</span></div>`).join('');
 
 /* ---------- put EB on your phone ---------- */
 (function(){
