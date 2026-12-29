@@ -5059,6 +5059,240 @@
     "file": "granada2est_crystalgreen.webp"
    },
    "note": "drawn RHD; Crystal Green metallic (EB, 28 Dec)"
+  },
+  "rancho": {
+   "name": "Matra Rancho",
+   "blue": "rancho_blue.webp",
+   "map": "rancho.png",
+   "rs": 0.8578,
+   "rv": 0.8039,
+   "master": {
+    "name": "Moss Green",
+    "hex": "#6b7f3a",
+    "file": "rancho_mossgreen.webp"
+   },
+   "note": "flipped to RHD, lettering and badge kept"
+  },
+  "espace1": {
+   "name": "Renault Espace Mk1",
+   "blue": "espace1_blue.webp",
+   "map": "espace1.png",
+   "rs": 0.8889,
+   "rv": 0.8157,
+   "master": {
+    "name": "Bordeaux Red",
+    "hex": "#6e1e2a",
+    "file": "espace1_bordeauxred.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "p504dangel": {
+   "name": "Peugeot 504 Pick-Up Dangel 4x4",
+   "blue": "p504dangel_blue.webp",
+   "map": "p504dangel.png",
+   "rs": 0.8227,
+   "rv": 0.7765,
+   "master": {
+    "name": "Blanc Meije",
+    "hex": "#ecebe6",
+    "file": "p504dangel_blancmeije.webp"
+   },
+   "note": "flipped to RHD, lion kept"
+  },
+  "hvan": {
+   "name": "Citroen H Van",
+   "blue": "hvan_blue.webp",
+   "map": "hvan.png",
+   "rs": 0.8271,
+   "rv": 0.7647,
+   "master": {
+    "name": "Gris Ardoise",
+    "hex": "#8c9094",
+    "file": "hvan_grisardoise.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "mehari": {
+   "name": "Citroen Mehari",
+   "blue": "mehari_blue.webp",
+   "map": "mehari.png",
+   "rs": 0.8291,
+   "rv": 0.7765,
+   "master": {
+    "name": "Orange Kirghiz",
+    "hex": "#e8741e",
+    "file": "mehari_orangekirghiz.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "xm": {
+   "name": "Citroen XM 3.0 V6 24v Exclusive",
+   "blue": "xm_blue.webp",
+   "map": "xm.png",
+   "rs": 0.8065,
+   "rv": 0.8039,
+   "master": {
+    "name": "Gris Futura",
+    "hex": "#9a9ea2",
+    "file": "xm_grisfutura.webp"
+   },
+   "note": "flipped to RHD"
+  },
+  "moke": {
+   "name": "Mini Moke",
+   "blue": "moke_blue.webp",
+   "map": "moke.png",
+   "rs": 0.8846,
+   "rv": 0.7961,
+   "master": {
+    "name": "Spruce Green",
+    "hex": "#3f5f3a",
+    "file": "moke_sprucegreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "ampera": {
+   "name": "Vauxhall Ampera",
+   "blue": "ampera_blue.webp",
+   "map": "ampera.png",
+   "rs": 0.8791,
+   "rv": 0.8314,
+   "master": {
+    "name": "Lithium White",
+    "hex": "#ecebe6",
+    "file": "ampera_lithiumwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "a310": {
+   "name": "Alpine Renault A310 V6 (Phase 2)",
+   "blue": "a310_blue.webp",
+   "map": "a310.png",
+   "rs": 0.7797,
+   "rv": 0.8,
+   "master": {
+    "name": "Bleu Alpine",
+    "hex": "#1f4fa0",
+    "file": "a310_bleualpine.webp"
+   },
+   "note": "flipped to RHD, lettering kept"
+  },
+  "cliowilliams": {
+   "name": "Renault Clio Williams",
+   "blue": "cliowilliams_blue.webp",
+   "map": "cliowilliams.png",
+   "rs": 0.8696,
+   "rv": 0.8118,
+   "master": {
+    "name": "Sports Blue",
+    "hex": "#1f3c88",
+    "file": "cliowilliams_sportsblue.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "p306gti6": {
+   "name": "Peugeot 306 GTi-6",
+   "blue": "p306gti6_blue.webp",
+   "map": "p306gti6.png",
+   "rs": 0.876,
+   "rv": 0.7961,
+   "master": {
+    "name": "Rouge Lucifer",
+    "hex": "#b3121c",
+    "file": "p306gti6_rougelucifer.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "amceagle": {
+   "name": "AMC Eagle Limited 4WD Station Wagon",
+   "blue": "amceagle_blue.webp",
+   "map": "amceagle.png",
+   "rs": 0.7413,
+   "rv": 0.7882,
+   "master": {
+    "name": "Copper Brown",
+    "hex": "#7a4a28",
+    "file": "amceagle_copperbrown.webp"
+   },
+   "note": "American, kept LHD"
+  },
+  "chiron": {
+   "name": "Bugatti Chiron",
+   "blue": "chiron_blue.webp",
+   "map": "chiron.png",
+   "rs": 0.8796,
+   "rv": 0.8431,
+   "master": {
+    "name": "French Racing Blue",
+    "hex": "#1d5fbf",
+    "file": "chiron_frenchracingblue.webp"
+   },
+   "note": "flipped to RHD, badge kept"
+  },
+  "capri3000": {
+   "name": "Ford Capri Mk1 3000",
+   "blue": "capri3000_blue.webp",
+   "map": "capri3000.png",
+   "rs": 0.8431,
+   "rv": 0.6471,
+   "master": {
+    "name": "Daytona Yellow",
+    "hex": "#f2b81c",
+    "file": "capri3000_daytonayellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "saxovts": {
+   "name": "Citroen Saxo VTS",
+   "blue": "saxovts_blue.webp",
+   "map": "saxovts.png",
+   "rs": 0.8815,
+   "rv": 0.7882,
+   "master": {
+    "name": "Rouge Vallelunga",
+    "hex": "#c4161c",
+    "file": "saxovts_rougevallelunga.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "r5alpine": {
+   "name": "Renault 5 Alpine (Gordini)",
+   "blue": "r5alpine_blue.webp",
+   "map": "r5alpine.png",
+   "rs": 0.8465,
+   "rv": 0.8196,
+   "master": {
+    "name": "Rouge Feu",
+    "hex": "#c4161c",
+    "file": "r5alpine_rougefeu.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "bagheera": {
+   "name": "Matra Bagheera",
+   "blue": "bagheera_blue.webp",
+   "map": "bagheera.png",
+   "rs": 0.8442,
+   "rv": 0.8235,
+   "master": {
+    "name": "Vert Bagheera",
+    "hex": "#7cb342",
+    "file": "bagheera_vertbagheera.webp"
+   },
+   "note": "flipped to RHD, lettering kept"
+  },
+  "p406coupe": {
+   "name": "Peugeot 406 Coupe 3.0 V6",
+   "blue": "p406coupe_blue.webp",
+   "map": "p406coupe.png",
+   "rs": 0.8868,
+   "rv": 0.8078,
+   "master": {
+    "name": "Gris Thallium",
+    "hex": "#8f9396",
+    "file": "p406coupe_gristhallium.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
