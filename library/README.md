@@ -763,3 +763,5 @@ The old house files are still in the git history if ever needed.
 - urus_blue.webp (Lamborghini Urus); master urus_gialloauge.webp = Giallo Auge (#f2c419); map library/maps/urus.png (22 Dec 2026); drawn as is
 - mgzr_blue.webp (MG ZR); master mgzr_trophyyellow.webp = Trophy Yellow (#f0c419); map library/maps/mgzr.png (22 Dec 2026); drawn RHD
 - virage_blue.webp (Aston Martin Virage); master virage_silverbirch.webp = Silver Birch (#a9adb1); map library/maps/virage.png (22 Dec 2026); drawn RHD
+- fiestarst_blue.webp (Ford Fiesta RS Turbo (Mk3)); master fiestarst_radiantred.webp = Radiant Red (#b5121b); map library/maps/fiestarst.png (22 Dec 2026); drawn RHD; green stripe kept
+- atom_blue.webp (Ariel Atom); master atom_atomorange.webp = Atom Orange (#e8601c); map library/maps/atom.png (22 Dec 2026); drawn RHD

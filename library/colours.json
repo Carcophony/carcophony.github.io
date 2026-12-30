@@ -5618,6 +5618,32 @@
     "file": "virage_silverbirch.webp"
    },
    "note": "drawn RHD"
+  },
+  "fiestarst": {
+   "name": "Ford Fiesta RS Turbo (Mk3)",
+   "blue": "fiestarst_blue.webp",
+   "map": "fiestarst.png",
+   "rs": 0.8382,
+   "rv": 0.8039,
+   "master": {
+    "name": "Radiant Red",
+    "hex": "#b5121b",
+    "file": "fiestarst_radiantred.webp"
+   },
+   "note": "drawn RHD; green stripe kept"
+  },
+  "atom": {
+   "name": "Ariel Atom",
+   "blue": "atom_blue.webp",
+   "map": "atom.png",
+   "rs": 0.8203,
+   "rv": 0.8196,
+   "master": {
+    "name": "Atom Orange",
+    "hex": "#e8601c",
+    "file": "atom_atomorange.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
