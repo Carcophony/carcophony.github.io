@@ -765,3 +765,5 @@ The old house files are still in the git history if ever needed.
 - virage_blue.webp (Aston Martin Virage); master virage_silverbirch.webp = Silver Birch (#a9adb1); map library/maps/virage.png (22 Dec 2026); drawn RHD
 - fiestarst_blue.webp (Ford Fiesta RS Turbo (Mk3)); master fiestarst_radiantred.webp = Radiant Red (#b5121b); map library/maps/fiestarst.png (22 Dec 2026); drawn RHD; green stripe kept
 - atom_blue.webp (Ariel Atom); master atom_atomorange.webp = Atom Orange (#e8601c); map library/maps/atom.png (22 Dec 2026); drawn RHD
+
+- 30 Dec 2026: number plates painted out (body colour, thin outline) on rover800, rover200r8, rover75, mgzt, xjrx308, xtype. Ask Google for no number plates.

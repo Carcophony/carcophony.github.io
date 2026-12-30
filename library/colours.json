@@ -5415,79 +5415,79 @@
    "name": "Rover 800 (Mk1)",
    "blue": "rover800_blue.webp",
    "map": "rover800.png",
-   "rs": 0.8356,
-   "rv": 0.8078,
+   "rs": 0.8244,
+   "rv": 0.8039,
    "master": {
     "name": "Nightfire Red",
     "hex": "#8a1a1f",
     "file": "rover800_nightfirered.webp"
    },
-   "note": "drawn RHD"
+   "note": "drawn RHD; number plate painted out"
   },
   "rover200r8": {
    "name": "Rover 200 (R8)",
    "blue": "rover200r8_blue.webp",
    "map": "rover200r8.png",
-   "rs": 0.8385,
-   "rv": 0.7725,
+   "rs": 0.8443,
+   "rv": 0.7608,
    "master": {
     "name": "Quicksilver",
     "hex": "#b9bcc0",
     "file": "rover200r8_quicksilver.webp"
    },
-   "note": "drawn RHD"
+   "note": "drawn RHD; number plate painted out"
   },
   "rover75": {
    "name": "Rover 75",
    "blue": "rover75_blue.webp",
    "map": "rover75.png",
-   "rs": 0.8448,
-   "rv": 0.7647,
+   "rs": 0.8505,
+   "rv": 0.7843,
    "master": {
     "name": "British Racing Green",
     "hex": "#1f4d2b",
     "file": "rover75_britishracinggreen.webp"
    },
-   "note": "drawn RHD"
+   "note": "drawn RHD; number plate painted out"
   },
   "mgzt": {
    "name": "MG ZT",
    "blue": "mgzt_blue.webp",
    "map": "mgzt.png",
-   "rs": 0.8465,
-   "rv": 0.7765,
+   "rs": 0.85,
+   "rv": 0.7922,
    "master": {
     "name": "Trophy Blue",
     "hex": "#1d4fa0",
     "file": "mgzt_trophyblue.webp"
    },
-   "note": "drawn RHD"
+   "note": "drawn RHD; number plate painted out"
   },
   "xjrx308": {
    "name": "Jaguar XJR (X308)",
    "blue": "xjrx308_blue.webp",
    "map": "xjrx308.png",
-   "rs": 0.836,
-   "rv": 0.7255,
+   "rs": 0.8423,
+   "rv": 0.7059,
    "master": {
     "name": "Anthracite",
     "hex": "#3a3d40",
     "file": "xjrx308_anthracite.webp"
    },
-   "note": "drawn RHD"
+   "note": "drawn RHD; number plate painted out"
   },
   "xtype": {
    "name": "Jaguar X-Type",
    "blue": "xtype_blue.webp",
    "map": "xtype.png",
-   "rs": 0.8542,
-   "rv": 0.7412,
+   "rs": 0.8487,
+   "rv": 0.7647,
    "master": {
     "name": "Platinum",
     "hex": "#b9bcc0",
     "file": "xtype_platinum.webp"
    },
-   "note": "drawn RHD"
+   "note": "drawn RHD; number plate painted out"
   },
   "xjr15": {
    "name": "Jaguar XJR-15",
