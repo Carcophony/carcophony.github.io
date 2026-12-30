@@ -5410,6 +5410,214 @@
     "file": "p968cs_speedyellow.webp"
    },
    "note": "flipped to RHD, crest kept"
+  },
+  "rover800": {
+   "name": "Rover 800 (Mk1)",
+   "blue": "rover800_blue.webp",
+   "map": "rover800.png",
+   "rs": 0.8356,
+   "rv": 0.8078,
+   "master": {
+    "name": "Nightfire Red",
+    "hex": "#8a1a1f",
+    "file": "rover800_nightfirered.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "rover200r8": {
+   "name": "Rover 200 (R8)",
+   "blue": "rover200r8_blue.webp",
+   "map": "rover200r8.png",
+   "rs": 0.8385,
+   "rv": 0.7725,
+   "master": {
+    "name": "Quicksilver",
+    "hex": "#b9bcc0",
+    "file": "rover200r8_quicksilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "rover75": {
+   "name": "Rover 75",
+   "blue": "rover75_blue.webp",
+   "map": "rover75.png",
+   "rs": 0.8448,
+   "rv": 0.7647,
+   "master": {
+    "name": "British Racing Green",
+    "hex": "#1f4d2b",
+    "file": "rover75_britishracinggreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "mgzt": {
+   "name": "MG ZT",
+   "blue": "mgzt_blue.webp",
+   "map": "mgzt.png",
+   "rs": 0.8465,
+   "rv": 0.7765,
+   "master": {
+    "name": "Trophy Blue",
+    "hex": "#1d4fa0",
+    "file": "mgzt_trophyblue.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "xjrx308": {
+   "name": "Jaguar XJR (X308)",
+   "blue": "xjrx308_blue.webp",
+   "map": "xjrx308.png",
+   "rs": 0.836,
+   "rv": 0.7255,
+   "master": {
+    "name": "Anthracite",
+    "hex": "#3a3d40",
+    "file": "xjrx308_anthracite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "xtype": {
+   "name": "Jaguar X-Type",
+   "blue": "xtype_blue.webp",
+   "map": "xtype.png",
+   "rs": 0.8542,
+   "rv": 0.7412,
+   "master": {
+    "name": "Platinum",
+    "hex": "#b9bcc0",
+    "file": "xtype_platinum.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "xjr15": {
+   "name": "Jaguar XJR-15",
+   "blue": "xjr15_blue.webp",
+   "map": "xjr15.png",
+   "rs": 0.8489,
+   "rv": 0.8039,
+   "master": {
+    "name": "White",
+    "hex": "#ecebe6",
+    "file": "xjr15_white.webp"
+   },
+   "note": "drawn as is"
+  },
+  "xj40": {
+   "name": "Jaguar XJ6 (XJ40)",
+   "blue": "xj40_blue.webp",
+   "map": "xj40.png",
+   "rs": 0.829,
+   "rv": 0.7961,
+   "master": {
+    "name": "Regency Red",
+    "hex": "#6e1e2a",
+    "file": "xj40_regencyred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "xk8": {
+   "name": "Jaguar XK8 (X100)",
+   "blue": "xk8_blue.webp",
+   "map": "xk8.png",
+   "rs": 0.8671,
+   "rv": 0.8039,
+   "master": {
+    "name": "Phoenix Red",
+    "hex": "#b01e23",
+    "file": "xk8_phoenixred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "rrp38": {
+   "name": "Range Rover (P38)",
+   "blue": "rrp38_blue.webp",
+   "map": "rrp38.png",
+   "rs": 0.8324,
+   "rv": 0.8157,
+   "master": {
+    "name": "Epsom Green",
+    "hex": "#2f4a3a",
+    "file": "rrp38_epsomgreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "rrl322": {
+   "name": "Range Rover (L322)",
+   "blue": "rrl322_blue.webp",
+   "map": "rrl322.png",
+   "rs": 0.8647,
+   "rv": 0.7725,
+   "master": {
+    "name": "Java Black",
+    "hex": "#1c1c1c",
+    "file": "rrl322_javablack.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "silverspirit": {
+   "name": "Rolls-Royce Silver Spirit",
+   "blue": "silverspirit_blue.webp",
+   "map": "silverspirit.png",
+   "rs": 0.7633,
+   "rv": 0.7373,
+   "master": {
+    "name": "Willow Gold",
+    "hex": "#b8a06a",
+    "file": "silverspirit_willowgold.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "turbor": {
+   "name": "Bentley Turbo R",
+   "blue": "turbor_blue.webp",
+   "map": "turbor.png",
+   "rs": 0.803,
+   "rv": 0.749,
+   "master": {
+    "name": "Brooklands Green",
+    "hex": "#1f3d2b",
+    "file": "turbor_brooklandsgreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "urus": {
+   "name": "Lamborghini Urus",
+   "blue": "urus_blue.webp",
+   "map": "urus.png",
+   "rs": 0.8194,
+   "rv": 0.8196,
+   "master": {
+    "name": "Giallo Auge",
+    "hex": "#f2c419",
+    "file": "urus_gialloauge.webp"
+   },
+   "note": "drawn as is"
+  },
+  "mgzr": {
+   "name": "MG ZR",
+   "blue": "mgzr_blue.webp",
+   "map": "mgzr.png",
+   "rs": 0.8633,
+   "rv": 0.8039,
+   "master": {
+    "name": "Trophy Yellow",
+    "hex": "#f0c419",
+    "file": "mgzr_trophyyellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "virage": {
+   "name": "Aston Martin Virage",
+   "blue": "virage_blue.webp",
+   "map": "virage.png",
+   "rs": 0.8318,
+   "rv": 0.7529,
+   "master": {
+    "name": "Silver Birch",
+    "hex": "#a9adb1",
+    "file": "virage_silverbirch.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
