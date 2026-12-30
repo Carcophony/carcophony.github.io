@@ -5397,6 +5397,19 @@
     "file": "xantiaactiva_vertvenitien.webp"
    },
    "note": "drawn RHD"
+  },
+  "p968cs": {
+   "name": "Porsche 968 Club Sport",
+   "blue": "p968cs_blue.webp",
+   "map": "p968cs.png",
+   "rs": 0.8857,
+   "rv": 0.8235,
+   "master": {
+    "name": "Speed Yellow",
+    "hex": "#f2c419",
+    "file": "p968cs_speedyellow.webp"
+   },
+   "note": "flipped to RHD, crest kept"
   }
  },
  "retired": {
