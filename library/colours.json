@@ -5644,6 +5644,19 @@
     "file": "atom_atomorange.webp"
    },
    "note": "drawn RHD"
+  },
+  "disco1": {
+   "name": "Land Rover Discovery (Series 1, facelift)",
+   "blue": "disco1_blue.webp",
+   "map": "disco1.png",
+   "rs": 0.7901,
+   "rv": 0.8078,
+   "master": {
+    "name": "Coniston Green",
+    "hex": "#2f5a3a",
+    "file": "disco1_conistongreen.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {

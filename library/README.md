@@ -767,3 +767,4 @@ The old house files are still in the git history if ever needed.
 - atom_blue.webp (Ariel Atom); master atom_atomorange.webp = Atom Orange (#e8601c); map library/maps/atom.png (22 Dec 2026); drawn RHD
 
 - 30 Dec 2026: number plates painted out (body colour, thin outline) on rover800, rover200r8, rover75, mgzt, xjrx308, xtype. Ask Google for no number plates.
+- disco1_blue.webp (Land Rover Discovery (Series 1, facelift)); master disco1_conistongreen.webp = Coniston Green (#2f5a3a); map library/maps/disco1.png (22 Dec 2026); drawn RHD
