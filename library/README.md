@@ -768,3 +768,5 @@ The old house files are still in the git history if ever needed.
 
 - 30 Dec 2026: number plates painted out (body colour, thin outline) on rover800, rover200r8, rover75, mgzt, xjrx308, xtype. Ask Google for no number plates.
 - disco1_blue.webp (Land Rover Discovery (Series 1, facelift)); master disco1_conistongreen.webp = Coniston Green (#2f5a3a); map library/maps/disco1.png (22 Dec 2026); drawn RHD
+- noblem12_blue.webp (Noble M12 GTO-3R); master noblem12_titaniumsilver.webp = Titanium Silver (#9ea3a8); map library/maps/noblem12.png (22 Dec 2026); drawn RHD, plate painted out
+- orionghia_blue.webp (Ford Orion 1.6 Ghia (Mk1)); master orionghia_champagnegold.webp = Champagne Gold (#b8a477); map library/maps/orionghia.png (22 Dec 2026); drawn RHD

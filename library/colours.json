@@ -5657,6 +5657,32 @@
     "file": "disco1_conistongreen.webp"
    },
    "note": "drawn RHD"
+  },
+  "noblem12": {
+   "name": "Noble M12 GTO-3R",
+   "blue": "noblem12_blue.webp",
+   "map": "noblem12.png",
+   "rs": 0.8673,
+   "rv": 0.8235,
+   "master": {
+    "name": "Titanium Silver",
+    "hex": "#9ea3a8",
+    "file": "noblem12_titaniumsilver.webp"
+   },
+   "note": "drawn RHD, plate painted out"
+  },
+  "orionghia": {
+   "name": "Ford Orion 1.6 Ghia (Mk1)",
+   "blue": "orionghia_blue.webp",
+   "map": "orionghia.png",
+   "rs": 0.7512,
+   "rv": 0.7882,
+   "master": {
+    "name": "Champagne Gold",
+    "hex": "#b8a477",
+    "file": "orionghia_champagnegold.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
