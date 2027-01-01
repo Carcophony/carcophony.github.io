@@ -45,7 +45,7 @@ C={ # 25 Dec 2026
 'f488':('Ferrari','488 GTB',None,2,['3.9 twin-turbo V8','661 bhp','3.0 sec','205 mph',N,N]),
 'f296':('Ferrari','296 GTB',None,2,['3.0 V6 hybrid','819 bhp','2.9 sec','205 mph',N,N]),
 'dino308gt4':('Ferrari','308 GT4','Dino 308 GT4',2,['2.9 V8','247 bhp',N,'154 mph',N,N]),
-'zonda':('Pagani','Zonda',None,0,['7.3 V12','547 bhp','3.6 sec','208 mph',N,N]),
+'zonda':('Pagani','Zonda','Zonda F',0,['7.3 V12','594 bhp','3.6 sec','214 mph',N,'25']),
 'jesko':('Koenigsegg','Jesko',None,0,['5.0 twin-turbo V8','1,262 bhp',N,N,N,'125']),
 'ftypesvr':('Jaguar','F-Type SVR',None,2,['5.0 supercharged V8','567 bhp','3.5 sec','200 mph',N,N]),
 'beetlersi':('Volkswagen','Beetle RSi',None,2,['3.2 VR6','221 bhp',N,N,N,'250']),
