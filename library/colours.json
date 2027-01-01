@@ -5683,6 +5683,253 @@
     "file": "orionghia_champagnegold.webp"
    },
    "note": "drawn RHD"
+  },
+  "lexusisf": {
+   "name": "Lexus IS F",
+   "blue": "lexusisf_blue.webp",
+   "map": "lexusisf.png",
+   "rs": 0.8488,
+   "rv": 0.8235,
+   "master": {
+    "name": "Starfire Pearl",
+    "hex": "#eceae4",
+    "file": "lexusisf_starfirepearl.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "gr86": {
+   "name": "Toyota GR86",
+   "blue": "gr86_blue.webp",
+   "map": "gr86.png",
+   "rs": 0.875,
+   "rv": 0.8353,
+   "master": {
+    "name": "Track bRed",
+    "hex": "#b3151d",
+    "file": "gr86_trackbred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "gryaris": {
+   "name": "Toyota GR Yaris",
+   "blue": "gryaris_blue.webp",
+   "map": "gryaris.png",
+   "rs": 0.8824,
+   "rv": 0.8275,
+   "master": {
+    "name": "Emotional Red",
+    "hex": "#a8141c",
+    "file": "gryaris_emotionalred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "leaf2": {
+   "name": "Nissan Leaf (2nd gen)",
+   "blue": "leaf2_blue.webp",
+   "map": "leaf2.png",
+   "rs": 0.8719,
+   "rv": 0.8039,
+   "master": {
+    "name": "Pearl White",
+    "hex": "#eceeec",
+    "file": "leaf2_pearlwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "svx": {
+   "name": "Subaru SVX",
+   "blue": "svx_blue.webp",
+   "map": "svx.png",
+   "rs": 0.8638,
+   "rv": 0.7882,
+   "master": {
+    "name": "Ruby Red Pearl",
+    "hex": "#6e1521",
+    "file": "svx_rubyredpearl.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "impreza22b": {
+   "name": "Subaru Impreza 22B STi",
+   "blue": "impreza22b_blue.webp",
+   "map": "impreza22b.png",
+   "rs": 0.8333,
+   "rv": 0.7647,
+   "master": {
+    "name": "Sonic Blue Mica",
+    "hex": "#1c4aa8",
+    "file": "impreza22b_sonicbluemica.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "pajeroevo": {
+   "name": "Mitsubishi Pajero Evolution",
+   "blue": "pajeroevo_blue.webp",
+   "map": "pajeroevo.png",
+   "rs": 0.7523,
+   "rv": 0.6863,
+   "master": {
+    "name": "Scotia White",
+    "hex": "#f1f0ea",
+    "file": "pajeroevo_scotiawhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "prelude3": {
+   "name": "Honda Prelude (3rd gen)",
+   "blue": "prelude3_blue.webp",
+   "map": "prelude3.png",
+   "rs": 0.7864,
+   "rv": 0.8078,
+   "master": {
+    "name": "Blade Silver",
+    "hex": "#aeb1b4",
+    "file": "prelude3_bladesilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "integradc2": {
+   "name": "Honda Integra Type R (DC2)",
+   "blue": "integradc2_blue.webp",
+   "map": "integradc2.png",
+   "rs": 0.875,
+   "rv": 0.8235,
+   "master": {
+    "name": "Phoenix Yellow",
+    "hex": "#f2c300",
+    "file": "integradc2_phoenixyellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "civicek9": {
+   "name": "Honda Civic Type R (EK9)",
+   "blue": "civicek9_blue.webp",
+   "map": "civicek9.png",
+   "rs": 0.8411,
+   "rv": 0.7725,
+   "master": {
+    "name": "Championship White",
+    "hex": "#f2efe2",
+    "file": "civicek9_championshipwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "celicast185up": {
+   "name": "Toyota Celica GT-Four (ST185, lights up)",
+   "blue": "celicast185up_blue.webp",
+   "map": "celicast185up.png",
+   "rs": 0.8173,
+   "rv": 0.7804,
+   "master": {
+    "name": "Super Red",
+    "hex": "#b3161e",
+    "file": "celicast185up_superred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "celicast185": {
+   "name": "Toyota Celica GT-Four (ST185)",
+   "blue": "celicast185_blue.webp",
+   "map": "celicast185.png",
+   "rs": 0.8098,
+   "rv": 0.8,
+   "master": {
+    "name": "Super White",
+    "hex": "#f0efea",
+    "file": "celicast185_superwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "supramk3": {
+   "name": "Toyota Supra Mk3 (A70)",
+   "blue": "supramk3_blue.webp",
+   "map": "supramk3.png",
+   "rs": 0.8744,
+   "rv": 0.8039,
+   "master": {
+    "name": "Black Pearl",
+    "hex": "#1f1f22",
+    "file": "supramk3_blackpearl.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "evo9": {
+   "name": "Mitsubishi Lancer Evo IX",
+   "blue": "evo9_blue.webp",
+   "map": "evo9.png",
+   "rs": 0.8476,
+   "rv": 0.7922,
+   "master": {
+    "name": "Cool Silver",
+    "hex": "#b6b9bc",
+    "file": "evo9_coolsilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "starion": {
+   "name": "Mitsubishi Starion",
+   "blue": "starion_blue.webp",
+   "map": "starion.png",
+   "rs": 0.8201,
+   "rv": 0.8,
+   "master": {
+    "name": "Valencia Red",
+    "hex": "#9e1a1c",
+    "file": "starion_valenciared.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "silvias13": {
+   "name": "Nissan Silvia (S13)",
+   "blue": "silvias13_blue.webp",
+   "map": "silvias13.png",
+   "rs": 0.8587,
+   "rv": 0.7529,
+   "master": {
+    "name": "Lime Green",
+    "hex": "#9bb552",
+    "file": "silvias13_limegreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "legacyrs": {
+   "name": "Subaru Legacy RS (1st gen)",
+   "blue": "legacyrs_blue.webp",
+   "map": "legacyrs.png",
+   "rs": 0.8454,
+   "rv": 0.7725,
+   "master": {
+    "name": "Laurel Green",
+    "hex": "#4a5e4a",
+    "file": "legacyrs_laurelgreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "cappuccino": {
+   "name": "Suzuki Cappuccino",
+   "blue": "cappuccino_blue.webp",
+   "map": "cappuccino.png",
+   "rs": 0.8647,
+   "rv": 0.8118,
+   "master": {
+    "name": "Silky Silver",
+    "hex": "#c1c3c5",
+    "file": "cappuccino_silkysilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "copen": {
+   "name": "Daihatsu Copen",
+   "blue": "copen_blue.webp",
+   "map": "copen.png",
+   "rs": 0.8698,
+   "rv": 0.7882,
+   "master": {
+    "name": "Jaune Yellow",
+    "hex": "#e6c22e",
+    "file": "copen_jauneyellow.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
