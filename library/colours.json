@@ -5956,6 +5956,45 @@
     "file": "sj413_sovereignred.webp"
    },
    "note": "drawn RHD"
+  },
+  "xfrsport": {
+   "name": "Jaguar XFR-S Sportbrake",
+   "blue": "xfrsport_blue.webp",
+   "map": "xfrsport.png",
+   "rs": 0.8588,
+   "rv": 0.7804,
+   "master": {
+    "name": "Italian Racing Red",
+    "hex": "#a4161b",
+    "file": "xfrsport_italianracingred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "listerstorm": {
+   "name": "Lister Storm",
+   "blue": "listerstorm_blue.webp",
+   "map": "listerstorm.png",
+   "rs": 0.8454,
+   "rv": 0.8157,
+   "master": {
+    "name": "Silver",
+    "hex": "#b7babd",
+    "file": "listerstorm_silver.webp"
+   },
+   "note": "drawn RHD; name is my identification"
+  },
+  "xjrs": {
+   "name": "Jaguar XJR-S",
+   "blue": "xjrs_blue.webp",
+   "map": "xjrs.png",
+   "rs": 0.8762,
+   "rv": 0.749,
+   "master": {
+    "name": "Regency Red",
+    "hex": "#6e1a22",
+    "file": "xjrs_regencyred.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
