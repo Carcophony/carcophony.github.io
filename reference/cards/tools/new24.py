@@ -17,7 +17,7 @@ C={ # 22 Dec 2026 afternoon
 'skyr33':('Nissan','GT-R R33',None,2,['2.6 twin-turbo six','276 bhp',N,'155 mph',N,'16,520']),
 'skyr34':('Nissan','GT-R R34',None,2,['2.6 twin-turbo six','276 bhp',N,'155 mph',N,'11,578']),
 'cosmo':('Mazda','Cosmo','Cosmo Sport',0,['982cc twin-rotor','108 bhp',N,'115 mph',N,'1,176']),
-'stelvio':('Autech','Stelvio','Stelvio AZ1',0,['3.0 twin-turbo V6','276 bhp',N,'150 mph',N,'104']),
+'stelvio':('Autech','Stelvio','Stelvio AZ1',0,['3.0 turbo V6','276 bhp',N,'150 mph',N,'104']),
 'prius5':('Toyota','Prius',None,0,['2.0 hybrid','220 bhp','6.8 sec',N,N,N]),
 'micrar':('Nissan','Micra R',None,2,['2.0 four','265 bhp','4.9 sec','149 mph','Never sold','1']),
 'micra350sr':('Nissan','Micra 350SR',None,2,['3.5 V6','300 bhp',N,N,'Never sold','1']),
