@@ -16,3 +16,8 @@ FROM 20 DECEMBER 2026: no painting here any more. The library picks and paints t
 CARD FRONTS TO COPY (22 Dec 2026): reference/cards/fronts/ holds every master card front as a clean picture. After adding cards, run /tmp-style fronts.py (photographs each .card with a see-through background) then fronts_page.py to rebuild the pictures and page.
 
 FROM 28 DEC 2026 (after the tidy): card batches run FROM car-library-private. Copy new26.py: it reads the full-size library there, saves full-size card pictures there (reference/cards/<batch>/img), then copy master/index.html (and fronts/index.html) to the site and run tools/publish.py ../carcophony.github.io for the small copies, then --check must say 0. Fronts: run fronts.py with the server pointed at car-library-private, then fronts_page.py with chdir there.
+
+## From 1 Jan 2027: fact look-ups
+- Stick or Chuck needs BHP and top speed on every card. Fill both when a card is made (with a source).
+- "Number built" must be for the version named on the card, never a whole-model total for a version-named card.
+- Sourced look-ups are kept in lookups-number-built.json and lookups-other-facts.json (the latter may also set a card's back name, "full", to name the version the facts belong to).

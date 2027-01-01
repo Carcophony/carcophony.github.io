@@ -1,0 +1,122 @@
+{
+"crx": {
+"full": "CR-X 1.6i-VT",
+"0": "1.6 VTEC four",
+"1": "148 bhp"
+},
+"legend": {
+"full": "Legend 3.5 V6",
+"0": "3.5 V6",
+"1": "296 bhp"
+},
+"silvias13": {
+"full": "Silvia K's (S13)",
+"0": "1.8 turbo four",
+"1": "173 bhp"
+},
+"xjrs": {
+"0": "6.0 V12",
+"1": "328 bhp",
+"3": "160 mph",
+"5": "837"
+},
+"xtype": {
+"full": "X-Type 3.0 V6",
+"0": "3.0 V6",
+"1": "228 bhp"
+},
+"mgzr": {
+"full": "ZR 160",
+"0": "1.8 four",
+"1": "159 bhp",
+"2": "7.4 sec",
+"3": "131 mph"
+},
+"mgzt": {
+"full": "ZT 190",
+"0": "2.5 V6",
+"1": "187 bhp",
+"2": "7.7 sec",
+"3": "140 mph"
+},
+"rover800": {
+"full": "827 (Mk1)",
+"0": "2.7 V6",
+"1": "177 bhp"
+},
+"insight": {
+"1": "73 bhp"
+},
+"copen": {
+"1": "67 bhp",
+"5": "Over 56,000"
+},
+"r5alpine": {
+"1": "92 bhp",
+"2": "9.7 sec",
+"3": "110 mph"
+},
+"avengertiger": {
+"1": "93 bhp",
+"2": "8.9 sec",
+"3": "108 mph"
+},
+"evo9": {
+"1": "276 bhp"
+},
+"celicast185": {
+"1": "222 bhp"
+},
+"celicast185up": {
+"1": "222 bhp"
+},
+"legacyrs": {
+"1": "217 bhp"
+},
+"sj413": {
+"1": "63 bhp"
+},
+"smart": {
+"full": "ForTwo 1.0",
+"0": "1.0 three",
+"1": "70 bhp",
+"2": "10.7 sec",
+"3": "90 mph"
+},
+"rover200r8": {
+"full": "220 GTi Turbo",
+"0": "2.0 turbo four",
+"1": "197 bhp",
+"3": "Over 150 mph"
+},
+"disco1": {
+"full": "Discovery 1 V8i",
+"0": "3.5 V8",
+"1": "154 bhp"
+},
+"prelude3": {
+"full": "Prelude 2.0i-16",
+"0": "2.0 four",
+"1": "141 bhp"
+},
+"p406coupe": {
+"1": "187 bhp"
+},
+"rapier": {
+"1": "88 bhp",
+"2": "12.8 sec",
+"3": "103 mph"
+},
+"vwcamper": {
+"1": "51 bhp"
+},
+"morris1300": {
+"1": "58 bhp"
+},
+"amceagle": {
+"1": "112 bhp"
+},
+"sambar": {
+"1": "28 bhp"
+}
+}
