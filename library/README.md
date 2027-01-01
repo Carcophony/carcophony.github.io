@@ -789,3 +789,5 @@ The old house files are still in the git history if ever needed.
 - legacyrs_blue.webp (Subaru Legacy RS (1st gen)); master legacyrs_laurelgreen.webp = Laurel Green (#4a5e4a); map library/maps/legacyrs.png (22 Dec 2026); drawn RHD
 - cappuccino_blue.webp (Suzuki Cappuccino); master cappuccino_silkysilver.webp = Silky Silver (#c1c3c5); map library/maps/cappuccino.png (22 Dec 2026); drawn RHD
 - copen_blue.webp (Daihatsu Copen); master copen_jauneyellow.webp = Jaune Yellow (#e6c22e); map library/maps/copen.png (22 Dec 2026); drawn RHD
+- accord3_blue.webp (Honda Accord (3rd gen)); master accord3_tahitiangreen.webp = Tahitian Green (#2f5c4f); map library/maps/accord3.png (22 Dec 2026); drawn RHD
+- sj413_blue.webp (Suzuki SJ413); master sj413_sovereignred.webp = Sovereign Red (#a11c22); map library/maps/sj413.png (22 Dec 2026); drawn RHD

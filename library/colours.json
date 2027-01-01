@@ -5930,6 +5930,32 @@
     "file": "copen_jauneyellow.webp"
    },
    "note": "drawn RHD"
+  },
+  "accord3": {
+   "name": "Honda Accord (3rd gen)",
+   "blue": "accord3_blue.webp",
+   "map": "accord3.png",
+   "rs": 0.7831,
+   "rv": 0.7961,
+   "master": {
+    "name": "Tahitian Green",
+    "hex": "#2f5c4f",
+    "file": "accord3_tahitiangreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "sj413": {
+   "name": "Suzuki SJ413",
+   "blue": "sj413_blue.webp",
+   "map": "sj413.png",
+   "rs": 0.84,
+   "rv": 0.7961,
+   "master": {
+    "name": "Sovereign Red",
+    "hex": "#a11c22",
+    "file": "sj413_sovereignred.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
