@@ -15,7 +15,7 @@ C={ # key: make, name, full, split, six facts
 'rs2':('Audi','RS2','RS2 Avant',0,['2.2 turbo five','311 bhp','4.8 sec','163 mph','£45,705','2,891']),
 'm3e46':('BMW','M3','M3 (E46)',0,['3.2 straight-six','338 bhp','4.8 sec','155 mph','£38,500',N]),
 'diablo':('Lamborghini','Diablo',None,0,['5.7 V12','485 bhp','4.5 sec','202 mph',N,'2,884']),
-'corrado':('Volkswagen','Corrado','Corrado VR6',0,['2.9 VR6','187 bhp','6.4 sec','146 mph','£19,895','97,521']),
+'corrado':('Volkswagen','Corrado','Corrado VR6',0,['2.9 VR6','187 bhp','6.4 sec','146 mph','£19,895',N]),
 '240z':('Datsun','240Z',None,0,['2.4 straight-six','151 bhp','8.0 sec','125 mph','£2,288',N]),
 'm2cs':('BMW','M2 CS',None,0,['3.0 twin-turbo six','444 bhp','4.2 sec','174 mph','£75,320','2,200']),
 'griffith':('TVR','Griffith','Griffith 500 SE',0,['5.0 V8','340 bhp','4.1 sec','169 mph',N,'100']),

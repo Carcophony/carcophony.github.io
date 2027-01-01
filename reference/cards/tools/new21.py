@@ -31,7 +31,7 @@ C={ # 21 Dec 2026
 'veyron':('Bugatti','Veyron','Veyron 16.4',0,['8.0 quad-turbo W16','987 bhp','2.5 sec','253 mph','£850,000','450']),
 'volvo242gt':('Volvo','242 GT',None,1,['2.1 four','123 bhp',N,N,N,N]),
 'volvo262':('Volvo','262C','262C Bertone',0,['2.7 V6','140 bhp','10.6 sec','112 mph',N,'6,622']),
-'volvo480':('Volvo','480','480 Turbo',0,['1.7 turbo four','118 bhp','8.6 sec','124 mph',N,'76,375'])}
+'volvo480':('Volvo','480','480 Turbo',0,['1.7 turbo four','118 bhp','8.6 sec','124 mph',N,N])}
 L=json.load(open('library/colours.json'))['cars']
 def trim(im):
     a=np.array(im)[...,3]>40; ys=np.where(a.sum(1)>a.shape[1]*.01)[0]; xs=np.where(a.sum(0)>2)[0]; return (xs[0],ys[0],xs[-1]+1,ys[-1]+1)

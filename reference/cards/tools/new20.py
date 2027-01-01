@@ -5,16 +5,16 @@ from PIL import Image
 os.chdir('/home/claude/site')
 N='Not known'
 C={ # key: make, name, full name, how the name splits, six facts
-'reliantregal':('Reliant','Regal','Regal Supervan',0,['701cc four','29 bhp',N,'70 mph','£437','110,000']),
+'reliantregal':('Reliant','Regal','Regal Supervan',0,['701cc four','29 bhp',N,'70 mph','£437',N]),
 'fiat131abarth':('Fiat','131 Abarth',None,1,['2.0 sixteen-valve','138 bhp','7.7 sec','119 mph','9m lire','400']),
 'fiat132':('Fiat','132','132 2000',0,['2.0 twin-cam','112 bhp','10.0 sec','105 mph','£4,425',N]),
-'x19':('Fiat','X1/9','X1/9 1500',0,['1.5 four','85 bhp','10.8 sec','110 mph','£5,323','180,000']),
+'x19':('Fiat','X1/9','X1/9 1500',0,['1.5 four','85 bhp','10.8 sec','110 mph','£5,323',N]),
 'alfasz':('Alfa Romeo','SZ',None,0,['3.0 V6','207 bhp','6.9 sec','152 mph','£40,000','1,036']),
 'montreal':('Alfa Romeo','Montreal',None,0,['2.6 V8','200 bhp','7.6 sec','137 mph','£5,077','3,925']),
 'shamal':('Maserati','Shamal','Shamal',0,['3.2 twin-turbo V8','322 bhp','5.3 sec','170 mph',N,'369']),
 'gwagen':('Mercedes','G-Wagen','280 GE G-Wagen',0,['2.8 straight-six','154 bhp',N,'96 mph',N,N]),
 'landcruiser80':('Toyota','Land Cruiser','Land Cruiser 80',1,['4.2 turbo diesel','165 bhp','15.2 sec','103 mph',N,N]),
-'ami6club':('Citroën','Ami 6','Ami 6 Club Break',0,['602cc flat-twin','35 bhp',N,'75 mph',N,'1,039,384']),
+'ami6club':('Citroën','Ami 6','Ami 6 Club Break',0,['602cc flat-twin','35 bhp',N,'75 mph',N,N]),
 'p1800':('Volvo','P1800',None,0,['1.8 four','100 bhp','13.2 sec','104 mph','£1,836','39,414']),
 'cortina2':('Ford','Cortina Mk2',None,2,['1.6 four','88 bhp','12.5 sec','98 mph',N,'1,159,389']),
 'cortina3':('Ford','Cortina Mk3',None,2,['2.0 four','98 bhp','10.6 sec','105 mph',N,'1,126,559']),

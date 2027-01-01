@@ -11,7 +11,7 @@ C={ # 29 Dec 2026 (evening)
 'p504dangel':('Peugeot','Dangel','504 Pick-Up 4x4',0,[N,N,N,N,N,N]),
 'hvan':('Citroën','H Van',None,0,['1.6 four',N,N,N,N,'473,289']),
 'mehari':('Citroën','Méhari',None,0,['602cc flat-twin',N,N,N,N,'144,953']),
-'xm':('Citroën','XM','XM 3.0 V6 24v',0,['3.0 V6','197 bhp',N,N,N,'333,405']),
+'xm':('Citroën','XM','XM 3.0 V6 24v',0,['3.0 V6','197 bhp',N,N,N,N]),
 'moke':('Mini','Moke',None,0,['848cc four',N,N,N,N,N]),
 'ampera':('Vauxhall','Ampera',None,0,['Range-extender EV',N,N,N,N,N]),
 'a310':('Alpine','A310 V6',None,2,['2.7 V6',N,N,N,N,N]),
