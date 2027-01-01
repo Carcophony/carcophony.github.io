@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Subaru SVX: the gearbox it never had</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subaru SVX: the gearbox it never had">
+<meta property="og:description" content="Subaru only ever sold it as an automatic. Someone finally gave one a manual. Watch the film.">
+<meta property="og:url" content="https://only9built.com/subaru-svx/">
+<meta property="og:image" content="https://only9built.com/og/subaru-svx.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Subaru SVX: the gearbox it never had">
+<meta name="twitter:description" content="Subaru only ever sold it as an automatic. Someone finally gave one a manual. Watch the film.">
+<meta name="twitter:image" content="https://only9built.com/og/subaru-svx.jpg">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/index.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 55% 25%,#7a1a2c 0%,#1c050b 75%);background-attachment:fixed;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:18px 12px 40px}
+.wrap{width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center}
+h1{font-family:"Anton",Impact,sans-serif;font-weight:400;color:#ffd23f;font-size:clamp(30px,6.5vw,54px);letter-spacing:.01em;text-transform:uppercase;text-align:center;line-height:1.05}
+.intro{margin:10px 0 14px;max-width:760px;font-weight:700;font-size:clamp(17px,3.6vw,23px);line-height:1.4;text-align:center;color:#f6e9ec}
+.intro b{color:#fff}
+.sig{display:block;margin-top:6px;color:#ffd23f;font-weight:900}
+.stage{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;background:#2a0710 url(wide.jpg) center/contain no-repeat;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.stage iframe,.stage #ytp{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6%;gap:8px;background:linear-gradient(transparent 55%,rgba(0,0,0,.45));border:0;cursor:pointer;color:#fff;width:100%}
+.play .btn{background:#ffd23f;color:#1a0a0c;font-weight:900;font-size:clamp(20px,4.5vw,32px);padding:12px 26px;border-radius:14px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.play .tri{width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:20px solid #1a0a0c}
+.credit{margin-top:10px;font-weight:700;font-size:clamp(14px,2.8vw,17px);color:#d9c3c7;text-align:center}
+.credit a{color:#ffd23f}
+.card{margin-top:26px;width:100%;max-width:480px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:block}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The gearbox it never had</h1>
+<p class="intro">Still looks like a spaceship. Still let down by that gearbox.<br>Subaru only ever sold the SVX as an automatic. Someone has finally given one the manual it always needed.<br><b>This is what it should have been.</b><span class="sig">EB</span></p>
+<div class="stage" id="stage">
+  <button class="play" id="play" aria-label="Play the film"><span class="btn"><span class="tri"></span>WATCH THE FILM</span></button>
+</div>
+<p class="credit">Film: <a href="https://www.youtube.com/watch?v=9hh01JmEt5Y" target="_blank" rel="noopener">KiwiCarLife on YouTube</a></p>
+<img class="card" src="card.jpg" alt="Subaru SVX card: 3.3 Flat-6, 230 bhp, 0-60 7.3 s, 143 mph, 24,379 built">
+</div>
+<script>
+var YTURL='https://www.youtube.com/watch?v=9hh01JmEt5Y',ID='9hh01JmEt5Y',st=document.getElementById('stage'),done=false;
+function go(){location.href=YTURL}
+function roll(){
+  if(done)return;done=true;
+  st.innerHTML='<div id="ytp"></div>';
+  var timer=setTimeout(go,8000);
+  window.onYouTubeIframeAPIReady=function(){
+    clearTimeout(timer);
+    new YT.Player('ytp',{width:'100%',height:'100%',videoId:ID,
+      playerVars:{autoplay:1,rel:0,playsinline:1,modestbranding:1},
+      events:{onReady:function(e){try{e.target.playVideo()}catch(x){}},onError:function(){go()}}});
+  };
+  var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=go;document.head.appendChild(t);
+}
+document.getElementById('play').addEventListener('click',roll);
+</script>
+</body>
+</html>
