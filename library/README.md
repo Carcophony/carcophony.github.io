@@ -792,5 +792,4 @@ The old house files are still in the git history if ever needed.
 - accord3_blue.webp (Honda Accord (3rd gen)); master accord3_tahitiangreen.webp = Tahitian Green (#2f5c4f); map library/maps/accord3.png (22 Dec 2026); drawn RHD
 - sj413_blue.webp (Suzuki SJ413); master sj413_sovereignred.webp = Sovereign Red (#a11c22); map library/maps/sj413.png (22 Dec 2026); drawn RHD
 - xfrsport_blue.webp (Jaguar XFR-S Sportbrake); master xfrsport_italianracingred.webp = Italian Racing Red (#a4161b); map library/maps/xfrsport.png (22 Dec 2026); drawn RHD
-- listerstorm_blue.webp (Lister Storm); master listerstorm_silver.webp = Silver (#b7babd); map library/maps/listerstorm.png (22 Dec 2026); drawn RHD; name is my identification
 - xjrs_blue.webp (Jaguar XJR-S); master xjrs_regencyred.webp = Regency Red (#6e1a22); map library/maps/xjrs.png (22 Dec 2026); drawn RHD

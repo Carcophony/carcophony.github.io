@@ -4372,7 +4372,7 @@
    "note": "steering wheel not visible; left as drawn"
   },
   "daf55": {
-   "name": "DAF 55 Coup\u00e9 Marathon",
+   "name": "DAF 55 Coupé Marathon",
    "blue": "daf55_blue.webp",
    "map": "daf55.png",
    "rs": 0.8421,
@@ -4736,7 +4736,7 @@
    "note": "drawn RHD"
   },
   "huracan": {
-   "name": "Lamborghini Hurac\u00e1n Tecnica",
+   "name": "Lamborghini Huracán Tecnica",
    "blue": "huracan_blue.webp",
    "map": "huracan.png",
    "rs": 0.9116,
@@ -5969,19 +5969,6 @@
     "file": "xfrsport_italianracingred.webp"
    },
    "note": "drawn RHD"
-  },
-  "listerstorm": {
-   "name": "Lister Storm",
-   "blue": "listerstorm_blue.webp",
-   "map": "listerstorm.png",
-   "rs": 0.8454,
-   "rv": 0.8157,
-   "master": {
-    "name": "Silver",
-    "hex": "#b7babd",
-    "file": "listerstorm_silver.webp"
-   },
-   "note": "drawn RHD; name is my identification"
   },
   "xjrs": {
    "name": "Jaguar XJR-S",
