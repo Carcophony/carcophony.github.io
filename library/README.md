@@ -811,3 +811,4 @@ The old house files are still in the git history if ever needed.
 - alfaarna_blue.webp (Alfa Romeo Arna); master alfaarna_grigiomedio.webp = Grigio Medio (#7a7d80); map library/maps/alfaarna.png (22 Dec 2026); drawn RHD
 - ladaniva_blue.webp (Lada Niva); master ladaniva_kalaharisand.webp = Kalahari Sand (#c8b48a); map library/maps/ladaniva.png (22 Dec 2026); drawn RHD
 - saab99turbo_blue.webp (Saab 99 Turbo); master saab99turbo_cardinalred.webp = Cardinal Red (#8e1b1f); map library/maps/saab99turbo.png (22 Dec 2026); drawn RHD; car no. 500 at EB's request
+- vivabrabham_blue.webp (Vauxhall Viva HB Brabham); master vivabrabham_tartanred.webp = Tartan Red (#9e2320); map library/maps/vivabrabham.png (22 Dec 2026); drawn RHD

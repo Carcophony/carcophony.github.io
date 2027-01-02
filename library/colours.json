@@ -6216,6 +6216,19 @@
     "file": "saab99turbo_cardinalred.webp"
    },
    "note": "drawn RHD; car no. 500 at EB's request"
+  },
+  "vivabrabham": {
+   "name": "Vauxhall Viva HB Brabham",
+   "blue": "vivabrabham_blue.webp",
+   "map": "vivabrabham.png",
+   "rs": 0.8559,
+   "rv": 0.7098,
+   "master": {
+    "name": "Tartan Red",
+    "hex": "#9e2320",
+    "file": "vivabrabham_tartanred.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
