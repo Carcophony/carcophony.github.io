@@ -117,7 +117,7 @@ async function door(){buttonSound();if(!got)try{await sure(0)}catch(e){}if(!load
  let busy=false;end.querySelector('.pickone').onclick=async e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;SND.wake();SND.play('chips');const t=b.querySelector('small');if(got<10)(onGot=()=>t.textContent=`Shuffling ${got*10}%`)();try{await loaded;onGot=()=>{};b.dataset.i=='real'?challenge():start(ROB[+b.dataset.i])}catch(x){t.textContent='No signal. Tap to retry';end.querySelector('.pickone').onclick=()=>location.reload()}}}
 
 /* leaving: two taps, so nobody does it by accident. A live seat is kept, and the same link brings you back to it */
-const leave=()=>{location.href=location.pathname};
+const leave=()=>{LIVE?location.href=location.pathname:location.reload()};
 {const o=$('#out');let sure=0;o.onclick=()=>{if(Date.now()<sure)return leave();sure=Date.now()+2600;o.classList.add('ask');setTimeout(()=>o.classList.remove('ask'),2600)}}
 
 /* ===== a real person in the other chair. The dealer is ours and online (server/ in the private store); this phone only ever knows its own five cards ===== */
