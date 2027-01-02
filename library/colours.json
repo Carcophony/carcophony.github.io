@@ -6229,6 +6229,19 @@
     "file": "vivabrabham_tartanred.webp"
    },
    "note": "drawn RHD"
+  },
+  "p356": {
+   "name": "Porsche 356 B",
+   "blue": "p356_blue.webp",
+   "map": "p356.png",
+   "rs": 0.8614,
+   "rv": 0.8196,
+   "master": {
+    "name": "Ruby Red",
+    "hex": "#8e1a24",
+    "file": "p356_rubyred.webp"
+   },
+   "note": "drawn RHD"
   }
  },
  "retired": {
