@@ -53,7 +53,7 @@ async function round(){
  await theCall(caller==YOU?'You call':`${foe.name} calls`);
  els.forEach((e,i)=>strip(e,firstHand[i]));
  await choose(1,3);await robot(1);midHand=rd.hands[YOU];await choose(2,2);await robot(2);await reveal()}
-function yourCall(){callEl.innerHTML='<b>Your call</b><span>What are your five best at?</span>';hint.textContent='';go.hidden=true;const box=$('#calls'),G=[['bhp','BHP'],['sec','0–60'],['mph','Top speed'],['built','Built']];
+function yourCall(){callEl.innerHTML='<b>Your call</b><span>What are your five best at?</span>';hint.textContent='';go.hidden=true;const box=$('#calls'),G=[['sec','0–60'],['cc','Engine'],['bhp','BHP'],['mph','Top speed']];
  box.innerHTML=G.map(([st,t])=>`<div><h3>${t}</h3>${CALLS.map((c,i)=>c.st==st?`<button data-c="${i}">${c.a.replace(' built','')}</button>`:'').join('')}</div>`).join('');box.hidden=false;SND.play('chips');
  return new Promise(ok=>box.onclick=e=>{const b=e.target.closest('button');if(!b)return;box.onclick=null;SND.play('pick');box.hidden=true;go.hidden=false;ok(CALLS[+b.dataset.c])})}
 async function theCall(by){const c=rd.call;room.classList.add('hush');SND.play('whoosh');await sleep(360);slam.innerHTML=`<em>${esc(by)}</em><b style="font-size:min(${Math.min(21,106/c.a.length)}vw,190px)">${c.a}</b><span>${c.b}</span>`;slam.hidden=false;SND.play('slam');room.classList.remove('hush');const big=slam.querySelector('b');
@@ -63,7 +63,7 @@ function choose(n,max){stage='pick';picks.clear();const els=[...handEl.children]
  const upd=()=>{const k=picks.size;go.disabled=false;go.textContent=k?`Chuck ${['','one','two','three'][k]}`:'Stick';go.classList.toggle('hot',!!k);hint.textContent=k?(k==max?'That’s your limit':'Tap another, or go'):n==1?'Tap up to three to chuck':'Last chance. Tap up to two'};
  els.forEach((e,i)=>e.onclick=()=>{if(stage!='pick')return;if(picks.has(i)){picks.delete(i);e.classList.remove('pick');SND.play('unpick')}else if(picks.size<max){picks.add(i);e.classList.add('pick');SND.play('pick')}else if(!calm)go.animate([{transform:'none'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:180});upd()});upd();
  return new Promise(done=>go.onclick=async()=>{if(stage!='pick')return;stage='';go.disabled=true;hint.textContent=picks.size?'':'You stick';const idx=[...picks].sort();
-  const old=rd.hands[YOU],swap=live?live.go(n,idx):change(rd,YOU,idx);
+  const old=rd.hands[YOU],swap=live?live.go(n,idx):change(rd,YOU,idx);if(!live)saw(idx.map(i=>old[i]));
   if(!idx.length){SND.play('chips');await swap}else{SND.play('chuck');await Promise.all(idx.map(i=>{const e=els[i];e.style.visibility='hidden';return fly(e,callEl,{c:old[i],spin:-260,ms:360})}));await swap;await preload(idx.map(i=>rd.hands[YOU][i]));
    for(const i of idx){const c=rd.hands[YOU][i],e=makeCard(c);els[i].replaceWith(e);els[i]=e;fit(e);strip(e,c);e.style.visibility='hidden';SND.play('deal');await fly(callEl,e,{ms:230,spin:360});e.style.visibility='';await sleep(90)}
    await sleep(140);for(const i of idx){els[i].classList.remove('down');els[i].classList.add('fresh');SND.play('flip');await sleep(260)}await sleep(450)}
@@ -95,11 +95,11 @@ async function reveal(){const c=rd.call,st=c.st,res=live?live.result():result(rd
  if(live)return live.after(over,you);
  if(over){rec[foe.id]=rec[foe.id]||[0,0];rec[foe.id][w]++;try{localStorage.setItem('soc-duel',JSON.stringify(rec))}catch(e){}}
  $('#after .big').onclick=()=>{SND.wake();SND.play('chips');caller=next;over?finish(you):round()}}
-function count(e,a,b,st){const t0=performance.now(),D=calm?1:380/fast;(function f(){const k=Math.min(1,(performance.now()-t0)/D),v=a+(b-a)*(1-(1-k)**3);e.textContent=short(st=='sec'?v:Math.round(v),st);if(k<1)requestAnimationFrame(f);else e.textContent=short(b,st)})()}
-function gap(a,b,st){const d=Math.abs(round1(a-b));return st=='built'?`${short(d,'built')} cars`:st=='sec'?`${d.toFixed(1)} seconds`:`${comma(d)} ${st}`}
+function count(e,a,b,st){const t0=performance.now(),D=calm?1:380/fast;(function f(){const k=Math.min(1,(performance.now()-t0)/D),v=a+(b-a)*(1-(1-k)**3);e.textContent=st=='cc'?v.toFixed(1):short(st=='sec'?v:Math.round(v),st);if(k<1)requestAnimationFrame(f);else e.textContent=short(b,st)})()}
+function gap(a,b,st){const d=Math.abs(round1(a-b));return st=='built'?`${short(d,'built')} cars`:st=='sec'?`${d.toFixed(1)} seconds`:st=='cc'?`${lit(d)} litres`:`${comma(d)} ${st}`}
 // said in plain words, because the biggest number does not always win
-const WANT={bhp:['Most BHP wins','Least BHP wins'],sec:['Most seconds wins','Fewest seconds wins'],mph:['Most mph wins','Fewest mph wins'],built:['Most cars wins','Fewest cars wins']},
- OFF={bhp:['short','too many'],sec:['too quick','too slow'],mph:['too slow','too fast'],built:['short','too many']};
+const WANT={cc:['Most litres wins','Fewest litres wins'],bhp:['Most BHP wins','Least BHP wins'],sec:['Most seconds wins','Fewest seconds wins'],mph:['Most mph wins','Fewest mph wins'],built:['Most cars wins','Fewest cars wins']},
+ OFF={cc:['short','too many'],bhp:['short','too many'],sec:['too quick','too slow'],mph:['too slow','too fast'],built:['short','too many']};
 // one line only: the margin. EB found anything about chucked cards confusing
 function story(res){const c=rd.call,g=gap(res.t[YOU],res.t[0],c.st);if(res.tie)return'Exactly the same total';return res.win==YOU?`You won by <b>${g}</b>`:`You were <b>${g}</b> ${OFF[c.st][c.hi?0:1]}`}
 function finish(you,again){const r=live?live.s.won:rec[foe.id],s=`${wins[you?1:0]}–${wins[you?0:1]}`,n=esc(foe.name);
