@@ -808,3 +808,6 @@ The old house files are still in the git history if ever needed.
 - rrsport_blue.webp (Range Rover Sport (L320)); master rrsport_zambezisilver.webp = Zambezi Silver (#b5b8ba); map library/maps/rrsport.png (22 Dec 2026); drawn RHD
 - seriesiia_blue.webp (Land Rover Series IIa); master seriesiia_pastelgreen.webp = Pastel Green (#8fa58e); map library/maps/seriesiia.png (22 Dec 2026); drawn RHD
 - senna_blue.webp (McLaren Senna); master senna_mclarenorange.webp = McLaren Orange (#f47a1f); map library/maps/senna.png (22 Dec 2026); drawn RHD
+- alfaarna_blue.webp (Alfa Romeo Arna); master alfaarna_grigiomedio.webp = Grigio Medio (#7a7d80); map library/maps/alfaarna.png (22 Dec 2026); drawn RHD
+- ladaniva_blue.webp (Lada Niva); master ladaniva_kalaharisand.webp = Kalahari Sand (#c8b48a); map library/maps/ladaniva.png (22 Dec 2026); drawn RHD
+- saab99turbo_blue.webp (Saab 99 Turbo); master saab99turbo_cardinalred.webp = Cardinal Red (#8e1b1f); map library/maps/saab99turbo.png (22 Dec 2026); drawn RHD; car no. 500 at EB's request

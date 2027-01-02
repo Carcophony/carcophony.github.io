@@ -6177,6 +6177,45 @@
     "file": "senna_mclarenorange.webp"
    },
    "note": "drawn RHD"
+  },
+  "alfaarna": {
+   "name": "Alfa Romeo Arna",
+   "blue": "alfaarna_blue.webp",
+   "map": "alfaarna.png",
+   "rs": 0.8039,
+   "rv": 0.8235,
+   "master": {
+    "name": "Grigio Medio",
+    "hex": "#7a7d80",
+    "file": "alfaarna_grigiomedio.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "ladaniva": {
+   "name": "Lada Niva",
+   "blue": "ladaniva_blue.webp",
+   "map": "ladaniva.png",
+   "rs": 0.8171,
+   "rv": 0.7882,
+   "master": {
+    "name": "Kalahari Sand",
+    "hex": "#c8b48a",
+    "file": "ladaniva_kalaharisand.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "saab99turbo": {
+   "name": "Saab 99 Turbo",
+   "blue": "saab99turbo_blue.webp",
+   "map": "saab99turbo.png",
+   "rs": 0.8191,
+   "rv": 0.7922,
+   "master": {
+    "name": "Cardinal Red",
+    "hex": "#8e1b1f",
+    "file": "saab99turbo_cardinalred.webp"
+   },
+   "note": "drawn RHD; car no. 500 at EB's request"
   }
  },
  "retired": {
