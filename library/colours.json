@@ -4372,7 +4372,7 @@
    "note": "steering wheel not visible; left as drawn"
   },
   "daf55": {
-   "name": "DAF 55 Coupé Marathon",
+   "name": "DAF 55 Coup\u00e9 Marathon",
    "blue": "daf55_blue.webp",
    "map": "daf55.png",
    "rs": 0.8421,
@@ -4736,7 +4736,7 @@
    "note": "drawn RHD"
   },
   "huracan": {
-   "name": "Lamborghini Huracán Tecnica",
+   "name": "Lamborghini Hurac\u00e1n Tecnica",
    "blue": "huracan_blue.webp",
    "map": "huracan.png",
    "rs": 0.9116,
@@ -5980,6 +5980,201 @@
     "name": "Regency Red",
     "hex": "#6e1a22",
     "file": "xjrs_regencyred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "db5": {
+   "name": "Aston Martin DB5",
+   "blue": "db5_blue.webp",
+   "map": "db5.png",
+   "rs": 0.7981,
+   "rv": 0.7608,
+   "master": {
+    "name": "Silver Birch",
+    "hex": "#b9bcb9",
+    "file": "db5_silverbirch.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "db4gtz": {
+   "name": "Aston Martin DB4 GT Zagato",
+   "blue": "db4gtz_blue.webp",
+   "map": "db4gtz.png",
+   "rs": 0.8276,
+   "rv": 0.7294,
+   "master": {
+    "name": "Almond Green",
+    "hex": "#8fa585",
+    "file": "db4gtz_almondgreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "one77": {
+   "name": "Aston Martin One-77",
+   "blue": "one77_blue.webp",
+   "map": "one77.png",
+   "rs": 0.8608,
+   "rv": 0.8039,
+   "master": {
+    "name": "Lightning Silver",
+    "hex": "#a9adb0",
+    "file": "one77_lightningsilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "xk120": {
+   "name": "Jaguar XK120 Roadster",
+   "blue": "xk120_blue.webp",
+   "map": "xk120.png",
+   "rs": 0.8615,
+   "rv": 0.7882,
+   "master": {
+    "name": "Old English White",
+    "hex": "#ece6d2",
+    "file": "xk120_oldenglishwhite.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "xjc": {
+   "name": "Jaguar XJ-C",
+   "blue": "xjc_blue.webp",
+   "map": "xjc.png",
+   "rs": 0.7596,
+   "rv": 0.7373,
+   "master": {
+    "name": "Carriage Brown",
+    "hex": "#4a3224",
+    "file": "xjc_carriagebrown.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "elan": {
+   "name": "Lotus Elan",
+   "blue": "elan_blue.webp",
+   "map": "elan.png",
+   "rs": 0.8727,
+   "rv": 0.851,
+   "master": {
+    "name": "Carnival Red",
+    "hex": "#b51e1e",
+    "file": "elan_carnivalred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "europa": {
+   "name": "Lotus Europa",
+   "blue": "europa_blue.webp",
+   "map": "europa.png",
+   "rs": 0.8733,
+   "rv": 0.8275,
+   "master": {
+    "name": "JPS Black",
+    "hex": "#151515",
+    "file": "europa_jpsblack.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "elite74": {
+   "name": "Lotus Elite (Type 75)",
+   "blue": "elite74_blue.webp",
+   "map": "elite74.png",
+   "rs": 0.8738,
+   "rv": 0.8235,
+   "master": {
+    "name": "Lotus Yellow",
+    "hex": "#f0c419",
+    "file": "elite74_lotusyellow.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "gordonkeeble": {
+   "name": "Gordon-Keeble GK1",
+   "blue": "gordonkeeble_blue.webp",
+   "map": "gordonkeeble.png",
+   "rs": 0.7892,
+   "rv": 0.7804,
+   "master": {
+    "name": "Ivory",
+    "hex": "#ece4cc",
+    "file": "gordonkeeble_ivory.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "mgf": {
+   "name": "MG MGF",
+   "blue": "mgf_blue.webp",
+   "map": "mgf.png",
+   "rs": 0.8859,
+   "rv": 0.8275,
+   "master": {
+    "name": "British Racing Green",
+    "hex": "#1f4d2b",
+    "file": "mgf_britishracinggreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "morgan3w": {
+   "name": "Morgan 3-Wheeler",
+   "blue": "morgan3w_blue.webp",
+   "map": "morgan3w.png",
+   "rs": 0.8493,
+   "rv": 0.7922,
+   "master": {
+    "name": "Sport Red",
+    "hex": "#b01c1e",
+    "file": "morgan3w_sportred.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "phantom8": {
+   "name": "Rolls-Royce Phantom VIII",
+   "blue": "phantom8_blue.webp",
+   "map": "phantom8.png",
+   "rs": 0.8798,
+   "rv": 0.6627,
+   "master": {
+    "name": "Diamond Black",
+    "hex": "#121214",
+    "file": "phantom8_diamondblack.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "rrsport": {
+   "name": "Range Rover Sport (L320)",
+   "blue": "rrsport_blue.webp",
+   "map": "rrsport.png",
+   "rs": 0.8345,
+   "rv": 0.7804,
+   "master": {
+    "name": "Zambezi Silver",
+    "hex": "#b5b8ba",
+    "file": "rrsport_zambezisilver.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "seriesiia": {
+   "name": "Land Rover Series IIa",
+   "blue": "seriesiia_blue.webp",
+   "map": "seriesiia.png",
+   "rs": 0.8211,
+   "rv": 0.7804,
+   "master": {
+    "name": "Pastel Green",
+    "hex": "#8fa58e",
+    "file": "seriesiia_pastelgreen.webp"
+   },
+   "note": "drawn RHD"
+  },
+  "senna": {
+   "name": "McLaren Senna",
+   "blue": "senna_blue.webp",
+   "map": "senna.png",
+   "rs": 0.8732,
+   "rv": 0.8353,
+   "master": {
+    "name": "McLaren Orange",
+    "hex": "#f47a1f",
+    "file": "senna_mclarenorange.webp"
    },
    "note": "drawn RHD"
   }
